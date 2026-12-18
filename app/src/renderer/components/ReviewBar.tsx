@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { StepState } from '../../shared/types';
+import type { StepState, TimeMark } from '../../shared/types';
 
 interface Props {
   videoId: string;
@@ -7,10 +7,13 @@ interface Props {
   /** Topic step: the picked option (1-based), and how many there are. */
   chosen?: number;
   optionCount?: number;
+  /** Notes at times in the outputs; Reject sends them with the note. */
+  marks?: TimeMark[];
+  onSent?: () => void;
 }
 
 /** Approve, or Reject with a note. These are the only way a step gets approved or sent back. */
-export function ReviewBar({ videoId, step, chosen, optionCount = 0 }: Props) {
+export function ReviewBar({ videoId, step, chosen, optionCount = 0, marks = [], onSent }: Props) {
   const [rejecting, setRejecting] = useState(false);
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
@@ -28,6 +31,7 @@ export function ReviewBar({ videoId, step, chosen, optionCount = 0 }: Props) {
     else {
       setRejecting(false);
       setNote('');
+      onSent?.();
     }
   }
 
@@ -46,17 +50,20 @@ export function ReviewBar({ videoId, step, chosen, optionCount = 0 }: Props) {
             Approve{step.n === 1 && chosen ? ` option ${chosen}` : ''}
           </button>
           <button disabled={busy} onClick={() => setRejecting(true)}>
-            Reject…
+            Reject…{marks.length ? ` (${marks.length} note${marks.length > 1 ? 's' : ''} by time)` : ''}
           </button>
         </div>
       ) : (
         <div className="reject-box">
           <label className="field">
-            <span>{step.n === 1 ? 'What should the new options be like? (the current options are cleared)' : 'What should change? Only that part is redone.'}</span>
+            <span>
+              {step.n === 1 ? 'What should the new options be like? (the current options are cleared)' : 'What should change? Only that part is redone.'}
+              {marks.length > 0 && <span className="muted small"> Your {marks.length} note{marks.length > 1 ? 's' : ''} by time go with it; this box can stay empty.</span>}
+            </span>
             <textarea rows={3} autoFocus value={note} onChange={(e) => setNote(e.target.value)} placeholder={step.n === 1 ? 'More beginner-friendly angles…' : 'At 4:30 the audio cuts out…'} />
           </label>
           <div className="actions">
-            <button className="danger" disabled={busy || !note.trim()} onClick={() => run(() => window.api.rejectStep(videoId, step.n, note))}>
+            <button className="danger" disabled={busy || (!note.trim() && !marks.length)} onClick={() => run(() => window.api.rejectStep(videoId, step.n, note, marks))}>
               Reject and send note
             </button>
             <button disabled={busy} onClick={() => setRejecting(false)}>

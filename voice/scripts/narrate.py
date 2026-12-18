@@ -238,10 +238,15 @@ def main():
     (proj / "review.txt").write_text("\n".join(review) if flagged else "Nothing to review: every chunk passed.\n",
                                      encoding="utf-8")
 
+    # start/end: where each chunk sits in the final file, in seconds (Video-Creator maps review notes
+    # at a timestamp to the chunk that covers it). pause_after: the silence that follows it.
+    times = {id(c): (s, e) for c, s, e in timeline}
     manifest = {"voice": voice_wav.name, "model": args.model, "chunks": [
         {"idx": c.idx, "para": c.para, "key": c.extra["key"], "text": c.text, "spoken": c.spoken,
          **{k: c.extra[k] for k in ("file", "wer", "heard", "flagged", "takes", "duration", "pace", "pace_ok")
-            if k in c.extra}} for c in chunks]}
+            if k in c.extra},
+         "start": round(times[id(c)][0], 3), "end": round(times[id(c)][1], 3), "pause_after": c.pause_after}
+        for c in chunks]}
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
     print(f"\nDone: {out_wav}")

@@ -19,7 +19,7 @@ const api: Api = {
   onVideosChanged: (cb) => subscribe('videos:changed', () => cb()),
   readText: (rel) => ipcRenderer.invoke('files:readText', rel),
   approveStep: (id, step, chosen) => ipcRenderer.invoke('step:approve', id, step, chosen),
-  rejectStep: (id, step, note) => ipcRenderer.invoke('step:reject', id, step, note),
+  rejectStep: (id, step, note, marks) => ipcRenderer.invoke('step:reject', id, step, note, marks),
   terminalAttach: () => ipcRenderer.invoke('terminal:attach'),
   terminalWrite: (data) => ipcRenderer.send('terminal:write', data),
   terminalResize: (cols, rows) => ipcRenderer.send('terminal:resize', cols, rows),

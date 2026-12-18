@@ -3,8 +3,8 @@
 // Approve and Reject (IPC from the UI, never MCP) can approve a step or send it back.
 import fs from 'node:fs';
 import path from 'node:path';
-import { STEPS, type OptionsFile, type OutputKind, type StepState, type StepStatus, type TopicOption, type VideoState } from '../shared/types';
-import { readVideo, repoRoot, writeVideo } from './store';
+import { chunkAt, fmtTime, STEPS, type ChunkInfo, type OptionsFile, type OutputKind, type StepOutput, type StepState, type StepStatus, type TimeMark, type TopicOption, type VideoState } from '../shared/types';
+import { loadChannels, readVideo, repoRoot, writeVideo } from './store';
 
 export class StepError extends Error {}
 
@@ -45,6 +45,7 @@ function newVersion(s: StepState) {
   s.versions.push({ v, created: now(), outputs: [], ...(s.redoNote ? { note: s.redoNote } : {}) });
   s.currentVersion = v;
   delete s.redoNote;
+  delete s.redoMarks;
   return s.versions.at(-1)!;
 }
 
@@ -57,6 +58,77 @@ export function insideRepo(rel: string): string {
 }
 
 const toRel = (abs: string) => path.relative(repoRoot, abs).split(path.sep).join('/');
+
+/**
+ * For a narration file made by voice-bench (public/audio/source/<id>.wav), the chunks it was built
+ * from, with their times and any flags. Needs the start/end times voice-bench writes since slice 8.
+ */
+function voiceChunks(channel: string, abs: string): { chunks: ChunkInfo[]; voiceProject: string } | null {
+  const ch = loadChannels().find((c) => c.id === channel) as unknown as { voice?: { projectPrefix?: string } } | undefined;
+  const name = (ch?.voice?.projectPrefix ?? '') + path.basename(abs, path.extname(abs));
+  const dir = path.join(repoRoot, 'voice', 'projects', name);
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(dir, 'manifest.json'), 'utf8')) as {
+      chunks: { idx: number; text: string; start?: number; end?: number; flagged?: boolean; wer?: number; pace?: number; pace_ok?: boolean }[];
+    };
+    if (!manifest.chunks.length || manifest.chunks.some((c) => c.start === undefined || c.end === undefined)) return null;
+    let abrupt: number[] = [];
+    try {
+      abrupt = (JSON.parse(fs.readFileSync(path.join(dir, 'checks.json'), 'utf8')) as { abrupt: number[] }).abrupt;
+    } catch {
+      /* no abrupt-ending check yet */
+    }
+    const chunks = manifest.chunks.map((c) => {
+      const flags = [
+        ...(c.flagged ? [`word errors ${Math.round((c.wer ?? 0) * 100)}%${c.pace_ok === false ? `, unusual pace ${c.pace} words/s` : ''}`] : []),
+        ...(abrupt.includes(c.idx) ? ['abrupt ending'] : []),
+      ];
+      return { n: c.idx, start: c.start!, end: c.end!, text: c.text, ...(flags.length ? { flag: flags.join('; ') } : {}) };
+    });
+    return { chunks, voiceProject: name };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Copies the current version's files to videos/<id>/versions/s<step>-v<N>/ and points the version at
+ * the copies, so a redo that rewrites the same paths can't change what an older version shows.
+ * Runs when the user rejects a version, when a job starts on the step, and before a new version.
+ */
+function freeze(v: VideoState, s: StepState) {
+  const ver = s.versions.find((x) => x.v === s.currentVersion);
+  if (!ver || ver.frozen || !ver.outputs.length) return;
+  const moved = new Map<string, string>();
+  const dir = path.join(repoRoot, 'videos', v.id, 'versions', `s${s.n}-v${ver.v}`);
+  for (const o of ver.outputs) {
+    if (!o.path || o.kind === 'options') continue; // option files are already one per version
+    const abs = insideRepo(o.path);
+    if (!fs.existsSync(abs) || abs.startsWith(dir)) continue;
+    fs.mkdirSync(dir, { recursive: true });
+    let dest = path.join(dir, path.basename(abs));
+    for (let k = 2; fs.existsSync(dest); k++) dest = path.join(dir, `${path.parse(abs).name}-${k}${path.extname(abs)}`);
+    fs.copyFileSync(abs, dest);
+    moved.set(o.path, toRel(dest));
+    o.path = toRel(dest);
+  }
+  // Notes the version was rejected with follow their files.
+  for (const m of ver.rejectedWith?.marks ?? []) m.output = moved.get(m.output) ?? m.output;
+  ver.frozen = true;
+}
+
+/**
+ * Called by run_job: a version that's up for review is frozen before a job reworks the step. A version
+ * still being built isn't (Claude keeps adding to it), and a rejected one was frozen at the reject.
+ */
+export function freezeStep(id: string, n: number) {
+  const v = load(id);
+  const s = stepOf(v, n);
+  if (s.status !== 'needs-review') return;
+  const before = JSON.stringify(s.versions);
+  freeze(v, s);
+  if (JSON.stringify(s.versions) !== before) save(v, s);
+}
 
 // ---------- Claude (MCP) ----------
 
@@ -83,10 +155,16 @@ export function addOutput(id: string, n: number, out: { kind: OutputKind; path: 
   requireEarlierApproved(v, n);
   const abs = insideRepo(out.path);
   if (!fs.existsSync(abs)) throw new StepError(`${out.path} doesn't exist. Write the file first, then register it.`);
-  if (startNewVersion || s.currentVersion === null || s.redoNote !== undefined) newVersion(s);
+  if (startNewVersion || s.currentVersion === null || s.redoNote !== undefined) {
+    freeze(v, s);
+    newVersion(s);
+  }
   const ver = s.versions.find((x) => x.v === s.currentVersion)!;
+  if (ver.frozen) throw new StepError(`Version ${ver.v} of step ${n} is kept as it was reviewed. Pass new_version: true to start a new one.`);
   ver.outputs = ver.outputs.filter((o) => o.path !== toRel(abs));
-  ver.outputs.push({ kind: out.kind, path: toRel(abs), label: out.label });
+  const entry: StepOutput = { kind: out.kind, path: toRel(abs), label: out.label, stamp: Date.now() };
+  if (out.kind === 'audio') Object.assign(entry, voiceChunks(v.channel, abs) ?? {});
+  ver.outputs.push(entry);
   if (s.status !== 'needs-review') s.status = 'working';
   save(v, s);
   return v;
@@ -153,14 +231,40 @@ export function approve(id: string, n: number, chosen?: number): string {
   return `[Video-Creator] ${id} · Step ${n} (${stepName(n)}) was approved (version ${ver.v}).${choice}${then}`;
 }
 
-export function reject(id: string, n: number, note: string): string {
+export function reject(id: string, n: number, note: string, marks: TimeMark[] = []): string {
   const text = oneLine(note);
-  if (!text) throw new StepError('Add a note saying what to change.');
   const v = load(id);
   const s = stepOf(v, n);
   if (s.status !== 'needs-review') throw new StepError(`Step ${n} isn't waiting for review.`);
+  const ver = s.versions.find((x) => x.v === s.currentVersion);
+  const cleanMarks = marks.map((m) => ({ ...m, text: oneLine(m.text) })).filter((m) => m.text);
+  if (!text && !cleanMarks.length) throw new StepError('Add a note saying what to change, or a note at a time.');
+
+  // Each timed note, with the voice-bench chunk it falls in when the output has chunks.
+  const redo = new Map<string, Set<number>>(); // voice id -> chunk numbers
+  const timed = cleanMarks
+    .sort((a, b) => a.time - b.time)
+    .map((m) => {
+      const o = ver?.outputs.find((x) => x.path === m.output);
+      const file = path.basename(m.output);
+      const c = o?.chunks ? chunkAt(o.chunks, m.time) : undefined;
+      if (c && o?.path) {
+        // Marks are read before the version is frozen, so the file name is still the video id (lesson-04.wav).
+        const voiceId = path.basename(o.path, path.extname(o.path));
+        if (!redo.has(voiceId)) redo.set(voiceId, new Set());
+        redo.get(voiceId)!.add(c.n);
+        return `at ${fmtTime(m.time)} in ${file} (chunk ${c.n}, ${fmtTime(c.start, true)}-${fmtTime(c.end, true)}, "${c.text.slice(0, 60)}${c.text.length > 60 ? '…' : ''}"): ${m.text}`;
+      }
+      return `at ${fmtTime(m.time)} in ${file}: ${m.text}`;
+    });
+  const full = [text, ...(timed.length ? [`Notes by time: ${timed.join('; ')}`] : [])].filter(Boolean).join(' · ');
+
+  if (ver) ver.rejectedWith = { note: text, marks: cleanMarks };
+  freeze(v, s);
   s.status = 'redo';
-  s.redoNote = text;
+  s.redoNote = full;
+  if (cleanMarks.length) s.redoMarks = cleanMarks;
+  else delete s.redoMarks;
   let how: string;
   if (n === 1) {
     // Topic: the options are cleared and the step starts over. The old option files stay on disk as history.
@@ -168,7 +272,11 @@ export function reject(id: string, n: number, note: string): string {
     how = 'The options are cleared. Start step 1 over with the note in mind, and post new options.';
   } else {
     how = 'Redo only what the note is about and keep the rest. Register the result as a new version with add_output, then request_review.';
+    if (redo.size) {
+      const jobs = [...redo].map(([vid, ns]) => `run_job voice with ids ["${vid}"] and redo "${[...ns].sort((a, b) => a - b).join(',')}"`).join(', then ');
+      how = `Regenerate only the chunk(s) named: ${jobs}; every other chunk is reused as it is. Then register the new take with add_output and request_review.`;
+    }
   }
   save(v, s);
-  return `[Video-Creator] ${id} · Step ${n} (${stepName(n)}) was rejected. Note: "${text}". ${how}`;
+  return `[Video-Creator] ${id} · Step ${n} (${stepName(n)}) was rejected. Note: "${full}". ${how}`;
 }

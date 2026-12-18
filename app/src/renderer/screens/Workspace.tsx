@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { currentStep, STEPS, type OptionsFile, type StepState, type VideoState } from '../../shared/types';
+import { currentStep, fmtTime, STEPS, type OptionsFile, type StepState, type TimeMark, type VideoState } from '../../shared/types';
 import { ClaudeTerminal } from '../components/ClaudeTerminal';
 import { JobsPanel } from '../components/JobsPanel';
+import { OutputView } from '../components/OutputView';
 import { ReviewBar } from '../components/ReviewBar';
 import { StatusBadge } from '../components/StatusBadge';
 
@@ -72,10 +73,20 @@ export function Workspace({ video, channelName }: Props) {
 
 function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
   const def = STEPS.find((s) => s.n === step.n)!;
-  const version = step.versions.find((v) => v.v === step.currentVersion);
+  const current = step.versions.find((v) => v.v === step.currentVersion);
+  const [viewV, setViewV] = useState<number | null>(null);
+  const version = step.versions.find((v) => v.v === (viewV ?? step.currentVersion)) ?? current;
+  const isCurrent = !!version && version.v === step.currentVersion;
   const optionsOut = version?.outputs.find((o) => o.kind === 'options');
   const [options, setOptions] = useState<OptionsFile | null>(null);
   const [chosen, setChosen] = useState<number | undefined>(version?.chosen);
+  const [marks, setMarks] = useState<TimeMark[]>([]);
+
+  // A new current version (Claude's redo) opens on it, with no notes carried over.
+  useEffect(() => {
+    setViewV(null);
+    setMarks([]);
+  }, [step.currentVersion]);
 
   useEffect(() => {
     setOptions(null);
@@ -85,8 +96,9 @@ function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
 
   useEffect(() => setChosen(version?.chosen ?? (options?.options.length === 1 ? 1 : undefined)), [version?.v, version?.chosen, options]);
 
-  const locked = step.status !== 'needs-review';
+  const reviewing = step.status === 'needs-review' && isCurrent;
   const others = version?.outputs.filter((o) => o.kind !== 'options') ?? [];
+  const shownMarks = reviewing ? marks : (version?.rejectedWith?.marks ?? []);
 
   return (
     <section className="step-panel">
@@ -95,7 +107,6 @@ function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
           {def.n}. {def.name}
         </h1>
         <StatusBadge status={step.status} />
-        {version && <span className="muted small">version {version.v}</span>}
       </div>
       <p>{def.does}</p>
       <p className="muted small">You review: {def.review}</p>
@@ -107,14 +118,34 @@ function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
         </p>
       )}
 
-      {step.redoNote && (
+      {step.versions.length > 0 && (
+        <div className="versions">
+          <span className="muted small">Versions</span>
+          {step.versions.map((v) => (
+            <button key={v.v} className={`version-tab ${v.v === version?.v ? 'on' : ''}`} onClick={() => setViewV(v.v === step.currentVersion ? null : v.v)} title={v.note ? `Answers: ${v.note}` : ''}>
+              v{v.v}
+              {v.v === step.currentVersion ? ' · current' : v.rejectedWith ? ' · rejected' : ''}
+            </button>
+          ))}
+          {!isCurrent && version && <span className="muted small">Older version, kept as you reviewed it.</span>}
+        </div>
+      )}
+
+      {isCurrent && step.redoNote && (
         <p className="note-box">
           <span className="muted small">Your reject note, sent to Claude</span>
           <br />
           {step.redoNote}
         </p>
       )}
-      {version?.note && !step.redoNote && (
+      {!isCurrent && version?.rejectedWith && (
+        <p className="note-box">
+          <span className="muted small">You rejected this version</span>
+          <br />
+          {[version.rejectedWith.note, ...version.rejectedWith.marks.map((m) => `at ${fmtTime(m.time)}: ${m.text}`)].filter(Boolean).join(' · ')}
+        </p>
+      )}
+      {version?.note && !(isCurrent && step.redoNote) && (
         <p className="note-box answered">
           <span className="muted small">This version answers your note</span>
           <br />
@@ -129,8 +160,8 @@ function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
           <ol className="options">
             {options.options.map((o, i) => (
               <li key={i}>
-                <label className={`option ${chosen === i + 1 ? 'on' : ''} ${locked ? 'locked' : ''}`}>
-                  <input type="radio" name="option" disabled={locked} checked={chosen === i + 1} onChange={() => setChosen(i + 1)} />
+                <label className={`option ${chosen === i + 1 ? 'on' : ''} ${!reviewing ? 'locked' : ''}`}>
+                  <input type="radio" name="option" disabled={!reviewing} checked={chosen === i + 1} onChange={() => setChosen(i + 1)} />
                   <span className="option-n">{i + 1}</span>
                   <span>
                     <strong>{o.title}</strong>
@@ -142,18 +173,36 @@ function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
             ))}
           </ol>
         )}
-        {others.length > 0 && (
+        {others.map((o) => (
+          <OutputView key={`${version!.v}-${o.path}`} output={o} canMark={reviewing} marks={shownMarks.filter((m) => m.output === o.path)} onMark={(m) => setMarks((list) => [...list, m].sort((a, b) => a.time - b.time))} />
+        ))}
+      </div>
+
+      {reviewing && marks.length > 0 && (
+        <div className="marks">
+          <span className="muted small">Your notes by time (sent with Reject)</span>
           <ul>
-            {others.map((o, i) => (
+            {marks.map((m, i) => (
               <li key={i}>
-                {o.label} {o.path && <code>{o.path}</code>}
+                <span className="mark-time">{fmtTime(m.time)}</span> <span className="muted small">{m.output.split('/').pop()}</span> {m.text}{' '}
+                <button className="link" onClick={() => setMarks((list) => list.filter((_, k) => k !== i))}>
+                  remove
+                </button>
               </li>
             ))}
           </ul>
-        )}
-      </div>
+        </div>
+      )}
 
-      <ReviewBar videoId={video.id} step={step} chosen={chosen} optionCount={options?.options.length ?? 0} />
+      {isCurrent || !version ? (
+        <ReviewBar videoId={video.id} step={step} chosen={chosen} optionCount={options?.options.length ?? 0} marks={marks} onSent={() => setMarks([])} />
+      ) : (
+        <p className="muted small review-closed">
+          <button className="link" onClick={() => setViewV(null)}>
+            Back to the current version
+          </button>
+        </p>
+      )}
     </section>
   );
 }

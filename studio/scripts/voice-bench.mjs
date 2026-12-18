@@ -111,6 +111,8 @@ for (const id of ids) {
   }
   if (abrupt.length) console.log(`\n${id}: CHECK abrupt endings (voice cut off mid-sound) in chunk(s) ${abrupt.join(', ')}. Listen, then: npm run voice-bench -- ${id} --redo=${abrupt.join(',')}`);
   else console.log(`\n${id}: every take fades out cleanly.`);
+  // The app shows these on the audio card next to voice-bench's own flags.
+  fs.writeFileSync(path.join(bench, 'projects', name, 'checks.json'), JSON.stringify({ abrupt }, null, 2) + '\n');
 
   const dest = path.join(root, 'public/audio/source', `${id}.wav`);
   fs.mkdirSync(path.dirname(dest), { recursive: true });

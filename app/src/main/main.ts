@@ -3,12 +3,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, BrowserWindow, ipcMain } from 'electron';
-import { STEPS, type ActionResult, type NewVideoRequest, type StartKind, type VideoState } from '../shared/types';
+import { STEPS, type ActionResult, type NewVideoRequest, type StartKind, type TimeMark, type VideoState } from '../shared/types';
 import { cancelJob, initJobs, jobLog, listJobs, onJobUpdate } from './jobs';
 import { startMcpServer, type McpHandle } from './mcp';
+import { handleMedia, registerMediaScheme } from './media';
 import { approve, insideRepo, reject, StepError } from './steps';
 import { createVideo, listVideos, loadChannels, readVideo, suggestId, videosDir } from './store';
 import { onTerminal, resizeTerminal, restartTerminal, sendToClaude, setTerminalEnv, startTerminal, stopTerminal, terminalInfo, writeTerminal } from './terminal';
+
+registerMediaScheme();
 
 let win: BrowserWindow | null = null;
 let mcp: McpHandle | null = null;
@@ -29,6 +32,9 @@ function createWindow() {
     },
   });
   win.setMenuBarVisibility(false);
+  // The app is one page: links in briefs never navigate it or open windows.
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   const devUrl = process.env.VITE_DEV_SERVER_URL;
   if (devUrl) win.loadURL(devUrl);
   else win.loadFile(path.join(__dirname, '../../dist/renderer/index.html'));
@@ -65,7 +71,7 @@ ipcMain.handle('videos:create', async (_e, req: NewVideoRequest) => {
   return res;
 });
 ipcMain.handle('step:approve', (_e, id: string, step: number, chosen?: number) => userAction(() => approve(id, step, chosen)));
-ipcMain.handle('step:reject', (_e, id: string, step: number, note: string) => userAction(() => reject(id, step, note)));
+ipcMain.handle('step:reject', (_e, id: string, step: number, note: string, marks?: TimeMark[]) => userAction(() => reject(id, step, note, marks ?? [])));
 
 const TEXT_EXT = new Set(['.json', '.md', '.txt', '.srt']);
 ipcMain.handle('files:readText', (_e, rel: string) => {
@@ -113,6 +119,7 @@ function watchVideos() {
 }
 
 app.whenReady().then(async () => {
+  handleMedia();
   watchVideos();
   mcp = await startMcpServer();
   setTerminalEnv({ VIDEO_CREATOR_MCP_URL: mcp.url, VIDEO_CREATOR_TOKEN: mcp.token });

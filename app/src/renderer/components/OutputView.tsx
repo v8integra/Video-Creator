@@ -1,0 +1,64 @@
+import { useEffect, useState } from 'react';
+import type { StepOutput, TimeMark } from '../../shared/types';
+import { mediaUrl } from '../lib/media';
+import { renderMarkdown } from '../lib/markdown';
+import { AudioCard, VideoCard } from './MediaCards';
+
+interface Props {
+  output: StepOutput;
+  canMark: boolean;
+  marks: TimeMark[];
+  onMark: (m: TimeMark) => void;
+}
+
+function TextFile({ path, markdown }: { path: string; markdown: boolean }) {
+  const [text, setText] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    setText(undefined);
+    window.api.readText(path).then(setText);
+  }, [path]);
+  if (text === undefined) return <p className="muted small">Loading…</p>;
+  if (text === null) return <p className="error small">Can't read {path}.</p>;
+  if (markdown) return <div className="markdown" dangerouslySetInnerHTML={{ __html: renderMarkdown(text) }} />;
+  return <pre className="text-file">{text}</pre>;
+}
+
+/** One registered output, shown the way its kind needs. */
+export function OutputView({ output, canMark, marks, onMark }: Props) {
+  const p = output.path;
+  const head = (
+    <div className="output-head">
+      <strong>{output.label}</strong> {p && <code>{p}</code>}
+    </div>
+  );
+  if (!p) return head;
+  switch (output.kind) {
+    case 'audio':
+      return <AudioCard output={output} canMark={canMark} marks={marks} onMark={onMark} />;
+    case 'video':
+      return <VideoCard output={output} canMark={canMark} marks={marks} onMark={onMark} />;
+    case 'image':
+      return (
+        <div className="output-block">
+          {head}
+          <img className="output-image" src={mediaUrl(p, output.stamp)} alt={output.label} />
+        </div>
+      );
+    case 'markdown':
+      return (
+        <div className="output-block">
+          {head}
+          <TextFile path={p} markdown />
+        </div>
+      );
+    case 'text':
+      return (
+        <div className="output-block">
+          {head}
+          <TextFile path={p} markdown={/\.md$/i.test(p)} />
+        </div>
+      );
+    default:
+      return <div className="output-block">{head}</div>;
+  }
+}

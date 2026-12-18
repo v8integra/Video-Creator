@@ -132,3 +132,48 @@ button.danger { background: var(--bad); border-color: var(--bad); color: #0b1020
 .review-bar { margin-top: 8px; }
 .review-closed { margin-top: 16px; }
 .reject-box { margin-top: 16px; }
+
+/* Review panels (slice 8) */
+.output > * + * { margin-top: 14px; }
+.output-head { margin-bottom: 6px; }
+.output-block { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--panel); }
+.output-image { max-width: 100%; border-radius: 6px; display: block; }
+.text-file { white-space: pre-wrap; font-size: 12px; max-height: 480px; overflow: auto; margin: 0; }
+.markdown { line-height: 1.55; max-height: 640px; overflow: auto; }
+.markdown h1 { font-size: 20px; margin: 14px 0 8px; }
+.markdown h2 { font-size: 17px; margin: 16px 0 6px; }
+.markdown h3 { font-size: 14px; color: var(--text); text-transform: none; letter-spacing: 0; }
+.markdown table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+.markdown th, .markdown td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.markdown th { background: var(--panel-2); }
+.markdown code { color: var(--text); background: var(--bg); padding: 1px 4px; border-radius: 3px; }
+.markdown .md-code { background: var(--bg); padding: 10px; border-radius: 6px; overflow: auto; }
+.markdown .md-code code { padding: 0; }
+.markdown blockquote { border-left: 3px solid var(--line); margin: 8px 0; padding-left: 12px; color: var(--muted); }
+.md-link { color: var(--accent); text-decoration: underline; cursor: help; }
+.media-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: var(--panel); }
+.media-head { display: flex; align-items: center; gap: 10px; }
+.media-title { font-weight: 600; flex: 1; }
+.media-time { font-family: Consolas, monospace; color: var(--muted); }
+.play { width: 34px; height: 34px; border-radius: 50%; padding: 0; background: var(--accent); border-color: var(--accent); color: #fff; }
+.seek { position: relative; height: 26px; margin: 10px 0 6px; background: var(--bg); border-radius: 4px; cursor: pointer; overflow: hidden; }
+.seek .chunk { position: absolute; top: 4px; bottom: 4px; background: #26314f; border-right: 1px solid var(--bg); }
+.seek .chunk.flagged { background: #7f2d3a; }
+.seek .chunk.current { background: #3a4d80; }
+.seek .chunk.flagged.current { background: #b03c50; }
+.seek .mark { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: var(--warn); }
+.seek .playhead { position: absolute; top: 0; bottom: 0; width: 2px; background: #fff; pointer-events: none; }
+.media-foot { display: flex; align-items: center; gap: 10px; min-height: 30px; }
+.chunk-now { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note-at { display: flex; align-items: center; gap: 6px; flex: 1; }
+.note-at input { padding: 4px 8px; }
+.flagged-list { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 4px; font-size: 13px; }
+.flag-why { color: var(--bad); }
+button.link { background: none; border: none; color: var(--accent); padding: 0; cursor: pointer; }
+.video-card video { width: 100%; max-height: 420px; background: #000; border-radius: 6px; margin-top: 8px; }
+.versions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 10px 0; }
+.version-tab { padding: 3px 10px; font-size: 12px; }
+.version-tab.on { border-color: var(--accent); background: var(--panel-2); }
+.marks { margin-top: 14px; padding: 10px 14px; border: 1px solid #5b4a1f; background: #241d0c; border-radius: 6px; }
+.marks ul { margin: 6px 0 0; padding-left: 18px; }
+.mark-time { font-family: Consolas, monospace; color: var(--warn); }

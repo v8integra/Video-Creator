@@ -31,11 +31,37 @@ export type StepStatus = 'waiting' | 'working' | 'needs-review' | 'approved' | '
 
 export type OutputKind = 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
 
+/** One voice-bench chunk inside a narration file, from voice/projects/<prefix><id>/manifest.json. */
+export interface ChunkInfo {
+  n: number;
+  /** Seconds in the narration file. */
+  start: number;
+  end: number;
+  text: string;
+  /** Why voice-bench or the abrupt-ending check flagged it, if it did. */
+  flag?: string;
+}
+
 export interface StepOutput {
   kind: OutputKind;
   /** Path relative to the Video-Creator folder. */
   path?: string;
   label: string;
+  /** When it was registered; the UI adds it to media URLs so a redone file isn't served from cache. */
+  stamp?: number;
+  /** Audio made by voice-bench: its chunks, so notes at a time map to the chunk to redo. */
+  chunks?: ChunkInfo[];
+  /** The voice-bench project the chunks come from. */
+  voiceProject?: string;
+}
+
+/** A review note at a point in an audio or video output. */
+export interface TimeMark {
+  /** The output's path. */
+  output: string;
+  /** Seconds. */
+  time: number;
+  text: string;
 }
 
 export interface StepVersion {
@@ -48,6 +74,10 @@ export interface StepVersion {
   summary?: string;
   /** Topic step: the option the user approved (1-based). */
   chosen?: number;
+  /** Its files were copied to videos/<id>/versions/ so later work can't overwrite them. */
+  frozen?: boolean;
+  /** The timestamped notes the user rejected this version with. */
+  rejectedWith?: { note: string; marks: TimeMark[] };
 }
 
 export interface StepState {
@@ -58,6 +88,8 @@ export interface StepState {
   currentVersion: number | null;
   /** The user's latest reject note, until a new version answers it. */
   redoNote?: string;
+  /** The timestamped notes that came with it. */
+  redoMarks?: TimeMark[];
   updated: string;
 }
 
@@ -155,6 +187,21 @@ export interface TerminalInfo {
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
 
+/** 272.4 -> "4:32.4" (tenths only when asked). */
+export function fmtTime(sec: number, tenths = false): string {
+  const s = Math.max(0, sec);
+  const m = Math.floor(s / 60);
+  const r = s - m * 60;
+  return `${m}:${(tenths ? r.toFixed(1) : String(Math.floor(r))).padStart(tenths ? 4 : 2, '0')}`;
+}
+
+/** The chunk covering a time; a time in the silence after a chunk belongs to that chunk. */
+export function chunkAt(chunks: ChunkInfo[], t: number): ChunkInfo | undefined {
+  let hit: ChunkInfo | undefined;
+  for (const c of chunks) if (c.start <= t) hit = c;
+  return hit;
+}
+
 /** The step the video is on: the first step that isn't approved (null when all are). */
 export const currentStep = (v: VideoState): StepState | null => v.steps.find((s) => s.status !== 'approved') ?? null;
 
@@ -177,7 +224,7 @@ export interface Api {
   /** Reads a text output (json, md, txt, srt) inside the Video-Creator folder. */
   readText(relPath: string): Promise<string | null>;
   approveStep(id: string, step: number, chosen?: number): Promise<ActionResult>;
-  rejectStep(id: string, step: number, note: string): Promise<ActionResult>;
+  rejectStep(id: string, step: number, note: string, marks?: TimeMark[]): Promise<ActionResult>;
   terminalAttach(): Promise<TerminalInfo>;
   terminalWrite(data: string): void;
   terminalResize(cols: number, rows: number): void;

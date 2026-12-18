@@ -264,3 +264,23 @@ Where a note came from the old pipelines and will change once things move in (sl
   - Real jobs: captions for lesson-03 (srt identical to the baseline); a draft render of lesson-03-short-01 with live progress; a failing job reported failed with its error to Claude.
   - Restart rule, closing the app by its window: a running GPU job was followed again and ended done with exit 0; the GPU job queued behind it queued again and ran after it; a job that ended while the app was closed showed its real result; a job whose runner was killed while the app was closed showed stopped; Claude was told about each. Cancel stopped a running job's whole process tree.
   - Test note: Playwright's `app.close()` waits for every process holding its output pipes, detached jobs included, so restart tests must close the window and wait for the Electron process instead.
+
+### Review panels (slice 8)
+- Outputs show by kind: **markdown** (the app's own small renderer: headings, lists, tables, code, quotes; all HTML in a brief is escaped, links are shown but never followed), **audio** cards, **video** player, **image**, **text**.
+- Media is served to the UI as `vc://media/<path>` by the main process, with byte ranges so seeking works, and only from inside the Video-Creator folder. The window can't navigate away or open new windows.
+- **Audio card:** play/pause, time, a seek bar split into voice-bench chunks (flagged chunks red, the current chunk highlighted, your notes as yellow pins), the current chunk's text, the list of flagged chunks (click to jump), and "Note at m:ss".
+  - Chunk times come from voice-bench's `manifest.json`: since slice 8, `voice/scripts/narrate.py` writes each chunk's `start`, `end` and `pause_after` in seconds (only the manifest changed; audio output is unchanged). Takes made before that have no chunk map.
+  - Flags: voice-bench's own (word errors, pace) plus the abrupt-ending check, which `npm run voice-bench` now also saves to `voice/projects/<name>/checks.json`.
+  - `add_output` with kind `audio` looks up `voice/projects/<prefix><file name>/` and stores the chunk map on the output, so old versions keep theirs.
+- **Video:** the player plus "Note at m:ss".
+- **Notes by time** collect under the output and go with Reject (the text box can then stay empty). A note on a voice-bench take names its chunk, and Claude's message says exactly what to run, for example: `at 0:18 in lesson-95.wav (chunk 2, 0:13.4-0:24.9, "…"): the audio cuts out here … Regenerate only the chunk(s) named: run_job voice with ids ["lesson-95"] and redo "2"`.
+- **Versions:** tabs per version (current, rejected). An older version shows exactly what you reviewed, with your reject notes and pins. When you reject a version (or a job starts reworking one that's up for review, or Claude starts a new version), its files are copied to `videos/<id>/versions/s<step>-v<N>/` and the version points at the copies, so a redo that rewrites `public/audio/source/<id>.wav` can't change it. Large media there is gitignored like the rest of `videos/`.
+- **A redo is per chunk, but the full take changes slightly everywhere:** voice-bench normalizes the whole file's loudness after assembly, so the new take's other samples differ by a tiny gain, and later chunks shift if the redone chunk's length changes. The chunk files that weren't redone are byte-identical, which is what "the rest byte-identical" checks.
+- **Slice 8 test (2026-12-18), passed**, with a temporary `lesson-95` (Lesson 3's Short script) and real voice-bench generation through the job queue:
+  - A brief with a table, code, a list, a quote, plus pasted `<script>` and `<img onerror>` rendered correctly; the HTML showed as text.
+  - The take (4 chunks, 54.5 s) got its chunk map; the player's duration matched the manifest; clicking the seek bar jumped to chunk 2 and playback ran from there.
+  - A note at 0:21 → Reject → Claude's message named chunk 2 and `redo "2"`; v1 was frozen to `videos/lesson-95/versions/s4-v1/` (identical to the reviewed take).
+  - Running that redo: voice-bench "4 chunks (3 reused, 1 to generate)"; only `c002.wav` changed, the other 3 chunk files byte-identical.
+  - v2 records the note it answers; viewing v1 plays the frozen file with the note pin. A 13-minute MP4 seeks to 500 s. A media URL outside the folder is refused.
+  - The same text, voice and seed gave the same first take in two runs (deterministic, as in slice 2).
+  - Everything the test made was removed afterwards and the Night Classroom `timings.json` restored.

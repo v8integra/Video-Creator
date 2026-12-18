@@ -14,7 +14,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { STEPS, type JobInfo, type JobKind, type JobStatus } from '../shared/types';
-import { insideRepo, StepError } from './steps';
+import { freezeStep, insideRepo, StepError } from './steps';
 import { listVideos, loadChannels, readVideo, repoRoot, writeVideo } from './store';
 import { sendToClaude } from './terminal';
 
@@ -255,6 +255,7 @@ export function runJob(r: JobRequest): { job: JobInfo; position: number } {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id) || !new RegExp(ch.idPattern).test(id)) throw new StepError(`${id} isn't a ${ch.name} id.`);
   }
   const plan = planFor(r, ids);
+  freezeStep(v.id, r.step);
   const id = `${r.kind}-${Date.now().toString(36)}${crypto.randomBytes(2).toString('hex')}`;
   const log = path.join('videos', v.id, 'jobs', `${id}.log`).split(path.sep).join('/');
   const label = `${r.kind}${r.mode && r.mode !== 'full' ? ` ${r.mode}` : ''}${r.redo ? ` redo ${r.redo}` : ''} ${ids.join(', ')}`;
