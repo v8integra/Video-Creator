@@ -29,7 +29,8 @@ export const STEPS: readonly StepDef[] = [
 /** waiting: not started · working: Claude or a job is on it · needs-review: waiting for the user · approved · redo: rejected with a note, being redone. */
 export type StepStatus = 'waiting' | 'working' | 'needs-review' | 'approved' | 'redo';
 
-export type OutputKind = 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
+/** feed: a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed. */
+export type OutputKind = 'feed' | 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
 
 /** One voice-bench chunk inside a narration file, from voice/projects/<prefix><id>/manifest.json. */
 export interface ChunkInfo {
@@ -128,7 +129,7 @@ export interface NewVideoRequest {
   start: StartSource;
 }
 
-export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'test-sleep';
+export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'thumbs' | 'thumb-research' | 'test-sleep';
 
 /** queued: waiting for its turn (GPU jobs run one at a time) · running · done · failed (non-zero exit) · stopped: the process ended without a result (for example killed while the app was closed) · cancelled: by the user or Claude. */
 export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'stopped' | 'cancelled';
@@ -234,6 +235,53 @@ export interface TrendRow {
   url: string;
 }
 
+/** A reference thumbnail: someone else's, for analysis and the mock feed only. Never composited, traced or exported with ours. */
+export interface RefThumb {
+  videoId: string;
+  title: string;
+  channel: string;
+  views: number;
+  outlierRatio: number | null;
+  viewsPerHour: number;
+  ageDays: number;
+  durationSec: number;
+  /** Why it was picked: top by views, top by outlier ratio, or both. */
+  picked: ('views' | 'outlier')[];
+  /** Cached image, relative to the Video-Creator folder (research/references/, git-ignored). */
+  image: string;
+  url: string;
+  /** What the vision model saw. */
+  look?: ThumbLook;
+}
+
+export interface ThumbLook {
+  text: string;
+  wordCount: number;
+  face: boolean;
+  expression?: string;
+  colors: string[];
+  layout: string;
+  focal: string;
+}
+
+export interface ThumbResearch {
+  id: string;
+  topic: string;
+  created: string;
+  status: 'running' | 'done' | 'failed';
+  /** Where the candidates came from: a YouTube search, or an existing trend run (0 units). */
+  source: { kind: 'search' | 'trend-run'; trendRun?: string };
+  video?: string;
+  /** The channel name shown under our cards in the feed. */
+  ourChannel?: string;
+  references: RefThumb[];
+  pattern?: { summary: string; stats: string[]; gaps: string[] };
+  /** Our thumbnails shown in the feed (paths relative to the Video-Creator folder). */
+  ours: { path: string; label: string; title?: string }[];
+  quota: { used: number };
+  error?: string;
+}
+
 export interface TrendCluster {
   name: string;
   summary: string;
@@ -330,8 +378,12 @@ export interface Api {
   setYoutubeKey(key: string | null): Promise<ActionResult>;
   quota(): Promise<QuotaInfo>;
   listTrendRuns(): Promise<TrendRun[]>;
+  listThumbResearch(): Promise<ThumbResearch[]>;
+  getThumbResearch(id: string): Promise<ThumbResearch | null>;
+  startThumbResearch(topic: string, trendRun?: string): Promise<{ ok: true; jobId: string; researchId: string } | { ok: false; error: string }>;
   getTrendRun(id: string): Promise<{ run: TrendRun; rows: TrendRow[] } | null>;
   startTrendRun(seed: string, windowDays: 7 | 30, variants: string[]): Promise<{ ok: true; jobId: string; runId: string } | { ok: false; error: string }>;
   onTrendsChanged(cb: () => void): () => void;
+  onThumbsChanged(cb: () => void): () => void;
   openExternal(url: string): void;
 }

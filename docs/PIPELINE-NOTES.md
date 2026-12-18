@@ -310,3 +310,24 @@ Where a note came from the old pipelines and will change once things move in (sl
   - New V8developing video from the seed "AI Engineering": the run started by itself and posted 9 options with evidence to step 1.
   - The key appeared in no file under `research/` or `videos/`, nor in settings, quota, the terminal, the Settings page or get_settings.
   - The test video and 2 repeat runs were removed; the first "AI Engineering" and "free classes" runs are kept for slice 13. About 530 units used today.
+
+### Thumbnail research (slice 10)
+- **Our thumbnails** render with `npm run thumbs -- <CompositionId>... [--out=dir]` (studio), frame 0 at full size, one `<CompositionId>.png` each. In the app: `run_job` kind `thumbs` with `compositions`, writing to `studio/out/<video>/thumbs/`. CPU job.
+- **Reference pull** (`fetch_reference_thumbnails`, or Thumbnail lab → Pull references): one in-app job. Results in `research/thumbs/<date>-<topic>[-N]/research.json`; images cached in `research/references/<videoId>.jpg` (git-ignored, kept 7 days, never redistributed).
+  - Candidates: one YouTube search for the topic (about 135 units with video details and channel medians for the 25 most-viewed channels), or an existing trend run's on-seed table (0 units).
+  - Picks 8–12 long videos (Shorts and `#shorts` left out): half the top by views, half the top by outlier ratio, at most 2 per channel. Each reference records why it was picked.
+  - Images come straight from `i.ytimg.com` (maxres, else sd, else hq; YouTube's grey placeholder is skipped). No API units.
+  - The vision model reads each image (text on it, word count, face and expression, colours, layout, focal point). The app counts faces, words and colours itself, then the model writes a pattern summary and 3–5 ways to stand out from these thumbnails. With Settings → Thumbnail analysis → Claude, Claude does the looking and calls `save_thumb_pattern`.
+- **References are references**, enforced where the app can: `set_feed_thumbnails` refuses any image from `research/references/` as ours, every thumbnail tool's description says so, and nothing in the studio reads that folder.
+- **Mock feed:** our thumbnails go in among the references (3rd, 7th, 11th place), with our title and channel name. Desktop is laid out at YouTube's real size (3 cards across a 1280-wide window) and scaled to fit, so proportions stay true; the panel says the scale. Mobile is the 375 px phone column. "Outline ours" shows which cards are ours.
+- **Step 7:** register a research as `add_output` kind `feed` (only `research/thumbs/<id>/research.json` is accepted); the step shows the pattern, the feed and the references. Rejecting freezes a copy of the research file, like any output.
+- Tools: `fetch_reference_thumbnails`, `thumb_research`, `list_thumb_research`, `set_feed_thumbnails`, `save_thumb_pattern`; `run_job` kind `thumbs`.
+- **Slice 10 test (2026-12-18), passed**, on the Agents special's topic with a temporary `video-90` (steps 1–6 approved on stubs):
+  - `run_job thumbs` rendered `ThumbAgentsA/B/C` (1280×720) in 7 s.
+  - Search "AI agents explained build from scratch": 10 references from 10 channels, 133 units. 5 were picked by views, 5 by outlier ratio (one by both); for example Jeff Su "AI Agents, Clearly Explained" (6.0M views) and Tech With Tim "Build an AI Agent From Scratch in Python".
+  - Pattern: 9 of 10 show a face, a median of 4 words, black and white bases with yellow or orange accents. Suggested gaps include a monochrome palette with one unexpected accent, no face, and code or diagram focus. Ours (no face, purple, short text) already differ on most of these.
+  - Step 7's feed: 13 cards (10 references and 3 ours), no broken images; the mobile feed is 375 px wide.
+  - A reference image as ours was refused; a feed output that isn't a research file was refused.
+  - From the "AI Engineering" trend run: 8 references for 0 units.
+  - Fix made after the test: the desktop feed was laid out to the narrow panel (cards far smaller than YouTube's), now real-size and scaled. The word statistic now reads "N of M use 1–6 words, K are busy diagrams over 12" instead of a range, since one diagram thumbnail had 108 words.
+  - The test video, its renders and both research runs were removed; the image cache stays (git-ignored).

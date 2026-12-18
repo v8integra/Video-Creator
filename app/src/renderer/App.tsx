@@ -3,10 +3,11 @@ import type { ChannelInfo, VideoState } from '../shared/types';
 import { Home } from './screens/Home';
 import { NewVideo } from './screens/NewVideo';
 import { Settings } from './screens/Settings';
+import { ThumbLab } from './screens/ThumbLab';
 import { Trends } from './screens/Trends';
 import { Workspace } from './screens/Workspace';
 
-export type Route = { screen: 'home' } | { screen: 'new' } | { screen: 'video'; id: string } | { screen: 'trends' } | { screen: 'settings' };
+export type Route = { screen: 'home' } | { screen: 'new' } | { screen: 'video'; id: string } | { screen: 'trends' } | { screen: 'thumbs' } | { screen: 'settings' };
 
 export function App() {
   const [route, setRoute] = useState<Route>({ screen: 'home' });
@@ -40,6 +41,9 @@ export function App() {
           <button className={`link ${route.screen === 'trends' ? 'on' : ''}`} onClick={() => setRoute({ screen: 'trends' })}>
             Trends
           </button>
+          <button className={`link ${route.screen === 'thumbs' ? 'on' : ''}`} onClick={() => setRoute({ screen: 'thumbs' })}>
+            Thumbnail lab
+          </button>
           <button className={`link ${route.screen === 'settings' ? 'on' : ''}`} onClick={() => setRoute({ screen: 'settings' })}>
             Settings
           </button>
@@ -49,6 +53,7 @@ export function App() {
         {route.screen === 'home' && <Home videos={videos} channelName={channelName} channels={channels} go={setRoute} />}
         {route.screen === 'new' && <NewVideo channels={channels} go={setRoute} onCreated={refresh} />}
         {route.screen === 'trends' && <Trends />}
+        {route.screen === 'thumbs' && <ThumbLab />}
         {route.screen === 'settings' && <Settings />}
         {route.screen === 'video' && (
           <Workspace video={videos.find((v) => v.id === route.id) ?? null} channelName={channelName} />

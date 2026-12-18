@@ -37,6 +37,10 @@ const api: Api = {
   listTrendRuns: () => ipcRenderer.invoke('trends:list'),
   getTrendRun: (id) => ipcRenderer.invoke('trends:get', id),
   startTrendRun: (seed, windowDays, variants) => ipcRenderer.invoke('trends:start', seed, windowDays, variants),
+  listThumbResearch: () => ipcRenderer.invoke('thumbs:list'),
+  getThumbResearch: (id) => ipcRenderer.invoke('thumbs:get', id),
+  startThumbResearch: (topic, trendRun) => ipcRenderer.invoke('thumbs:start', topic, trendRun),
+  onThumbsChanged: (cb) => subscribe('thumbs:changed', () => cb()),
   onTrendsChanged: (cb) => subscribe('trends:changed', () => cb()),
   openExternal: (url) => ipcRenderer.send('shell:openExternal', url),
 };

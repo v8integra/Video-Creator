@@ -38,6 +38,8 @@ export interface JobRequest {
   redo?: string;
   /** render: scale, default 0.5. */
   scale?: number;
+  /** thumbs: the thumbnail compositions to render (Remotion <Still> ids), to out/<video>/thumbs/. */
+  compositions?: string[];
   /** test-sleep only. */
   seconds?: number;
   gpu?: boolean;
@@ -75,6 +77,14 @@ function planFor(r: JobRequest, ids: string[]): Plan {
       return { args: [script('finalize.mjs'), ...ids], gpu: true };
     case 'trend':
       throw new StepError('Trend research starts with the run_trends tool, not run_job.');
+    case 'thumb-research':
+      throw new StepError('Thumbnail research starts with fetch_reference_thumbnails, not run_job.');
+    case 'thumbs': {
+      const comps = r.compositions ?? [];
+      if (!comps.length || comps.length > 12) throw new StepError('thumbs takes 1 to 12 compositions, for example ["ThumbAgentsA"].');
+      if (comps.some((c) => !/^[A-Za-z][A-Za-z0-9-]{1,60}$/.test(c))) throw new StepError('Composition ids are letters, digits and dashes.');
+      return { args: [script('thumbs.mjs'), ...comps, `--out=out/${ids[0]}/thumbs`], gpu: false };
+    }
     case 'test-sleep': {
       if (!testJobs) throw new StepError('Unknown job kind test-sleep.');
       const n = Math.max(1, Math.min(600, Math.round(r.seconds ?? 5)));
@@ -311,7 +321,7 @@ export function runJob(r: JobRequest): { job: JobInfo; position: number } {
   freezeStep(v.id, r.step);
   const id = `${r.kind}-${Date.now().toString(36)}${crypto.randomBytes(2).toString('hex')}`;
   const log = path.join('videos', v.id, 'jobs', `${id}.log`).split(path.sep).join('/');
-  const label = `${r.kind}${r.mode && r.mode !== 'full' ? ` ${r.mode}` : ''}${r.redo ? ` redo ${r.redo}` : ''} ${ids.join(', ')}`;
+  const label = r.kind === 'thumbs' ? `thumbs ${(r.compositions ?? []).join(', ')}` : `${r.kind}${r.mode && r.mode !== 'full' ? ` ${r.mode}` : ''}${r.redo ? ` redo ${r.redo}` : ''} ${ids.join(', ')}`;
   const command = ['node', ...plan.args.map((a) => (a.startsWith(studio) ? path.relative(studio, a).split(path.sep).join('/') : a))].join(' ');
   const job: JobInfo = { id, video: v.id, step: r.step, kind: r.kind, label, command, gpu: plan.gpu, ...(plan.usesOllama ? { usesOllama: true } : {}), status: 'queued', created: new Date().toISOString(), log };
   fs.mkdirSync(jobDir(v.id), { recursive: true });

@@ -71,7 +71,7 @@ export function Settings() {
         {(
           [
             ['trendAnalysis', 'Trend analysis', 'Filters results to the seed, clusters them and drafts options.'],
-            ['thumbnailAnalysis', 'Thumbnail evaluation', 'Slice 10.'],
+            ['thumbnailAnalysis', 'Thumbnail analysis', 'Reads the reference thumbnails and summarises their patterns (scoring ours comes in slice 11).'],
           ] as const
         ).map(([k, label, hint]) => (
           <div className="row" key={k}>

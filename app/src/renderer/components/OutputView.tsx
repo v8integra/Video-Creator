@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { StepOutput, TimeMark } from '../../shared/types';
+import type { StepOutput, ThumbResearch, TimeMark } from '../../shared/types';
+import { ResearchView } from '../screens/ThumbLab';
 import { mediaUrl } from '../lib/media';
 import { renderMarkdown } from '../lib/markdown';
 import { AudioCard, VideoCard } from './MediaCards';
@@ -23,6 +24,18 @@ function TextFile({ path, markdown }: { path: string; markdown: boolean }) {
   return <pre className="text-file">{text}</pre>;
 }
 
+/** A thumbnail research registered on a step: the feed, pattern and references as they were. */
+function FeedFile({ path }: { path: string }) {
+  const [r, setR] = useState<ThumbResearch | null | undefined>(undefined);
+  useEffect(() => {
+    setR(undefined);
+    window.api.readText(path).then((t) => setR(t ? (JSON.parse(t) as ThumbResearch) : null));
+  }, [path]);
+  if (r === undefined) return <p className="muted small">Loading…</p>;
+  if (r === null) return <p className="error small">Can't read {path}.</p>;
+  return <ResearchView r={r} />;
+}
+
 /** One registered output, shown the way its kind needs. */
 export function OutputView({ output, canMark, marks, onMark }: Props) {
   const p = output.path;
@@ -33,6 +46,13 @@ export function OutputView({ output, canMark, marks, onMark }: Props) {
   );
   if (!p) return head;
   switch (output.kind) {
+    case 'feed':
+      return (
+        <div className="output-block">
+          {head}
+          <FeedFile path={p} />
+        </div>
+      );
     case 'audio':
       return <AudioCard output={output} canMark={canMark} marks={marks} onMark={onMark} />;
     case 'video':

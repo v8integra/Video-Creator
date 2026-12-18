@@ -126,7 +126,7 @@ export async function ytCall<T>(endpoint: keyof typeof COST, params: Params): Pr
 
 export interface YtVideo {
   id: string;
-  snippet: { title: string; description: string; channelId: string; channelTitle: string; publishedAt: string; tags?: string[] };
+  snippet: { title: string; description: string; channelId: string; channelTitle: string; publishedAt: string; tags?: string[]; thumbnails?: Record<string, { url: string; width: number; height: number }> };
   statistics: { viewCount?: string; likeCount?: string; commentCount?: string };
   contentDetails: { duration: string };
 }

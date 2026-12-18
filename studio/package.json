@@ -51,7 +51,8 @@
     "v8:footage-map": "node scripts/v8developing/footage-map.mjs",
     "v8:cut-scenes": "node scripts/v8developing/cut-scenes.mjs",
     "v8:auto-cut": "node scripts/v8developing/auto-cut.mjs",
-    "v8:mask-chat": "node scripts/v8developing/mask-chat.mjs"
+    "v8:mask-chat": "node scripts/v8developing/mask-chat.mjs",
+    "thumbs": "node scripts/thumbs.mjs"
   },
   "allowScripts": {
     "esbuild": false,

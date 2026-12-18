@@ -5,7 +5,8 @@
 // Tools: list_videos, get_state, get_settings, start_video, post_options, set_step_status, add_output,
 // request_review (slice 6); run_job, job_status, job_log, cancel_job (slice 7); youtube_quota,
 // youtube_search, youtube_videos, youtube_channels, run_trends, list_trend_runs, trend_run,
-// save_trend_analysis, local_model (slice 9). The YouTube API key never appears in any result.
+// save_trend_analysis, local_model (slice 9); fetch_reference_thumbnails, thumb_research,
+// list_thumb_research, set_feed_thumbnails, save_thumb_pattern (slice 10). The YouTube API key never appears in any result.
 // There is deliberately no tool that approves or rejects a step.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -19,6 +20,7 @@ import { loadSettings } from './settings';
 import { cancelJob, getJob, gpuHeldByOther, jobLog, listJobs, runJob } from './jobs';
 import { chat } from './ollama';
 import { addOutput, insideRepo, postOptions, requestReview, setStepStatus, StepError } from './steps';
+import { listResearch, readResearch, savePattern, setOurs, startThumbResearch } from './thumbs';
 import { listRuns, readRun, readTable, saveAnalysis, startTrendRun } from './trends';
 import { median } from './trendmath';
 import { channels as ytChannels, durationSec, quota, recentUploads, search as ytSearch, videos as ytVideos } from './youtube';
@@ -131,7 +133,7 @@ function buildServer(): McpServer {
       inputSchema: {
         id: idArg,
         step: stepArg,
-        kind: z.enum(['markdown', 'audio', 'video', 'image', 'text', 'file']),
+        kind: z.enum(['feed', 'markdown', 'audio', 'video', 'image', 'text', 'file']).describe('feed = a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed'),
         path: z.string(),
         label: z.string(),
         new_version: z.boolean().optional().describe('Start a new version even without a reject'),
@@ -149,13 +151,13 @@ function buildServer(): McpServer {
     ({ id, step, summary }) => guard(() => requestReview(id, step, summary)),
   );
 
-  const kinds = ['voice', 'captions', 'music', 'render', 'finalize', 'upload-kit', ...(process.env.VIDEO_CREATOR_TEST_JOBS === '1' ? ['test-sleep'] : [])] as [string, ...string[]];
+  const kinds = ['voice', 'captions', 'music', 'render', 'finalize', 'upload-kit', 'thumbs', ...(process.env.VIDEO_CREATOR_TEST_JOBS === '1' ? ['test-sleep'] : [])] as [string, ...string[]];
   server.registerTool(
     'run_job',
     {
       description: [
         'Queues a pipeline job in the app (never run these in your shell). The Jobs panel shows progress, and you get a [Video-Creator] message when it ends.',
-        'Kinds: voice (voice-bench: mode full = generate + import, preview = narration text only, import = an existing take; redo = chunk numbers), captions, music, render (draft render at scale 0.5 to out/<id>/<id>-draft.mp4), finalize (final render, -14 LUFS, srt), upload-kit.',
+        'Kinds: voice (voice-bench: mode full = generate + import, preview = narration text only, import = an existing take; redo = chunk numbers), captions, music, render (draft render at scale 0.5 to out/<id>/<id>-draft.mp4), finalize (final render, -14 LUFS, srt), upload-kit, thumbs (renders the thumbnail compositions you name to studio/out/<id>/thumbs/<Composition>.png).',
         'GPU jobs (voice full, render, finalize) run one at a time in queue order; Ollama is unloaded first. The others start at once.',
       ].join(' '),
       inputSchema: {
@@ -166,14 +168,15 @@ function buildServer(): McpServer {
         mode: z.enum(['full', 'preview', 'import']).optional(),
         redo: z.string().optional(),
         scale: z.number().optional(),
+        compositions: z.array(z.string()).optional().describe('thumbs: Remotion <Still> ids, for example ["ThumbAgentsA", "ThumbAgentsB"]'),
         seconds: z.number().optional(),
         gpu: z.boolean().optional(),
         uses_ollama: z.boolean().optional(),
       },
     },
-    ({ id, step, kind, ids, mode, redo, scale, seconds, gpu, uses_ollama }) =>
+    ({ id, step, kind, ids, mode, redo, scale, compositions, seconds, gpu, uses_ollama }) =>
       guard(() => {
-        const { job, position } = runJob({ video: id, step, kind: kind as never, ids, mode, redo, scale, seconds, gpu, usesOllama: uses_ollama });
+        const { job, position } = runJob({ video: id, step, kind: kind as never, ids, mode, redo, scale, compositions, seconds, gpu, usesOllama: uses_ollama });
         return { ...job, queue: job.gpu && position > 0 ? `waiting behind ${position} GPU job(s)` : 'started or starting' };
       }),
   );
@@ -342,6 +345,66 @@ function buildServer(): McpServer {
         const r = saveAnalysis(run_id, relevant_ids, { clusters, options });
         return { kept: r.run.options.length, dropped: r.run.dropped, posted: r.posted || 'not posted (no video)' };
       }),
+  );
+
+  // ---------- Thumbnail research (slice 10) ----------
+  const REF_RULE = 'Reference thumbnails are references: for analysis and the mock feed only. Never copy, trace, composite or export them with ours.';
+
+  server.registerTool(
+    'fetch_reference_thumbnails',
+    {
+      description: [
+        'Starts thumbnail research for a topic, as a job: picks 8-12 long videos (half top by views, half top by outlier ratio, at most 2 per channel), caches their thumbnails in research/references/ and has the vision model summarise the patterns.',
+        'With trend_run_id the candidates come from that run (0 quota units); otherwise one search (100 units) plus lookups.',
+        'ours = our thumbnail image paths to show in the mock feed (set later with set_feed_thumbnails). Register the result on a step with add_output kind "feed" and path research/thumbs/<id>/research.json.',
+        REF_RULE,
+      ].join(' '),
+      inputSchema: {
+        topic: z.string(),
+        trend_run_id: z.string().optional(),
+        video_id: z.string().optional(),
+        count: z.number().int().min(8).max(12).optional(),
+        ours: z.array(z.object({ path: z.string(), label: z.string(), title: z.string().optional().describe('The title to show under it in the feed') })).max(6).optional(),
+      },
+    },
+    ({ topic, trend_run_id, video_id, count, ours }) => guard(() => startThumbResearch({ topic, trendRun: trend_run_id, video: video_id, count, ours })),
+  );
+
+  server.registerTool(
+    'thumb_research',
+    { description: `One thumbnail research: references with numbers and what the model saw, the pattern summary and gaps, and our thumbnails in the feed. ${REF_RULE}`, inputSchema: { research_id: z.string() } },
+    ({ research_id }) =>
+      guard(() => {
+        const r = readResearch(research_id);
+        if (!r) throw new StepError(`No thumbnail research "${research_id}".`);
+        return r;
+      }),
+  );
+
+  server.registerTool(
+    'list_thumb_research',
+    { description: 'Thumbnail research runs, newest first.', inputSchema: {} },
+    () => guard(() => listResearch().map(({ id, topic, status, created, references, ours, video, quota: q }) => ({ id, topic, status, created, references: references.length, ours: ours.length, video, quota: q }))),
+  );
+
+  server.registerTool(
+    'set_feed_thumbnails',
+    { description: 'Sets our thumbnails shown in a research\'s mock feed (image paths in the Video-Creator folder, up to 6). Reference images are refused.', inputSchema: { research_id: z.string(), ours: z.array(z.object({ path: z.string(), label: z.string(), title: z.string().optional() })).max(6) } },
+    ({ research_id, ours }) => guard(() => setOurs(research_id, ours).ours),
+  );
+
+  server.registerTool(
+    'save_thumb_pattern',
+    {
+      description: `Saves your pattern summary of a research's references (when thumbnail analysis is set to Claude, or to replace the model's). The app recounts faces, words and colours from the looks. ${REF_RULE}`,
+      inputSchema: {
+        research_id: z.string(),
+        summary: z.string(),
+        gaps: z.array(z.string()).max(6),
+        looks: z.record(z.string(), z.object({ text: z.string(), wordCount: z.number().int(), face: z.boolean(), expression: z.string().optional(), colors: z.array(z.string()), layout: z.string(), focal: z.string() })).optional().describe('Per video id, what you see on its thumbnail'),
+      },
+    },
+    ({ research_id, summary, gaps, looks }) => guard(() => savePattern(research_id, summary, gaps, looks).pattern),
   );
 
   server.registerTool(
