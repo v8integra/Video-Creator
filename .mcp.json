@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "video-creator": {
+      "type": "http",
+      "url": "${VIDEO_CREATOR_MCP_URL:-http://127.0.0.1:9/mcp}",
+      "headers": { "Authorization": "Bearer ${VIDEO_CREATOR_TOKEN:-none}" }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "enabledMcpjsonServers": ["video-creator"],
+  "permissions": {
+    "allow": ["mcp__video-creator__*"]
+  }
+}

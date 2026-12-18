@@ -44,6 +44,10 @@ export interface StepVersion {
   outputs: StepOutput[];
   /** The user's reject note that started this version, if any. */
   note?: string;
+  /** Claude's one-line summary when it asked for review. */
+  summary?: string;
+  /** Topic step: the option the user approved (1-based). */
+  chosen?: number;
 }
 
 export interface StepState {
@@ -52,6 +56,8 @@ export interface StepState {
   status: StepStatus;
   versions: StepVersion[];
   currentVersion: number | null;
+  /** The user's latest reject note, until a new version answers it. */
+  redoNote?: string;
   updated: string;
 }
 
@@ -90,6 +96,33 @@ export interface NewVideoRequest {
   start: StartSource;
 }
 
+/** One topic option, as posted by Claude with post_options (videos/<id>/topic/options-v<N>.json). */
+export interface TopicOption {
+  title: string;
+  /** The angle or hook in one line. */
+  angle?: string;
+  /** Why this one: the evidence (views, outlier ratio, search demand) or the series plan it comes from. */
+  why: string;
+}
+
+export interface OptionsFile {
+  video: string;
+  version: number;
+  created: string;
+  options: TopicOption[];
+}
+
+export type TerminalStatus = 'starting' | 'running' | 'exited' | 'failed';
+
+export interface TerminalInfo {
+  status: TerminalStatus;
+  /** Recent output, replayed when the terminal panel opens. */
+  buffer: string;
+  detail?: string;
+}
+
+export type ActionResult = { ok: true } | { ok: false; error: string };
+
 /** The step the video is on: the first step that isn't approved (null when all are). */
 export const currentStep = (v: VideoState): StepState | null => v.steps.find((s) => s.status !== 'approved') ?? null;
 
@@ -109,4 +142,14 @@ export interface Api {
   suggestId(channel: string, start: StartKind): Promise<string>;
   createVideo(req: NewVideoRequest): Promise<{ ok: true; video: VideoState } | { ok: false; error: string }>;
   onVideosChanged(cb: () => void): () => void;
+  /** Reads a text output (json, md, txt, srt) inside the Video-Creator folder. */
+  readText(relPath: string): Promise<string | null>;
+  approveStep(id: string, step: number, chosen?: number): Promise<ActionResult>;
+  rejectStep(id: string, step: number, note: string): Promise<ActionResult>;
+  terminalAttach(): Promise<TerminalInfo>;
+  terminalWrite(data: string): void;
+  terminalResize(cols: number, rows: number): void;
+  terminalRestart(): Promise<void>;
+  onTerminalData(cb: (data: string) => void): () => void;
+  onTerminalStatus(cb: (info: Omit<TerminalInfo, 'buffer'>) => void): () => void;
 }

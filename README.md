@@ -29,7 +29,7 @@ Claude Code runs inside the app and drives the pipeline. Every step stops for ap
 cd app; npm install; npm start
 ```
 
-`npm start` builds and opens the app. `npm run dev` opens it with the UI on hot reload (restart it after changing `app/src/main` or `app/src/preload`). `npm run typecheck` checks both halves.
+`npm start` builds and opens the app. Claude Code runs in the workspace's right panel; the first time, it asks you to trust the Video-Creator folder. `npm run dev` opens it with the UI on hot reload (restart it after changing `app/src/main` or `app/src/preload`). `npm run typecheck` checks both halves.
 
 The pipeline scripts also run on their own from `studio/` (`npm run finalize -- lesson-03` and so on); see [PIPELINE-NOTES.md](docs/PIPELINE-NOTES.md).
 

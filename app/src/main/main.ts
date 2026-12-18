@@ -1,17 +1,22 @@
-// Electron main process: owns the video state on disk and serves it to the UI over IPC.
+// Electron main process: owns the video state on disk, runs the MCP server and the Claude terminal,
+// and serves the UI over IPC.
 import fs from 'node:fs';
 import path from 'node:path';
 import { app, BrowserWindow, ipcMain } from 'electron';
-import type { NewVideoRequest, StartKind } from '../shared/types';
+import { STEPS, type ActionResult, type NewVideoRequest, type StartKind, type VideoState } from '../shared/types';
+import { startMcpServer, type McpHandle } from './mcp';
+import { approve, insideRepo, reject, StepError } from './steps';
 import { createVideo, listVideos, loadChannels, readVideo, suggestId, videosDir } from './store';
+import { onTerminal, resizeTerminal, restartTerminal, sendToClaude, setTerminalEnv, startTerminal, stopTerminal, terminalInfo, writeTerminal } from './terminal';
 
 let win: BrowserWindow | null = null;
+let mcp: McpHandle | null = null;
 
 function createWindow() {
   win = new BrowserWindow({
-    width: 1400,
-    height: 900,
-    minWidth: 1000,
+    width: 1500,
+    height: 920,
+    minWidth: 1100,
     minHeight: 640,
     backgroundColor: '#0B1020',
     title: 'Video-Creator',
@@ -29,25 +34,75 @@ function createWindow() {
   win.on('closed', () => (win = null));
 }
 
+const send = (channel: string, ...args: unknown[]) => win?.webContents.send(channel, ...args);
+
+/** Runs a user action and, if it produced a message for Claude, types it into the terminal. */
+async function userAction(fn: () => string): Promise<ActionResult> {
+  try {
+    const message = fn();
+    const sent = await sendToClaude(message);
+    return sent ? { ok: true } : { ok: false, error: `Saved, but Claude's terminal isn't running, so Claude didn't get this message: ${message}` };
+  } catch (e) {
+    return { ok: false, error: e instanceof StepError ? e.message : (e as Error).message };
+  }
+}
+
+const START_WORDS: Record<StartKind, string> = { trends: 'trend research on the seed', series: 'the series item', lesson: 'the lesson', prompt: 'the prompt' };
+
+function newVideoMessage(v: VideoState): string {
+  const ch = loadChannels().find((c) => c.id === v.channel)?.name ?? v.channel;
+  return `[Video-Creator] New video ${v.id} for ${ch}, started from ${START_WORDS[v.start.kind]} "${v.start.detail}". Do step 1 (${STEPS[0].name}): post the topic options with post_options; I'll pick one.`;
+}
+
 ipcMain.handle('channels:list', () => loadChannels().map(({ id, name, idPattern, defaultSeed }) => ({ id, name, idPattern, defaultSeed })));
 ipcMain.handle('videos:list', () => listVideos());
 ipcMain.handle('videos:get', (_e, id: string) => readVideo(id));
 ipcMain.handle('videos:suggestId', (_e, channel: string, start: StartKind) => suggestId(channel, start));
-ipcMain.handle('videos:create', (_e, req: NewVideoRequest) => createVideo(req));
+ipcMain.handle('videos:create', async (_e, req: NewVideoRequest) => {
+  const res = createVideo(req);
+  if (res.ok) await sendToClaude(newVideoMessage(res.video));
+  return res;
+});
+ipcMain.handle('step:approve', (_e, id: string, step: number, chosen?: number) => userAction(() => approve(id, step, chosen)));
+ipcMain.handle('step:reject', (_e, id: string, step: number, note: string) => userAction(() => reject(id, step, note)));
 
-// Tell the UI when any state.json changes on disk (the app, Claude through MCP from slice 6, or a hand edit).
+const TEXT_EXT = new Set(['.json', '.md', '.txt', '.srt']);
+ipcMain.handle('files:readText', (_e, rel: string) => {
+  try {
+    const abs = insideRepo(rel);
+    if (!TEXT_EXT.has(path.extname(abs).toLowerCase()) || fs.statSync(abs).size > 2_000_000) return null;
+    return fs.readFileSync(abs, 'utf8');
+  } catch {
+    return null;
+  }
+});
+
+ipcMain.handle('terminal:attach', () => terminalInfo());
+ipcMain.on('terminal:write', (_e, data: string) => writeTerminal(data));
+ipcMain.on('terminal:resize', (_e, cols: number, rows: number) => resizeTerminal(cols, rows));
+ipcMain.handle('terminal:restart', () => restartTerminal());
+onTerminal({ data: (d) => send('terminal:data', d), status: (s) => send('terminal:status', s) });
+
+// Tell the UI when any state.json changes on disk (the app, Claude through MCP, or a hand edit).
 function watchVideos() {
   fs.mkdirSync(videosDir, { recursive: true });
   let timer: NodeJS.Timeout | null = null;
   fs.watch(videosDir, { recursive: true }, (_event, file) => {
     if (!file || !String(file).endsWith('state.json')) return;
     if (timer) clearTimeout(timer);
-    timer = setTimeout(() => win?.webContents.send('videos:changed'), 150);
+    timer = setTimeout(() => send('videos:changed'), 150);
   });
 }
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   watchVideos();
+  mcp = await startMcpServer();
+  setTerminalEnv({ VIDEO_CREATOR_MCP_URL: mcp.url, VIDEO_CREATOR_TOKEN: mcp.token });
   createWindow();
+  startTerminal();
 });
-app.on('window-all-closed', () => app.quit());
+app.on('window-all-closed', () => {
+  stopTerminal();
+  mcp?.close();
+  app.quit();
+});
