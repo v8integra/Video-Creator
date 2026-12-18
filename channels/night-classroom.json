@@ -4,6 +4,7 @@
   "spokenName": "The Night Classroom",
   "about": "Math, science and coding taught to adults, in long series from the basics to in depth. Never talks down; explains the why.",
   "idPattern": "^lesson-\\d+",
+  "defaultSeed": "free classes",
   "compositionPattern": "^Lesson\\d+",
   "npmPrefix": "ntc",
   "studio": {

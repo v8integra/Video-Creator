@@ -1,6 +1,7 @@
 import { currentStep, STEPS, type ChannelInfo, type VideoState } from '../../shared/types';
 import type { Route } from '../App';
 import { StatusBadge } from '../components/StatusBadge';
+import { QuotaLine, useQuota } from './Trends';
 
 interface Props {
   videos: VideoState[];
@@ -11,6 +12,7 @@ interface Props {
 
 export function Home({ videos, channels, channelName, go }: Props) {
   const done = (v: VideoState) => currentStep(v) === null;
+  const q = useQuota();
   return (
     <div className="home">
       <div className="home-head">
@@ -19,7 +21,9 @@ export function Home({ videos, channels, channelName, go }: Props) {
           New video
         </button>
       </div>
-      <p className="muted small">YouTube quota today: not connected yet (trend research arrives in slice 9).</p>
+      <p>
+        <QuotaLine q={q} />
+      </p>
 
       {videos.length === 0 && <p className="empty">No videos yet. Start one with New video.</p>}
 

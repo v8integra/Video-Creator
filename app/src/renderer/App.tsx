@@ -2,9 +2,11 @@ import { useCallback, useEffect, useState } from 'react';
 import type { ChannelInfo, VideoState } from '../shared/types';
 import { Home } from './screens/Home';
 import { NewVideo } from './screens/NewVideo';
+import { Settings } from './screens/Settings';
+import { Trends } from './screens/Trends';
 import { Workspace } from './screens/Workspace';
 
-export type Route = { screen: 'home' } | { screen: 'new' } | { screen: 'video'; id: string };
+export type Route = { screen: 'home' } | { screen: 'new' } | { screen: 'video'; id: string } | { screen: 'trends' } | { screen: 'settings' };
 
 export function App() {
   const [route, setRoute] = useState<Route>({ screen: 'home' });
@@ -34,10 +36,20 @@ export function App() {
             ← Home
           </button>
         )}
+        <nav className="topnav">
+          <button className={`link ${route.screen === 'trends' ? 'on' : ''}`} onClick={() => setRoute({ screen: 'trends' })}>
+            Trends
+          </button>
+          <button className={`link ${route.screen === 'settings' ? 'on' : ''}`} onClick={() => setRoute({ screen: 'settings' })}>
+            Settings
+          </button>
+        </nav>
       </header>
       <main className="content">
         {route.screen === 'home' && <Home videos={videos} channelName={channelName} channels={channels} go={setRoute} />}
         {route.screen === 'new' && <NewVideo channels={channels} go={setRoute} onCreated={refresh} />}
+        {route.screen === 'trends' && <Trends />}
+        {route.screen === 'settings' && <Settings />}
         {route.screen === 'video' && (
           <Workspace video={videos.find((v) => v.id === route.id) ?? null} channelName={channelName} />
         )}

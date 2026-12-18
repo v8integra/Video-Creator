@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { currentStep, fmtTime, STEPS, type OptionsFile, type StepState, type TimeMark, type VideoState } from '../../shared/types';
 import { ClaudeTerminal } from '../components/ClaudeTerminal';
 import { JobsPanel } from '../components/JobsPanel';
+import { OptionExtras } from '../components/Evidence';
 import { OutputView } from '../components/OutputView';
 import { ReviewBar } from '../components/ReviewBar';
 import { StatusBadge } from '../components/StatusBadge';
@@ -169,6 +170,7 @@ function StepPanel({ video, step }: { video: VideoState; step: StepState }) {
                     <span className="muted small option-why">{o.why}</span>
                   </span>
                 </label>
+                <OptionExtras option={o} />
               </li>
             ))}
           </ol>

@@ -4,6 +4,7 @@
   "spokenName": "V eight developing",
   "about": "AI Engineering: explainers, weekly From Zero specials, and build-alongs with Claude Code.",
   "idPattern": "^(video|short|build|special)-",
+  "defaultSeed": "AI Engineering",
   "compositionPattern": ".",
   "npmPrefix": "v8",
   "studio": {

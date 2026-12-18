@@ -1,0 +1,376 @@
+{
+  "id": "2026-12-18-ai-engineering",
+  "seed": "AI Engineering",
+  "variants": [],
+  "windowDays": 7,
+  "created": "2026-12-18T19:56:52.587Z",
+  "status": "done",
+  "analysis": "local",
+  "quota": {
+    "used": 254,
+    "cacheHits": 0
+  },
+  "counts": {
+    "results": 81,
+    "relevant": 42,
+    "channels": 39
+  },
+  "clusters": [
+    {
+      "name": "The Future of Roles & Industry Shifts",
+      "summary": "Videos discussing how specific job roles (Forward Deployed, Embedded) are evolving or replacing others.",
+      "videoIds": [
+        "RfoCuO3-wlM",
+        "CVN2fmDAbyU",
+        "YN0MNael3kg",
+        "CgZ5nyQNBpw",
+        "UexsaUJzmjg"
+      ]
+    },
+    {
+      "name": "Comprehensive Roadmaps & Learning Paths",
+      "summary": "Deep dives into 2027 roadmaps, analyzing job posts, and structured learning guides.",
+      "videoIds": [
+        "cdDLWtGB16M",
+        "A0tQaZbfQkE",
+        "q2_s3Z4sjVk",
+        "a9e7zsIQyxE",
+        "rnmJ_INX1iA"
+      ]
+    },
+    {
+      "name": "Technical Deep Dives & Infrastructure",
+      "summary": "Specific technical topics like inference, RAG, chips, and system architecture.",
+      "videoIds": [
+        "ASsL_czEuLA",
+        "MKSBsgyz9cU",
+        "qNsRjDNPhIc",
+        "CXBZfljnbfg",
+        "8qaJcrhTraA"
+      ]
+    },
+    {
+      "name": "Agentic AI & Advanced Concepts",
+      "summary": "Content focused on agents, swarms, and specific frameworks or concepts.",
+      "videoIds": [
+        "DXdh-fZ6kg8",
+        "l23EAzGdtws",
+        "SoU9k8xpXAw"
+      ]
+    },
+    {
+      "name": "Interview Prep & Practical Skills",
+      "summary": "Content focused on getting hired, specific interview questions, and GitHub repos.",
+      "videoIds": [
+        "AlvoRRctGYM",
+        "oTn95SsYnmk",
+        "avLkEuVanVs"
+      ]
+    },
+    {
+      "name": "Beginner Fundamentals & Intro",
+      "summary": "High-level introductions, 101 concepts, and basic definitions.",
+      "videoIds": [
+        "nxDuv7M_iyU",
+        "KrpZBTsjWEE",
+        "P6AtL2ypxu0",
+        "ebUuETPsx00",
+        "qaEiyJT2IL8"
+      ]
+    },
+    {
+      "name": "Shorts & Quick Tips",
+      "summary": "Under 5 minutes, high outlier ratio, focused on quick facts or visualizations.",
+      "videoIds": [
+        "I9bPaH1d078",
+        "q2_s3Z4sjVk",
+        "WlQSW70J3Xs",
+        "Rdiztb8SKqQ",
+        "a1EtMv66ZMg"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "title": "Why 'Forward Deployed' Beats Traditional AI Engineering in 2027",
+      "angle": "Stop building agents; start deploying them directly into business workflows.",
+      "why": "Evidence shows high engagement on role evolution (YN0MNael3kg, UexsaUJzmjg) and the specific 'Forward Deployed' path (RfoCuO3-wlM), suggesting a shift from theoretical building to practical deployment is the hot topic. (2 videos, top 268 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "YN0MNael3kg",
+          "title": "Anthropic Engineer: Stop Building AI Agents. 1 Folder Replaced a Team",
+          "channel": "Gumirov Brothers",
+          "views": 26977,
+          "viewsPerHour": 268.2,
+          "outlierRatio": 22.3,
+          "ageDays": 4.2,
+          "url": "https://www.youtube.com/watch?v=YN0MNael3kg"
+        },
+        {
+          "videoId": "UexsaUJzmjg",
+          "title": "What It Takes to Run a Company on Agent Swarms — Karan Vaidya, Composio",
+          "channel": "AI Engineer",
+          "views": 17027,
+          "viewsPerHour": 118.3,
+          "outlierRatio": 0.94,
+          "ageDays": 6,
+          "url": "https://www.youtube.com/watch?v=UexsaUJzmjg"
+        }
+      ],
+      "competition": "5 on-seed videos in the last 7 days on this (median 30,210 views)"
+    },
+    {
+      "title": "The Real 2027 AI Engineer Roadmap: Data vs. Guesswork",
+      "angle": "Analyze 1,000+ real job posts instead of relying on outdated tutorials.",
+      "why": "Videos analyzing actual job data (cdDLWtGB16M) consistently outperform generic roadmap lists, proving audiences crave data-backed career advice over theoretical steps. (2 videos, top 1,367 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "cdDLWtGB16M",
+          "title": "AI Engineer Roadmap 2027: I Analysed 1,000+ Real Job Posts",
+          "channel": "codebasics",
+          "views": 43128,
+          "viewsPerHour": 1367.2,
+          "outlierRatio": 1.89,
+          "ageDays": 1.3,
+          "url": "https://www.youtube.com/watch?v=cdDLWtGB16M"
+        },
+        {
+          "videoId": "A0tQaZbfQkE",
+          "title": "Complete AI Engineer Roadmap for 2027",
+          "channel": "Tech With Tim",
+          "views": 81887,
+          "viewsPerHour": 843,
+          "outlierRatio": 19.53,
+          "ageDays": 4,
+          "url": "https://www.youtube.com/watch?v=A0tQaZbfQkE"
+        }
+      ],
+      "competition": "5 on-seed videos in the last 7 days on this (median 31,337 views)"
+    },
+    {
+      "title": "From Chips to Inference: The Hidden Tech Behind AI Engineering",
+      "angle": "Connect hardware limitations (chips cooking) with software inference challenges.",
+      "why": "Technical deep dives into infrastructure (ASsL_czEuLA) and hardware quirks (qNsRjDNPhIc) show strong viewer interest in the 'how it works' behind the hype. (2 videos, top 401 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "ASsL_czEuLA",
+          "title": "How AI Inference Works (By Building an LLM Engine) | AI Engineering For Beginners",
+          "channel": "Rivaan Ranawat",
+          "views": 41240,
+          "viewsPerHour": 400.6,
+          "outlierRatio": 2,
+          "ageDays": 4.3,
+          "url": "https://www.youtube.com/watch?v=ASsL_czEuLA"
+        },
+        {
+          "videoId": "qNsRjDNPhIc",
+          "title": "Why does an AI chip cook itself? (Part 1/5) #Shorts",
+          "channel": "Curious Lab",
+          "views": 18451,
+          "viewsPerHour": 145.9,
+          "outlierRatio": 52.27,
+          "ageDays": 5.3,
+          "url": "https://www.youtube.com/watch?v=qNsRjDNPhIc"
+        }
+      ],
+      "competition": "5 on-seed videos in the last 7 days on this (median 18,451 views)"
+    },
+    {
+      "title": "Embedded Engineers: Your Secret Weapon in the AI Age",
+      "angle": "How traditional embedded roles are integrating AI without starting from scratch.",
+      "why": "The video by Inside Embedded (CVN2fmDAbyU) is a massive outlier, indicating a strong niche audience interested in how existing engineering fields merge with AI. (2 videos, top 5,357 views/hour, 2 flagged outliers)",
+      "evidence": [
+        {
+          "videoId": "RfoCuO3-wlM",
+          "title": "DSA vs AI in 2027: The Brutal Truth Nobody Tells You",
+          "channel": "CodeWithHarry",
+          "views": 814257,
+          "viewsPerHour": 5356.5,
+          "outlierRatio": 4.08,
+          "ageDays": 6.3,
+          "url": "https://www.youtube.com/watch?v=RfoCuO3-wlM"
+        },
+        {
+          "videoId": "CVN2fmDAbyU",
+          "title": "How I Actually Use AI as an Embedded Engineer | Codex + MATLAB and Simulink",
+          "channel": "Inside Embedded | Polezero",
+          "views": 113921,
+          "viewsPerHour": 764.9,
+          "outlierRatio": 79.78,
+          "ageDays": 6.2,
+          "url": "https://www.youtube.com/watch?v=CVN2fmDAbyU"
+        }
+      ],
+      "competition": "5 on-seed videos in the last 7 days on this (median 30,210 views)"
+    },
+    {
+      "title": "5 Agentic AI Concepts You Actually Need to Know Today",
+      "angle": "Cut through the noise and focus on the few agent concepts that matter for hiring.",
+      "why": "While generic lists exist, specific concept breakdowns (l23EAzGdtws) combined with high-level agent discussions show a demand for curated technical knowledge. (2 videos, top 19 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "l23EAzGdtws",
+          "title": "10 Agentic AI Concepts Every AI Engineer Must Know",
+          "channel": "SochOps",
+          "views": 1471,
+          "viewsPerHour": 18.9,
+          "outlierRatio": 7.51,
+          "ageDays": 3.2,
+          "url": "https://www.youtube.com/watch?v=l23EAzGdtws"
+        },
+        {
+          "videoId": "SoU9k8xpXAw",
+          "title": "Your coding agent can be your AI tutor | ai-engineering-from-scratch",
+          "channel": "Kingz",
+          "views": 91,
+          "viewsPerHour": 1.9,
+          "outlierRatio": 0.67,
+          "ageDays": 2,
+          "url": "https://www.youtube.com/watch?v=SoU9k8xpXAw"
+        }
+      ],
+      "competition": "3 on-seed videos in the last 7 days on this (median 1,471 views)"
+    },
+    {
+      "title": "Interview Ready: The 5 Levels of RAG You Must Master",
+      "angle": "Move beyond basic prompts to deep-dive interview questions on Retrieval Augmented Generation.",
+      "why": "Interview-specific content (avLkEuVanVs) paired with infrastructure topics suggests viewers are actively preparing for technical screens in this domain. (2 videos, top 115 views/hour)",
+      "evidence": [
+        {
+          "videoId": "CXBZfljnbfg",
+          "title": "AI papers for software engineers.",
+          "channel": "Gaurav Sen",
+          "views": 14041,
+          "viewsPerHour": 115.4,
+          "outlierRatio": 0.29,
+          "ageDays": 5.1,
+          "url": "https://www.youtube.com/watch?v=CXBZfljnbfg"
+        },
+        {
+          "videoId": "avLkEuVanVs",
+          "title": "5 Levels of RAG Interview | AI Engineering Interview Series, Part 1",
+          "channel": "Jam With AI | Shirin Khosravi Jam",
+          "views": 13130,
+          "viewsPerHour": 76.9,
+          "outlierRatio": 0.75,
+          "ageDays": 7.1,
+          "url": "https://www.youtube.com/watch?v=avLkEuVanVs"
+        }
+      ],
+      "competition": "3 on-seed videos in the last 7 days on this (median 13,130 views)"
+    },
+    {
+      "title": "AI vs. Software Engineering: What's Actually Different?",
+      "angle": "Demystify the career pivot by comparing daily workflows and required skills.",
+      "why": "Direct comparison videos (DSYL1GvoQXU) perform well alongside intro content, showing viewers want clarity on whether their current skillset transfers. (2 videos, top 4,604 views/hour)",
+      "evidence": [
+        {
+          "videoId": "nxDuv7M_iyU",
+          "title": "The engineering behind AI",
+          "channel": "ABB",
+          "views": 800768,
+          "viewsPerHour": 4604,
+          "outlierRatio": 2.64,
+          "ageDays": 7.2,
+          "url": "https://www.youtube.com/watch?v=nxDuv7M_iyU"
+        },
+        {
+          "videoId": "DSYL1GvoQXU",
+          "title": "Software Engineer vs AI Engineer: what's actually different?",
+          "channel": "Jean Lee",
+          "views": 3554,
+          "viewsPerHour": 35.2,
+          "outlierRatio": 0.4,
+          "ageDays": 4.2,
+          "url": "https://www.youtube.com/watch?v=DSYL1GvoQXU"
+        }
+      ],
+      "competition": "5 on-seed videos in the last 7 days on this (median 2,345 views)"
+    },
+    {
+      "title": "Stop Watching Generic Tutorials: Build Your Own AI Tutor",
+      "angle": "Use coding agents as personalized tutors to accelerate your learning path.",
+      "why": "Short, actionable tips (SoU9k8xpXAw) combined with roadmap content suggest viewers want efficient, self-directed learning methods over long courses. (2 videos, top 258 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "rnmJ_INX1iA",
+          "title": "How to Become an AI Engineer in 2027 🚀 | 7-Step Roadmap for Beginners",
+          "channel": "SimplyTechLearn ",
+          "views": 31337,
+          "viewsPerHour": 257.7,
+          "outlierRatio": 8.85,
+          "ageDays": 5.1,
+          "url": "https://www.youtube.com/watch?v=rnmJ_INX1iA"
+        },
+        {
+          "videoId": "SoU9k8xpXAw",
+          "title": "Your coding agent can be your AI tutor | ai-engineering-from-scratch",
+          "channel": "Kingz",
+          "views": 91,
+          "viewsPerHour": 1.9,
+          "outlierRatio": 0.67,
+          "ageDays": 2,
+          "url": "https://www.youtube.com/watch?v=SoU9k8xpXAw"
+        }
+      ],
+      "competition": "3 on-seed videos in the last 7 days on this (median 1,471 views)"
+    },
+    {
+      "title": "The Brutal Truth About AI Jobs in 2027",
+      "angle": "Honest analysis of why some roles are exploding while others vanish.",
+      "why": "Controversial or 'brutal truth' titles (RfoCuO3-wlM) combined with role-specific data (CgZ5nyQNBpw) create high engagement by addressing career anxiety directly. (2 videos, top 5,357 views/hour, 2 flagged outliers)",
+      "evidence": [
+        {
+          "videoId": "RfoCuO3-wlM",
+          "title": "DSA vs AI in 2027: The Brutal Truth Nobody Tells You",
+          "channel": "CodeWithHarry",
+          "views": 814257,
+          "viewsPerHour": 5356.5,
+          "outlierRatio": 4.08,
+          "ageDays": 6.3,
+          "url": "https://www.youtube.com/watch?v=RfoCuO3-wlM"
+        },
+        {
+          "videoId": "CgZ5nyQNBpw",
+          "title": "AI Infrastructure Engineer: This Job Will EXPLODE in the Next 3 Years",
+          "channel": "Sundas Khalid",
+          "views": 30210,
+          "viewsPerHour": 305.3,
+          "outlierRatio": 6.41,
+          "ageDays": 4.1,
+          "url": "https://www.youtube.com/watch?v=CgZ5nyQNBpw"
+        }
+      ],
+      "competition": "5 on-seed videos in the last 7 days on this (median 30,210 views)"
+    },
+    {
+      "title": "GitHub Repositories That Actually Build AI Engineers",
+      "angle": "Curate the top 10 repositories that teach real engineering, not just theory.",
+      "why": "Lists of GitHub repos (oTn95SsYnmk) paired with practical skill building show a desire for hands-on resources to complement theoretical roadmaps. (2 videos, top 178 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "q2_s3Z4sjVk",
+          "title": "ROADMAP to become an AI engineer from a software engineer (90-Day Roadmap)",
+          "channel": "Nishant Chahar",
+          "views": 14269,
+          "viewsPerHour": 177.6,
+          "outlierRatio": 2.27,
+          "ageDays": 3.4,
+          "url": "https://www.youtube.com/watch?v=q2_s3Z4sjVk"
+        },
+        {
+          "videoId": "oTn95SsYnmk",
+          "title": "30 GitHub repositories if you want to be an AI engineer #ai #learnai",
+          "channel": "Nem Blagojevic",
+          "views": 11710,
+          "viewsPerHour": 156.2,
+          "outlierRatio": 3.51,
+          "ageDays": 3.1,
+          "url": "https://www.youtube.com/watch?v=oTn95SsYnmk"
+        }
+      ],
+      "competition": "3 on-seed videos in the last 7 days on this (median 13,130 views)"
+    }
+  ],
+  "dropped": []
+}

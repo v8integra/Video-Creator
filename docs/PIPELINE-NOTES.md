@@ -284,3 +284,29 @@ Where a note came from the old pipelines and will change once things move in (sl
   - v2 records the note it answers; viewing v1 plays the frozen file with the note pin. A 13-minute MP4 seeks to 500 s. A media URL outside the folder is refused.
   - The same text, voice and seed gave the same first take in two runs (deterministic, as in slice 2).
   - Everything the test made was removed afterwards and the Night Classroom `timings.json` restored.
+
+### Trend research (slice 9)
+- **API key:** Settings → YouTube Data API. Stored encrypted with Electron safeStorage (Windows DPAPI, this Windows user only) in the app's userData `secrets.json`; never in the repo, settings, logs, job files, Claude's environment or any tool result. On first start the app imports `YOUTUBE_API_KEY` from the folder's `.env` (git-ignored) and Settings then suggests deleting that line, since Claude Code in the app can read files here.
+- **Quota guard:** the ledger (userData `quota.json`) counts units per quota day (the Pacific date; YouTube resets at midnight Pacific). Search 100 units; videos, channels, playlistItems 1 per call (50 ids per call). A run is refused up front if its estimate (100 per uncached search + 100 for lookups) would pass the daily limit (Settings, default 3,000); every single call is also checked before it's sent. Units are counted when a call is sent (YouTube charges failed calls too).
+- **Cache:** every response in `research/cache/youtube/` (git-ignored) for 24 hours. A run's window starts at midnight UTC, so the same seed on the same day sends identical searches and hits the cache.
+- **A run** (`research/trends/<date>-<seed>[-N]/`: `run.json`, `table.json`, `raw/` git-ignored) is one job in the GPU queue (it runs inside the app, since it needs the key; in-app jobs log to `research/jobs/` and don't survive a restart):
+  1. search the seed by relevance and by views, plus up to 2 close variants (100 units each), inside the 7- or 30-day window;
+  2. video details; live/upcoming dropped;
+  3. the local model (qwen3.5:9b via Ollama's HTTP API, `think: false`, JSON schema) marks each result on-seed or not, 40 at a time; anything it skips counts as off-seed;
+  4. channel medians: the last 15 uploads of up to 60 on-seed channels;
+  5. our math (`app/src/main/trendmath.ts`), then the model clusters on-seed videos and drafts ~10 options citing video ids. **Our check** keeps an option only with 2+ on-seed videos from 2+ channels; it adds the numbers to "why" and writes "competition" from the cluster. If fewer than 6 pass, the model gets one retry with the reasons.
+- **Claude instead:** Settings → Trend analysis → Claude. Steps 3 and 5 are skipped; Claude gets a message, reads `table.json` and calls `save_trend_analysis` (same checks).
+- **Step 1:** a new video started from "Trend research" makes the app start a 7-day run itself; its options land on step 1 with their evidence (expand "Evidence" under an option). Claude is told not to post options, and to suggest variants or 30 days if it comes back thin.
+- **MCP tools:** `youtube_quota`, `youtube_search`, `youtube_videos`, `youtube_channels` (quota-counted), `run_trends`, `list_trend_runs`, `trend_run`, `save_trend_analysis`, `local_model` (refused while a GPU job runs or waits).
+- **Screens:** Trends (seed, variants, 7/30 days, runs list, options with evidence, clusters, the results table with off-seed rows hidden by default), Settings (key, quota, limit, local/Claude switches). Home shows today's quota. Evidence links open only `youtube.com/watch` URLs, in your browser.
+- Channel profiles got `defaultSeed`: V8developing "AI Engineering", Night Classroom "free classes".
+- **Slice 9 test (2026-12-18), passed:**
+  - Math: a 3-day-old video with 30k views on a 2k-median channel → 416.7 views/h, ratio 15, flagged. One-video, one-channel, off-seed and made-up evidence are dropped.
+  - "AI Engineering", 7 days: 81 videos, 42 on-seed, 39 channel medians, 254 units; 10 options (roadmaps, forward-deployed engineers, RAG interview prep, AI vs software engineering…).
+  - "free classes", 7 days: 88 videos, 56 on-seed, 251 units; 6 options (free AI certifications, Excel, Python courses, creative arts, school exams, UPSC prep), 4 dropped as one-channel. The filter dropped game trailers, police-vacancy news and unrelated exam livestreams. The two lists share no titles and no evidence videos.
+  - Seed rule: no AI-agent topics in "free classes" except free AI *courses*, which are on the seed. (The 7-day "free classes" results are heavily Indian exam coaching; that's what YouTube has for this seed.)
+  - Repeat of "free classes" the same day: both searches cached, **0 search units** (13 lookup units, because the on-seed channel set differed by one).
+  - Limit set just above the day's use: a new-seed run and a single search were refused before sending; the ledger didn't move. Note: a fully cached run is refused too when under 100 units remain, since the estimate reserves 100 for lookups.
+  - New V8developing video from the seed "AI Engineering": the run started by itself and posted 9 options with evidence to step 1.
+  - The key appeared in no file under `research/` or `videos/`, nor in settings, quota, the terminal, the Settings page or get_settings.
+  - The test video and 2 repeat runs were removed; the first "AI Engineering" and "free classes" runs are kept for slice 13. About 530 units used today.

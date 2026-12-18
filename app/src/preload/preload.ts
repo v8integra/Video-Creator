@@ -30,6 +30,15 @@ const api: Api = {
   jobLog: (id, lines) => ipcRenderer.invoke('jobs:log', id, lines),
   cancelJob: (id) => ipcRenderer.invoke('jobs:cancel', id),
   onJobUpdate: (cb) => subscribe('jobs:update', cb),
+  getSettings: () => ipcRenderer.invoke('settings:get'),
+  saveSettings: (patch) => ipcRenderer.invoke('settings:save', patch),
+  setYoutubeKey: (key) => ipcRenderer.invoke('settings:setKey', key),
+  quota: () => ipcRenderer.invoke('quota:get'),
+  listTrendRuns: () => ipcRenderer.invoke('trends:list'),
+  getTrendRun: (id) => ipcRenderer.invoke('trends:get', id),
+  startTrendRun: (seed, windowDays, variants) => ipcRenderer.invoke('trends:start', seed, windowDays, variants),
+  onTrendsChanged: (cb) => subscribe('trends:changed', () => cb()),
+  openExternal: (url) => ipcRenderer.send('shell:openExternal', url),
 };
 
 contextBridge.exposeInMainWorld('api', api);

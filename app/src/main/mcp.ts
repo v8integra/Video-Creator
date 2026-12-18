@@ -3,9 +3,12 @@
 // 127.0.0.1 only and refuses requests without the token, so nothing else on the machine can change state.
 //
 // Tools: list_videos, get_state, get_settings, start_video, post_options, set_step_status, add_output,
-// request_review (slice 6); run_job, job_status, job_log, cancel_job (slice 7).
+// request_review (slice 6); run_job, job_status, job_log, cancel_job (slice 7); youtube_quota,
+// youtube_search, youtube_videos, youtube_channels, run_trends, list_trend_runs, trend_run,
+// save_trend_analysis, local_model (slice 9). The YouTube API key never appears in any result.
 // There is deliberately no tool that approves or rejects a step.
 import crypto from 'node:crypto';
+import fs from 'node:fs';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -13,8 +16,12 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 import { STEPS } from '../shared/types';
 import { loadSettings } from './settings';
-import { cancelJob, getJob, jobLog, listJobs, runJob } from './jobs';
-import { addOutput, postOptions, requestReview, setStepStatus, StepError } from './steps';
+import { cancelJob, getJob, gpuHeldByOther, jobLog, listJobs, runJob } from './jobs';
+import { chat } from './ollama';
+import { addOutput, insideRepo, postOptions, requestReview, setStepStatus, StepError } from './steps';
+import { listRuns, readRun, readTable, saveAnalysis, startTrendRun } from './trends';
+import { median } from './trendmath';
+import { channels as ytChannels, durationSec, quota, recentUploads, search as ytSearch, videos as ytVideos } from './youtube';
 import { createVideo, listVideos, loadChannels, readVideo, repoRoot, suggestId } from './store';
 
 type Result = { content: { type: 'text'; text: string }[]; isError?: boolean };
@@ -195,6 +202,168 @@ function buildServer(): McpServer {
     'cancel_job',
     { description: 'Cancels a queued or running job (stops its whole process tree).', inputSchema: { job_id: z.string() } },
     ({ job_id }) => guard(() => cancelJob(job_id)),
+  );
+
+  // ---------- YouTube data and trend research (slice 9) ----------
+
+  server.registerTool(
+    'youtube_quota',
+    { description: "Today's YouTube API use against the app's daily limit (the day resets at midnight Pacific), and whether a key is set.", inputSchema: {} },
+    () => guard(() => quota()),
+  );
+
+  server.registerTool(
+    'youtube_search',
+    {
+      description: 'Searches YouTube videos (costs 100 quota units unless the same search ran in the last 24 hours). Prefer run_trends for topic research; use this for a one-off look. Returns video ids; youtube_videos gives their details.',
+      inputSchema: {
+        q: z.string().min(2).max(80),
+        order: z.enum(['relevance', 'viewCount', 'date']).optional(),
+        days: z.number().int().min(1).max(365).optional().describe('Only videos published in the last N days'),
+        max_results: z.number().int().min(1).max(50).optional(),
+      },
+    },
+    ({ q, order, days, max_results }) =>
+      guard(async () => {
+        const r = await ytSearch(q, { order, maxResults: max_results, publishedAfter: days ? new Date(Date.now() - days * 86_400_000).toISOString().replace(/\.\d+Z$/, 'Z') : undefined });
+        return { ids: r.ids, units: r.units, cached: r.cached, quota: quota() };
+      }),
+  );
+
+  server.registerTool(
+    'youtube_videos',
+    { description: 'Details for up to 200 video ids: title, channel, published, views, likes, comments, length (1 unit per 50 ids, cached 24 hours).', inputSchema: { ids: z.array(z.string()).min(1).max(200) } },
+    ({ ids }) =>
+      guard(async () => {
+        const r = await ytVideos(ids);
+        return {
+          videos: r.items.map((v) => ({
+            id: v.id,
+            title: v.snippet.title,
+            channel: v.snippet.channelTitle,
+            channelId: v.snippet.channelId,
+            published: v.snippet.publishedAt,
+            views: Number(v.statistics.viewCount ?? 0),
+            likes: Number(v.statistics.likeCount ?? 0),
+            comments: Number(v.statistics.commentCount ?? 0),
+            seconds: durationSec(v.contentDetails.duration),
+            url: `https://www.youtube.com/watch?v=${v.id}`,
+          })),
+          units: r.units,
+        };
+      }),
+  );
+
+  server.registerTool(
+    'youtube_channels',
+    {
+      description: 'Details for up to 50 channel ids: title, subscribers, video count; with recent_median, also the median views of each channel\'s last 15 uploads (about 2 more units per channel).',
+      inputSchema: { ids: z.array(z.string()).min(1).max(50), recent_median: z.boolean().optional() },
+    },
+    ({ ids, recent_median }) =>
+      guard(async () => {
+        const r = await ytChannels(ids);
+        let units = r.units;
+        const out = [];
+        for (const c of r.items) {
+          let recentMedian: number | null = null;
+          if (recent_median && c.contentDetails?.relatedPlaylists?.uploads) {
+            const u = await recentUploads(c.contentDetails.relatedPlaylists.uploads, 15);
+            const v = await ytVideos(u.ids);
+            units += u.units + v.units;
+            recentMedian = median(v.items.map((x) => Number(x.statistics.viewCount ?? 0)));
+          }
+          out.push({ id: c.id, title: c.snippet.title, subscribers: Number(c.statistics.subscriberCount ?? 0), videos: Number(c.statistics.videoCount ?? 0), ...(recent_median ? { recentMedian } : {}) });
+        }
+        return { channels: out, units };
+      }),
+  );
+
+  server.registerTool(
+    'run_trends',
+    {
+      description: [
+        'Starts a trend run for a seed term, as a job (the Jobs panel shows it; you get a message when it ends).',
+        'It searches the seed (and up to 2 close variants) in the window, computes views/hour and outlier ratios, keeps only on-seed videos, clusters them and drafts about 10 options with 2+ evidence videos each.',
+        'With video_id, the checked options are posted to that video\'s step 1 for review. Refused if it could go past the daily quota limit. A repeat on the same day is served from the cache.',
+      ].join(' '),
+      inputSchema: {
+        seed: z.string(),
+        window_days: z.union([z.literal(7), z.literal(30)]).optional(),
+        variants: z.array(z.string()).max(2).optional().describe('Close variants of the seed, for example ["free online courses"]'),
+        video_id: z.string().optional(),
+      },
+    },
+    ({ seed, window_days, variants, video_id }) => guard(() => startTrendRun({ seed, windowDays: window_days ?? 7, variants, video: video_id })),
+  );
+
+  server.registerTool(
+    'list_trend_runs',
+    { description: 'Trend runs, newest first: id, seed, window, status, counts, quota used, option count.', inputSchema: {} },
+    () => guard(() => listRuns().map(({ id, seed, variants, windowDays, status, created, counts, quota: q, options, video }) => ({ id, seed, variants, windowDays, status, created, counts, quota: q, options: options.length, video }))),
+  );
+
+  server.registerTool(
+    'trend_run',
+    {
+      description: "One trend run: clusters, options (with evidence), dropped drafts, and its table of videos (title, channel, views, views/hour, channel median, outlier ratio, on-seed). on_seed_only limits the table.",
+      inputSchema: { run_id: z.string(), on_seed_only: z.boolean().optional(), limit: z.number().int().min(1).max(400).optional() },
+    },
+    ({ run_id, on_seed_only, limit }) =>
+      guard(() => {
+        const run = readRun(run_id);
+        if (!run) throw new StepError(`No trend run "${run_id}".`);
+        const rows = readTable(run_id)
+          .filter((r) => !on_seed_only || r.relevant)
+          .sort((a, b) => b.viewsPerHour - a.viewsPerHour)
+          .slice(0, limit ?? 150)
+          .map(({ description: _d, ...r }) => r);
+        return { run, table: rows };
+      }),
+  );
+
+  server.registerTool(
+    'save_trend_analysis',
+    {
+      description: [
+        'Saves your analysis of a trend run (when Settings has trend analysis set to Claude, or to replace the local model\'s).',
+        'relevant_ids: the videos whose main subject is the seed. clusters: groups of those. options: about 10 ideas for the channel, each with 2+ evidence video ids from different channels.',
+        'The app checks every option the same way as the local model\'s and drops ones that fail; the numbers in "why" and "competition" are added by the app. If the run was started for a video, the options go to its step 1.',
+      ].join(' '),
+      inputSchema: {
+        run_id: z.string(),
+        relevant_ids: z.array(z.string()),
+        clusters: z.array(z.object({ name: z.string(), summary: z.string(), videoIds: z.array(z.string()) })),
+        options: z.array(z.object({ title: z.string(), angle: z.string().optional(), why: z.string(), cluster: z.string().optional(), evidence: z.array(z.string()) })).min(1).max(15),
+      },
+    },
+    ({ run_id, relevant_ids, clusters, options }) =>
+      guard(() => {
+        const r = saveAnalysis(run_id, relevant_ids, { clusters, options });
+        return { kept: r.run.options.length, dropped: r.run.dropped, posted: r.posted || 'not posted (no video)' };
+      }),
+  );
+
+  server.registerTool(
+    'local_model',
+    {
+      description: [
+        'Sends text (and optionally images from the Video-Creator folder) to the local model in Ollama and returns its reply. Use it for bulk reading and first drafts that don\'t need you.',
+        'Refused while a GPU job (voice, render, finalize) is running or queued, since the model and those jobs don\'t fit on the card together.',
+      ].join(' '),
+      inputSchema: {
+        prompt: z.string(),
+        system: z.string().optional(),
+        image_paths: z.array(z.string()).max(6).optional().describe('Paths relative to the Video-Creator folder'),
+      },
+    },
+    ({ prompt, system, image_paths }) =>
+      guard(async () => {
+        const held = gpuHeldByOther();
+        if (held) throw new StepError(`The GPU is taken by job ${held.id} (${held.label}, ${held.status}). Try again when it ends.`);
+        const images = (image_paths ?? []).map((p) => fs.readFileSync(insideRepo(p)).toString('base64'));
+        return chat([...(system ? [{ role: 'system' as const, content: system }] : []), { role: 'user', content: prompt, ...(images.length ? { images } : {}) }], { numCtx: 16384 });
+      }),
   );
 
   return server;

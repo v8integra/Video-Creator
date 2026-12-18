@@ -9,6 +9,9 @@
 //   that ended while the app was closed shows its real result, one still running is followed again,
 //   and one whose process is gone with no exit file is marked stopped.
 // - When a job ends, Claude gets a [Video-Creator] message in its terminal.
+// - Some jobs run inside the app instead of as a command (a trend run needs the API key, which never
+//   leaves the main process). They share the same queue and GPU slot, log to a file the same way, and
+//   don't survive a restart: one that was running is marked stopped.
 import { execFileSync, spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -70,6 +73,8 @@ function planFor(r: JobRequest, ids: string[]): Plan {
     }
     case 'finalize':
       return { args: [script('finalize.mjs'), ...ids], gpu: true };
+    case 'trend':
+      throw new StepError('Trend research starts with the run_trends tool, not run_job.');
     case 'test-sleep': {
       if (!testJobs) throw new StepError('Unknown job kind test-sleep.');
       const n = Math.max(1, Math.min(600, Math.round(r.seconds ?? 5)));
@@ -82,6 +87,14 @@ function planFor(r: JobRequest, ids: string[]): Plan {
 // ---------- state ----------
 
 const jobs = new Map<string, JobInfo>();
+
+/** An in-app job's work. */
+export interface TaskContext {
+  log(line: string): void;
+  progress(fraction: number, line?: string): void;
+  signal: AbortSignal;
+}
+const tasks = new Map<string, { fn: (c: TaskContext) => Promise<string | void>; abort: AbortController }>();
 const offsets = new Map<string, number>();
 let gpuBusy = false;
 let nodeExe = 'node';
@@ -91,8 +104,9 @@ export const onJobUpdate = (l: Listener) => (listeners.add(l), () => listeners.d
 const emit = (j: JobInfo) => listeners.forEach((l) => l({ ...j }));
 
 const jobDir = (video: string) => path.join(repoRoot, 'videos', video, 'jobs');
+const appJobDir = path.join(repoRoot, 'research', 'jobs');
 const files = (j: JobInfo) => {
-  const base = path.join(jobDir(j.video), j.id);
+  const base = path.join(j.video ? jobDir(j.video) : appJobDir, j.id);
   return { spec: `${base}.spec.json`, pid: `${base}.pid.json`, exit: `${base}.exit.json`, log: path.join(repoRoot, j.log) };
 };
 
@@ -158,7 +172,44 @@ async function unloadOllama(): Promise<string> {
   return `Asked Ollama to unload ${loaded.join(', ')}, but it still reports them loaded.`;
 }
 
+async function startTask(j: JobInfo) {
+  const t = tasks.get(j.id)!;
+  const f = files(j);
+  const log = (line: string) => fs.appendFileSync(f.log, line.replace(/\s+$/, '') + '\n');
+  if (j.gpu && !j.usesOllama) log(`[app] ${await unloadOllama()}`);
+  if (j.status !== 'queued') return;
+  log(`[app] ${j.command}`);
+  setStatus(j, 'running', { started: new Date().toISOString() });
+  const ctx: TaskContext = {
+    log: (line) => {
+      log(line);
+      j.lastLine = line.slice(0, 300);
+      emit(j);
+    },
+    progress: (p, line) => {
+      j.progress = Math.max(0, Math.min(1, p));
+      if (line) ctx.log(line);
+      else emit(j);
+    },
+    signal: t.abort.signal,
+  };
+  t.fn(ctx).then(
+    (last) => {
+      if (j.status !== 'running') return;
+      if (last) log(last);
+      finish(j, 'done', { ended: new Date().toISOString(), progress: 1, exitCode: 0, ...(last ? { lastLine: last.slice(0, 300) } : {}) });
+    },
+    (e: unknown) => {
+      if (j.status !== 'running') return;
+      const msg = e instanceof Error ? e.message : String(e);
+      log(`Error: ${msg}`);
+      finish(j, 'failed', { ended: new Date().toISOString(), exitCode: 1, lastLine: msg.slice(0, 300) });
+    },
+  ).finally(() => tasks.delete(j.id));
+}
+
 async function start(j: JobInfo) {
+  if (tasks.has(j.id)) return startTask(j);
   const f = files(j);
   fs.mkdirSync(jobDir(j.video), { recursive: true });
   if (j.gpu && !j.usesOllama) fs.appendFileSync(f.log, `[app] ${await unloadOllama()}\n`);
@@ -192,7 +243,7 @@ const elapsed = (j: JobInfo) => {
 };
 
 function finish(j: JobInfo, status: JobStatus, extra: Partial<JobInfo>) {
-  if (status === 'failed') {
+  if (status === 'failed' && !tasks.has(j.id)) {
     // Node and Python print the error above their version banner or traceback footer; show that line.
     const err = jobLog(j.id, 60).split('\n').reverse().find((l) => /error|exception|failed|cannot|not found/i.test(l) && !/^\s*at /.test(l));
     if (err) extra = { ...extra, lastLine: err.trim().slice(0, 300) };
@@ -201,12 +252,14 @@ function finish(j: JobInfo, status: JobStatus, extra: Partial<JobInfo>) {
   const step = STEPS[j.step - 1]?.name ?? '';
   const tail = status === 'done' ? '' : ` Last line: "${(j.lastLine ?? '').slice(0, 160)}".`;
   const when = extra.note ? ` (${extra.note})` : '';
-  sendToClaude(`[Video-Creator] Job ${j.id} (${j.label}, step ${j.step} ${step}) ${status}${elapsed(j)}${status === 'failed' ? `, exit code ${j.exitCode}` : ''}${when}.${tail} job_log shows the output.`);
+  const where = j.video ? `, step ${j.step} ${step}` : '';
+  sendToClaude(`[Video-Creator] Job ${j.id} (${j.label}${where}) ${status}${elapsed(j)}${status === 'failed' ? `, exit code ${j.exitCode}` : ''}${when}.${tail} job_log shows the output.`);
   void pump();
 }
 
 /** Reads new log output for progress and the last line, and checks whether the job has ended. */
 function poll(j: JobInfo) {
+  if (tasks.has(j.id)) return;
   const f = files(j);
   try {
     const size = fs.statSync(f.log).size;
@@ -287,6 +340,11 @@ export function cancelJob(jobId: string): JobInfo {
   if (!j) throw new StepError(`No job ${jobId}.`);
   if (j.status === 'queued') {
     setStatus(j, 'cancelled', { ended: new Date().toISOString() });
+  } else if (j.status === 'running' && tasks.has(j.id)) {
+    tasks.get(j.id)!.abort.abort();
+    fs.appendFileSync(files(j).log, '\n[app] Cancelled.\n');
+    setStatus(j, 'cancelled', { ended: new Date().toISOString() });
+    void pump();
   } else if (j.status === 'running') {
     const f = files(j);
     const pid = j.pid ?? runnerPid(j);
@@ -301,6 +359,29 @@ export function cancelJob(jobId: string): JobInfo {
   } else throw new StepError(`Job ${jobId} already ended (${j.status}).`);
   return { ...j };
 }
+
+/**
+ * Queues a job that runs inside the app. `video` may be empty (an app-level job); then it logs to
+ * research/jobs/. Returns the job and its place in the GPU queue.
+ */
+export function runTask(opts: { kind: JobKind; label: string; command: string; video?: string; step?: number; gpu: boolean; usesOllama?: boolean; fn: (c: TaskContext) => Promise<string | void> }): { job: JobInfo; position: number } {
+  const id = `${opts.kind}-${Date.now().toString(36)}${crypto.randomBytes(2).toString('hex')}`;
+  const dir = opts.video ? jobDir(opts.video) : appJobDir;
+  fs.mkdirSync(dir, { recursive: true });
+  const log = path.relative(repoRoot, path.join(dir, `${id}.log`)).split(path.sep).join('/');
+  const job: JobInfo = { id, video: opts.video ?? '', step: opts.step ?? 0, kind: opts.kind, label: opts.label, command: opts.command, gpu: opts.gpu, ...(opts.usesOllama ? { usesOllama: true } : {}), status: 'queued', created: new Date().toISOString(), log };
+  fs.writeFileSync(path.join(repoRoot, log), '');
+  tasks.set(id, { fn: opts.fn, abort: new AbortController() });
+  jobs.set(id, job);
+  persist(job);
+  emit(job);
+  const position = job.gpu ? [...jobs.values()].filter((j) => j.gpu && (j.status === 'queued' || j.status === 'running')).length - 1 : 0;
+  void pump();
+  return { job: { ...job }, position };
+}
+
+/** Is a GPU job (one that doesn't use Ollama) running or waiting? Then Ollama calls must wait too. */
+export const gpuHeldByOther = () => [...jobs.values()].find((j) => j.gpu && !j.usesOllama && (j.status === 'running' || j.status === 'queued')) ?? null;
 
 export const listJobs = (video?: string) =>
   [...jobs.values()].filter((j) => !video || j.video === video).sort((a, b) => b.created.localeCompare(a.created)).map((j) => ({ ...j }));

@@ -1,0 +1,287 @@
+{
+  "id": "2026-12-18-free-classes",
+  "seed": "free classes",
+  "variants": [],
+  "windowDays": 7,
+  "created": "2026-12-18T19:58:57.448Z",
+  "status": "done",
+  "analysis": "local",
+  "quota": {
+    "used": 251,
+    "cacheHits": 2
+  },
+  "counts": {
+    "results": 88,
+    "relevant": 56,
+    "channels": 38
+  },
+  "clusters": [
+    {
+      "name": "High-Performing Yoga & Wellness",
+      "summary": "The strongest cluster, dominated by 'Yoga By Girish' videos which consistently achieve massive views per hour (3k–40k+). These are flagged outliers with high engagement, suggesting a hungry audience for accessible, lifetime yoga content.",
+      "videoIds": [
+        "OT7V6-2Q2VQ",
+        "mWIZ4xOZHDA",
+        "nZOO_dbhMF0",
+        "mCQyzK3Yop0",
+        "8obrL1A-nRk",
+        "d6QQbBeKoFE",
+        "BWeUN96Nfz0",
+        "8Ffnw_8Z4xw",
+        "bqYvQbijuJ4",
+        "9llYnp99GEI",
+        "U-jrmDYhvJ4"
+      ]
+    },
+    {
+      "name": "Academic Crash Courses (School & Board Exams)",
+      "summary": "A solid cluster of educational content focused on specific board exams (UPSC, SSC, Rajasthan Board, Maharashtra SSC). These videos often have high view counts but moderate views/hour compared to yoga, indicating a large but perhaps less intense audience than the wellness niche.",
+      "videoIds": [
+        "IPiyzfnYgmU",
+        "rnpIhKwtEKg",
+        "ai3lVTOROHY",
+        "oI8R-FdG33M",
+        "Qrw3UczRBwM",
+        "4yTHgXY-8L8",
+        "tSJUikXu34A",
+        "qlsoCzcOXJ8",
+        "H4elkdazrMw",
+        "ZoLkvIttcp0",
+        "1c7RXnEhX20",
+        "Fg0lvLZrCqg",
+        "bFMOVWPFfXY"
+      ]
+    },
+    {
+      "name": "Tech & AI Upskilling",
+      "summary": "Videos focusing on free AI courses, Python, and data science. While some have extreme outlier ratios (very high views for short duration), the overall volume is lower than academic or yoga content.",
+      "videoIds": [
+        "3GulKB61AgY",
+        "YPiwooED_4M",
+        "WSE3tP6SKRg",
+        "ey8Z2TQ8CBg",
+        "7NOf__-I3EI",
+        "DXdh-fZ6kg8",
+        "rp-ErKtYoa0",
+        "lWkuR6KHtvE",
+        "UtEuau6bGF0",
+        "jJGUKhatQXo",
+        "T_TFxPnZnO0",
+        "p46vpYi4v5Q",
+        "0XkqPyvmKzQ",
+        "j8jiYnwx-Ag",
+        "XRLzcObu6-k"
+      ]
+    },
+    {
+      "name": "Vocational Skills & Creative Arts",
+      "summary": "Niche content covering specific skills like Excel, AI agents, Mehndi, and Aariwork. These videos generally have lower view counts but represent a distinct 'learn a trade' angle.",
+      "videoIds": [
+        "NGBvifev5PM",
+        "bGTsmE10Rsg",
+        "txorxVsJ3MU",
+        "BYnwOJ4mDfw",
+        "xFjVfkXA-Bc",
+        "VC4DdmYu8iY",
+        "tJf8GGPu5UE",
+        "hrJQaZLcx9M",
+        "bMekooYRvyA"
+      ]
+    },
+    {
+      "name": "Low-Performing / Short Content",
+      "summary": "Shorts and very low-performing videos. These are excluded from the primary recommendation strategy as they do not show consistent high engagement per hour.",
+      "videoIds": [
+        "rimNYpAamy0"
+      ]
+    }
+  ],
+  "options": [
+    {
+      "title": "3 Free AI Certifications That Are Better Than Paid Bootcamps",
+      "angle": "Why you should skip expensive courses and use these free government and university resources instead.",
+      "why": "Tech videos with extreme outlier ratios (like the NVIDIA course) suggest that high-value, short-duration tech content is gaining significant traction among learners. (2 videos, top 871 views/hour, 2 flagged outliers)",
+      "evidence": [
+        {
+          "videoId": "DXdh-fZ6kg8",
+          "title": "33 Hours FREE AI Engineer Full Course in Telugu 2027 | Python to Agentic AI | Become Zero to Hero",
+          "channel": "AI School of India",
+          "views": 57676,
+          "viewsPerHour": 870.8,
+          "outlierRatio": 34.77,
+          "ageDays": 2.8,
+          "url": "https://www.youtube.com/watch?v=DXdh-fZ6kg8"
+        },
+        {
+          "videoId": "UtEuau6bGF0",
+          "title": "3 Free NVIDIA AI Courses to Break Into AI in 2027 🤯",
+          "channel": "Abhijay Arora",
+          "views": 51643,
+          "viewsPerHour": 366.3,
+          "outlierRatio": 12.26,
+          "ageDays": 5.9,
+          "url": "https://www.youtube.com/watch?v=UtEuau6bGF0"
+        }
+      ],
+      "competition": "15 on-seed videos in the last 7 days on this (median 21,936 views)"
+    },
+    {
+      "title": "Learn Excel to Data Analysis: Free Masterclass for Beginners",
+      "angle": "Master essential office skills and data analysis tools using these completely free online courses.",
+      "why": "While short-form tech content is popular, the 'MS Office' video shows sustained interest in practical skill-building over long durations. (2 videos, top 500 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "NGBvifev5PM",
+          "title": "MS Office Masterclass in Hindi | Complete Excel, Word, PowerPoint, Access & Outlook Course",
+          "channel": "Learn More",
+          "views": 51722,
+          "viewsPerHour": 499.9,
+          "outlierRatio": 6.43,
+          "ageDays": 4.3,
+          "url": "https://www.youtube.com/watch?v=NGBvifev5PM"
+        },
+        {
+          "videoId": "T_TFxPnZnO0",
+          "title": "✅Free Course Free Certificate . Comment For Link #excel #exceltips #exceltutorial #excelformula",
+          "channel": "Accounts Expert",
+          "views": 15686,
+          "viewsPerHour": 104.5,
+          "outlierRatio": 1.39,
+          "ageDays": 6.3,
+          "url": "https://www.youtube.com/watch?v=T_TFxPnZnO0"
+        }
+      ],
+      "competition": "9 on-seed videos in the last 7 days on this (median 6,396 views)"
+    },
+    {
+      "title": "From Zero to Hero: Free Python and Coding Courses for 2027",
+      "angle": "Start your coding journey today with these free, comprehensive courses that cover everything from basics to advanced AI.",
+      "why": "The 'Coding With Sagar' video demonstrates strong demand for long-form, beginner-to-advanced programming tutorials available at no cost. (2 videos, top 1,503 views/hour, 2 flagged outliers)",
+      "evidence": [
+        {
+          "videoId": "WSE3tP6SKRg",
+          "title": "Learn AI Tools from Scratch in Hindi | Complete AI Masterclass 2027 (ChatGPT, Claude, Gemini)",
+          "channel": "Satish Dhawale",
+          "views": 227610,
+          "viewsPerHour": 1502.9,
+          "outlierRatio": 4.34,
+          "ageDays": 6.3,
+          "url": "https://www.youtube.com/watch?v=WSE3tP6SKRg"
+        },
+        {
+          "videoId": "7NOf__-I3EI",
+          "title": "Python Full Course for Beginners to Advanced 2027 | Free Notes with 200+ Practice Questions",
+          "channel": "Coding With Sagar",
+          "views": 84826,
+          "viewsPerHour": 1054,
+          "outlierRatio": 4.68,
+          "ageDays": 3.4,
+          "url": "https://www.youtube.com/watch?v=7NOf__-I3EI"
+        }
+      ],
+      "competition": "15 on-seed videos in the last 7 days on this (median 21,936 views)"
+    },
+    {
+      "title": "Free Creative Arts: Mehndi, Aariwork, and Handicrafts for Beginners",
+      "angle": "Discover hidden talents in these traditional arts through free step-by-step online classes.",
+      "why": "Niche creative content like 'Mehndi' and 'Aariwork' videos show that audiences are actively seeking specific vocational skills to learn from home. (2 videos, top 174 views/hour)",
+      "evidence": [
+        {
+          "videoId": "BYnwOJ4mDfw",
+          "title": "free arabic mehndi classes day - 1 ✅",
+          "channel": "𝐏𝐑𝐀𝐉𝐀𝐏𝐀𝐓𝐈  𝐊𝐎𝐌𝐀𝐋",
+          "views": 1756,
+          "viewsPerHour": 173.9,
+          "outlierRatio": 0.61,
+          "ageDays": 0.4,
+          "url": "https://www.youtube.com/watch?v=BYnwOJ4mDfw"
+        },
+        {
+          "videoId": "xFjVfkXA-Bc",
+          "title": "Silk thread aariwork for beginners | aariwork free classes for beginners #aariwork #workfromhome #yt",
+          "channel": "Kavya Creative Thoughts.......",
+          "views": 1440,
+          "viewsPerHour": 165.4,
+          "outlierRatio": 0.85,
+          "ageDays": 0.4,
+          "url": "https://www.youtube.com/watch?v=xFjVfkXA-Bc"
+        }
+      ],
+      "competition": "9 on-seed videos in the last 7 days on this (median 6,396 views)"
+    },
+    {
+      "title": "The Best Free Science and Maths Classes for Class 8 & 10 Students",
+      "angle": "Top-rated free lectures for middle school students covering physics, chemistry, and math concepts.",
+      "why": "PW Class videos consistently perform well, showing that structured, subject-specific education for younger students is a reliable content pillar. (2 videos, top 679 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "tSJUikXu34A",
+          "title": "Class 11 Physics Project 60 | Units And Measurements | First Class by Rakshak Sir",
+          "channel": "PW Class 11 Science",
+          "views": 101169,
+          "viewsPerHour": 679.4,
+          "outlierRatio": 4.33,
+          "ageDays": 6.2,
+          "url": "https://www.youtube.com/watch?v=tSJUikXu34A"
+        },
+        {
+          "videoId": "ZoLkvIttcp0",
+          "title": "Project 30 | Perimeter and Area | Class 6 Maths | 1st FREE Class By Divyansh Sir",
+          "channel": "PW Class 6",
+          "views": 14133,
+          "viewsPerHour": 136.9,
+          "outlierRatio": 1.72,
+          "ageDays": 4.3,
+          "url": "https://www.youtube.com/watch?v=ZoLkvIttcp0"
+        }
+      ],
+      "competition": "13 on-seed videos in the last 7 days on this (median 47,933 views)"
+    },
+    {
+      "title": "Free UPSC and Bank Exam Preparation: The Complete Roadmap",
+      "angle": "Everything you need to know about preparing for competitive exams like UPSC, NDA, and Bank Exams using free resources.",
+      "why": "Exam-specific videos from channels like 'Adda247' and 'Defence Wallah' attract significant traffic, highlighting the massive market for exam prep content. (2 videos, top 357 views/hour, 1 flagged outlier)",
+      "evidence": [
+        {
+          "videoId": "H4elkdazrMw",
+          "title": "NDA Maths: Preparation Plan for UPSC NDA 1 2027 Exam | NDA (I) SHAURYA 2.0 2027 1st Class Free DW",
+          "channel": "Defence Wallah",
+          "views": 37250,
+          "viewsPerHour": 357.2,
+          "outlierRatio": 2.88,
+          "ageDays": 4.3,
+          "url": "https://www.youtube.com/watch?v=H4elkdazrMw"
+        },
+        {
+          "videoId": "txorxVsJ3MU",
+          "title": "Champions Foundation Batch 2027 | Free Orientation Class | Bank Exams 2027 Preparation from Zero",
+          "channel": "Adda247 Bank Exams",
+          "views": 49263,
+          "viewsPerHour": 274,
+          "outlierRatio": 14.26,
+          "ageDays": 7.5,
+          "url": "https://www.youtube.com/watch?v=txorxVsJ3MU"
+        }
+      ],
+      "competition": "13 on-seed videos in the last 7 days on this (median 47,933 views)"
+    }
+  ],
+  "dropped": [
+    {
+      "title": "Stop Paying for Yoga: The Best Lifetime Free Classes (2027 Guide)",
+      "reason": "all evidence is from one channel"
+    },
+    {
+      "title": "Free Board Exam Crash Courses: The Ultimate Study Plan for 2027",
+      "reason": "all evidence is from one channel"
+    },
+    {
+      "title": "Advanced Yoga: Joint Pain Relief and Weight Loss Exercises at Home",
+      "reason": "all evidence is from one channel"
+    },
+    {
+      "title": "Free English Speaking and Communication Skills Course (2027)",
+      "reason": "all evidence is from one channel"
+    }
+  ]
+}

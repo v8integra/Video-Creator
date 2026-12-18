@@ -2,8 +2,12 @@
 // and serves the UI over IPC.
 import fs from 'node:fs';
 import path from 'node:path';
-import { app, BrowserWindow, ipcMain } from 'electron';
-import { STEPS, type ActionResult, type NewVideoRequest, type StartKind, type TimeMark, type VideoState } from '../shared/types';
+import { app, BrowserWindow, ipcMain, shell } from 'electron';
+import { STEPS, type ActionResult, type NewVideoRequest, type Settings, type StartKind, type TimeMark, type VideoState } from '../shared/types';
+import { envFileHasKey, importKeyFromEnv, keyHint, setYoutubeKey } from './secrets';
+import { loadSettings, saveSettings } from './settings';
+import { initTrends, listRuns, onTrendsChanged, readRun, readTable, startTrendRun } from './trends';
+import { quota } from './youtube';
 import { cancelJob, initJobs, jobLog, listJobs, onJobUpdate } from './jobs';
 import { startMcpServer, type McpHandle } from './mcp';
 import { handleMedia, registerMediaScheme } from './media';
@@ -58,6 +62,15 @@ const START_WORDS: Record<StartKind, string> = { trends: 'trend research on the 
 
 function newVideoMessage(v: VideoState): string {
   const ch = loadChannels().find((c) => c.id === v.channel)?.name ?? v.channel;
+  if (v.start.kind === 'trends') {
+    // The app starts the run itself; its checked options land on step 1 when it's done.
+    try {
+      const r = startTrendRun({ seed: v.start.detail, windowDays: 7, video: v.id });
+      return `[Video-Creator] New video ${v.id} for ${ch}, started from trend research on the seed "${v.start.detail}". The app started trend run ${r.runId} (job ${r.jobId}, 7 days); when it finishes, its options are posted to step 1 for my review by themselves. You don't need to post options. If it fails or finds too little, tell me and suggest close variants or the 30-day window (run_trends with video_id ${v.id}).`;
+    } catch (e) {
+      return `[Video-Creator] New video ${v.id} for ${ch}, started from trend research on the seed "${v.start.detail}", but the trend run couldn't start: ${(e as Error).message} Tell me, and wait.`;
+    }
+  }
   return `[Video-Creator] New video ${v.id} for ${ch}, started from ${START_WORDS[v.start.kind]} "${v.start.detail}". Do step 1 (${STEPS[0].name}): post the topic options with post_options; I'll pick one.`;
 }
 
@@ -105,6 +118,41 @@ ipcMain.handle('jobs:cancel', (_e, id: string): ActionResult => {
   }
 });
 onJobUpdate((j) => send('jobs:update', j));
+onTrendsChanged(() => send('trends:changed'));
+
+const tryAction = (fn: () => void): ActionResult => {
+  try {
+    fn();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+};
+ipcMain.handle('settings:get', () => ({ ...loadSettings(), keyHint: keyHint(), envFileHasKey: envFileHasKey() }));
+ipcMain.handle('settings:save', (_e, patch: Partial<Settings>) => tryAction(() => saveSettings(patch)));
+ipcMain.handle('settings:setKey', (_e, key: string | null) => tryAction(() => setYoutubeKey(key)));
+ipcMain.handle('quota:get', () => quota());
+ipcMain.handle('trends:list', () => listRuns());
+ipcMain.handle('trends:get', (_e, id: string) => {
+  try {
+    const run = readRun(id);
+    return run ? { run, rows: readTable(id) } : null;
+  } catch {
+    return null;
+  }
+});
+ipcMain.handle('trends:start', (_e, seed: string, windowDays: 7 | 30, variants: string[]) => {
+  try {
+    const r = startTrendRun({ seed, windowDays, variants });
+    return { ok: true, jobId: r.jobId, runId: r.runId };
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+});
+// Evidence links open in the user's browser; only YouTube video links.
+ipcMain.on('shell:openExternal', (_e, url: string) => {
+  if (/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{6,20}$/.test(url)) void shell.openExternal(url);
+});
 onTerminal({ data: (d) => send('terminal:data', d), status: (s) => send('terminal:status', s) });
 
 // Tell the UI when any state.json changes on disk (the app, Claude through MCP, or a hand edit).
@@ -126,6 +174,9 @@ app.whenReady().then(async () => {
   createWindow();
   startTerminal();
   initJobs();
+  initTrends();
+  const imported = importKeyFromEnv();
+  if (imported === 'imported') console.log('Stored the YouTube API key from .env (encrypted).');
 });
 app.on('window-all-closed', () => {
   stopTerminal();

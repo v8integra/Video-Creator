@@ -128,13 +128,14 @@ export interface NewVideoRequest {
   start: StartSource;
 }
 
-export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'test-sleep';
+export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'test-sleep';
 
 /** queued: waiting for its turn (GPU jobs run one at a time) · running · done · failed (non-zero exit) · stopped: the process ended without a result (for example killed while the app was closed) · cancelled: by the user or Claude. */
 export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'stopped' | 'cancelled';
 
 export interface JobInfo {
   id: string;
+  /** The video it works on; empty for app-level jobs (a trend run from the Trends screen). */
   video: string;
   step: number;
   kind: JobKind;
@@ -167,6 +168,95 @@ export interface TopicOption {
   angle?: string;
   /** Why this one: the evidence (views, outlier ratio, search demand) or the series plan it comes from. */
   why: string;
+  /** Trend options: the videos behind the idea (2 or more), with our numbers. */
+  evidence?: Evidence[];
+  /** Trend options: how crowded it is. */
+  competition?: string;
+}
+
+export interface Evidence {
+  videoId: string;
+  title: string;
+  channel: string;
+  views: number;
+  viewsPerHour: number;
+  outlierRatio: number | null;
+  ageDays: number;
+  url: string;
+}
+
+export interface Settings {
+  /** The Claude Code command, found on PATH unless it's a full path. */
+  claudeCommand: string;
+  /** Extra arguments for claude, for example ["--permission-mode", "acceptEdits"]. Empty means Claude Code's normal permission prompts. */
+  claudeArgs: string[];
+  /** YouTube API units the app may use per day (YouTube gives 10,000; the day resets at midnight Pacific). */
+  quotaLimit: number;
+  /** Who filters, clusters and drafts trend options: the local model, or Claude (the app then hands Claude the table). */
+  trendAnalysis: 'local' | 'claude';
+  thumbnailAnalysis: 'local' | 'claude';
+  ollamaModel: string;
+}
+
+export interface QuotaInfo {
+  /** The quota day, in Pacific time (when YouTube resets it). */
+  day: string;
+  used: number;
+  limit: number;
+  calls: number;
+  cacheHits: number;
+  hasKey: boolean;
+}
+
+/** One video in a trend run, with our numbers. */
+export interface TrendRow {
+  videoId: string;
+  title: string;
+  description: string;
+  channelId: string;
+  channelTitle: string;
+  publishedAt: string;
+  ageHours: number;
+  views: number;
+  durationSec: number;
+  /** 60 s or less: likely a Short. */
+  isShort: boolean;
+  /** views ÷ hours since publish. */
+  viewsPerHour: number;
+  /** Median views of the channel's last 15 uploads (null when not looked up). */
+  channelMedian: number | null;
+  /** views ÷ channel median. */
+  outlierRatio: number | null;
+  /** Outlier ratio of 3 or more. */
+  flagged: boolean;
+  /** Set by the filter: on the seed or not. */
+  relevant?: boolean;
+  url: string;
+}
+
+export interface TrendCluster {
+  name: string;
+  summary: string;
+  videoIds: string[];
+}
+
+export interface TrendRun {
+  id: string;
+  seed: string;
+  variants: string[];
+  windowDays: 7 | 30;
+  created: string;
+  status: 'running' | 'done' | 'failed' | 'needs-claude';
+  /** The video whose step 1 gets the options, when the run was started for one. */
+  video?: string;
+  analysis: 'local' | 'claude';
+  quota: { used: number; cacheHits: number };
+  counts: { results: number; relevant: number; channels: number };
+  clusters: TrendCluster[];
+  options: TopicOption[];
+  /** Options the model drafted that failed our checks (fewer than 2 evidence videos, unknown ids). */
+  dropped: { title: string; reason: string }[];
+  error?: string;
 }
 
 export interface OptionsFile {
@@ -235,4 +325,13 @@ export interface Api {
   jobLog(jobId: string, lines?: number): Promise<string>;
   cancelJob(jobId: string): Promise<ActionResult>;
   onJobUpdate(cb: (job: JobInfo) => void): () => void;
+  getSettings(): Promise<Settings & { keyHint: string | null; envFileHasKey: boolean }>;
+  saveSettings(patch: Partial<Settings>): Promise<ActionResult>;
+  setYoutubeKey(key: string | null): Promise<ActionResult>;
+  quota(): Promise<QuotaInfo>;
+  listTrendRuns(): Promise<TrendRun[]>;
+  getTrendRun(id: string): Promise<{ run: TrendRun; rows: TrendRow[] } | null>;
+  startTrendRun(seed: string, windowDays: 7 | 30, variants: string[]): Promise<{ ok: true; jobId: string; runId: string } | { ok: false; error: string }>;
+  onTrendsChanged(cb: () => void): () => void;
+  openExternal(url: string): void;
 }

@@ -52,5 +52,6 @@ videos/*/jobs/
 # ---- research ----
 # Downloaded reference thumbnails and raw API responses: a local cache, never redistributed
 research/cache/
+research/jobs/
 research/references/
 research/trends/**/raw/
