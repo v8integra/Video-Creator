@@ -226,3 +226,12 @@ Where a note came from the old pipelines and will change once things move in (sl
 - Per video: brief (user reviews) → voice (user listens and notes timestamps) → visuals and render (user reviews) → Shorts → thumbnails → kits. Nothing moves on without the user's OK.
 - The user hand-tests and listens at the end of each stage and reports exact timestamps. Fix only what's reported, keep the rest.
 - Accuracy is checked before voicing, because the user only hears problems after a full render.
+
+## 14. The app (slice 5 on)
+- `app/` is Electron 45 + React 19 + Vite 8, TypeScript. The UI (`src/renderer`) is built by Vite; the main process and preload (`src/main`, `src/preload`) by `tsc` to CommonJS in `dist-electron/`. `src/shared/types.ts` is the one state model both halves use.
+- The window is sandboxed (context isolation on, no Node in the UI). The UI reaches files only through `window.api` in the preload, which calls the main process over IPC.
+- **Video state:** `videos/<id>/state.json`, one per video, schema 1: id, channel, title, start source (trends / series / lesson / prompt + the Start text), the 8 steps (status waiting, working, needs-review, approved or redo; versions with outputs; current version), jobs, package path. The main process is the only writer, and writes to a `.tmp` file then renames it, so a crash never leaves half a file.
+- The main process watches `videos/` and tells the UI when any `state.json` changes, so edits from Claude's tools (slice 6) or by hand show at once.
+- **New video ids:** the app suggests the next free id (`lesson-NN` after the highest in the Night Classroom studio scripts; `video-NN` for V8developing). It refuses ids that break the channel's `idPattern`, aren't lowercase-and-dashes, or are already used by a studio script or another video.
+- Electron's binary download is an install script; npm 11 blocks those unless allowed, so `app/package.json` lists `electron@<version>` under `allowScripts`. After upgrading Electron, update that entry (or run `node node_modules/electron/install.js`).
+- **Slice 5 test (2026-12-18), passed**, driven with Playwright against the real window: suggestions lesson-04 / video-17; lesson-03 refused as used and video-99 refused for the Night Classroom; a test video created with 8 waiting steps; a hand edit to its `state.json` showed in the open window within a second; after closing and reopening, Home and the workspace showed the same state. The test video was deleted afterward.

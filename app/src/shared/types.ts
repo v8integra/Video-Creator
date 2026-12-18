@@ -1,0 +1,112 @@
+// The video state model, shared by the main process (which owns and writes it) and the UI.
+// One file per video: videos/<id>/state.json. See video-creator-plan-v1-draft.md, "Data model".
+
+export const STATE_SCHEMA = 1;
+
+export type StepKey = 'topic' | 'packaging' | 'brief' | 'voice' | 'visuals' | 'shorts' | 'thumbnails' | 'package';
+
+export interface StepDef {
+  n: number;
+  key: StepKey;
+  name: string;
+  /** What happens in the step, shown in the workspace. */
+  does: string;
+  /** What the user reviews before approving. */
+  review: string;
+}
+
+export const STEPS: readonly StepDef[] = [
+  { n: 1, key: 'topic', name: 'Topic', does: 'Pick the topic: trend research from a seed term, the next item in a series, the next lesson, or a prompt.', review: 'The option list, or the one chosen topic. Reject clears the options.' },
+  { n: 2, key: 'packaging', name: 'Packaging draft', does: 'Three working titles, a thumbnail concept and the hook line, before the script.', review: 'The titles, concept and hook.' },
+  { n: 3, key: 'brief', name: 'Brief and script', does: 'Research, a sources table, verified code, a word target from the channel pace, and the Shorts scripts.', review: 'The brief.' },
+  { n: 4, key: 'voice', name: 'Voice', does: 'voice-bench preview, then generation for the long video and each Short, import into scene clips, and the CHECK list.', review: 'The audio, with notes by timestamp.' },
+  { n: 5, key: 'visuals', name: 'Visuals and render', does: 'Remotion scenes, a contact sheet of stills, then a draft render.', review: 'Stills, then the draft video, with notes by timestamp.' },
+  { n: 6, key: 'shorts', name: 'Shorts', does: 'Shorts built and rendered.', review: 'Each Short.' },
+  { n: 7, key: 'thumbnails', name: 'Thumbnails', does: 'Reference research, 3 long-video variants and one vertical per Short, scored by the local vision model and Claude.', review: 'The feed preview, scores and both opinions.' },
+  { n: 8, key: 'package', name: 'Finalize and package', does: 'Captions, music, -14 LUFS, final render, upload kits, the package folder and a final checklist.', review: 'The checklist and the package.' },
+];
+
+/** waiting: not started · working: Claude or a job is on it · needs-review: waiting for the user · approved · redo: rejected with a note, being redone. */
+export type StepStatus = 'waiting' | 'working' | 'needs-review' | 'approved' | 'redo';
+
+export type OutputKind = 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
+
+export interface StepOutput {
+  kind: OutputKind;
+  /** Path relative to the Video-Creator folder. */
+  path?: string;
+  label: string;
+}
+
+export interface StepVersion {
+  v: number;
+  created: string;
+  outputs: StepOutput[];
+  /** The user's reject note that started this version, if any. */
+  note?: string;
+}
+
+export interface StepState {
+  n: number;
+  key: StepKey;
+  status: StepStatus;
+  versions: StepVersion[];
+  currentVersion: number | null;
+  updated: string;
+}
+
+export type StartKind = 'trends' | 'series' | 'lesson' | 'prompt';
+
+export interface StartSource {
+  kind: StartKind;
+  /** The seed term, the series item, the lesson number or the prompt text. */
+  detail: string;
+}
+
+export interface VideoState {
+  schema: number;
+  id: string;
+  channel: string;
+  title: string;
+  start: StartSource;
+  created: string;
+  updated: string;
+  steps: StepState[];
+  jobs: unknown[];
+  packagePath: string | null;
+}
+
+export interface ChannelInfo {
+  id: string;
+  name: string;
+  idPattern: string;
+  defaultSeed?: string;
+}
+
+export interface NewVideoRequest {
+  channel: string;
+  id: string;
+  title: string;
+  start: StartSource;
+}
+
+/** The step the video is on: the first step that isn't approved (null when all are). */
+export const currentStep = (v: VideoState): StepState | null => v.steps.find((s) => s.status !== 'approved') ?? null;
+
+export const STATUS_LABEL: Record<StepStatus, string> = {
+  waiting: 'Waiting',
+  working: 'Working',
+  'needs-review': 'Needs review',
+  approved: 'Approved',
+  redo: 'Redo',
+};
+
+/** What the preload script exposes to the UI as window.api. */
+export interface Api {
+  listChannels(): Promise<ChannelInfo[]>;
+  listVideos(): Promise<VideoState[]>;
+  getVideo(id: string): Promise<VideoState | null>;
+  suggestId(channel: string, start: StartKind): Promise<string>;
+  createVideo(req: NewVideoRequest): Promise<{ ok: true; video: VideoState } | { ok: false; error: string }>;
+  onVideosChanged(cb: () => void): () => void;
+}

@@ -23,6 +23,16 @@ Claude Code runs inside the app and drives the pipeline. Every step stops for ap
 7. **Thumbnails:** references, 3 variants, evaluation
 8. **Finalize and package:** captions, music, -14 LUFS, upload kit, package folder
 
+## Running
+
+```powershell
+cd app; npm install; npm start
+```
+
+`npm start` builds and opens the app. `npm run dev` opens it with the UI on hot reload (restart it after changing `app/src/main` or `app/src/preload`). `npm run typecheck` checks both halves.
+
+The pipeline scripts also run on their own from `studio/` (`npm run finalize -- lesson-03` and so on); see [PIPELINE-NOTES.md](docs/PIPELINE-NOTES.md).
+
 ## Folder layout
 
 | Folder | What |
