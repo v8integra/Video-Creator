@@ -1,0 +1,201 @@
+# Pipeline Notes
+
+Every rule, setting and gotcha learned on the old pipelines, gathered so nothing depends on memory or on reading the old folders. Gathered 2026-12-18 from:
+- Claude's project notes for the AI Video Series, The Night Classroom, Learn to Code, DemoReel and the Kokoro pronunciation checks
+- `AI-Video-Series\completed\series-lessons-learned.md` (the series checklist)
+- `The-Night-Classroom\learn-to-code-2027-plan-v1-draft.md`
+- the READMEs and script header comments of `ai-eng-series`, `learn-to-code` and voice-bench, and both `voice.config.json` files
+
+**Keep this file current.** When a review or render turns something up, add it here, in the right section, with the date.
+
+Where a note came from the old pipelines and will change once things move in (slices 2–4), it says so.
+
+---
+
+## 1. Channels
+
+### V8developing (AI Engineering)
+- Spoken name: "V eight developing".
+- Content: AI Engineering explainers (Mon/Thu long videos, Shorts Tue/Wed/Fri/Sat, a Sunday teaser), weekly "From Zero" specials on Fridays (backlog and ranking in `AI-Video-Series\deep-dive-backlog.md`), and build-along episodes.
+- Schedule workbooks: `YouTube Video List — AI Engineering Series.xlsx` (sheet "AI Engineering") and `… Apps and Games Series.xlsx`, in `AI-Video-Series\`. Dates are Excel serials (base 1899-12-30). **Read-only for the app.** If they're ever edited by script, use Excel COM through PowerShell; openpyxl drops their data-validation dropdowns.
+- Finished videos go to `Desktop\YouTubeVideos\AI-Video-Series\` (video-0N/, plus "VideoN - Shorts/short-0N/") and build-alongs to `Desktop\YouTubeVideos\AppsAndGames - Series\<id>\`.
+- Performance so far (to inform topics): the MCP video did well (~480 views, mostly at launch); "AI jobs" and "Testing your AI" got few views. Search-term topics (like "MCP") beat concept topics (like "Bugs vs Hallucinations"). The channel gets re-evaluated at the end of December 2026.
+
+### The Night Classroom
+- Math, science and coding for **adults**. Long series, basics to in depth, one series at a time, taught like a college course.
+- Tone: never talks down, never says "you should have learned this in school", explains the why. "It's not too late, and you're not behind."
+- Series 1: **Learn to Code for 2027**, 78 lessons. Launches Mon 2027-01-04, long lessons Mon/Wed/Fri (10–15 min), Lesson 78 on Fri 2027-07-02. One Short per lesson (Tue/Thu/Sat), a second only when it earns it. Stay at least one week (three lessons) ahead.
+- Next series: math foundations (July 2027) unless that changes.
+- Branding: neutral channel brand, each series gets its own accent. Learn to Code: teal, amber, blue and coral on slate. A later math series gets its own accent on the same slate base.
+- Upload settings: audience "No, it's not made for kids"; each Short's related-video link points to its lesson; one playlist per stage plus one for the whole course.
+- Lesson wording: "next lesson", "last lesson", "before the next lesson", never "next Sunday" or "this week". "Year" means a stage of the course, not a calendar year.
+- Course code: new code replaces old code in the existing GitHub repo; the user uploads it.
+- Finished videos go to `Desktop\YouTubeVideos\The Night Classroom\`.
+- The two channels link to each other in descriptions and on the channel pages.
+
+---
+
+## 2. Briefs and scripts
+
+- **The brief is the one source of narration.** `extract-script` reads it and writes `src/script/<id>.json` (scenes with narration and visual notes). Briefs are now written in Claude Code (scripts written in Claude.ai felt off).
+- Brief names the extractors look for (old pipelines): "Video N Brief …", "Shorts Brief …", "Build-Along #N Brief …", "Agents Special Brief …", "Learn to Code · Lesson N Brief …". A "Video N Brief" can carry an `## Upload kit` section (Title, Description opener, Tags, Sources).
+- Briefs can arrive with Windows line endings; parse after normalizing to `\n`.
+- **Length planning with the voice-bench clone: about 193 words per minute** (Lesson 1: 2,014 words in 626 s). A 12–13 min lesson needs about 2,300–2,500 words. `load.ts` estimates 3.2 words per second. (Older Kokoro numbers: ~165 wpm at speed 0.9; long videos words ≈ (minutes − 0.17) × 165; Shorts words ≈ (seconds − 2.5) × 2.7. Don't use those for the clone.)
+- **Count words with the project's own extractor,** which drops headings and cues the way the voice does. Ad-hoc counts overstated scripts by ~140 words. Don't trust a header's "1,800–2,000 words".
+- When a script runs short, add depth instead of padding: a longer AI tie-in (ask, verify with a real tool, follow up), a "why it matters later" callback, small habits (shortcuts, DevTools tricks). The user prefers expanding scripts to shrinking targets.
+- **Sentence splitting:** split only at `.`, `!` or `?` followed by whitespace (or the end), so `CLAUDE.md` and quoted sentences stay whole. Changing the splitter changes cache keys: check an existing video's timings stay identical afterwards. Avoid "Q.A."-style dots in scripts.
+- **Teasers:** each weekly teaser is an extra Short cut from the upcoming long video, posted the day before it. Its narration ends "in my next video".
+- **Shorts don't say "link below"** or "my free series" (Shorts can't show clickable description links). End with "Full episode linked on this Short" and attach the long video as the related video.
+- **Narrator voice is now the user's own clone,** so first-person stories (the bio, the avionics story) are true in that voice. (The old checklist rule "the narrator is the AI voice, no personal experience claims" applied to the Kokoro era and no longer holds.)
+- Lesson 1 bio (user-supplied, never alter): 12 years in the Marine Corps, 4 years teaching Lean Six Sigma (the last 2.5 as senior instructor), a B.S. in CS, a master's in ICT, and full-stack enterprise engineer.
+- Build-alongs don't exist for a topic yet → say "coming next" or "coming soon". A baked-in "Coming soon" end card can't be changed after upload, so link the next video with a YouTube Studio end-screen element placed over the card.
+
+## 3. Accuracy
+
+- **Every factual claim has a source.** Each brief gets a sources table: claim, link, date checked. The upload kit lists sources in the description. Tool and version claims are rechecked on render day.
+- **Code is run, not trusted.** Planned: `npm run verify -- <id>` runs every on-screen code block with Node in a scratch folder and compares the output with the screen. (Not built yet in the old pipeline; it belongs in Video-Creator.) Math series later: SymPy computes every worked example and answer.
+- **Real output only.** Capture terminal, error and validator output from real runs on the exact file state shown (scratch folder, sample user, fixed author dates for stable hashes), and keep it in `<id>-real.ts`. Validator output too (for example the W3C Nu checker's JSON API), so line numbers match.
+- **AI answers are real.** Run AI tie-in prompts with `claude -p` (with `--allowedTools` for any command it should run) *before* writing the scenes. Trim the answer for the screen, never reword it. In `-p` mode Claude says when a command "needed approval": trim those lines, since the on-screen session would show a permission prompt. If the real answer differs from the plan, change the narration, not the answer. Never stage a mistake that didn't happen; write a backup line for lessons that depend on Claude getting something wrong.
+- **Run the checklist on every script before voicing.** Watch absolute words ("only", "always", "never", "exactly", "two") especially in Shorts, where scripts get squeezed hardest. Say what exists, then what people actually use and why (JavaScript has three variable keywords; modern code uses two).
+- Quote error messages exactly (Git: "no changes added to commit" for a changed tracked file vs "nothing added to commit but untracked files present" for a new file).
+- Cover Mac differences wherever the screens show Windows (`code` in PATH, Reveal in Finder, Command shortcuts, shell defaults, window chrome: a Mac window has no in-window menu bar).
+- Say plainly which tools cost money (Claude Code needs a paid plan or an API account).
+- "Skip ahead" advice must not skip a prerequisite. Phase and episode counts in narration must match the plan's curriculum table.
+- Cold opens only show what the episode actually does. A promise like "we'll see that in a minute" must be kept.
+- Numbers in a script must match the project's own data; run the math with the real values before writing the scene.
+- When a demo says "a different bug", check it looks different on screen.
+- Check claims about what a page looks like by rendering the real code and measuring.
+- Where a value changes over time (tool versions), show a pattern like `v26.x.x`, not a made-up number.
+- Data charts: chart only sourced points; any shape between them is dashed and labelled "simplified".
+- Known facts to keep straight: Anthropic API version 2026-10-21 removed `temperature`, `top_p` and `top_k` (sending them returns 400), and even at 0 output was never fully deterministic. Never tell viewers "most APIs have temperature" as current advice.
+- layoffs.fyi needs a real browser (a plain fetch only gets a page shell). The NY Fed CS-major unemployment interactive can't be read reliably.
+
+## 4. Voice (voice-bench)
+
+### Setup and locations
+- Engine: Qwen3-TTS 1.7B Base (Apache 2.0), cloning from a short reference recording, with every chunk checked by Whisper `small.en` against the script. Bad takes are retried (up to 3). Output: 48 kHz WAV at -14 LUFS, peaks ≤ -1 dBFS, plus an `.srt`.
+- **The live install is `%USERPROFILE%\voice-bench`. The `Desktop\Projects\Voice-Bench` folder is the repo copy and is behind:** its `lexicon.txt` is missing the entries added since 2026-12-05, its `scripts\` lacks the benchmark helpers (bench_common, build_report, run_qwen, run_chatterbox, score_wer, transcribe), and its `narrate.ps1` has one extra line (a clear error when `envs\qwen` is missing). **Slice 2 copies from the live install,** and keeps that helpful error line.
+- **Install at a short path.** PyTorch DLLs fail to load from long Windows paths (`WinError 206`, "DLL load failed"). The Python environment (`envs\qwen`, ~5 GB) stays at a short path, set in settings. Model weights are cached in `%USERPROFILE%\.cache\huggingface` and `\.cache\whisper`.
+- Needs an NVIDIA GPU with about 8 GB (the RTX 3070 Ti works); there's no CPU mode. Close GPU-heavy apps while it runs. Speed is roughly 1–2 minutes of generation per minute of audio, plus retries.
+- Voice reference: `refs\myvoice.wav` plus `refs\myvoice.txt` (the exact words spoken). With the transcript, the clone copies delivery as well as timbre. Keep it 10–30 s, one speaker, clean, no music or reverb. **Never commit it.**
+- ffmpeg and SoX aren't needed; a "SoX could not be found" message is harmless.
+
+### Script format and options
+- Plain UTF-8 text. A blank line is a paragraph break (longer pause). `[pause 1.5]` on its own line is 1.5 s of silence and forces a chunk break. Lines starting with `//` are comments. Paragraphs are chunked at about 280 characters on sentence boundaries.
+- Numbers, money, percentages, years, decades, times, units and common abbreviations are spelled out automatically. Check with `-Preview` (no GPU work).
+- Options: `-Preview`, `-Stems` (one WAV per paragraph), `-Redo 7` / `-Redo 3,7,12-14`, `-Name`, `-Model 0.6B`. Pass-through: `--max-wer 0.05` (default 0.08), `--tries 5`, `--sentence-gap 0.35`, `--paragraph-gap 0.8`, `--lufs`, `--sr`, `--max-chars`, `--temperature`, `--seed`.
+- Re-running is incremental: only chunks whose text changed are regenerated.
+- Outputs per project: `<name>.wav`, `<name>.srt`, `review.txt` (chunks that failed all checks; listen to these), `chunks\`, `manifest.json`.
+
+### How the pipeline uses it (Night Classroom flow, to become the one flow)
+- `npm run voice-bench -- <ids> [--preview | --import | --redo=N]`: writes `ntc-<id>.txt` into voice-bench's `scripts_in` (one paragraph per scene, word for word, so import-voice finds every scene boundary), runs `narrate.ps1 -Voice myvoice`, copies the WAV to `public/audio/source/<id>.wav`, backs up `timings.json`, and runs `import-voice`.
+- Project prefixes in voice-bench: `ntc-` for The Night Classroom. The V8developing specials were voiced by hand from a narration `.txt` (for example `Agents Special Narration.txt`) and imported with `PARA_GAP`. One shared, channel-aware command replaces both in slice 4.
+- `import-voice` turns one WAV into per-scene WAVs plus `src/script/timings.json`: Whisper (whisper.cpp `base.en` in `whisper/`) gives word times, aligned to the script; sentence edges snap to real pauses; scenes are cut mid-pause. It stops rather than guess if a scene boundary has no pause. It prints matched words and a CHECK list. It never changes the source file.
+- **`PARA_GAP=0.6`** for voice-bench audio: voice-bench puts exact digital silence between paragraphs, so exact-zero gaps of at least that length force the scene cuts. It errors if the gap count isn't scenes − 1.
+- `join-audio` joins narration made in parts (24 kHz mono WAV, silence between parts). It was written for ElevenLabs' character cap; keep it only if a voice-bench run ever needs splitting.
+
+### Problems and fixes
+- **Run-together sentences:** a period alone didn't make the clone pause ("has a name. It's called tutorial hell." had 0 s gap). Fix: `voice.config.json` → `voiceBench.pauses: [{ id, after, seconds }]`, which writes a `[pause N]` line after that sentence (chunk break plus real silence; captions unaffected). Typical values 0.3–0.44 s; 3 s for a deliberate beat.
+- **Clipped endings:** the clone sometimes stops mid-sound at a chunk end ("night class" cut off at ~5:15). Fix: redo that chunk with a new seed (`--redo=N`). voice-bench.mjs flags any take whose last sound is louder than -35 dB ("CHECK abrupt endings"); retake every flagged chunk.
+- When the user reports a problem at a timestamp ("at 4:30 the audio cuts out"), map the time to the chunk, redo only that chunk, and re-import.
+- A failed or partial run should be renamed, not overwritten (the install has `ntc-lesson-03.broken-run2-1127`, `ntc-lesson-03-short-01.run1`).
+- Long-video lead-in: a quiet beat (music only) before the first word of a long video, so it doesn't start abruptly; Shorts start on the hook. Learn to Code: `LEAD_IN_SECONDS = 0.75` in `src/templates/Lesson.tsx`. ai-eng-series: `src/lead-in.json` (23 frames at 30 fps), with a `finished` list of videos rendered before the lead-in existed (video-01–05 and the early build cuts), which must keep 0 so re-renders match. Captions, music, upload-kit, stills, load.ts and SceneTimeline all read it. Keep it single-sourced.
+
+### Lexicon (pronunciation)
+- **Spoken spellings go in voice-bench's `lexicon.txt`, never in the brief,** so captions keep the written form. Format `Written form = how to say it`; case-insensitive, whole words; phrases work. Audition new terms before voicing a full lesson.
+- Current entries include: CLAUDE.md, md, MCP, JSON = jason, irm, iex, README(.md) = read me, journal.md, github.com, binary numbers (1101, 1011, 01000001), CPU/GPU/SSD/GPUs, M4, 1,920 / 1,080, cache = cash, console.log, hello.js, .js, Node.js = Node J S, nodejs.org, code.visualstudio.com, node -v, V8 = V eight, VS Code, npm, LTS, zsh = Z shell, .msi, .pkg, PATH, keyboard shortcuts (Ctrl+Shift+J etc.), ReferenceError, SyntaxError, folder names with dashes, `2 + 3` / `"5" + 3`, SDK, API = A P I, ID. Some entries are one-off fixes for a single bad read ("consol", "V8 lives", "went wrong, and where").
+- Learn to Code's `voice.config.json` still has a Kokoro `pronounce` map (C# = C sharp, RAM = ram, PATH, JIT, C++, Node.js); that's for Kokoro drafts only.
+
+## 5. Kokoro (timing drafts only)
+
+- kokoro-js 1.2.1 (q8, CPU). Never publish Kokoro audio. Use `npm run voice` only for a timing draft before the real voice exists.
+- Old settings: voice af_bella at speed 0.9 (V8), af_heart (DemoReel). Speed doesn't stretch the gaps.
+- A lone capital "A" reads as the article "uh" anywhere in a spelled-out acronym ("A P I" → "uh-pie"); write the letter A as "eh" ("Q eh"). `phonemize()` isn't a reliable check: probe Kokoro's own phonemes (copy `node_modules/kokoro-js/dist/kokoro.js` to `_probe.mjs`, append `export {m as __phon};`, call `await __phon(text, 'a')`, delete the copy). Only override words that are actually wrong.
+- Known Kokoro fixes: "CompTIA" → "Comp T I eh", "readme" → "read me", "to-do" → "two-do", "QA" → "Q eh", Vite → "Veet", Vitest → "Veet test"; years 2020–2026 and 2035 → "twenty twenty-…". Kokoro spells some all-caps words letter by letter (DOM) and reads others as words (GET, POST): time each all-caps word three ways before voicing.
+- Don't import `scripts/voice.mjs` from another script: it runs its CLI on import.
+- kokoro-js is English only.
+
+## 6. Captions
+
+- Captions come from the script text and the voice's own sentence timings, not speech-to-text, so every word is spelled as written. Within a sentence, time is shared out by character count.
+- Caption chunks: at most two lines of about 42 characters. Avoid a lonely one- or two-word last caption (pull a word back from the previous one).
+- Shorts have word captions burned in (`src/script/words/<id>.json`), so they need no `.srt`.
+
+## 7. Remotion (studio)
+
+- Remotion 4.0.543 in both projects. Studio for ai-eng-series ran on port 3010 (launch.json "ai-eng-series").
+- **Registering a new video is easy to get partly wrong.** Every new id must be registered in: `Root.tsx`, `src/script/load.ts` (easy to miss), `finalize.mjs` COMPOSITIONS, the `stills.mjs` map, and the upload-kit's channel/voice wording. Slice 4 should make this one registry.
+- Lessons are data: `src/lessons/lesson-NN.ts` holds scene blocks cued by spoken phrases (`beat(scene, phrase)` estimates timing by word position); the template is `src/templates/Lesson.tsx`, block types in `blocks.ts`; custom scenes in `lesson-NN-custom.tsx`; real captured output in `lesson-NN-real.ts`. Root registers a wrapper component per lesson, not defaultProps (functions aren't JSON-serializable).
+- Learn to Code's Root starts empty, so `remotion compositions` errors until a lesson is registered.
+- **Gotchas:**
+  - `AbsoluteFill` always forces width and height to 100%, so with a `top` offset it runs off the bottom. Set `bottom: 0, height: 'auto'` too.
+  - An `AbsoluteFill` inside a padded parent ignores the padding (Backdrop insets its content box for this reason).
+  - `Appear` unmounts until its frame, so centered flex rows shift as items appear. Use an opacity-only fade when siblings must hold their place.
+  - Turn off programming ligatures in the code font (`font-variant-ligatures: none`): JetBrains Mono drew `===` as one symbol, contradicting "three equals signs".
+  - A `srcdoc` iframe needs an absolute `<base href>`; a scaled iframe needs `will-change: transform` or its text gets colored fringes.
+- Reusable components already built (ai-eng-series): Stats (SourceTag, StatCard, LineChart, BarChart), PlanPeek, Roadmap, LoopRing, BuildRecap and BuildChapters (build-alongs), ShortFrame (Shorts: hook, visual from y=640, word captions, end card; props visualTop and hookSize), Outro (takes `image` for videos already out). Learn to Code: Appear, Backdrop, Captions, Icons, Kitchen, Series, Lesson template.
+- Code shown on screen can be generated from real files (`code.gen.ts`, copied from the demo project), never retyped.
+- Visual rule: all series use Remotion mock-ups, not screen recordings: editors, terminals, browsers, DevTools, installers and Claude Code sessions are drawn as original mock-ups, no screenshots or logos. Mock-ups use fake data only ("Sam", `sam@example.com`, `C:\Users\sam\...`, `.example` domains, fake tokens). Write a mock data spec in the brief so every scene stays consistent.
+- Build steps shown on screen are derived from the finished file by removing whole sections in code, never retyped; interim code differs from the final only by the stated difference.
+- Visual check: `stills.mjs <Composition> <outDir> [fractions] [scenes] [--scale=0.5]` renders stills per scene. For contact sheets, Remotion's bundled ffmpeg has no `xstack`, `tile` or `hstack` and there's no PIL: use DemoReel's `ffmpeg-static` or PowerShell `System.Drawing`.
+
+## 8. Music and loudness
+
+- Music is a synthesized ambient pad (slow sustained chords, no melody, no samples, so royalty-free by construction), chosen by the user. Level 0.14 under the voice, 0.4 in the outro. A real track can replace `public/audio/music/<id>.wav` (any length; it fades out).
+- **Every video and every Short needs its music file** before finalize (finalize fails with a 404 without `public/audio/music/<id>.wav`). Run `npm run music -- <id>` for specials' Shorts too.
+- The seconds held after the last scene must match between music.mjs and Root.tsx (long videos) / SHORT_END (Shorts).
+- `finalize`: renders `out/<id>/<id>-raw.mp4`, then two-pass `loudnorm` to -14 LUFS / -1.5 dBTP (video untouched), writes `out/<id>/<id>.mp4` and copies the `.srt`, then deletes the raw file.
+- **Read the loudness lines in every finalize log,** not just "done". Once the peak fallback turned a whole mix down 3 dB (to -17 LUFS) because the dynamic pass missed by 0.02 dB; finalize now trims whichever version peaks lower.
+- Remotion's bundled ffmpeg has `loudnorm` but not `volumedetect`, and needs `-vn` when measuring.
+
+## 9. Thumbnails
+
+- Thumbnails are Remotion compositions (src/thumbs), on brand. Long videos: 1280×720 PNG (16:9), rendered to `out/<id>/thumb-*.png`; recent specials have A/B/C variants (`thumb-agents-a/b/c.png`).
+- **Every Short gets a custom vertical thumbnail, 1080×1920 (9:16)**; 16:9 gets chopped in the Shorts feed. Same style as the long thumbnails: headline on top, visual below (Frame/Headline/Visual helpers; `zoom` scales the visual). Output `out/<short-id>/<short-id>-thumb.png`, listed in the upload kit. YouTube's auto-picked frames were poor.
+- YouTube Test & Compare (A/B) has not given a winner yet: "not enough views". Until it does, the vision model's score is the second opinion.
+- Thumbnail naming in upload-kit once printed `thumb-0N.png` where the file was `video-09-thumb.png`: make the kit read the real file names.
+
+## 10. Upload kits
+
+- One `out/<id>/<id>-youtube.txt` per video: title, description (opener, chapters, sources, links), hashtags, tags, playlist, thumbnails, upload settings and the AI-disclosure answers. Shorts get a short kit.
+- **Limits, checked every time:** title ≤ 100 characters; description ≤ 5,000; tags ≤ 500 characters total (a tag with a space costs 2 extra for its quotes); 3–15 hashtags (more than 15 and YouTube ignores them all; the first three show above the title).
+- **Chapters from the real voice timings,** never estimates: the first at 0:00, at least three, each at least 10 s.
+- YouTube rejects `<` and `>` in descriptions, so every `<link>` placeholder must be replaced before publishing. When sources are empty, use a "Mentioned in this video" list with placeholders the user fills.
+- Learn to Code kits paste in the brief's practice checklist and take chapter times from the real part starts.
+- **AI-use disclosure:** Studio asks four questions (a real person saying or doing something they didn't; altered real footage; a realistic scene that didn't happen; AI music as the main focus). For these videos the answer is No to all four. YouTube lists "cloning one's own voice to create voice overs or dubs" as not needing disclosure. Kit wording: "Narration: my own voice, cloned with AI (voice-bench with Qwen3-TTS, run locally)." The old upload-kit kept a hand-maintained `SELF_CLONE` id list for this; in Video-Creator it comes from the channel profile, and every video uses the clone.
+- Before pasting any copied request into an AI tool on screen, delete cookie and auth lines.
+- **Upload stays manual.**
+
+## 11. Build-along episodes (V8developing; copied in, no app steps yet)
+
+- One public GitHub repo per build, with the plan file at the root and a blank `plan-template.md` (master template: Snake's, including the final engineering-document slice). Each build's CLAUDE.md has "Changes during the build" and "Each slice" rules; `/checkpoint` logs Problems and fixes, Lesson, Size and a hand-coding estimate. **Run the build session in the build's own folder,** or `/checkpoint` doesn't load. Commit setup files before recording.
+- Recorded format (v2): hook, title naming the app, ~45 s demo, plan overview, one chapter per slice ("SLICE N OF M" header), outro with time saved (shown as an estimate next to real time). Target 12–13 min.
+- Scripts: `gather-build` (pass the session JSONL explicitly; it otherwise picks the largest), `footage-map`, `cut-scenes`, `auto-cut`, `mask-chat` + `ocr.ps1`, `capture-build`, `extract-build`. Align recordings by the OBS file-name timestamp against JSONL timestamps.
+- **Privacy:** chat footage shows `C:\Users\<name>\…` paths, "Session moved to …" messages and terminal prompts. Run `mask-chat` before `cut-scenes` on every recorded build; record in a neutral folder where possible.
+- **`git worktree remove` follows a node_modules junction and deletes the real packages:** remove the junction with `fs.rmdirSync` first.
+- Don't kill the user's dev servers (they lock rolldown's `.node` file); repair with `npm install`, not `npm ci`.
+- GitHub Pages: use the Actions deploy workflow (`.github/workflows/deploy.yml`, Pages source = GitHub Actions). "Deploy from branch" serves source files and gives a blank page.
+
+## 11b. DemoReel app demos (not in this version; for later)
+
+- `Desktop\Projects\DemoReel`: scripted (not live-AI) driving of Electron apps with playwright-core `_electron` and the CDP screencast, Kokoro voice, ffmpeg-static. Scripted driving looks smooth; live AI control looks jittery on video.
+- True 1080p: `--force-device-scale-factor=1.5` with a 1280×720 window; call `setBounds` at 0,0 before `setContentSize`, or Windows clamps the window to the screen.
+- Native `<select>` popups don't appear in the screencast; use the `select` step (selectOption).
+- Probe the real DOM before scripting; guessed selectors failed twice.
+- Multi-part runs: frames are sorted and out-of-range ones dropped (pre-start frames stamped late once froze chapters).
+
+## 12. Files, repos and Windows
+
+- On Windows, Python's text mode writes CRLF. Edit project files with `newline=''` (or in binary) and scan for `\r` with Python before handing files over (`grep $'\r'` in Git Bash missed them).
+- Keep video files and project code in separate folders. Write the project code before the video: the code on screen is the code in the repo, so a script that disagrees with its folder gets fixed, not the code.
+- Course repos: one `Video-N/` folder per video with the complete project at that point, a `homework/` subfolder, and `Full-Project/` matching the newest video.
+- npm 11 needs `allowScripts` approval for packages with install scripts (ffmpeg-static, onnxruntime-node, sharp, protobufjs, esbuild).
+- The `whisper/` folder (whisper.cpp + `base.en`) was set up in ai-eng-series by `npm run record -- setup-whisper` and copied into learn-to-code. Learn to Code's `.gitignore` doesn't ignore it; Video-Creator's does.
+- The user moves finished deliverables by hand from `out/` to `Desktop\YouTubeVideos\…`, and finished briefs to a `completed\` folder. Scripts that read briefs must look in both places.
+- The user commits and uploads code themselves.
+
+## 13. Workflow and approvals (how the user works)
+
+- Per video: brief (user reviews) → voice (user listens and notes timestamps) → visuals and render (user reviews) → Shorts → thumbnails → kits. Nothing moves on without the user's OK.
+- The user hand-tests and listens at the end of each stage and reports exact timestamps. Fix only what's reported, keep the rest.
+- Accuracy is checked before voicing, because the user only hears problems after a full render.

@@ -44,7 +44,7 @@ One desktop app that takes a video from idea to a finished upload package. It br
 - **App:** Electron + React + TypeScript + Vite (the same family as Job Explorer and DocStew).
 - **Claude inside the app:** an embedded terminal (xterm.js + node-pty) runs `claude` in the `Video-Creator` folder, so it has full file access and the project's CLAUDE.md. The app also runs an **MCP server** that Claude Code connects to through the project's `.mcp.json`. See "How Claude and the app work together" below.
 - **Video:** one Remotion project (4.0.543, the version both current projects use) in `studio/`.
-- **Voice:** voice-bench (Qwen3-TTS 1.7B plus Whisper checks). Kokoro stays for timing drafts only.
+- **Voice:** voice-bench (Qwen3-TTS 1.7B plus Whisper checks) with my cloned voice, for both channels. Kokoro stays for unpublished timing drafts only. No ElevenLabs.
 - **Local AI:** Ollama with `qwen3.5:9b`. It has vision, tools and a 262k context (checked 2026-12-17). It is used for trend analysis and thumbnail evaluation. A setting switches either job to Claude.
 - **YouTube data:** YouTube Data API v3. The free quota is 10,000 units a day; search costs 100 units, and video, channel and playlist lookups cost 1 unit each.
 - **GPU limit:** the RTX 3070 Ti has 8 GB. voice-bench, the 6.6 GB vision model and Remotion rendering can't run at the same time. Every GPU job goes through one queue, and Ollama is unloaded (`keep_alive: 0`) before voice-bench starts.
@@ -79,7 +79,7 @@ One desktop app that takes a video from idea to a finished upload package. It br
 | 8 | **Finalize and package** | Captions, music, loudness at -14 LUFS, final render, upload kits, AI-disclosure answers, the package folder, a final checklist. | The checklist and package. Approve marks the video done and offers "Copy to YouTubeVideos". |
 
 ## Data model
-- **Channel profile** (`channels/<id>.json`): name, spoken name, voice (engine, reference, settings), words per minute (clone ≈ 193), theme and brand notes, Remotion folder, output folder under `Desktop\YouTubeVideos\…`, schedule workbook path and sheet, AI-disclosure wording, the default trend seed.
+- **Channel profile** (`channels/<id>.json`): name, spoken name, voice (engine, reference, settings), words per minute (clone ≈ 193), theme and brand notes, Remotion folder, output folder under `Desktop\YouTubeVideos\…`, schedule workbook path and sheet (read-only), AI-disclosure wording (own-voice clone: no disclosure needed), the default trend seed.
 - **Video state** (`videos/<id>/state.json`): id, channel, title, start source, created, steps[] {n, name, status, versions[] {v, created, outputs[], note}, currentVersion}, jobs[], package path.
 - **Trend run** (`research/trends/<date>-<seed>/`): seed, raw API responses, computed table (video, channel, age, views, views/hour, channel median, outlier ratio), topic clusters, options[] {title, why, evidence links, competition}, quota used.
 - **Thumbnail run** (`videos/<id>/thumbs/`): references[] {video, channel, views, outlier ratio, local image}, pattern summary, variants[] {file, scores {readable, contrast, focus, curiosity, matches title, stands out in feed}, model notes, Claude notes}.
@@ -138,33 +138,37 @@ Video-Creator/
 6. **Claude inside the app.** Embedded terminal running `claude` in the project; MCP server with the state tools; Approve / Reject + note sent to the terminal as messages; the Start box. Test: Claude creates a video, posts dummy options, I reject with a note, Claude receives the note in its terminal.
 7. **Job queue.** `run_job` for voice, captions, music, render, finalize and upload kit, with progress, logs, a single GPU slot and Ollama unload. Test: the GPU queue rule and restart rule from "Tricky rules".
 8. **Review panels.** Markdown brief view; audio cards (play, seek, time, flagged chunks); video player; notes by timestamp; versions list. Test: a voice reject at a timestamp redoes only that chunk (rule test above).
-9. **Steps 1–8 end to end on a real lesson.** Build Night Classroom Lesson 4 (or the next due) fully through the app. Fix what breaks. Test: the package matches what the old pipeline would make.
-10. **Trend research.** API key setting; quota-counted search, video and channel tools with caching; the trend math; the local model filters to the seed, clusters and drafts ~10 options with evidence; Claude fallback switch; Trends screen; step 1 integration. Test: the seed rules and quota rules above; runs for "AI Engineering" and "free classes" give clearly different, on-topic lists.
-11. **Thumbnail research.** Reference pull for a topic (top results by views and outlier ratio), local cache, a pattern summary from the vision model, and the mock feed (desktop and mobile size) with our draft beside the references. Test: on a past video's topic the feed renders with 8–12 references and ours.
-12. **Thumbnail evaluation.** A fixed scoring rubric through the vision model, Claude's review, revision loop, variants for the long video and Shorts; step 7 integration. Test: scoring the same image twice gives stable scores (within 1 point); a deliberately bad thumbnail (tiny text, low contrast) scores clearly worse.
-13. **Package and A/B log.** Final package layout, checklist, "Copy to YouTubeVideos", A/B log entry screen. Test: a finished video's folder contains everything in "Final package".
-14. **V8developing end to end and retirement check.** Make one V8developing video fully through the app, including trend research and thumbnails. Then list everything the old folders do that the new one can't; when the list is empty, I decide whether to retire them.
+9. **Trend research.** API key setting; quota-counted search, video and channel tools with caching; the trend math; the local model filters to the seed, clusters and drafts ~10 options with evidence; Claude fallback switch; Trends screen; step 1 integration. Test: the seed rules and quota rules above; runs for "AI Engineering" and "free classes" give clearly different, on-topic lists.
+10. **Thumbnail research.** Reference pull for a topic (top results by views and outlier ratio), local cache, a pattern summary from the vision model, and the mock feed (desktop and mobile size) with our draft beside the references. Test: on a past video's topic the feed renders with 8–12 references and ours.
+11. **Thumbnail evaluation.** A fixed scoring rubric through the vision model, Claude's review, revision loop, variants for the long video and Shorts; step 7 integration. Test: scoring the same image twice gives stable scores (within 1 point); a deliberately bad thumbnail (tiny text, low contrast) scores clearly worse.
+12. **Package and A/B log.** Final package layout, checklist, "Copy to YouTubeVideos", A/B log entry screen. Test: a finished video's folder contains everything in "Final package".
+13. **First real video: a small trend-picked V8developing video, end to end.** Run a trend pull, pick an option, and take it through all 8 steps in the app with my voice clone. Keep it short (about 3–5 minutes, one or two Shorts). Note every rough spot and fix it as `13b`, `13c` and so on. Test: I approve the package and it's ready to upload.
+14. **Night Classroom check and retirement check.** Take the next due Night Classroom lesson through the app. Then list everything the old folders do that the new one can't; when the list is empty, I decide whether to retire them.
 15. **Engineering document:** `docs/ENGINEERING.md`, linked from the README. Covers the architecture, every module and exported function (signatures matching the code), the core rules and their order, design decisions, a change history mapping each slice tag to its commit and files, a troubleshooting guide (symptom → file → slice), and how to rebuild the app. Read every source file first; check every name in the doc against the code.
 
 ## Definition of done
 - Lesson 3 and the Agents special re-render from `Video-Creator` matching the old outputs (slice 3 test).
-- One Night Classroom lesson and one V8developing video made fully through the app, both approved by me.
+- The trend-picked V8developing video (slice 13) and one Night Classroom lesson (slice 14) made fully through the app, both approved by me.
 - Trend runs stay on their seed and under quota.
 - Thumbnail scores are stable and catch obviously bad thumbnails.
 - No errors in the app console during a full run.
 - Every note from my project memory is in `docs/PIPELINE-NOTES.md`.
 - `docs/ENGINEERING.md` matches the shipped code and lists every slice tag.
 
-## Open questions
-- Which video goes through the app first in slice 9? Lesson 4 is the default.
-- Should the V8developing channel use the voice-bench clone everywhere now, or keep ElevenLabs import as an option? The plan keeps `import-voice` for outside audio either way.
-- Should the app ever write to the schedule workbooks (mark a video done), or only read them?
+## Decisions (2026-12-17)
+- **Plan approved.** Slice 1 starts 2026-12-18.
+- **The first real video is a small V8developing video picked from trend data** (slice 13). It is the first test of the finished app, and we adjust from what it shows.
+- **The voice is only my clone through voice-bench,** for both channels. ElevenLabs is out completely: no import path, no settings, no mentions in new code or upload kits. Kokoro stays only as a timing draft that is never published. `import-voice` stays only because voice-bench's output goes through it to become scene clips.
+- **The schedule workbooks are read-only.** The app reads them to suggest the next item. I edit them myself.
+- **The YouTube Data API key:** I create it on 2026-12-18 in Google Cloud Console and enter it in Settings when slice 9 needs it.
 
 ## Suggested CLAUDE.md
 - This is Video-Creator. Read `video-creator-plan-v1-draft.md` and `docs/PIPELINE-NOTES.md` before changing the pipeline.
 - Work through the app's MCP tools for state, jobs and YouTube data. Never write `state.json` by hand. Never mark a step approved.
 - Long jobs go through `run_job`, not the shell.
 - Spoken spellings go in `voice/lexicon.txt`, never in briefs.
+- The only narration voice is the user's clone through voice-bench. Never add ElevenLabs.
+- Schedule workbooks are read-only.
 - Every on-screen code example is run through `verify`. Every brief has a sources table.
 - Reference thumbnails are for analysis only.
 - The user commits. Don't commit or push.

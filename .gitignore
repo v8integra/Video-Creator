@@ -1,0 +1,47 @@
+# Dependencies and builds
+node_modules/
+dist/
+.vite/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Final packages (large video files); the app copies them to Desktop\YouTubeVideos
+out/*
+!out/.gitkeep
+
+# ---- studio (Remotion) ----
+studio/out/
+studio/.voice-cache/
+# Generated audio (scene clips, voice-bench source WAVs, music beds): rebuilt by the pipeline
+studio/public/audio/
+# Whisper.cpp binary and models used by import-voice (large; set up by script)
+studio/whisper/
+# Recorded build-along footage
+studio/recordings/
+
+# ---- voice (voice-bench) ----
+# My voice reference is personal biometric data: never commit it
+voice/refs/*
+!voice/refs/README.md
+# Python environment (installed at a short path, but ignore it here too)
+voice/envs/
+# Generated narration, takes and logs
+voice/projects/
+voice/scripts_in/*
+!voice/scripts_in/sample.txt
+__pycache__/
+
+# ---- videos (per-video working data) ----
+# State, briefs and notes are kept; large media in a video's working folders is not
+videos/**/*.wav
+videos/**/*.mp3
+videos/**/*.mp4
+videos/**/*.mov
+
+# ---- research ----
+# Downloaded reference thumbnails and raw API responses: a local cache, never redistributed
+research/cache/
+research/references/
+research/trends/**/raw/
