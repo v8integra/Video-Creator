@@ -1,0 +1,33 @@
+1
+00:00:00,000 --> 00:00:03,242
+You don't need a brand new app to start
+with AI.
+
+2
+00:00:03,292 --> 00:00:08,612
+A lot of real AI work happens inside apps
+that already exist.
+
+3
+00:00:08,772 --> 00:00:12,122
+Pick one small job your users do by hand.
+
+4
+00:00:12,172 --> 00:00:15,872
+Send that one piece to a model, from your
+server.
+
+5
+00:00:15,942 --> 00:00:19,312
+Keep the rest of your app exactly as it
+is.
+
+6
+00:00:19,362 --> 00:00:23,152
+Then check the answers before you trust
+them.
+
+7
+00:00:23,202 --> 00:00:27,032
+We'll walk through it, step by step, in my
+next video.

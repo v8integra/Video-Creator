@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:04,619
+Ask a calculator two plus two, and you get
+four every single time.
+
+2
+00:00:04,669 --> 00:00:09,779
+Ask an AI the same question twice, and you
+might get two different answers.
+
+3
+00:00:09,829 --> 00:00:11,030
+That's not a bug.
+
+4
+00:00:11,080 --> 00:00:16,014
+It's how these models work: they pick each
+word with a little bit of chance mixed in.
+
+5
+00:00:16,064 --> 00:00:21,043
+And it changes everything about how you
+build and test apps with AI inside.
+
+6
+00:00:21,093 --> 00:00:23,759
+Full breakdown in my next video.

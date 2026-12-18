@@ -1,0 +1,1375 @@
+{
+  "id": "build-03",
+  "title": "Building an Expense Splitter with Claude Code",
+  "scenes": [
+    {
+      "n": 1,
+      "type": "intro",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Today I'm building an expense splitter with Claude Code, from a written plan, in twelve slices. Claude writes the code. I make the decisions, test every slice, and read the code before it gets committed. And this time, I found a bug Claude's tests missed. Here's the app.",
+      "part": 1
+    },
+    {
+      "n": 2,
+      "type": "demo",
+      "slice": 12,
+      "who": "me",
+      "label": "The finished app",
+      "narration": "You make a group, like a fishing trip, and add the people in it. Add each expense, who paid, and how to split it: equally, by exact amounts, or by percentages. The app works out who owes whom, and suggests the fewest payments to settle up. Mark one as paid, and the balances update. Everything stays in your browser, and it follows dark mode.",
+      "footage": {
+        "from": 5097,
+        "to": 5145,
+        "kind": "demo",
+        "crop": [
+          760,
+          640,
+          560,
+          240
+        ]
+      },
+      "part": 2
+    },
+    {
+      "n": 3,
+      "type": "plan",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The plan is the longest one yet, because money is unforgiving. It says what the app must do, what's left out on purpose, how the data is stored, and the exact money rules with test cases: how leftover cents are shared, how balances add up to zero, and how settle-up picks payments. And slice twelve is the engineering document, planned from the start this time.",
+      "part": 3
+    },
+    {
+      "n": 10,
+      "type": "kickoff",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice one is setup: React, TypeScript, the test runner, and a blank page for the groups. Claude set up the plan, the rules, and the checkpoint command first, and I committed them, so this time the checkpoint command worked from the first slice.",
+      "planLine": "Vite + React + TS, Vitest, folder structure, a blank Groups page, `npm run dev`, `npm test` and `npm run typecheck` all working.",
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "src/App.tsx",
+        "GroupsPage.tsx",
+        "src/test/setup.ts"
+      ],
+      "filesPhrase": "Claude set up the plan",
+      "part": 4
+    },
+    {
+      "n": 11,
+      "type": "log",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint one. The lesson: prove every script runs on a blank page, so later failures can only come from the code you add.",
+      "hash": "a1f07ec · slice-1",
+      "glowPhrase": "The lesson",
+      "log": {
+        "slice": 1,
+        "title": "Project setup",
+        "line": 11,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Slice one built, looks good."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "The preview launcher still pointed at the last project; started the server from the terminal",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Prove every script runs on a blank page before writing any app code.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "1 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "15–30 minutes"
+          }
+        ]
+      },
+      "part": 4
+    },
+    {
+      "n": 20,
+      "type": "kickoff",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice two is the money itself: reading amounts as whole cents, and splitting them equally, by exact amounts, or by percentages. All pure functions with tests, and no screens yet.",
+      "planLine": "Pure functions in `src/lib/money.ts` (parse, format) and `src/lib/splits.ts` (equal, exact, percent → cents per member) with the tests above. No UI yet.",
+      "files": [
+        "src/lib/types.ts",
+        "src/lib/money.ts",
+        "src/lib/splits.ts",
+        "splits.test.ts"
+      ],
+      "filesPhrase": "All pure functions",
+      "part": 5
+    },
+    {
+      "n": 21,
+      "type": "footage",
+      "slice": 2,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude writes fifty-two tests, including loops that check the shares always add up to exactly the total.",
+      "footage": {
+        "from": 547,
+        "to": 650,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 53,
+      "part": 5
+    },
+    {
+      "n": 22,
+      "type": "code",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the percent split. Each share is rounded down to whole cents, and the leftover cents go one at a time to whoever lost the most in rounding. Ties go by the order of the group.",
+      "note": "Leftover cents go to the biggest remainders",
+      "notePhrase": "the leftover cents go",
+      "codeKey": "2",
+      "part": 5
+    },
+    {
+      "n": 23,
+      "type": "problem",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude caught a test that couldn't fail. In its first example, the person with the biggest remainder was also first in the group, so the right rule and the obvious wrong rule gave the same answer. It changed the numbers so they disagree, then broke the rule on purpose to prove it.",
+      "problem": "A rounding test couldn't fail: the right rule and the wrong rule gave the same answer.",
+      "fix": "Changed the example so they disagree, then broke the rule on purpose: 2 tests failed.",
+      "fixPhrase": "It changed the numbers",
+      "fixWho": "claude",
+      "part": 5
+    },
+    {
+      "n": 24,
+      "type": "log",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint two. That idea, break it on purpose, shows up in almost every slice of this build.",
+      "hash": "f460e72 · slice-2",
+      "glowPhrase": "break it on purpose",
+      "log": {
+        "slice": 2,
+        "title": "Money and split logic",
+        "line": 28,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good, code is clean."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "A percent test couldn't fail; changed it to 60/30/10 of 7 cents",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "A rounding test only counts if the rule and the obvious wrong rule give different answers.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "53 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–3 hours"
+          }
+        ]
+      },
+      "part": 5
+    },
+    {
+      "n": 30,
+      "type": "kickoff",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice three works out balances: who's owed and who owes. Then settle up: the fewest payments that make everyone even.",
+      "planLine": "Pure functions in `src/lib/balances.ts` and `src/lib/settle.ts` with the tests above. No UI yet.",
+      "files": [
+        "src/lib/balances.ts",
+        "src/lib/settle.ts",
+        "src/test/makeGroup.ts",
+        "settle.test.ts"
+      ],
+      "filesPhrase": "Then settle up",
+      "part": 6
+    },
+    {
+      "n": 31,
+      "type": "code",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Settle up repeats one simple move: match the person who owes the most with the person who's owed the most, and pay the smaller amount. At least one of them reaches zero every round, so a group never needs more payments than it has people, minus one.",
+      "note": "At most (members − 1) payments",
+      "notePhrase": "At least one of them",
+      "codeKey": "3",
+      "part": 6
+    },
+    {
+      "n": 32,
+      "type": "problem",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This time the mistake was in the test itself. Claude's first expected balances were wrong. So it worked them out by hand, wrote the working into the test, and only then ran the code, which matched on the first try.",
+      "problem": "The first expected balances in a test were wrong.",
+      "fix": "Worked them out by hand, wrote the working into the test, then ran it.",
+      "fixPhrase": "So it worked them out",
+      "fixWho": "claude",
+      "part": 6
+    },
+    {
+      "n": 33,
+      "type": "log",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint three, with sixty-nine tests, including two hundred random groups that must always balance to zero. And two more rules broken on purpose, each caught by the tests.",
+      "hash": "d9146b4 · slice-3",
+      "glowPhrase": "two hundred random groups",
+      "log": {
+        "slice": 3,
+        "title": "Balances and settle-up logic",
+        "line": 44,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything is still good."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Expected balances were wrong; worked out by hand before running",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Work the expected numbers out by hand, so the test checks the rule instead of copying the code.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "69 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1.5–2.5 hours"
+          }
+        ]
+      },
+      "part": 6
+    },
+    {
+      "n": 40,
+      "type": "kickoff",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice four is storage: saving everything in the browser, and refusing broken data instead of crashing.",
+      "planLine": "`src/lib/storage.ts` to load and save `AppData`, with safe handling of missing or broken data, plus tests.",
+      "files": [
+        "src/lib/storage.ts",
+        "storage.test.ts"
+      ],
+      "filesPhrase": "refusing broken data",
+      "part": 7
+    },
+    {
+      "n": 41,
+      "type": "problem",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's a subtle one. Claude let amounts be fractions of a cent on purpose, and every test still passed, because a different check happened to catch it. Payments don't go through that other check. So it added a test for a payment in dollars instead of cents, and that test caught the bug.",
+      "problem": "A deliberate bug passed every test, because a second check happened to catch it.",
+      "fix": "Added a test for a payment in dollars, not cents. It fails on the bug.",
+      "fixPhrase": "So it added a test",
+      "fixWho": "claude",
+      "part": 7
+    },
+    {
+      "n": 42,
+      "type": "log",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint four. The lesson: when two checks overlap, break each one on its own.",
+      "hash": "541bcae · slice-4",
+      "glowPhrase": "The lesson",
+      "log": {
+        "slice": 4,
+        "title": "Storage",
+        "line": 60,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code is clean, looks good"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Fractional cents passed every test; added a payment-in-dollars test",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "When two checks overlap, a test can pass because of the other one; break each check on its own.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "96 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1.5–2.5 hours"
+          }
+        ]
+      },
+      "part": 7
+    },
+    {
+      "n": 50,
+      "type": "kickoff",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice five is the first real screens: groups and their members, with everything saved as you go.",
+      "planLine": "Create, rename and delete groups; add, rename and remove members (with the removal rule).",
+      "files": [
+        "src/lib/groups.ts",
+        "useAppData.ts",
+        "useRoute.ts",
+        "GroupsPage.tsx",
+        "GroupPage.tsx",
+        "MemberRow.tsx"
+      ],
+      "filesPhrase": "the first real screens",
+      "part": 8
+    },
+    {
+      "n": 51,
+      "type": "footage",
+      "slice": 5,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude builds the screens and the rules behind them, then walks through the whole flow in its own browser, at phone width.",
+      "footage": {
+        "from": 1378,
+        "to": 1690,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 127,
+      "part": 8
+    },
+    {
+      "n": 52,
+      "type": "code",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The removal rule protects the money. You can't remove someone who's part of an expense or a payment, or who isn't settled up, and the app tells you which reason applies.",
+      "note": "Can't remove someone the money still depends on",
+      "notePhrase": "You can't remove",
+      "codeKey": "5",
+      "part": 8
+    },
+    {
+      "n": 53,
+      "type": "footage",
+      "slice": 5,
+      "who": "me",
+      "label": "My test",
+      "narration": "My turn. I make a Florida fishing trip, add three people, and try renaming and removing them.",
+      "footage": {
+        "from": 1970,
+        "to": 2055,
+        "kind": "app",
+        "crop": [
+          760,
+          640,
+          560,
+          240
+        ]
+      },
+      "part": 8
+    },
+    {
+      "n": 54,
+      "type": "problem",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude's browser check found two things the tests passed right over: the group name field was cramped, and a member's can't-be-removed message stayed on screen after a third person joined. Both fixed, with a test for the second.",
+      "problem": "A stale can't-be-removed message, and a cramped name field.",
+      "fix": "Fixed both, and added a test step that fails on the old behavior.",
+      "fixPhrase": "Both fixed",
+      "fixWho": "claude",
+      "part": 8
+    },
+    {
+      "n": 55,
+      "type": "log",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint five.",
+      "hash": "39558cd · slice-5",
+      "glowPhrase": "Checkpoint five",
+      "log": {
+        "slice": 5,
+        "title": "Groups and members",
+        "line": 77,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "App is running correctly. No issues or problems. Code is clean"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "A stale removal message and a cramped field, found in the browser",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Check the UI in a real browser at phone width even when every test passes.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "127 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "4–6 hours"
+          }
+        ]
+      },
+      "part": 8
+    },
+    {
+      "n": 60,
+      "type": "kickoff",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice six adds expenses, split equally for now, with a live preview of each share and a running total for the group.",
+      "planLine": "The expense form with equal split only, the expense list and the group total.",
+      "files": [
+        "src/lib/expenses.ts",
+        "src/lib/dates.ts",
+        "ExpenseForm.tsx",
+        "GroupTabs.tsx",
+        "ActivityList.tsx"
+      ],
+      "filesPhrase": "a live preview",
+      "part": 9
+    },
+    {
+      "n": 61,
+      "type": "footage",
+      "slice": 6,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude builds the form, the tabs, and the list, with twenty-one new tests.",
+      "footage": {
+        "from": 2165,
+        "to": 2408,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 148,
+      "part": 9
+    },
+    {
+      "n": 610,
+      "type": "problem",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude also caught itself breaking one of my rules. It had put a small error component inside the form's file, when the rules say one component per file. It moved it out before handing over.",
+      "problem": "A small component was placed inside the form file, against the one-component-per-file rule.",
+      "fix": "Moved it to its own file before review.",
+      "fixPhrase": "It moved it out",
+      "fixWho": "claude",
+      "part": 9
+    },
+    {
+      "n": 62,
+      "type": "footage",
+      "slice": 6,
+      "who": "me",
+      "label": "My test",
+      "narration": "Then I test it. I add a twenty-five dollar expense, and the total says a hundred fifty thousand and twenty-five dollars. That's not right.",
+      "footage": {
+        "from": 2475,
+        "to": 2574,
+        "kind": "app",
+        "crop": [
+          760,
+          640,
+          560,
+          240
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 63,
+      "type": "footage",
+      "slice": 6,
+      "who": "me",
+      "label": "My report",
+      "narration": "I tell Claude the values are being concatenated instead of added. Claude tries it and can't reproduce it. Its totals add up fine.",
+      "footage": {
+        "from": 2640,
+        "to": 2700,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 64,
+      "type": "footage",
+      "slice": 6,
+      "who": "me",
+      "label": "The screenshots",
+      "narration": "So I send screenshots of exactly what I did. And Claude spots it right away.",
+      "footage": {
+        "from": 2827,
+        "to": 2862,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 65,
+      "type": "problem",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The math was never wrong. Back in the group settings, I'd typed fifteen hundred into the currency symbol field, and the app accepted it. So every amount was printed after a symbol that said dollar sign one five zero zero. Twenty-five dollars became one five zero zero, two five.",
+      "problem": "Totals showed as \"$150025.00\".",
+      "fix": "The cents were right. \"$1500\" had been saved as the currency symbol and printed before every amount.",
+      "fixPhrase": "The math was never wrong",
+      "fixWho": "me",
+      "part": 9
+    },
+    {
+      "n": 66,
+      "type": "log",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That's a change to the plan, so I save slice six first, with the bug in my note, and the fix becomes its own step: six b.",
+      "hash": "3df2fa3 · slice-6",
+      "glowPhrase": "six b",
+      "log": {
+        "slice": 6,
+        "title": "Add expense (equal split)",
+        "line": 97,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Found one bug in testing. Plan to fix on way for 6b"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Bug I found: \"$1500\" in the currency symbol made every total show as \"$150025.00\"",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "A field that only changes how money looks still needs tight rules.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "148 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "3–5 hours"
+          }
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 70,
+      "type": "kickoff",
+      "slice": "6b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Six b goes into the plan first: the currency symbol can't contain any digits.",
+      "planLine": "the currency symbol must be 1–5 characters with no digits, so an amount typed into it (like \"$1500\") can't be saved as the symbol and shown in front of every total",
+      "files": [
+        "expense-splitter-plan.md",
+        "src/lib/groups.ts",
+        "groups.test.ts"
+      ],
+      "filesPhrase": "the currency symbol",
+      "section": "## Changes during the build",
+      "part": 10
+    },
+    {
+      "n": 71,
+      "type": "code",
+      "slice": "6b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The fix is one line, and the comment says exactly why it's there. It even catches digits from other writing systems.",
+      "note": "Any digit, in any script, is refused",
+      "notePhrase": "The fix is one line",
+      "codeKey": "6b",
+      "part": 10
+    },
+    {
+      "n": 72,
+      "type": "footage",
+      "slice": "6b",
+      "who": "me",
+      "label": "My test",
+      "narration": "I try fifteen hundred again, and now the app refuses it, with a clear message. Then I add expenses, and the totals add up.",
+      "footage": {
+        "from": 3152,
+        "to": 3277,
+        "kind": "app",
+        "crop": [
+          760,
+          640,
+          640,
+          255
+        ]
+      },
+      "part": 10
+    },
+    {
+      "n": 73,
+      "type": "log",
+      "slice": "6b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint six b. And the lesson is a good one for anyone debugging: when numbers look joined together, check what's printed around them before you blame the math.",
+      "hash": "1b7c55b · slice-6b",
+      "glowPhrase": "when numbers look joined",
+      "log": {
+        "slice": "6b",
+        "title": "Currency symbol without digits",
+        "line": 117,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Fix for concatenation has been completed. Everything looks good."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "The reported \"$150025.00\": the symbol was printed before every amount",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "When numbers look concatenated, check what's printed around them before suspecting the math.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "151 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "30–60 minutes"
+          }
+        ]
+      },
+      "part": 10
+    },
+    {
+      "n": 80,
+      "type": "kickoff",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice seven adds the other two splits, exact amounts and percentages, with live counters, plus editing and deleting expenses.",
+      "planLine": "Add the other two modes with live counters and validation. Edit and delete expenses.",
+      "files": [
+        "src/lib/expenses.ts",
+        "SplitModeToggle.tsx",
+        "ShareSplitFields.tsx",
+        "ExpenseForm.tsx",
+        "ExpenseItem.tsx"
+      ],
+      "filesPhrase": "with live counters",
+      "part": 11
+    },
+    {
+      "n": 81,
+      "type": "footage",
+      "slice": 7,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude moves every rule into the logic: the errors, the counter, and the preview all come from one tested function, so the form only shows them.",
+      "footage": {
+        "from": 3430,
+        "to": 3753,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 180,
+      "part": 11
+    },
+    {
+      "n": 82,
+      "type": "footage",
+      "slice": 7,
+      "who": "me",
+      "label": "My test",
+      "narration": "I switch to exact amounts, and the counter shows what's left to assign until it adds up. Save stays off until it does.",
+      "footage": {
+        "from": 3895,
+        "to": 3977,
+        "kind": "app",
+        "crop": [
+          760,
+          640,
+          620,
+          240
+        ]
+      },
+      "part": 11
+    },
+    {
+      "n": 83,
+      "type": "log",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint seven, with a hundred and eighty tests.",
+      "hash": "93de80a · slice-7",
+      "glowPhrase": "a hundred and eighty",
+      "log": {
+        "slice": 7,
+        "title": "Exact and percent splits",
+        "line": 135,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything working correctly. Code looks good."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Old tests broke on the new result shape; rewrote them",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Have the logic return everything the form shows, so the rules are tested once.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "180 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "4–6 hours"
+          }
+        ]
+      },
+      "part": 11
+    },
+    {
+      "n": 90,
+      "type": "kickoff",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice eight is the payoff: balances in green and red, and settle up, where mark as paid records the payment and updates everything.",
+      "planLine": "The Balances and Settle up tabs, and \"Mark as paid\" recording payments.",
+      "files": [
+        "src/lib/payments.ts",
+        "BalancesTab.tsx",
+        "SettleUpTab.tsx",
+        "PaymentItem.tsx"
+      ],
+      "filesPhrase": "mark as paid",
+      "part": 12
+    },
+    {
+      "n": 91,
+      "type": "code",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Recording a payment never edits old data. It adds a new payment, and the balances are worked out again from everything, so the history always adds up.",
+      "note": "Payments are added, never patched in",
+      "notePhrase": "It adds a new payment",
+      "codeKey": "8",
+      "part": 12
+    },
+    {
+      "n": 92,
+      "type": "footage",
+      "slice": 8,
+      "who": "me",
+      "label": "My test",
+      "narration": "I add another expense and check the balances: one person gets money back, and two owe.",
+      "footage": {
+        "from": 4307,
+        "to": 4399,
+        "kind": "app",
+        "crop": [
+          760,
+          640,
+          610,
+          240
+        ]
+      },
+      "part": 12
+    },
+    {
+      "n": 920,
+      "type": "problem",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude's phone check caught a small one: at phone width, the settle up tab label wrapped onto two lines. Tab labels now stay on one line, and the row scrolls sideways if a screen is ever too narrow.",
+      "problem": "At phone width, the \"Settle up\" tab label wrapped onto two lines.",
+      "fix": "Tab labels stay on one line, and the tab row scrolls if needed.",
+      "fixPhrase": "Tab labels now stay",
+      "fixWho": "claude",
+      "part": 12
+    },
+    {
+      "n": 93,
+      "type": "log",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "And the lesson does the math out loud: fifty-three thirty-two, minus twenty-six sixty-six, minus twenty-six sixty-six, is zero. Every cent landed.",
+      "hash": "67b5e56 · slice-8",
+      "glowPhrase": "Every cent landed",
+      "log": {
+        "slice": 8,
+        "title": "Balances and settle up",
+        "line": 154,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Full function, no issues. Looks good"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "\"Settle up\" tab label wrapped at 375 px; kept tab labels on one line",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Check the settle-up numbers by hand on real data before trusting the screen.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "192 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–3 hours"
+          }
+        ]
+      },
+      "part": 12
+    },
+    {
+      "n": 100,
+      "type": "kickoff",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice nine is settings: export a backup, import one, or clear everything.",
+      "planLine": "Export, import and clear data.",
+      "files": [
+        "src/lib/backup.ts",
+        "src/browser/download.ts",
+        "SettingsPage.tsx",
+        "useRoute.ts"
+      ],
+      "filesPhrase": "export a backup",
+      "part": 13
+    },
+    {
+      "n": 101,
+      "type": "code",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Importing reuses the same checker as loading, so a backup file can never put the app into a state it wouldn't load by itself.",
+      "note": "Import uses the same checker as loading",
+      "notePhrase": "reuses the same checker",
+      "codeKey": "9",
+      "part": 13
+    },
+    {
+      "n": 102,
+      "type": "footage",
+      "slice": 9,
+      "who": "me",
+      "label": "My test",
+      "narration": "I try the settings, then click back through the whole app to make sure everything still works.",
+      "footage": {
+        "from": 4708,
+        "to": 4819,
+        "kind": "app",
+        "crop": [
+          760,
+          640,
+          520,
+          240
+        ]
+      },
+      "part": 13
+    },
+    {
+      "n": 1020,
+      "type": "problem",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "And one that turned out to be nothing. The exported file didn't match what was saved, character for character. Claude compared the values and found they were identical, just in a different key order. No change needed, and it said so instead of changing code to look busy.",
+      "problem": "The exported file did not match storage character for character.",
+      "fix": "Same values, different key order. No change needed.",
+      "fixPhrase": "Claude compared the values",
+      "fixWho": "claude",
+      "part": 13
+    },
+    {
+      "n": 103,
+      "type": "log",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint nine.",
+      "hash": "31982d5 · slice-9",
+      "glowPhrase": "Checkpoint nine",
+      "log": {
+        "slice": 9,
+        "title": "Settings",
+        "line": 171,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Exported text differed from storage; only key order, the values were identical",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Reuse the load-time checker for imports, so a backup can't put the app in a bad state.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "209 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1.5–2.5 hours"
+          }
+        ]
+      },
+      "part": 13
+    },
+    {
+      "n": 110,
+      "type": "kickoff",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice ten is polish: dark mode, keyboard focus, a small celebration when a group is fully settled, and a sweep for accessibility.",
+      "planLine": "Dark mode, phone layout, keyboard focus states, a small animation when a group becomes fully settled, final pass for accessibility.",
+      "files": [
+        "src/styles.css",
+        "index.html",
+        "SettleUpTab.tsx",
+        "App.tsx",
+        "Polish.test.tsx"
+      ],
+      "filesPhrase": "a small celebration",
+      "part": 14
+    },
+    {
+      "n": 1100,
+      "type": "footage",
+      "slice": 10,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude builds dark mode and checks the contrast of every text color in both themes. The lowest is five and a half to one, well above the minimum.",
+      "footage": {
+        "from": 4893,
+        "to": 5083,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 219,
+      "part": 14
+    },
+    {
+      "n": 111,
+      "type": "code",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The accessibility sweep renders every screen and fails if any button or input has no name, and it says which screen.",
+      "note": "Every control on every screen needs a name",
+      "notePhrase": "and fails if",
+      "codeKey": "10",
+      "part": 14
+    },
+    {
+      "n": 112,
+      "type": "problem",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "But the sweep passed on its very first run, and a test that has never failed proves nothing. So Claude removed a label on purpose. The sweep failed, and named the settings screen. Then the label went back.",
+      "problem": "The new accessibility sweep passed on its first run.",
+      "fix": "Removed a label on purpose: the sweep failed and named the screen. Label restored.",
+      "fixPhrase": "So Claude removed",
+      "fixWho": "claude",
+      "part": 14
+    },
+    {
+      "n": 113,
+      "type": "log",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint ten.",
+      "hash": "04ad644 · slice-10",
+      "glowPhrase": "Checkpoint ten",
+      "log": {
+        "slice": 10,
+        "title": "Polish",
+        "line": 188,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Looks good. Everything working."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "The sweep passed first time; broke a label on purpose to prove it",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "A test that passes on its first run proves nothing until you watch it fail.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "219 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–4 hours"
+          }
+        ]
+      },
+      "part": 14
+    },
+    {
+      "n": 120,
+      "type": "kickoff",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice eleven is ship: the same deploy workflow as the snake game, a readme, and a small icon so the live site doesn't log an error.",
+      "planLine": "A production build, and deploy steps for a free static host. README with what the app does and how to run it.",
+      "files": [
+        ".github/workflows/deploy.yml",
+        "README.md",
+        "public/favicon.svg"
+      ],
+      "filesPhrase": "the same deploy workflow",
+      "part": 15
+    },
+    {
+      "n": 121,
+      "type": "problem",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "One Windows surprise. The first test of the built site under its GitHub Pages path returned page not found, because the terminal quietly rewrote the path into a Windows folder. Claude ran it from PowerShell instead, and it loaded.",
+      "problem": "The sub-path preview returned 404: the terminal rewrote the path into a Windows folder.",
+      "fix": "Restarted the preview from PowerShell, and the site loaded under the real path.",
+      "fixPhrase": "Claude ran it",
+      "fixWho": "claude",
+      "part": 15
+    },
+    {
+      "n": 122,
+      "type": "log",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint eleven.",
+      "hash": "c34ed96 · slice-11",
+      "glowPhrase": "Checkpoint eleven",
+      "log": {
+        "slice": 11,
+        "title": "Ship",
+        "line": 206,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "looks good"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Git Bash rewrote /expense-splitter/ into a Windows path; used PowerShell",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Test the production build under the same sub-path GitHub Pages will use.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "219 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1–1.5 hours"
+          }
+        ]
+      },
+      "part": 15
+    },
+    {
+      "n": 130,
+      "type": "kickoff",
+      "slice": 12,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "And slice twelve is the engineering document, planned from the start this time. Claude reads every source file first, so every name in it matches the code.",
+      "planLine": "`docs/ENGINEERING.md`, linked from the README. Covers the architecture, every module and exported function, the money rules, design decisions, a change history, a troubleshooting guide, and how to rebuild the app.",
+      "files": [
+        "docs/ENGINEERING.md",
+        "README.md"
+      ],
+      "filesPhrase": "Claude reads every",
+      "part": 16
+    },
+    {
+      "n": 131,
+      "type": "footage",
+      "slice": 12,
+      "who": "claude",
+      "label": "Claude writes it",
+      "narration": "Then it writes the document and checks it against the code with a script: fifty-one signatures, a hundred and fourteen exports, and thirty-six file paths.",
+      "footage": {
+        "from": 5442,
+        "to": 5731,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 16
+    },
+    {
+      "n": 132,
+      "type": "doc",
+      "slice": 12,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's what's in it. How the app is put together, the money rules in the order they run, and every module. A change history, from slice one to slice eleven, including six b. And a troubleshooting guide. Look at this row: totals look concatenated, check the currency symbol, introduced in slice six b. My bug from today is already written down, so the next person who sees it knows exactly where to look.",
+      "part": 16
+    },
+    {
+      "n": 133,
+      "type": "problem",
+      "slice": 12,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Even the document had mistakes. Two numbers in the first draft were repeated from memory and were off by one. The script caught them, and Claude fixed them before handing it over.",
+      "problem": "Two counts in the first draft were wrong, repeated from memory.",
+      "fix": "The check script caught them, and they were fixed before review.",
+      "fixPhrase": "The script caught them",
+      "fixWho": "claude",
+      "part": 16
+    },
+    {
+      "n": 134,
+      "type": "log",
+      "slice": 12,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Final checkpoint. All good.",
+      "hash": "8bb1c5b · slice-12",
+      "glowPhrase": "Final checkpoint",
+      "log": {
+        "slice": 12,
+        "title": "Engineering document",
+        "line": 221,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "All good"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Two counts repeated from memory were off by one; caught by the check script",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Check a document against the code with a script, not by eye.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "219 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "3–5 hours"
+          }
+        ]
+      },
+      "part": 16
+    },
+    {
+      "n": 140,
+      "type": "time",
+      "slice": 13,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So, how much time did that save? With Claude, the whole build took about ninety-seven minutes, including my testing and the bug fix. Writing the same code, tests, and document by hand would take someone who knows React and TypeScript roughly twenty-six to forty-three hours, by the build log's own estimates. Those are estimates, but the gap is real.",
+      "part": 17
+    },
+    {
+      "n": 141,
+      "type": "outro",
+      "slice": 13,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That's the whole build: twelve slices, one bug I found myself, two hundred nineteen tests, and an engineering document that already explains that bug. Claude did the typing. I made the calls: what to build, what counts as correct, and when a slice was done. The app and the code are linked below.",
+      "part": 17
+    }
+  ]
+}

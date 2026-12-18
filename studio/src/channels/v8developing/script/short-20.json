@@ -1,0 +1,13 @@
+{
+  "id": "short-20",
+  "title": "Teaser: two kinds of wrong",
+  "hook": "Your code and your AI are wrong in different ways",
+  "pointsTo": "Video 9",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "When normal code is wrong, it's wrong the same way every time. You find the line, fix it, and write a test so it never comes back. When an AI model is wrong, it can invent a fact, sound completely sure, and then get it right the next time you ask. There's no line to fix. So how do you catch something like that? I'll show you five ways in my next video.",
+      "visuals": "Top: a cart total comes out \"$11.60\" three times with the same red underline, then a struck-out `+ tax` and a green test. Bottom: three chat answers (mock-ups) \"14 days\", \"30 days\", \"14 days\", the middle one in red, and the blue core with \"No line to fix\"."
+    }
+  ]
+}

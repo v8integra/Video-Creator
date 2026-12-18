@@ -1,0 +1,13 @@
+{
+  "id": "short-cc-1",
+  "title": "CLAUDE.md is a request. A hook is a rule.",
+  "hook": "Your AI ignored CLAUDE.md?",
+  "pointsTo": "Special-ClaudeCode",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "CLAUDE.md is a request, not a rule. The model reads it, and usually follows it. But usually isn't always. For anything that must never happen, you need enforcement. Before any edit or write, a script checks the path. If it's matters dot json, the secrets file or an eval result, it prints a reason and exits with code two. Exit code two blocks the action, and the reason goes back to Claude, so it knows why and can do something else. That's the enforcement CLAUDE.md can't give you.",
+      "visuals": "Scenes 16 + 31 in vertical: the CLAUDE.md rule \"Never edit matters.json\" as a Request bubble vs a padlock Rule; then protect_files.py with sys.exit(2), an Edit(matters.json) card hitting a stop sign, and the real message \"Blocked: matters.json is the firm's live data. Change evals/fixture.json instead.\" End card: Full video."
+    }
+  ]
+}

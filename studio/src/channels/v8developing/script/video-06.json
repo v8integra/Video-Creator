@@ -1,0 +1,76 @@
+{
+  "id": "video-06",
+  "title": "Unit Tests vs Evals: How to Test Something That Changes Its Answers",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "In the last video, we saw that an AI model can give a different answer every time you ask. Which raises a problem. How do you test something that changes its answers? Normal software has unit tests. AI apps need something extra, called evals. In this video, I'll show you the difference, how to grade an AI's answers, and how to build your first eval set.",
+      "visuals": "Left: a green \"PASS\" test card stamping over and over. Right: three differently worded AI answer bubbles fanning out (callback to Video 5), and a test card above them wobbling between red and green. Title: \"Unit tests vs evals\"."
+    },
+    {
+      "n": 2,
+      "narration": "Let's start with a unit test. It's a small piece of code that checks one function. Give it an input, and say exactly what should come out. Add tax to ten dollars, expect ten eighty. It runs in a fraction of a second, it either passes or fails, and you run it every time you change the code. If it fails, something you changed broke it.",
+      "visuals": "`TermCard` \"Unit test · checks one function, exact output\". A `CodePanel`: `expect(addTax(10.00)).toBe(10.80)` with a green check and a \"0.002 s\" timer chip. Then a code edit introduces a bug and the same test flips red: \"You broke it\"."
+    },
+    {
+      "n": 3,
+      "narration": "Now try that on an AI feature. Say your app summarizes support tickets, and you write a test that expects one exact summary. Run it, and it fails, even though the new summary is perfectly good. It just uses different words. Or worse, it passes today and fails tomorrow, with nothing changed. A test that flips like that is called flaky, and people learn to ignore it.",
+      "visuals": "A ticket card (mock-up) flows into the blue core, and a summary comes out. A `CodePanel`: `expect(summary).toBe(\"Customer wants a refund for order #48213.\")`. The real summary is reworded, and the test goes red: \"Fails, but the answer was fine\". Then a calendar strip \"Mon ✓ Tue ✗ Wed ✓ Thu ✗\" with the label \"Flaky\"."
+    },
+    {
+      "n": 4,
+      "narration": "That doesn't mean unit tests are out. Most of an AI app is still normal code: building the prompt, reading the model's JSON, checking that totals add up, retrying when something fails. Unit test all of that. For tests, you can swap the real model for a fake one that always returns the same answer, so those tests stay fast, free and predictable.",
+      "visuals": "The app as a `FlowDiagram`: amber boxes \"Build prompt\", \"Read JSON\", \"Check totals\", \"Retry\" around a small blue model box. Each amber box gets a green check, labelled \"Unit tests\". Then the blue box swaps for a grey \"Fake model\" box that always returns the same card, with the tag \"Fast · free · predictable\"."
+    },
+    {
+      "n": 5,
+      "narration": "Evals test the part that varies: the model's answers. An eval is a set of example inputs, plus a way to grade each answer. Instead of asking, is this exactly the right text, it asks, does this answer have the qualities we need? Does the summary include the order number? Is it one sentence? Is it polite? And instead of one pass or fail, you get a score.",
+      "visuals": "`TermCard` \"Eval · example inputs + a way to grade them\". A stack of example ticket cards feeds the blue core. Each answer passes a checklist: \"Has order number\", \"One sentence\", \"Polite\". A score counter ticks up at the end: \"47 / 50\"."
+    },
+    {
+      "n": 6,
+      "narration": "There are three ways to grade. One: code checks. Is the order number there, is the JSON valid, is it under fifty words. These are fast and reliable, but they can't judge tone or meaning. Two: another model grades the answer against a clear rubric. That's flexible and scales well. Anthropic's guide suggests using a different model from the one that wrote the answer. Three: people. That's the highest quality, but it's slow and expensive, so you save it for spot checks.",
+      "visuals": "Three columns appear one by one. Amber \"Code checks\" (a regex-style check icon; tags \"Fast\", \"Reliable\", \"No nuance\"). Blue \"Another model\" (a second, different-colored core holding a rubric card; tags \"Flexible\", \"Scales\"). Off-white \"People\" (a person icon; tags \"Best judgment\", \"Slow\", \"Costly\"). A small source tag under the model column: \"Anthropic: use a different model to grade\"."
+    },
+    {
+      "n": 7,
+      "narration": "An eval gives you a score, like forty-seven out of fifty. And because answers vary, you might run each example a few times. One score on its own doesn't mean much. The power is in comparing. Run the evals, change the prompt, run them again. Now you know whether your change made things better or worse, instead of guessing.",
+      "visuals": "A `StatCard` \"47 / 50 · 94%\". Then each example card shows three small dots for three runs. Then a before/after pair: \"Before: 94%\" → \"Prompt changed\" tag → \"After: ?\" filling in."
+    },
+    {
+      "n": 8,
+      "narration": "Here's an example, with made-up numbers. You shorten your prompt to get tighter summaries. The one sentence check jumps from eighty percent to ninety-eight. Great. But order numbers drop from ninety-six to seventy percent. Without evals, you'd ship that and hear about it from customers. With evals, you catch it before anyone sees it.",
+      "visuals": "A `BarChart` with two groups, Before and After (tag: \"illustrative\"). \"One sentence\" 80% → 98% (green up arrow). \"Has order number\" 96% → 70% (red down arrow, the bar flashes). Then a \"Ship?\" button that stays greyed out, with an amber \"Caught before release\" stamp."
+    },
+    {
+      "n": 9,
+      "narration": "So how do you build your first eval set? Start with real examples, like twenty to fifty past support tickets. Anthropic's guide says more test cases with simple automated grading beat a few perfect ones. Add the tricky cases: an empty ticket, a very long one, an angry customer, a ticket in another language. For each one, write down what a good answer must include.",
+      "visuals": "`LowerThird` \"Your first eval set\". A pile of 20–50 ticket cards. Four edge-case cards slide in with amber borders: \"Empty\", \"Very long\", \"Angry customer\", \"Another language\". Each card flips to show a short \"Must include\" list. Source tag: \"Anthropic: volume over perfection\"."
+    },
+    {
+      "n": 10,
+      "narration": "Then keep it growing. Every time a user reports a bad answer, add that input to your eval set. It's the same idea as a regression test in normal code: once you've fixed a problem, the evals make sure it never quietly comes back.",
+      "visuals": "A user-report bubble (\"This summary is wrong\") turns into a new example card and slides into the eval stack, which grows by one. A small \"Regression test\" label in off-white."
+    },
+    {
+      "n": 11,
+      "narration": "So when do you run what? Unit tests run on every change. They take seconds and cost nothing. Evals cost time and money, because every example calls the model, so you run them when the AI side changes: a new prompt, a new model version, or new settings. And always before you switch to a newer model, because its answers will change.",
+      "visuals": "Two lanes. Top, off-white \"Unit tests\": runs on every commit dot, \"Seconds · $0\". Bottom, blue \"Evals\": runs only at three amber markers, \"New prompt\", \"New model version\", \"New settings\", with a coin icon \"Costs per run\"."
+    },
+    {
+      "n": 12,
+      "narration": "Side by side: a unit test checks exact output, gives pass or fail, runs in seconds for free, and tests code you wrote. An eval checks qualities, gives a score, costs time and money, and tests how the model behaves. A good AI app uses both.",
+      "visuals": "A two-column comparison table filling row by row: \"Checks\" (exact output / qualities), \"Result\" (pass or fail / a score), \"Cost\" (seconds, free / time and money), \"Tests\" (your code / the model's behavior). Then a \"Use both\" banner across both columns."
+    },
+    {
+      "n": 13,
+      "narration": "So, how do you test something that changes its answers? Unit test the normal code around it. Use evals for the model's answers. Grade with code checks first, then a model or a person for the rest. Compare scores before and after every change. And turn every bad answer into a new example.",
+      "visuals": "A recap `Callout` with five short lines appearing one by one, each with a small amber number."
+    },
+    {
+      "n": 14,
+      "narration": "Next, I'll lay out how I'd become an AI engineer from zero, step by step. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"How I'd Become an AI Engineer From Zero\" (coming soon) and \"Same Input, Same Output?\" (Video 5's thumbnail, already out)."
+    }
+  ]
+}

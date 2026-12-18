@@ -1,0 +1,13 @@
+{
+  "id": "short-04",
+  "title": "The file that makes AI code better",
+  "hook": "Your AI coding agent needs this file",
+  "pointsTo": "Video 2",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If you use Claude Code, create a file called CLAUDE.md in your project. Put in how to run the app, how to run the tests, and how you like your code written. Keep it short. The agent reads it at the start of every session, so you stop repeating yourself, and the code comes back closer to what you wanted. When it makes the same mistake twice, add a line. Full workflow on my channel.",
+      "visuals": "`CodePanel` types a four-line `CLAUDE.md`, then a before/after of two code snippets, the second cleaner, with an amber check. A fifth line gets added at the end."
+    }
+  ]
+}

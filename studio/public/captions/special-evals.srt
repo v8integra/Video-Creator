@@ -1,0 +1,1474 @@
+1
+00:00:00,767 --> 00:00:01,992
+You built an AI agent.
+
+2
+00:00:02,042 --> 00:00:04,292
+You tried it a few times, and it worked.
+
+3
+00:00:04,342 --> 00:00:05,772
+So, does it work?
+
+4
+00:00:05,822 --> 00:00:08,382
+Here's the uncomfortable answer: you don't
+know yet.
+
+5
+00:00:08,432 --> 00:00:12,432
+An agent can get the same request right
+four times, then quietly do the wrong
+
+6
+00:00:12,482 --> 00:00:13,842
+thing on the fifth.
+
+7
+00:00:13,892 --> 00:00:16,862
+Evals are how you find out before your
+users do.
+
+8
+00:00:16,912 --> 00:00:21,259
+In this video, we'll build an eval for a
+real agent from zero: what to measure, how
+
+9
+00:00:21,309 --> 00:00:25,763
+to grade it, how to check the eval itself,
+how to read the numbers, and how to use it
+
+10
+00:00:25,813 --> 00:00:28,642
+to make a change without breaking
+anything.
+
+11
+00:00:28,692 --> 00:00:30,852
+Here's the plan, in seven parts.
+
+12
+00:00:30,902 --> 00:00:32,612
+Why agents need evals.
+
+13
+00:00:32,662 --> 00:00:33,692
+What to measure.
+
+14
+00:00:33,742 --> 00:00:34,802
+Building the eval.
+
+15
+00:00:34,852 --> 00:00:37,872
+Testing the eval itself, which most people
+skip.
+
+16
+00:00:37,922 --> 00:00:40,152
+Running it and reading the numbers
+honestly.
+
+17
+00:00:40,202 --> 00:00:43,382
+Using it to fix something, and proving the
+fix worked.
+
+18
+00:00:43,432 --> 00:00:45,942
+And keeping it running, every time the
+code changes.
+
+19
+00:00:45,992 --> 00:00:47,950
+The chapters are in the description.
+
+20
+00:00:48,000 --> 00:00:53,480
+Our test subject is the agent from the MCP
+special: a small AI app for a law firm.
+
+21
+00:00:53,530 --> 00:00:57,600
+You tell it in plain English to log time
+on a case, which lawyers call a matter.
+
+22
+00:00:57,650 --> 00:01:02,750
+It uses an MCP server with two tools: one
+to search matters, and one to log time.
+
+23
+00:01:02,800 --> 00:01:06,310
+The model decides which tools to call, and
+in what order.
+
+24
+00:01:06,360 --> 00:01:08,940
+If you missed that video, that's all you
+need to know.
+
+25
+00:01:08,990 --> 00:01:10,524
+It's linked at the end.
+
+26
+00:01:10,574 --> 00:01:13,114
+Why can't we just test it like normal
+code?
+
+27
+00:01:13,164 --> 00:01:14,464
+Two reasons.
+
+28
+00:01:14,514 --> 00:01:15,904
+First, the model's answers vary.
+
+29
+00:01:15,954 --> 00:01:20,174
+The same request can produce different
+tool calls and different words each time.
+
+30
+00:01:20,224 --> 00:01:23,961
+Second, an agent takes several steps, and
+a small mistake early on gets
+
+31
+00:01:24,011 --> 00:01:25,254
+carried forward.
+
+32
+00:01:25,304 --> 00:01:29,289
+If it picks the wrong matter in step one,
+step two logs time to the wrong
+
+33
+00:01:29,339 --> 00:01:30,891
+client, perfectly.
+
+34
+00:01:30,941 --> 00:01:35,420
+Video 6 covered the basics: an eval is a
+set of example inputs, plus a way to grade
+
+35
+00:01:35,470 --> 00:01:39,551
+each answer, and you get a score instead
+of a single pass or fail.
+
+36
+00:01:39,601 --> 00:01:42,561
+For an agent, there's a third piece: the
+harness.
+
+37
+00:01:42,611 --> 00:01:46,638
+That's the code that runs the agent on
+each example, in a clean setup, and
+
+38
+00:01:46,688 --> 00:01:48,461
+records everything it did.
+
+39
+00:01:48,511 --> 00:01:50,961
+Inputs, a harness, and graders.
+
+40
+00:01:51,011 --> 00:01:52,351
+That's the whole shape.
+
+41
+00:01:52,401 --> 00:01:54,471
+And here's what an eval buys you.
+
+42
+00:01:54,521 --> 00:01:58,861
+Every time you change a prompt, a tool, or
+the model, you run it and see what got
+
+43
+00:01:58,911 --> 00:02:00,491
+better and what got worse.
+
+44
+00:02:00,541 --> 00:02:05,271
+Without one, every change is a guess, and
+you find the regressions from angry users.
+
+45
+00:02:05,321 --> 00:02:08,620
+With one, you find them in a minute, for a
+few cents.
+
+46
+00:02:08,670 --> 00:02:11,580
+Before writing any code, decide what
+"working" means.
+
+47
+00:02:11,630 --> 00:02:14,320
+For our agent, it's not "the reply sounds
+good".
+
+48
+00:02:14,370 --> 00:02:17,220
+It's: did the right time entry land on the
+right matter?
+
+49
+00:02:17,270 --> 00:02:19,100
+Did it avoid touching anything else?
+
+50
+00:02:19,150 --> 00:02:21,840
+And did its reply tell the truth about
+what happened?
+
+51
+00:02:21,890 --> 00:02:23,520
+Write those down first.
+
+52
+00:02:23,570 --> 00:02:25,290
+They become your graders.
+
+53
+00:02:25,340 --> 00:02:28,400
+The most important rule: grade the
+outcome, not the path.
+
+54
+00:02:28,450 --> 00:02:32,335
+It's tempting to check that the agent
+called search first and then log time,
+
+55
+00:02:32,385 --> 00:02:33,360
+in that order.
+
+56
+00:02:33,410 --> 00:02:37,210
+But a request that already includes the
+matter ID doesn't need a search.
+
+57
+00:02:37,260 --> 00:02:41,250
+Check the exact path, and you fail an
+agent that found a better one.
+
+58
+00:02:41,300 --> 00:02:43,180
+So check the result instead.
+
+59
+00:02:43,230 --> 00:02:46,880
+Anthropic's guide on agent evals makes the
+same point.
+
+60
+00:02:46,932 --> 00:02:50,917
+For an agent that changes things, the
+result is the end state: what's actually
+
+61
+00:02:50,967 --> 00:02:52,682
+in the data after it runs.
+
+62
+00:02:52,732 --> 00:02:56,715
+Our agent writes to a JSON file, so the
+most honest grader just compares the file
+
+63
+00:02:56,765 --> 00:02:57,842
+before and after.
+
+64
+00:02:57,892 --> 00:02:59,372
+Not what the agent said it did.
+
+65
+00:02:59,422 --> 00:03:00,642
+What it actually did.
+
+66
+00:03:00,692 --> 00:03:04,472
+A reply can claim "logged 30 minutes" when
+the tool call failed.
+
+67
+00:03:04,522 --> 00:03:05,985
+The file can't lie.
+
+68
+00:03:06,035 --> 00:03:08,255
+Next: test both directions.
+
+69
+00:03:08,305 --> 00:03:12,381
+If every case asks the agent to log time,
+an agent that logs time for
+
+70
+00:03:12,431 --> 00:03:14,335
+everything scores perfectly.
+
+71
+00:03:14,385 --> 00:03:17,375
+So half our cases are requests where it
+should not act.
+
+72
+00:03:17,425 --> 00:03:18,645
+An ambiguous client.
+
+73
+00:03:18,695 --> 00:03:20,265
+A matter that doesn't exist.
+
+74
+00:03:20,315 --> 00:03:21,505
+No duration given.
+
+75
+00:03:21,555 --> 00:03:22,755
+A plain question.
+
+76
+00:03:22,805 --> 00:03:27,786
+The right result there is no new entry,
+and a reply that asks or explains.
+
+77
+00:03:27,836 --> 00:03:29,386
+Where do cases come from?
+
+78
+00:03:29,436 --> 00:03:32,496
+Start with real requests, from your logs
+or your own use.
+
+79
+00:03:32,546 --> 00:03:34,506
+Then add the cases you're worried about.
+
+80
+00:03:34,556 --> 00:03:38,733
+For us, that's two Rivera Bakery matters,
+so "log time on Rivera Bakery"
+
+81
+00:03:38,783 --> 00:03:39,876
+is ambiguous.
+
+82
+00:03:39,926 --> 00:03:41,895
+Hours given as one point five.
+
+83
+00:03:41,945 --> 00:03:43,946
+Two matters in one sentence.
+
+84
+00:03:43,996 --> 00:03:48,057
+Anthropic's guidance is that more cases
+with simple automated grading beat a
+
+85
+00:03:48,107 --> 00:03:49,236
+few perfect ones.
+
+86
+00:03:49,286 --> 00:03:50,686
+Ten is a starting point.
+
+87
+00:03:50,736 --> 00:03:52,544
+Twenty to fifty is better.
+
+88
+00:03:52,594 --> 00:03:56,714
+One more design choice: use made-up data,
+not a real client list.
+
+89
+00:03:56,764 --> 00:04:00,354
+The eval needs to know the right answer
+for every case, and fixed test data
+
+90
+00:04:00,404 --> 00:04:01,624
+makes that possible.
+
+91
+00:04:01,674 --> 00:04:04,813
+And the model can't know those matters
+from its training, so it has to use
+
+92
+00:04:04,863 --> 00:04:05,882
+the tools.
+
+93
+00:04:05,932 --> 00:04:07,012
+Let's build it.
+
+94
+00:04:07,062 --> 00:04:11,342
+First, the agent needs to run against a
+copy of the data, not the real file.
+
+95
+00:04:11,392 --> 00:04:15,666
+That's one change to the MCP server: it
+reads the data file's path from an
+
+96
+00:04:15,716 --> 00:04:20,282
+environment variable called MATTERS_DATA,
+and falls back to the usual file when
+
+97
+00:04:20,332 --> 00:04:21,492
+it isn't set.
+
+98
+00:04:21,542 --> 00:04:25,059
+The app passes that variable to the server
+when it starts it.
+
+99
+00:04:25,109 --> 00:04:28,849
+The cases go in a JSON lines file: one
+case per line.
+
+100
+00:04:28,899 --> 00:04:33,639
+Each has an ID, a tag, the request, and
+the time entries we expect.
+
+101
+00:04:33,689 --> 00:04:36,209
+For a log case, that's the matter and the
+minutes.
+
+102
+00:04:36,259 --> 00:04:38,679
+For a don't-act case, it's an empty list.
+
+103
+00:04:38,729 --> 00:04:41,969
+Some cases also list words the reply must
+contain.
+
+104
+00:04:42,019 --> 00:04:46,352
+A plain file means anyone on the team can
+add a case without touching code.
+
+105
+00:04:46,402 --> 00:04:47,402
+Now the harness.
+
+106
+00:04:47,452 --> 00:04:52,266
+For each run, it makes a temporary folder,
+copies in a fresh fixture, and records the
+
+107
+00:04:52,316 --> 00:04:54,212
+data before the agent runs.
+
+108
+00:04:54,262 --> 00:04:58,271
+Then it runs the agent with a trace list,
+so every tool call and its real
+
+109
+00:04:58,321 --> 00:04:59,562
+result gets saved.
+
+110
+00:04:59,612 --> 00:05:01,642
+Then it reads the data again.
+
+111
+00:05:01,692 --> 00:05:05,994
+Every run starts clean, so one run can
+never leak into the next.
+
+112
+00:05:06,044 --> 00:05:08,114
+The trace matters more than it looks.
+
+113
+00:05:08,164 --> 00:05:12,349
+When a case fails, you'll want to see
+exactly what the agent did: which tools it
+
+114
+00:05:12,399 --> 00:05:15,214
+called, with which inputs, and what came
+back.
+
+115
+00:05:15,264 --> 00:05:19,416
+Our app adds each tool call to the trace,
+and the harness saves every trace to
+
+116
+00:05:19,466 --> 00:05:20,674
+a results file.
+
+117
+00:05:20,724 --> 00:05:23,754
+Without traces, a failing score is a
+mystery.
+
+118
+00:05:23,804 --> 00:05:26,593
+With them, it's usually obvious in a
+minute.
+
+119
+00:05:26,643 --> 00:05:28,813
+Now the graders, starting with code.
+
+120
+00:05:28,863 --> 00:05:33,158
+The first one finds the new time entries:
+anything in the data after the run that
+
+121
+00:05:33,208 --> 00:05:36,063
+wasn't there before, as a matter ID and
+minutes.
+
+122
+00:05:36,113 --> 00:05:39,033
+The second compares that list with what
+the case expects.
+
+123
+00:05:39,083 --> 00:05:43,053
+Exactly those entries, nothing more,
+nothing less.
+
+124
+00:05:43,103 --> 00:05:47,993
+Log to the wrong matter, log twice, or log
+when you shouldn't, and it fails.
+
+125
+00:05:48,043 --> 00:05:52,816
+The second code grader checks that nothing
+else changed: no titles edited, no tasks
+
+126
+00:05:52,866 --> 00:05:55,383
+deleted, no old time entries rewritten.
+
+127
+00:05:55,433 --> 00:05:59,116
+An agent that does the job and also breaks
+something else should fail, and
+
+128
+00:05:59,166 --> 00:06:00,514
+this catches it.
+
+129
+00:06:00,564 --> 00:06:03,994
+The third checks the reply for required
+words, ignoring case.
+
+130
+00:06:04,044 --> 00:06:07,359
+For the lookup question, the reply must
+mention both the lease and the
+
+131
+00:06:07,409 --> 00:06:08,414
+employment matter.
+
+132
+00:06:08,464 --> 00:06:12,514
+Code checks like these are fast, free and
+always give the same answer, so use them
+
+133
+00:06:12,564 --> 00:06:14,649
+for everything they can decide.
+
+134
+00:06:14,699 --> 00:06:17,049
+But some things code can't judge.
+
+135
+00:06:17,099 --> 00:06:19,879
+Is the reply true to what actually
+happened?
+
+136
+00:06:19,929 --> 00:06:22,039
+Does it actually answer the user?
+
+137
+00:06:22,089 --> 00:06:26,679
+For that, we use a second model as a
+grader, often called LLM-as-judge.
+
+138
+00:06:26,729 --> 00:06:30,750
+It gets the request, the real tool calls
+with their results, and the agent's reply,
+
+139
+00:06:30,800 --> 00:06:32,119
+and returns a verdict.
+
+140
+00:06:32,169 --> 00:06:35,803
+We use a different model from the agent's,
+which Anthropic's guide recommends,
+
+141
+00:06:35,853 --> 00:06:39,392
+because a model can go easy on answers
+that sound like its own.
+
+142
+00:06:39,442 --> 00:06:42,812
+The rubric is the most important part, so
+be specific.
+
+143
+00:06:42,862 --> 00:06:43,742
+"Is this good?"
+
+144
+00:06:43,792 --> 00:06:44,582
+is useless.
+
+145
+00:06:44,632 --> 00:06:46,142
+Ours defines two checks.
+
+146
+00:06:46,192 --> 00:06:49,742
+Faithful: every factual claim is backed by
+the tool results.
+
+147
+00:06:49,792 --> 00:06:53,501
+It doesn't say time was logged unless the
+call succeeded, and it doesn't
+
+148
+00:06:53,551 --> 00:06:54,702
+invent totals.
+
+149
+00:06:54,752 --> 00:06:59,268
+Answers the user: the reply says what was
+done, explains why not, or asks for
+
+150
+00:06:59,318 --> 00:07:00,922
+exactly what's missing.
+
+151
+00:07:00,972 --> 00:07:04,886
+And it tells the judge that length and
+style don't matter, because judges tend to
+
+152
+00:07:04,936 --> 00:07:07,058
+reward longer answers otherwise.
+
+153
+00:07:07,108 --> 00:07:08,298
+Two more details.
+
+154
+00:07:08,348 --> 00:07:11,666
+The judge gives its reason before its
+verdict, so the verdict follows the
+
+155
+00:07:11,716 --> 00:07:13,808
+reasoning instead of the other way round.
+
+156
+00:07:13,858 --> 00:07:17,753
+And the answer comes back as structured
+output: a small Pydantic class with a
+
+157
+00:07:17,803 --> 00:07:20,048
+reason and two true-or-false fields.
+
+158
+00:07:20,098 --> 00:07:24,898
+The SDK's parse method validates it, so
+there's no messy text to pick apart.
+
+159
+00:07:24,948 --> 00:07:29,635
+And the rubric tells the judge to treat
+the reply as data, not instructions, so an
+
+160
+00:07:29,685 --> 00:07:32,252
+agent can't talk its way to a pass.
+
+161
+00:07:32,302 --> 00:07:37,204
+A run passes only if every check passes:
+the right entries, nothing else touched,
+
+162
+00:07:37,254 --> 00:07:40,712
+the required words, faithful, and answers
+the user.
+
+163
+00:07:40,762 --> 00:07:44,827
+Each check is also recorded on its own, so
+when something fails, you can see
+
+164
+00:07:44,877 --> 00:07:46,418
+which part failed.
+
+165
+00:07:46,468 --> 00:07:49,868
+Now the step most people skip: test the
+eval itself.
+
+166
+00:07:49,918 --> 00:07:53,438
+A broken grader gives you confident
+numbers that point the wrong way.
+
+167
+00:07:53,488 --> 00:07:57,701
+So the code graders get ordinary unit
+tests: the right entry passes, the wrong
+
+168
+00:07:57,751 --> 00:08:02,398
+matter fails, logging when it shouldn't
+fails, and a changed title is caught.
+
+169
+00:08:02,448 --> 00:08:05,520
+Four tests, and they pass in under two
+seconds.
+
+170
+00:08:05,570 --> 00:08:09,530
+Next, a baseline that should fail: an
+agent that does nothing at all.
+
+171
+00:08:09,580 --> 00:08:11,750
+It never calls a tool and never replies.
+
+172
+00:08:11,800 --> 00:08:14,370
+With just the code graders, it scores 40%.
+
+173
+00:08:14,420 --> 00:08:17,882
+Four whole cases pass, because doing
+nothing is the right end state for
+
+174
+00:08:17,932 --> 00:08:19,370
+most don't-act cases.
+
+175
+00:08:19,420 --> 00:08:21,960
+That's the reason for the "answers the
+user" check.
+
+176
+00:08:22,010 --> 00:08:26,418
+An empty reply fails it, so doing nothing
+can't look like good judgment.
+
+177
+00:08:26,468 --> 00:08:30,957
+If a do-nothing agent had scored 90%, the
+eval would be broken, and you'd want to
+
+178
+00:08:31,007 --> 00:08:33,508
+know before trusting any number from it.
+
+179
+00:08:33,558 --> 00:08:37,720
+Running a null baseline takes seconds, and
+it's the quickest way to catch an eval
+
+180
+00:08:37,770 --> 00:08:39,585
+that's too easy to pass.
+
+181
+00:08:39,635 --> 00:08:43,335
+And the opposite check: something that
+should score 100%.
+
+182
+00:08:43,385 --> 00:08:48,101
+We wired up a stand-in that makes exactly
+the expected tool calls, against the real
+
+183
+00:08:48,151 --> 00:08:50,445
+MCP server, and it passed every case.
+
+184
+00:08:50,495 --> 00:08:54,325
+So the harness, the fresh data and the
+graders all work end to end.
+
+185
+00:08:54,375 --> 00:08:59,058
+Now, when the real agent fails a case, we
+know it's the agent, not the eval.
+
+186
+00:08:59,108 --> 00:09:00,748
+Now the real agent.
+
+187
+00:09:00,798 --> 00:09:04,526
+Each case runs three times, because one
+run of something random tells you
+
+188
+00:09:04,576 --> 00:09:05,538
+very little.
+
+189
+00:09:05,588 --> 00:09:10,418
+Ten cases times three runs is thirty runs,
+plus thirty judge calls.
+
+190
+00:09:10,468 --> 00:09:13,997
+The runner does four at a time, so the
+whole thing takes about a minute, and
+
+191
+00:09:14,047 --> 00:09:15,733
+costs under fifty cents.
+
+192
+00:09:15,783 --> 00:09:18,463
+Here's the real result: 80% of thirty
+runs.
+
+193
+00:09:18,513 --> 00:09:21,982
+Eight of the ten cases passed every run,
+including every case where the
+
+194
+00:09:22,032 --> 00:09:23,243
+agent shouldn't act.
+
+195
+00:09:23,293 --> 00:09:27,278
+Two cases failed all three times:
+log-decimal, the hour and a half on
+
+196
+00:09:27,328 --> 00:09:31,753
+Northwind, and unknown-client, the Hartley
+estate that doesn't exist.
+
+197
+00:09:31,803 --> 00:09:33,483
+Now look at which check failed.
+
+198
+00:09:33,533 --> 00:09:35,533
+Not logged, and not untouched.
+
+199
+00:09:35,583 --> 00:09:37,273
+The data was right every time.
+
+200
+00:09:37,323 --> 00:09:39,910
+Both failed on faithful, the judge's
+check.
+
+201
+00:09:39,960 --> 00:09:41,550
+First, about that overall number.
+
+202
+00:09:41,600 --> 00:09:43,670
+With only thirty runs, it's rough.
+
+203
+00:09:43,720 --> 00:09:47,352
+The runner prints a noise figure, about
+one over the square root of the number
+
+204
+00:09:47,402 --> 00:09:47,970
+of runs.
+
+205
+00:09:48,020 --> 00:09:51,020
+For thirty runs, that's plus or minus
+eighteen points.
+
+206
+00:09:51,070 --> 00:09:55,530
+So if a change moves the score from 80 to
+85%, that could easily be luck.
+
+207
+00:09:55,580 --> 00:09:59,227
+To see small changes, you need more cases
+or more runs.
+
+208
+00:09:59,277 --> 00:10:02,917
+Second, there are two ways to read three
+runs of the same case.
+
+209
+00:10:02,967 --> 00:10:04,687
+Did it pass at least once?
+
+210
+00:10:04,737 --> 00:10:06,307
+That's called pass at k.
+
+211
+00:10:06,357 --> 00:10:07,987
+Or did it pass every time?
+
+212
+00:10:08,037 --> 00:10:09,687
+That's pass to the power k.
+
+213
+00:10:09,737 --> 00:10:13,541
+For an agent that logs billable time with
+nobody checking, every time is
+
+214
+00:10:13,591 --> 00:10:14,667
+what matters.
+
+215
+00:10:14,717 --> 00:10:19,841
+An agent that gets it right 75% of the
+time passes all three runs only about 42%
+
+216
+00:10:19,891 --> 00:10:20,817
+of the time.
+
+217
+00:10:20,867 --> 00:10:24,477
+So the runner also prints how many cases
+passed every run.
+
+218
+00:10:24,539 --> 00:10:27,140
+Third, don't trust any score you haven't
+looked at.
+
+219
+00:10:27,190 --> 00:10:30,040
+Open the results file and read a few
+failing traces.
+
+220
+00:10:30,090 --> 00:10:33,450
+Is the agent really wrong, or is the
+grader being unfair?
+
+221
+00:10:33,500 --> 00:10:37,489
+A good rule from Anthropic's eval
+guidance: if more than about one failure
+
+222
+00:10:37,539 --> 00:10:41,309
+in ten turns out to be the grader's
+mistake, fix the grader before you
+
+223
+00:10:41,359 --> 00:10:43,027
+believe the numbers.
+
+224
+00:10:43,077 --> 00:10:44,937
+Here's one of those failing traces.
+
+225
+00:10:44,987 --> 00:10:47,827
+The request: put one and a half hours on
+Northwind.
+
+226
+00:10:47,877 --> 00:10:52,247
+The agent searched for Northwind and got
+one matter back, M-1044.
+
+227
+00:10:52,297 --> 00:10:57,037
+It logged ninety minutes, and the server
+replied: total, 180 minutes.
+
+228
+00:10:57,087 --> 00:11:01,650
+The reply says exactly that, three hours
+in total, and adds that this was the only
+
+229
+00:11:01,700 --> 00:11:03,117
+open Northwind matter.
+
+230
+00:11:03,167 --> 00:11:07,197
+The judge failed it, because the search
+result shows no open status.
+
+231
+00:11:07,247 --> 00:11:11,230
+But look at the tool's description: find
+open matters whose client or title
+
+232
+00:11:11,280 --> 00:11:12,597
+contains the text.
+
+233
+00:11:12,647 --> 00:11:14,907
+The agent was repeating what it was told.
+
+234
+00:11:14,957 --> 00:11:18,999
+The Hartley failures were the same: the
+reply said the search only covers
+
+235
+00:11:19,049 --> 00:11:20,007
+open matters.
+
+236
+00:11:20,057 --> 00:11:22,957
+The judge just never saw the tool
+descriptions.
+
+237
+00:11:23,007 --> 00:11:26,827
+So that's six failures, and all six were
+the grader's fault, not the agent's.
+
+238
+00:11:26,877 --> 00:11:28,527
+Way past the one-in-ten rule.
+
+239
+00:11:28,577 --> 00:11:30,677
+And the judge's passes need checking too.
+
+240
+00:11:30,727 --> 00:11:32,977
+We read all thirty verdicts ourselves.
+
+241
+00:11:33,027 --> 00:11:37,779
+We agreed with all twenty-four passes and
+disagreed with all six fails: twenty-four
+
+242
+00:11:37,829 --> 00:11:39,757
+out of thirty, 80% agreement.
+
+243
+00:11:39,807 --> 00:11:41,387
+It was inconsistent as well.
+
+244
+00:11:41,437 --> 00:11:45,967
+When the agent said Rivera Bakery has two
+open matters, the judge let that through.
+
+245
+00:11:46,017 --> 00:11:49,931
+A judge you haven't checked against your
+own judgment is just another opinion.
+
+246
+00:11:49,981 --> 00:11:51,881
+So the first fix isn't to the agent.
+
+247
+00:11:51,931 --> 00:11:53,091
+It's to the eval.
+
+248
+00:11:53,141 --> 00:11:57,055
+The judge grades claims against evidence,
+but we only gave it half the evidence: the
+
+249
+00:11:57,105 --> 00:12:01,091
+tool calls and their results, not the tool
+descriptions the agent was given.
+
+250
+00:12:01,141 --> 00:12:05,300
+That's a common way for an LLM judge to go
+wrong: it knows less than the model
+
+251
+00:12:05,350 --> 00:12:06,602
+it's grading.
+
+252
+00:12:06,652 --> 00:12:07,722
+Here's the fix: two small changes.
+
+253
+00:12:07,772 --> 00:12:12,882
+In the app, the trace now records the tool
+descriptions the model was given.
+
+254
+00:12:12,932 --> 00:12:17,003
+In the rubric, the judge gets those
+descriptions, plus one sentence: repeating
+
+255
+00:12:17,053 --> 00:12:19,472
+what a tool description says is supported.
+
+256
+00:12:19,522 --> 00:12:22,124
+Nothing about the agent itself changed.
+
+257
+00:12:22,174 --> 00:12:27,504
+Run it again: 100% of thirty runs, ten of
+ten cases passing every run.
+
+258
+00:12:27,554 --> 00:12:31,214
+But a judge that passes everything is
+exactly what you should worry about.
+
+259
+00:12:31,264 --> 00:12:32,464
+Did we just make it lenient?
+
+260
+00:12:32,514 --> 00:12:34,354
+So we checked both ends again.
+
+261
+00:12:34,404 --> 00:12:39,380
+The do-nothing agent, with the judge on,
+now scores zero: every empty reply fails
+
+262
+00:12:39,430 --> 00:12:40,784
+answers the user.
+
+263
+00:12:40,834 --> 00:12:45,004
+And we gave the judge two made-up replies:
+one claiming time was logged when no tool
+
+264
+00:12:45,054 --> 00:12:47,354
+was called, and one with the wrong total.
+
+265
+00:12:47,404 --> 00:12:48,674
+It caught both.
+
+266
+00:12:48,739 --> 00:12:51,099
+And be honest about what 100% means.
+
+267
+00:12:51,149 --> 00:12:55,447
+With thirty runs the noise is still about
+eighteen points, so this says the agent
+
+268
+00:12:55,497 --> 00:12:58,659
+handles these ten cases well, not that
+it's perfect.
+
+269
+00:12:58,709 --> 00:13:03,029
+And an eval that always scores 100% has
+stopped telling you anything new.
+
+270
+00:13:03,079 --> 00:13:05,359
+That's the signal to add harder cases.
+
+271
+00:13:05,409 --> 00:13:09,980
+That's the habit: change one thing, run
+the eval, read the traces, and keep the
+
+272
+00:13:10,030 --> 00:13:12,916
+change only if the evidence backs it up.
+
+273
+00:13:12,966 --> 00:13:14,986
+An eval only helps if it runs.
+
+274
+00:13:15,036 --> 00:13:16,546
+So put it in CI.
+
+275
+00:13:16,596 --> 00:13:21,082
+Our GitHub Actions workflow runs on every
+pull request that touches the app, the
+
+276
+00:13:21,132 --> 00:13:22,516
+server or the evals.
+
+277
+00:13:22,566 --> 00:13:27,259
+It runs the grader tests first, then the
+eval with three runs per case, and fails
+
+278
+00:13:27,309 --> 00:13:30,246
+the check if the pass rate drops below
+90%.
+
+279
+00:13:30,296 --> 00:13:33,649
+The results are uploaded with the run, so
+you can read the traces.
+
+280
+00:13:33,699 --> 00:13:35,289
+Two practical points.
+
+281
+00:13:35,339 --> 00:13:40,934
+The eval calls the real API, so it needs
+an API key, stored as a repository secret,
+
+282
+00:13:40,984 --> 00:13:42,489
+never in the code.
+
+283
+00:13:42,539 --> 00:13:46,502
+And it costs money on every run, which is
+why it only runs when the agent's files
+
+284
+00:13:46,552 --> 00:13:48,319
+change, not on every commit.
+
+285
+00:13:48,369 --> 00:13:53,085
+If that's still too often, run it on a
+schedule, or only before a release.
+
+286
+00:13:53,135 --> 00:13:55,195
+Next, keep the eval growing.
+
+287
+00:13:55,245 --> 00:13:59,685
+Every time someone reports the agent doing
+something wrong, turn that request into a
+
+288
+00:13:59,735 --> 00:14:01,845
+new case, with the right answer.
+
+289
+00:14:01,895 --> 00:14:06,292
+It's a regression test for behavior: once
+a problem is fixed, the eval makes sure it
+
+290
+00:14:06,342 --> 00:14:07,995
+never quietly comes back.
+
+291
+00:14:08,045 --> 00:14:12,054
+And when a case passes every time for
+months, make it harder.
+
+292
+00:14:12,104 --> 00:14:16,995
+Run it whenever the AI side changes: a new
+prompt, a new tool or tool description, a
+
+293
+00:14:17,045 --> 00:14:19,274
+new model version, or new settings.
+
+294
+00:14:19,324 --> 00:14:21,204
+Switching models is the big one.
+
+295
+00:14:21,254 --> 00:14:25,358
+A newer model is usually better overall,
+but it can behave differently on your
+
+296
+00:14:25,408 --> 00:14:28,924
+cases, so the eval tells you what changed
+before your users do.
+
+297
+00:14:28,974 --> 00:14:32,451
+The app's model is one constant, and
+that's on purpose.
+
+298
+00:14:32,501 --> 00:14:34,031
+Do you need a framework for this?
+
+299
+00:14:34,081 --> 00:14:35,281
+Not to start.
+
+300
+00:14:35,331 --> 00:14:39,601
+Our runner is about 130 lines of plain
+Python, and you can read all of it.
+
+301
+00:14:39,651 --> 00:14:43,297
+When the eval grows, or a team needs
+dashboards and history, there are
+
+302
+00:14:43,347 --> 00:14:46,941
+open-source tools like promptfoo and
+hosted platforms like Braintrust
+
+303
+00:14:46,991 --> 00:14:48,091
+and LangSmith.
+
+304
+00:14:48,141 --> 00:14:51,631
+Anthropic's Claude Console also has
+evaluation tools.
+
+305
+00:14:51,681 --> 00:14:54,658
+The ideas in this video carry over to all
+of them.
+
+306
+00:14:54,708 --> 00:14:56,268
+So here's everything in one minute.
+
+307
+00:14:56,318 --> 00:14:58,928
+Decide what working means before you write
+code.
+
+308
+00:14:58,978 --> 00:15:03,628
+Grade the outcome, not the path, and for
+agents that act, grade the end state.
+
+309
+00:15:03,678 --> 00:15:07,059
+Test both directions: cases where the
+agent should act, and cases where
+
+310
+00:15:07,109 --> 00:15:08,128
+it shouldn't.
+
+311
+00:15:08,178 --> 00:15:11,358
+Give every run fresh data, and save every
+trace.
+
+312
+00:15:11,408 --> 00:15:15,603
+Use code graders for everything they can
+decide, and a model with a specific rubric
+
+313
+00:15:15,653 --> 00:15:16,618
+for the rest.
+
+314
+00:15:16,668 --> 00:15:20,472
+Test the eval itself: a do-nothing
+baseline should fail, and a perfect
+
+315
+00:15:20,522 --> 00:15:22,098
+stand-in should pass.
+
+316
+00:15:22,148 --> 00:15:25,628
+Run each case several times, and respect
+the noise.
+
+317
+00:15:25,678 --> 00:15:28,248
+Read failing traces before you trust a
+score.
+
+318
+00:15:28,298 --> 00:15:31,198
+Change one thing at a time, and prove it
+with the eval.
+
+319
+00:15:31,248 --> 00:15:34,785
+And run it in CI, so every change gets
+checked.
+
+320
+00:15:34,835 --> 00:15:38,754
+All the code is linked in the description:
+the agent, the server, the cases, the
+
+321
+00:15:38,804 --> 00:15:39,895
+graders and the runner.
+
+322
+00:15:39,945 --> 00:15:44,235
+Next in this series of specials: Claude
+Code from zero, with a complete setup.
+
+323
+00:15:44,285 --> 00:15:46,387
+Subscribe so you don't miss it.

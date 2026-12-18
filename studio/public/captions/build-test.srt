@@ -1,0 +1,351 @@
+1
+00:00:00,000 --> 00:00:01,760
+This is a tip calculator.
+
+2
+00:00:01,810 --> 00:00:06,976
+Type the bill, pick a tip, set how many
+people, and it shows each person's share.
+
+3
+00:00:07,026 --> 00:00:10,929
+Turn on rounding, and everyone pays a
+whole dollar amount.
+
+4
+00:00:10,979 --> 00:00:16,000
+I built it with Claude Code in about
+thirty-seven minutes, in six small slices,
+
+5
+00:00:16,050 --> 00:00:19,168
+and most of my prompts were three words
+long.
+
+6
+00:00:19,218 --> 00:00:21,850
+In this episode, I'll show you how.
+
+7
+00:00:21,900 --> 00:00:25,621
+This is the tip calculator I planned in
+Build-Along zero.
+
+8
+00:00:25,671 --> 00:00:28,164
+Same plan, now actually built.
+
+9
+00:00:28,214 --> 00:00:33,375
+Everything you'll see comes from the real
+build: my real prompts, the real commits,
+
+10
+00:00:33,425 --> 00:00:36,350
+and the notes I wrote after each slice.
+
+11
+00:00:36,400 --> 00:00:37,741
+Quick look at the plan.
+
+12
+00:00:37,791 --> 00:00:42,105
+The goal: for people splitting a
+restaurant bill, it shows each person's
+
+13
+00:00:42,155 --> 00:00:44,143
+share with tip in a few taps.
+
+14
+00:00:44,193 --> 00:00:49,093
+Five must-haves: the bill, five preset
+tips, one to twenty people, a clear
+
+15
+00:00:49,143 --> 00:00:50,979
+result, and rounding up.
+
+16
+00:00:51,029 --> 00:00:55,783
+And a list of what's not in this version,
+like custom tips and dark mode.
+
+17
+00:00:55,833 --> 00:00:58,935
+The most important section is the money
+rules.
+
+18
+00:00:58,985 --> 00:01:04,378
+All the math happens in whole cents, never
+decimal dollars, because decimals can be
+
+19
+00:01:04,428 --> 00:01:06,494
+off by a fraction of a cent.
+
+20
+00:01:06,544 --> 00:01:11,811
+And when a bill doesn't split evenly, some
+people pay one cent more, so the shares
+
+21
+00:01:11,861 --> 00:01:14,230
+always add up to the exact total.
+
+22
+00:01:14,280 --> 00:01:17,117
+The plan lists the test cases that prove
+it.
+
+23
+00:01:17,167 --> 00:01:18,804
+Slice one: setup.
+
+24
+00:01:18,854 --> 00:01:24,220
+My first prompt told Claude to read the
+whole plan and the rules file, then build
+
+25
+00:01:24,270 --> 00:01:26,172
+slice one only, and stop.
+
+26
+00:01:26,222 --> 00:01:32,291
+It set up the project with Vite, React,
+TypeScript and Vitest, and a blank page.
+
+27
+00:01:32,341 --> 00:01:35,550
+I checked it, then ran my checkpoint
+command.
+
+28
+00:01:35,600 --> 00:01:39,509
+That checkpoint command is a small custom
+slash command.
+
+29
+00:01:39,559 --> 00:01:44,778
+After I approve a slice, it runs the
+tests, writes my note into a build log,
+
+30
+00:01:44,828 --> 00:01:47,207
+commits the slice, and tags it.
+
+31
+00:01:47,257 --> 00:01:50,317
+That log is how this episode got made.
+
+32
+00:01:50,367 --> 00:01:53,225
+Slice two: the math, before any screen.
+
+33
+00:01:53,275 --> 00:01:56,566
+My whole prompt was three words: build
+slice two.
+
+34
+00:01:56,616 --> 00:01:59,008
+The plan already said what to build.
+
+35
+00:01:59,058 --> 00:02:04,023
+Claude wrote the money functions and
+nineteen tests, including every test case
+
+36
+00:02:04,073 --> 00:02:05,203
+from the plan.
+
+37
+00:02:05,253 --> 00:02:06,883
+All nineteen passed.
+
+38
+00:02:06,933 --> 00:02:11,762
+Slices three and four built the screen:
+the bill field, the tip buttons, the
+
+39
+00:02:11,812 --> 00:02:14,673
+people stepper, and then the result card.
+
+40
+00:02:14,723 --> 00:02:19,807
+A hundred dollars at fifteen percent,
+split three ways, is a hundred and fifteen
+
+41
+00:02:19,857 --> 00:02:24,749
+dollars, and the app shows one person
+paying thirty-eight thirty-four and two
+
+42
+00:02:24,799 --> 00:02:27,146
+paying thirty-eight thirty-three.
+
+43
+00:02:27,196 --> 00:02:31,283
+That adds up to the exact total, just like
+the plan says.
+
+44
+00:02:31,333 --> 00:02:33,163
+Slice five was rounding up.
+
+45
+00:02:33,213 --> 00:02:37,918
+And this is where Claude did exactly what
+the plan asked: when something isn't
+
+46
+00:02:37,968 --> 00:02:40,087
+clear, ask instead of guessing.
+
+47
+00:02:40,137 --> 00:02:42,294
+It found a case the plan didn't cover.
+
+48
+00:02:42,344 --> 00:02:47,803
+With rounding on, two people can end up a
+whole dollar apart, because one extra cent
+
+49
+00:02:47,853 --> 00:02:50,574
+pushes one share into the next dollar.
+
+50
+00:02:50,624 --> 00:02:54,217
+It kept the exact math and asked me what I
+wanted.
+
+51
+00:02:54,267 --> 00:02:56,372
+I'd seen the same thing while testing.
+
+52
+00:02:56,422 --> 00:03:01,864
+So my checkpoint note became a decision:
+keep that behavior, but add an option to
+
+53
+00:03:01,914 --> 00:03:03,568
+keep all shares even.
+
+54
+00:03:03,618 --> 00:03:08,350
+That's a product decision, and it was mine
+to make, not the AI's.
+
+55
+00:03:08,400 --> 00:03:12,861
+One short prompt later, the option was
+built, with four new tests.
+
+56
+00:03:12,911 --> 00:03:16,345
+Turn it on, and everyone pays twenty-four
+dollars.
+
+57
+00:03:16,395 --> 00:03:21,350
+The extra tip goes from ninety-nine cents
+to a dollar ninety-nine.
+
+58
+00:03:21,400 --> 00:03:23,614
+Now, here's what I'd do differently.
+
+59
+00:03:23,664 --> 00:03:28,281
+That feature went straight into the code,
+and the plan never got updated.
+
+60
+00:03:28,331 --> 00:03:32,628
+It also landed inside the slice six commit
+instead of its own.
+
+61
+00:03:32,678 --> 00:03:38,386
+In Build-Along zero, I said the plan is
+the shared memory between you and the AI.
+
+62
+00:03:38,436 --> 00:03:43,617
+So when a decision changes the app, put it
+in the plan first, then build it.
+
+63
+00:03:43,667 --> 00:03:49,433
+Slice six was polish: focus rings for the
+keyboard, the phone layout, and a README.
+
+64
+00:03:49,483 --> 00:03:54,246
+Testing by hand, I found that pressing
+Enter on a checkbox didn't check it.
+
+65
+00:03:54,296 --> 00:03:55,818
+I asked Claude to look.
+
+66
+00:03:55,868 --> 00:04:00,494
+It explained that's standard: on a
+checkbox, Space toggles it and Enter
+
+67
+00:04:00,544 --> 00:04:03,738
+doesn't, and screen-reader users expect
+that.
+
+68
+00:04:03,788 --> 00:04:05,202
+So we left it alone.
+
+69
+00:04:05,252 --> 00:04:07,417
+Not every surprise is a bug.
+
+70
+00:04:07,467 --> 00:04:08,593
+That's the build.
+
+71
+00:04:08,643 --> 00:04:13,725
+Six slices, thirty-eight passing tests,
+about thirty-seven minutes, and every
+
+72
+00:04:13,775 --> 00:04:15,805
+slice committed and tagged.
+
+73
+00:04:15,855 --> 00:04:18,181
+The plan did most of the talking.
+
+74
+00:04:18,231 --> 00:04:23,750
+My job was to review each slice, test it
+by hand, and make the decisions.
+
+75
+00:04:23,800 --> 00:04:28,025
+Next time, we build something bigger: a
+habit tracker with streaks.
+
+76
+00:04:28,075 --> 00:04:31,551
+Same method: plan first, one slice at a
+time.
+
+77
+00:04:31,601 --> 00:04:32,888
+See you there.

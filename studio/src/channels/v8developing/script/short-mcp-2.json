@@ -1,0 +1,13 @@
+{
+  "id": "short-mcp-2",
+  "title": "Never print in an MCP server",
+  "hook": "Don't print() in an MCP server",
+  "pointsTo": "Special-MCP",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "And one rule for stdio servers: never print to standard output, because that stream is the protocol. When we added a single print to a tool, the client logged \"Failed to parse JSONRPC message from server\". Our test client skipped the bad line, but the docs warn it can break the connection. Send logs to standard error instead. Python's logging module does that by default.",
+      "visuals": "The stdio pipes from scene 37: a `print()` block drops between JSON messages, and the real \"Failed to parse JSONRPC message from server\" line appears. A green path: `logging` → stderr. End card (on screen only): \"Logs go to stderr · Full video linked on this Short\"."
+    }
+  ]
+}

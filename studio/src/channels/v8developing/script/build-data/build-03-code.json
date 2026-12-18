@@ -1,0 +1,44 @@
+{
+  "2": {
+    "file": "src/lib/splits.ts",
+    "at": 589.2,
+    "startLine": 136,
+    "code": "  const shares: Shares = {}\n  const remainders: { id: string; remainder: number; order: number }[] = []\n  let assigned = 0\n  ordered.ids.forEach((id, order) => {\n    const exact = totalCents * (hundredths[id] ?? 0)\n    const cents = Math.floor(exact / FULL_PERCENT)\n    shares[id] = cents\n    assigned += cents\n    remainders.push({ id, remainder: exact % FULL_PERCENT, order })\n  })\n\n  remainders.sort((a, b) => b.remainder - a.remainder || a.order - b.order)\n  let leftover = totalCents - assigned\n  for (const { id } of remainders) {\n    if (leftover === 0) break\n    shares[id] = (shares[id] ?? 0) + 1\n    leftover -= 1\n  }\n  return { ok: true, shares }"
+  },
+  "3": {
+    "file": "src/lib/settle.ts",
+    "at": 802,
+    "startLine": 18,
+    "code": "export function settleUp(balances: Balances, memberOrder: string[]): SuggestedPayment[] {\n  const remaining = memberOrder.map((id) => ({ id, cents: balances[id] ?? 0 }))\n  const payments: SuggestedPayment[] = []\n\n  for (;;) {\n    const debtor = pick(remaining, (cents) => -cents) // owes the most\n    const creditor = pick(remaining, (cents) => cents) // owed the most\n    if (!debtor || !creditor) return payments\n\n    const amountCents = Math.min(-debtor.cents, creditor.cents)\n    payments.push({ from: debtor.id, to: creditor.id, amountCents })\n    debtor.cents += amountCents\n    creditor.cents -= amountCents\n  }"
+  },
+  "5": {
+    "file": "src/lib/groups.ts",
+    "at": 1396.3,
+    "startLine": 57,
+    "code": "export function removalBlocker(group: Group, memberId: string): string | null {\n  const member = group.members.find((m) => m.id === memberId)\n  if (!member) return null\n  if (group.members.length <= LIMITS.minMembers) {\n    return `A group needs at least ${LIMITS.minMembers} people, so ${member.name} can't be removed.`\n  }\n  if (isInvolved(group, memberId)) {\n    return `${member.name} is part of an expense or payment, so they can't be removed.`\n  }\n  if ((computeBalances(group)[memberId] ?? 0) !== 0) {\n    return `${member.name} isn't settled up yet, so they can't be removed.`\n  }\n  return null\n}"
+  },
+  "8": {
+    "file": "src/lib/payments.ts",
+    "at": 4062,
+    "startLine": 5,
+    "code": "/** Records a payment, like \"Sam paid Alex $42.50\", so balances update. */\nexport function recordPayment(\n  data: AppData,\n  groupId: string,\n  input: PaymentInput,\n  makeId: () => string = () => crypto.randomUUID(),\n): AppData {\n  const payment: Payment = { ...input, id: makeId() }\n  return changePayments(data, groupId, (payments) => [...payments, payment])\n}"
+  },
+  "9": {
+    "file": "src/lib/backup.ts",
+    "at": 4490.5,
+    "startLine": 20,
+    "code": "/** Reads a backup file's text. Never throws. */\nexport function parseBackup(text: string): BackupResult {\n  let json: unknown\n  try {\n    json = JSON.parse(text)\n  } catch {\n    return { ok: false, error: \"That file isn't a JSON backup.\" }\n  }\n  const data = parseAppData(json)\n  if (!data) {\n    return {\n      ok: false,\n      error: \"That file isn't an Expense Splitter backup, or it's damaged. Nothing was changed.\",\n    }\n  }\n  return { ok: true, data }\n}"
+  },
+  "10": {
+    "file": "src/Polish.test.tsx",
+    "at": 4914.8,
+    "startLine": 19,
+    "code": " * Fails if any control on screen has no accessible name, or any input has no\n * label. `where` says which screen, so a failure points at it.\n */\nfunction expectEverythingLabelled(where: string) {\n  for (const role of ROLES) {\n    const unnamed = screen.queryAllByRole(role, { name: '' })\n    expect(unnamed.map((el) => el.outerHTML.slice(0, 80)), `${where}: unnamed ${String(role)}`)\n      .toEqual([])"
+  },
+  "6b": {
+    "file": "src/lib/groups.ts",
+    "at": 2977.7,
+    "startLine": 50,
+    "code": "  if (trimmed.length > LIMITS.currency) {\n    return `Keep the symbol to ${LIMITS.currency} characters or fewer.`\n  }\n  // The symbol is shown right before every amount, so \"$1500\" would turn\n  // $25.00 into \"$150025.00\". \\p{Nd} catches digits in any script.\n  if (/\\p{Nd}/u.test(trimmed)) return \"A currency symbol can't contain numbers.\"\n  return null"
+  }
+}

@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,651
+With normal code, you can find a bug by
+running it again.
+
+2
+00:00:03,701 --> 00:00:06,387
+The same input gives the same mistake.
+
+3
+00:00:06,437 --> 00:00:11,321
+With AI, the weird answer might never
+happen again, because the model picks its
+
+4
+00:00:11,371 --> 00:00:13,287
+words with a bit of chance.
+
+5
+00:00:13,337 --> 00:00:17,958
+So save everything: the exact prompt, the
+answer, the model version and
+
+6
+00:00:18,008 --> 00:00:19,093
+the settings.
+
+7
+00:00:19,143 --> 00:00:23,751
+Then when a user reports something
+strange, you can see exactly what the
+
+8
+00:00:23,801 --> 00:00:25,260
+model saw and said.
+
+9
+00:00:25,310 --> 00:00:27,276
+Full video on my channel.

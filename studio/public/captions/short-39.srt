@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:02,514
+Developers use AI to write code.
+
+2
+00:00:02,564 --> 00:00:06,514
+Far fewer use it where mistakes cost the
+most.
+
+3
+00:00:06,564 --> 00:00:12,502
+In Stack Overflow's 2026 survey, about
+seven in ten use AI to write code in an
+
+4
+00:00:12,552 --> 00:00:14,244
+area they know.
+
+5
+00:00:14,294 --> 00:00:17,094
+Four in ten use it to review code.
+
+6
+00:00:17,144 --> 00:00:22,234
+And only one in five use it to deploy or
+run production systems.
+
+7
+00:00:22,284 --> 00:00:27,724
+So the job is shifting: less typing, more
+reviewing and testing.
+
+8
+00:00:27,774 --> 00:00:32,274
+And the closer you get to production, the
+more it's still on you.
+
+9
+00:00:32,324 --> 00:00:34,234
+Full video on my channel.

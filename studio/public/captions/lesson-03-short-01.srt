@@ -1,0 +1,92 @@
+1
+00:00:00,000 --> 00:00:03,750
+You can write your first program right
+now, without installing anything.
+
+2
+00:00:03,800 --> 00:00:05,560
+Open Chrome or Edge.
+
+3
+00:00:05,610 --> 00:00:07,100
+On Windows, press Ctrl+Shift+J.
+
+4
+00:00:07,150 --> 00:00:09,630
+On a Mac, press Command+Option+J.
+
+5
+00:00:09,680 --> 00:00:13,580
+That opens the Console, a place where your
+browser runs JavaScript.
+
+6
+00:00:13,630 --> 00:00:18,568
+Now type console.log, open a parenthesis,
+put Hello, world in double quotes, and
+
+7
+00:00:18,618 --> 00:00:20,200
+close the parenthesis.
+
+8
+00:00:20,250 --> 00:00:21,050
+Press Enter.
+
+9
+00:00:21,100 --> 00:00:22,100
+Hello, world.
+
+10
+00:00:22,150 --> 00:00:23,360
+That's a real program.
+
+11
+00:00:23,410 --> 00:00:28,160
+console is a built-in tool for messages,
+log writes one line, and the quotes mark a
+
+12
+00:00:28,210 --> 00:00:29,340
+piece of text.
+
+13
+00:00:29,390 --> 00:00:32,570
+If you see the word undefined underneath,
+that's normal.
+
+14
+00:00:32,620 --> 00:00:34,470
+It's just what the line gave back.
+
+15
+00:00:34,520 --> 00:00:38,360
+Now try console.log of 2 + 3, with no
+quotes.
+
+16
+00:00:38,410 --> 00:00:39,500
+You get 5.
+
+17
+00:00:39,550 --> 00:00:43,180
+Put quotes around it, and you get the
+text, just as you typed it.
+
+18
+00:00:43,230 --> 00:00:45,540
+That one difference matters more than
+you'd think.
+
+19
+00:00:45,590 --> 00:00:49,844
+Install real tools and run a program from
+a file in Lesson 3 of Learn to Code on
+
+20
+00:00:49,894 --> 00:00:51,220
+The Night Classroom.
+
+21
+00:00:51,270 --> 00:00:53,234
+Full lesson linked on this Short.

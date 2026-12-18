@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:03,916
+Why can't you just give people an AI model
+and call it an app?
+
+2
+00:00:03,966 --> 00:00:05,125
+Four reasons.
+
+3
+00:00:05,175 --> 00:00:07,298
+One: it doesn't know your data.
+
+4
+00:00:07,348 --> 00:00:12,191
+Two: it can be confidently wrong, and it
+sounds just as sure either way.
+
+5
+00:00:12,241 --> 00:00:15,012
+Three: it can't take actions on its own.
+
+6
+00:00:15,062 --> 00:00:17,938
+Four: every answer costs money and time.
+
+7
+00:00:17,988 --> 00:00:23,882
+Fixing those four problems is basically
+the whole job of an AI engineer.
+
+8
+00:00:23,932 --> 00:00:26,555
+I break it all down in my full video.

@@ -1,0 +1,91 @@
+{
+  "id": "video-02",
+  "title": "How I Build Apps With AI Tools (The Real Workflow)",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "You've probably seen videos where someone types one prompt and a finished app pops out. It looks like magic. But that's not how real apps get built, even with AI. That kind of demo app usually falls apart the moment a real person uses it. In this video I'll show you the actual process I use to build and ship apps with Claude Code, step by step.",
+      "visuals": "A single prompt box; a \"finished app\" appears with a sparkle, then a small figure taps it and it cracks and falls apart. Title: \"The real workflow\"."
+    },
+    {
+      "n": 2,
+      "narration": "I've used this process to build several apps, and three of them are live on the Microsoft Store right now: a job search app, a document studio, and a family binder app. The process has eight steps, and the middle of it is a loop you'll repeat many times. Let's go.",
+      "visuals": "Three plain app cards (abstract shapes only, no real screenshots) labelled \"Job search\", \"Document studio\", \"Family binder\" sit on a storefront shelf. `LowerThird`: \"Part 1 · The map\". `FlowDiagram` overview of all eight steps, with steps 4–6 drawn as a loop."
+    },
+    {
+      "n": 3,
+      "narration": "Step one: pick a real problem. Not \"build an AI app\", but something specific, like \"turn my receipts into a spreadsheet\" or \"track my job applications in one place\". The best problems are ones you've had yourself, because you already know what a good answer looks like. Write one sentence: who is this for, and what does it do for them? If you can't write that sentence, the AI can't build it either.",
+      "visuals": "Step 1 highlights. A sticky note types out: \"For: freelancers. Does: turns receipt photos into a spreadsheet.\""
+    },
+    {
+      "n": 4,
+      "narration": "Step two: write a plan. Before any code, I write a short plan document. What the app must do. What it will not do yet. What tech it uses. What the screens are. The \"not yet\" list matters more than people think. It stops the app from growing forever and never shipping. This plan is the most valuable thing you can give an AI coding agent. A vague request gets a vague app. A clear plan gets something close to what you pictured. And you don't have to write it alone. I often ask the AI to question my plan and point out what's missing before we start.",
+      "visuals": "Step 2 highlights. A document builds itself with headings: \"Goal\", \"Must have\", \"Not yet\", \"Tech stack\", \"Screens\". The \"Not yet\" section glows amber. A `ChatBubble` from the AI appears beside it: \"What happens if the photo is blurry?\""
+    },
+    {
+      "n": 5,
+      "narration": "Step three: set up the project context. Claude Code reads a file called CLAUDE.md at the root of your project at the start of every session. I put the rules in there: how to run the app, how to run tests, which libraries to use, and how I like code written. Keep it short and specific. It's like onboarding a new teammate once, instead of repeating yourself every session.",
+      "visuals": "Step 3 highlights. `CodePanel` shows a short `CLAUDE.md`: \"Run: npm run dev\", \"Test: npm test\", \"Use TypeScript\", \"Small functions, clear names\"."
+    },
+    {
+      "n": 6,
+      "narration": "Step four is where the loop starts: build in small slices. I never ask for the whole app at once. I ask for one feature: \"Add a screen where I can upload a receipt photo.\" Small requests are easier for the AI to get right, and much easier for me to check. If a big request goes wrong, you don't know which part broke. If a small one goes wrong, you know exactly where to look. For bigger features, I ask the agent to plan first and show me the steps before it writes any code.",
+      "visuals": "`LowerThird`: \"Part 2 · The loop\". Step 4 highlights. A big \"whole app\" block breaks into small slices; one slice slides into the editor. A short numbered plan appears in a `ChatBubble` before the code starts typing."
+    },
+    {
+      "n": 7,
+      "narration": "What does a good slice request look like? Say what to build, where it goes, and how you'll know it's done. For example: \"Add an upload button to the home screen. Accept photos only. Show the photo once it's uploaded, and add a test for it.\" That's one clear slice with a clear finish line. Compare that to \"make the upload better\". The agent has to guess what \"better\" means, and it won't guess the way you would.",
+      "visuals": "Two `ChatBubble` requests side by side. The vague one (\"make the upload better\") gets a question mark. The clear one has three parts that light up amber in turn: \"What\", \"Where\", \"Done when\"."
+    },
+    {
+      "n": 8,
+      "narration": "Step five: review the changes. The agent shows me what it changed, file by file. I read it. Does it do what I asked? Did it touch things it shouldn't have? Did it invent something that doesn't exist? You don't have to understand every line on day one. Start by checking which files changed, and whether that makes sense for what you asked. This is the step people skip, and it's the one that matters most. You're the senior engineer now. The AI is a fast junior teammate.",
+      "visuals": "Step 5 highlights. A list of changed file names, then a diff view: green added lines, red removed lines. An amber magnifying glass passes over them and stops on one suspicious line, which turns red."
+    },
+    {
+      "n": 9,
+      "narration": "Step six: test it. I run the app and try the feature like a real user would. I click the wrong buttons on purpose. I upload a blurry photo. I also have the agent write automated tests, so later changes don't quietly break earlier work. If something fails, I paste the exact error back in. Specific errors get specific fixes. \"It doesn't work\" gets a guess.",
+      "visuals": "Step 6 highlights. A test runner list: three green checks and one red cross; the error text is copied into a `ChatBubble` and the cross turns green. A second, vague bubble \"It doesn't work\" fades out with a question mark."
+    },
+    {
+      "n": 10,
+      "narration": "Then I save a checkpoint with git. Git saves snapshots of your project, so if the next change goes badly, you can roll back to a version that worked. Then I go back to step four for the next slice. Build, review, test, save. Over and over. That loop is most of the work, and it's where the real progress happens.",
+      "visuals": "The loop arrows animate around steps 4–6 several times; a small \"saved\" flag drops after each lap. Once, a lap goes red and the view rewinds to the last flag."
+    },
+    {
+      "n": 11,
+      "narration": "Let me show you one real lap with the receipt app. The slice: let users fix a total the AI read wrong. I ask the agent for just that. It edits a couple of files and adds an edit button. I review the change and notice it also renamed a function I didn't ask it to touch, so I tell it to put that back. Then I test it: I change a total, refresh the page, and the fix is still there. The tests pass. I save a checkpoint. That's one lap. Then the next slice.",
+      "visuals": "One lap played out on the loop with small panels: a request `ChatBubble`, a diff with one unexpected renamed line circled amber, a \"put that back\" bubble, an app window where a total changes and survives a refresh, green test checks, and a \"saved\" flag."
+    },
+    {
+      "n": 12,
+      "narration": "Step seven: ship it. Package the app, put it online or in a store, and get it in front of real people. Shipping has its own small jobs: an app icon, a description, a privacy policy, and store images. The AI can help with those too. A finished small app teaches you more than a perfect big one that never ships.",
+      "visuals": "`LowerThird`: \"Part 3 · Ship and learn\". Step 7 highlights. Four small checklist items tick off (icon, description, privacy policy, images), then an app window flies into a simple storefront shape."
+    },
+    {
+      "n": 13,
+      "narration": "Step eight: learn and update. What did users struggle with? What did the AI keep getting wrong? I add those lessons to the plan and to CLAUDE.md, so the next round goes faster. Over time, that file becomes a record of everything the project has taught you.",
+      "visuals": "Step 8 highlights. Arrows run from feedback notes back into the plan doc and the `CLAUDE.md` file, which grows a few lines longer."
+    },
+    {
+      "n": 14,
+      "narration": "A few honest warnings. AI coding agents can sound sure and still be wrong. They sometimes make up functions or settings that don't exist. They can fix one bug and quietly create another. And they'll happily build the wrong thing if your plan is unclear. None of that is a reason not to use them. It's the reason the review and test steps exist.",
+      "visuals": "Four warning cards in red outline: \"Sounds sure, can be wrong\", \"Can invent things\", \"Fixes one thing, breaks another\", \"Builds what you asked, not what you meant\". Then each gets an amber shield labelled \"Review\" or \"Test\"."
+    },
+    {
+      "n": 15,
+      "narration": "One more habit that saves me a lot of time. Sometimes the agent gets stuck going in circles, trying the same fix again and again. When that happens, stop. Don't keep saying \"try again\". Step back and explain the problem a different way, or undo to your last checkpoint and start that slice fresh. A clean restart is often faster than a long argument.",
+      "visuals": "A red arrow loops around the same spot, faster each time. An amber \"Stop\" button presses; the view rewinds to the last \"saved\" flag and a fresh green path starts from there."
+    },
+    {
+      "n": 16,
+      "narration": "So here's the whole process: pick a real problem, write a plan, set up context, then loop through build, review, test and save. Then ship it, and learn from it.",
+      "visuals": "Full eight-step `FlowDiagram` with the loop, all steps lit."
+    },
+    {
+      "n": 17,
+      "narration": "Next up, we put this into practice. The build-along series starts next. I'll build a real app from scratch with Claude Code, using exactly this process. Subscribe so you don't miss the first one.",
+      "visuals": "`Outro` (coming-soon variant): card \"Build-along #1 · coming soon\" and subscribe reminder."
+    }
+  ]
+}

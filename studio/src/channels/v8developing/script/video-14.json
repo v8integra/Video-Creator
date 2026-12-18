@@ -1,0 +1,71 @@
+{
+  "id": "video-14",
+  "title": "What Companies Actually Want From AI Engineers",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "AI engineer job posts can look like a wall of buzzwords. LLM orchestration. RAG pipelines. Agentic workflows. Evaluation frameworks. So let's strip them down. We'll use a big dataset of last year's job postings, plus live posts from this month, and find out what companies actually want. It's less mysterious than it looks.",
+      "visuals": "Title: \"What Companies Actually Want From AI Engineers\". A job-post mock-up (\"AI Engineer · Example Co\") fills with buzzword chips landing one by one, each read in the narration. Then the chips fall away and three empty teal-outlined layer slots remain. Two small tags: \"2025 dataset\" and \"Live posts · Dec 2026\"."
+    },
+    {
+      "n": 2,
+      "narration": "Our main source is Stanford's AI Index for 2026, which uses job posting data from Lightcast. In 2025, about two and a half percent of all job postings in the United States asked for AI skills. That's a small slice, but it's growing every year. And one posting can list many skills, so keep that in mind as we go.",
+      "visuals": "A source card: \"Stanford AI Index 2026 · Lightcast job posting data · US\". A 100-dot grid with about 2.5 dots lit teal: \"2.56% of US postings ask for AI skills (2025)\". A small rising line (2014 → 2025) beside it. A chip: \"1 posting = many skills\". Source tag (Fig. 4.4.1)."
+    },
+    {
+      "n": 3,
+      "narration": "Here's the first surprise. The most requested skill in AI job postings isn't an AI skill at all. It's Python, in about 259,000 postings, up nearly 30% in a year. And look at the rest of the top ten. Computer science. Scalability. Automation. SQL. Data analysis. Project management. Amazon Web Services. That's a software engineering list.",
+      "visuals": "A `BarChart` of the top 10 (Fig. 4.4.4), Python bar first and highlighted teal: \"258,674 · +~30% vs 2024\". The other bars draw in as named. A stamp lands over the chart: \"Software engineering\". Source tag."
+    },
+    {
+      "n": 4,
+      "narration": "So the first thing companies want is a software engineer. The live posts we read asked for three to five years or more of software engineering experience. One asked that the experience include at least one AI feature that actually shipped. The AI part sits on top of normal engineering, not instead of it.",
+      "visuals": "Layer 1 \"Software engineer\" (amber) slides into the stack. Four small anonymous post cards (\"Live post · Dec 2026\") each show an experience chip: \"3+ yrs\", \"5+ yrs\", \"5+ yrs\", \"5–7+ yrs\". One card highlights \"…including one shipped LLM feature\" (paraphrase chip, not a quote)."
+    },
+    {
+      "n": 5,
+      "narration": "Layer two: building with models, not training them. In the same data, large language models showed up in about 38,000 postings, double the year before. Prompt engineering more than tripled. And RAG, which means searching your own documents and handing the results to the model, went from about 2,900 postings to more than 12,000. In the live posts we read, none required you to train a model. Fine-tuning showed up only as a nice to have.",
+      "visuals": "Layer 2 \"Builds with models\" (blue) slides in. A paired-bar chart 2024 vs 2025 (Fig. 4.4.6): \"LLMs 19,045 → 38,526 (×2)\", \"Prompt engineering 6,152 → 22,227 (×3.6)\", \"RAG 2,885 → 12,609 (×4.4)\". A small RAG diagram reused from Video 10: documents → search → blue core. Then a \"Train a model\" chip with \"0 of 4 live posts required it\" and a grey \"Fine-tuning · nice to have\" chip."
+    },
+    {
+      "n": 6,
+      "narration": "The fastest change is agents. Postings that mentioned agentic AI went from 151 to over 16,000 in one year. AI agents went from about 1,300 to over 15,000. Meanwhile, the share of AI postings that mention ChatGPT fell by about a third. Companies care less about whether you use a chat tool, and more about whether you can build a system that does a task.",
+      "visuals": "An \"Agents\" chip snaps onto layer 2. Two counters race up (Fig. 4.4.7): \"Agentic AI 151 → 16,541\" and \"AI agents 1,310 → 15,217\". A third bar shrinks: \"ChatGPT share of AI postings 25% → 16% (−35%)\" (Fig. 4.4.8). Then a split: \"Uses a chat tool\" (fading) vs \"Builds a system that does a task\" (teal, the agent loop from Video 10). Source tag."
+    },
+    {
+      "n": 7,
+      "narration": "Layer three: proof that it works. Every live post we read asked for evals, and for monitoring once it ships. One post put it this way: with measured accuracy, not a convincing demo. Another asked for evals that teams can trust. That's the testing idea from Video 6, and it's turning into a core part of the job.",
+      "visuals": "Layer 3 \"Proves it works\" (teal) slides in. A tally row: \"Evals 4/4 · Monitoring 4/4\". Two quote cards, each tagged \"Live AI engineer post · Dec 2026\": \"with measured accuracy, not a convincing demo\" and \"evals that teams can trust\". A \"Video 6\" tag with the eval-suite icon."
+    },
+    {
+      "n": 8,
+      "narration": "And it has to run in production. Over the last decade, the fastest growing skills in the AI Index are about running systems at scale: cloud services like Amazon Web Services, scalability, and workflow management. In the live posts, that meant tracing every call to the model, setting alerts, and keeping costs under control.",
+      "visuals": "A long-run growth chart (Fig. 4.4.4, vs 2013–15): \"AWS +1,358%\", \"Workflow management +818%\", \"Scalability +733%\". Then a small dashboard mock-up: a trace list of model calls, an alert bell, a cost line (fake numbers). A \"Production\" chip joins layer 3."
+    },
+    {
+      "n": 9,
+      "narration": "So here's how to read a job post. Translate each buzzword into a task. LLM orchestration means calling a model's API, often in a loop. A RAG pipeline means searching your documents, then asking the model. An evaluation framework means tests for answers that change. And LLMOps means logs, costs, and alerts. Read the tasks, not the title.",
+      "visuals": "The scene 1 job-post mock-up returns (\"Example Co\", `jobs.example.com`). Each buzzword flips like a card to its plain task: \"LLM orchestration → call a model's API, often in a loop\"; \"RAG pipeline → search your docs, then ask the model\"; \"Evaluation framework → tests for changing answers\"; \"LLMOps → logs, costs, alerts\". Ends on \"Read the tasks, not the title\"."
+    },
+    {
+      "n": 10,
+      "narration": "What didn't show up much? None of the live posts we read required a PhD. Only one listed a degree as required, and one said plainly that it didn't care about qualifications. They cared about what you've built.",
+      "visuals": "Three chips: \"PhD required · 0 of 4\", \"Degree required · 1 of 4\", and a quote card: \"We don't actually care about qualifications.\" (Live post · Dec 2026). Then a \"What you've built\" card with a small project frame."
+    },
+    {
+      "n": 11,
+      "narration": "A few honest caveats. Job postings aren't hires. The big numbers come from one dataset and one year. And we only read a handful of live posts, so treat them as examples, not statistics. Also, entry level is still the hardest door. In Indeed's data, most of the recent growth in software postings went to senior roles.",
+      "visuals": "A `Callout`: \"Postings ≠ hires · one dataset, one year · live posts = examples\". Then a stacked bar from Video 8: \"71% of software posting growth → senior roles\" with the tag \"Indeed Hiring Lab, May 2025–May 2026\" and a \"Video 8\" tag."
+    },
+    {
+      "n": 12,
+      "narration": "So what should you do with this? Build one small project that shows all three layers. Solid code around a model. A feature that uses an API, and maybe search over your own documents. Then tests for its answers, and logging once it runs. The ticket sorter from my last video is a good start. Add evals and logging, and put it online.",
+      "visuals": "The three-layer stack fills with a project: layer 1 \"Solid code\", layer 2 \"API call · search your docs\", layer 3 \"Tests · logging · online\". Then Video 13's Ticket Sorter page (mock-up) with a \"Video 13\" tag, and two new teal chips attach: \"+ evals\", \"+ logging\"."
+    },
+    {
+      "n": 13,
+      "narration": "So here's the recap. Companies want a software engineer first. Then someone who builds with models, not trains them, and more and more, builds agents. Then proof that it works: evals, monitoring, and production. Read job posts by their tasks, not their buzzwords. Next, we'll add an AI feature to an app you already have. Subscribe so you don't miss it.",
+      "visuals": "The full three-layer stack, each layer ticking with the narration. Then `Outro` with two cards: \"Adding an AI Feature to an App You Already Have\" (coming soon) and \"Your First AI App in an Afternoon\" (Video 13's thumbnail, already out)."
+    }
+  ]
+}

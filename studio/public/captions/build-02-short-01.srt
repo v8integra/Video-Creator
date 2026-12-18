@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:05,196
+In snake, when the snake moves, its tail
+moves out of the way, so chasing your own
+
+2
+00:00:05,246 --> 00:00:06,308
+tail is safe.
+
+3
+00:00:06,358 --> 00:00:11,381
+But on the move where the snake eats and
+grows, the tail stays put, and running
+
+4
+00:00:11,431 --> 00:00:13,074
+into it ends the game.
+
+5
+00:00:13,124 --> 00:00:16,463
+It's an easy rule to get wrong, in either
+direction.
+
+6
+00:00:16,513 --> 00:00:22,146
+In my build, a test checks both cases, and
+Claude broke the rule on purpose to prove
+
+7
+00:00:22,196 --> 00:00:23,779
+the test catches it.
+
+8
+00:00:23,829 --> 00:00:25,723
+Full build on my channel.

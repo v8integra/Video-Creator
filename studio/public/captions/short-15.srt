@@ -1,0 +1,26 @@
+1
+00:00:00,000 --> 00:00:05,128
+If I had to become an AI engineer from
+zero, I wouldn't start with AI.
+
+2
+00:00:05,178 --> 00:00:08,738
+I'd learn plain code first, then how apps
+fit together.
+
+3
+00:00:08,788 --> 00:00:15,219
+Only then would I call a model from my own
+code, and add the AI parts one at a time:
+
+4
+00:00:15,269 --> 00:00:18,585
+instructions, context, tools, and evals.
+
+5
+00:00:18,635 --> 00:00:21,081
+Nine steps, in a specific order.
+
+6
+00:00:21,131 --> 00:00:24,174
+The full roadmap is in my next video.

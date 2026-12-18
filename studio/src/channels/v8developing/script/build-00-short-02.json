@@ -1,0 +1,13 @@
+{
+  "id": "build-00-short-02",
+  "title": "The most important line in any plan",
+  "hook": "The section most AI plans are missing",
+  "pointsTo": "build-00",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "The most important part of any plan for an AI coding tool isn't the feature list. It's the list of what you're not building. I call it \"not in this version.\" Accounts, sync, reminders: good ideas, just not now. That one list stops scope creep, it tells the AI exactly where to stop, and it's how your app actually ships instead of growing forever. Write it down, and those ideas stop sneaking back in. My full plan, with this list, is in the repo linked on my channel.",
+      "visuals": "Feature chips sorting into \"Must have\" and \"Not in this version\", with the shield icon landing on the second column."
+    }
+  ]
+}

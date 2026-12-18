@@ -1,0 +1,13 @@
+{
+  "id": "build-01-short-01",
+  "title": "My AI pushed back before writing code",
+  "hook": "My AI pushed back before writing any code",
+  "pointsTo": "build-01",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Before writing a single line of my habit tracker, Claude read my plan and pushed back. It found two gaps in my workflow, and ten questions my plan never answered. Should deleting a habit erase its history? Does the calendar start on Sunday or Monday? Can you check off a day before the habit even existed? Then it proposed seven exact edits to the plan, and marked every answer it had picked for me. I read them, changed what I wanted, and only then did it start building. A few minutes of questions saved hours of fixing the wrong app. Full build on my channel.",
+      "visuals": "Counters for 2 gaps and 10 questions, three of the real questions, then the plan with 7 edits approved."
+    }
+  ]
+}

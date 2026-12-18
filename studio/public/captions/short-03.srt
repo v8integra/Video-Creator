@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:02,465
+You've seen it: one prompt, finished app.
+
+2
+00:00:02,515 --> 00:00:04,288
+Here's what actually happens.
+
+3
+00:00:04,338 --> 00:00:05,356
+You plan it.
+
+4
+00:00:05,406 --> 00:00:07,062
+You build one small piece.
+
+5
+00:00:07,112 --> 00:00:08,743
+You review every change.
+
+6
+00:00:08,793 --> 00:00:09,847
+You test it.
+
+7
+00:00:09,897 --> 00:00:10,928
+You save it.
+
+8
+00:00:10,978 --> 00:00:13,795
+Then you do that again, maybe fifty times.
+
+9
+00:00:13,845 --> 00:00:17,718
+AI makes each lap faster, but you still
+run the laps.
+
+10
+00:00:17,768 --> 00:00:21,866
+And that's good news, because the laps are
+where you catch the mistakes.
+
+11
+00:00:21,916 --> 00:00:24,005
+Full workflow on my channel.

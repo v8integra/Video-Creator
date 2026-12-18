@@ -1,0 +1,37 @@
+1
+00:00:00,000 --> 00:00:05,325
+The most important part of any plan for an
+AI coding tool isn't the feature list.
+
+2
+00:00:05,375 --> 00:00:07,535
+It's the list of what you're not building.
+
+3
+00:00:07,585 --> 00:00:09,375
+I call it "not in this version."
+
+4
+00:00:09,425 --> 00:00:13,337
+Accounts, sync, reminders: good ideas,
+just not now.
+
+5
+00:00:13,387 --> 00:00:18,749
+That one list stops scope creep, it tells
+the AI exactly where to stop, and it's how
+
+6
+00:00:18,799 --> 00:00:22,315
+your app actually ships instead of growing
+forever.
+
+7
+00:00:22,365 --> 00:00:26,078
+Write it down, and those ideas stop
+sneaking back in.
+
+8
+00:00:26,128 --> 00:00:30,752
+My full plan, with this list, is in the
+repo linked on my channel.

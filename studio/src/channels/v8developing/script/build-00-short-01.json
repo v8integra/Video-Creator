@@ -1,0 +1,13 @@
+{
+  "id": "build-00-short-01",
+  "title": "One prompt vs one page",
+  "hook": "Same AI, same idea, very different apps",
+  "pointsTo": "build-00",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Two people, same AI coding tool, same idea: a habit tracker. One types a single sentence and hits enter. The other spends fifteen minutes writing a one-page plan first: what it does, what it won't do yet, and the tricky rules. One gets an app that isn't what they pictured, and every fix breaks something else. The other gets something close to what they imagined. AI builds what you describe, not what you meant, and a plan closes that gap before the first line of code. Full breakdown on my channel.",
+      "visuals": "The split-screen opening from scene 1, sped up, ending on \"The difference is the plan.\""
+    }
+  ]
+}

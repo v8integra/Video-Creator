@@ -1,0 +1,32 @@
+1
+00:00:00,000 --> 00:00:01,131
+Quick difference.
+
+2
+00:00:01,181 --> 00:00:06,065
+A machine learning engineer makes the
+model: data, training, math.
+
+3
+00:00:06,115 --> 00:00:11,165
+An AI engineer uses a model that already
+exists to build a product.
+
+4
+00:00:11,215 --> 00:00:13,392
+Same field, different jobs.
+
+5
+00:00:13,442 --> 00:00:19,025
+If you want to start building today, the
+AI engineering path is the faster way in.
+
+6
+00:00:19,075 --> 00:00:22,449
+You don't need to train a model to build
+something useful.
+
+7
+00:00:22,499 --> 00:00:27,745
+I compare all three roles, including
+software engineer, in my full video.

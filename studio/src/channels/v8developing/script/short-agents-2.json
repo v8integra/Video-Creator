@@ -1,0 +1,13 @@
+{
+  "id": "short-agents-2",
+  "title": "Your AI agent gets dumber the longer it runs",
+  "hook": "Call 1: 798 tokens. Call 6: 8,216.",
+  "pointsTo": "Special-Agents",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Look at our run. The first call sent under eight hundred tokens. The last one sent over eight thousand. Ten times as much in six calls, on a tiny project. The big jump came right after it read four files, because every file it reads rides along in every call after that. And we pay for it every time: the six calls added up to twenty-seven thousand input tokens, for a conversation that ended at eight thousand. And more context isn't just more cost. Old file contents, failed attempts and stale test output stay in the window, next to the things that matter now. The model has to work around all of it. Long runs get slower, more expensive, and less focused. They repeat old mistakes, or forget the original task. That's context pollution.",
+      "visuals": "Scenes 40 + 41 in vertical: the real tokens-per-call chart (798 → 8,216, the jump after reading 4 files), then the loop ring filling with stale context and the task getting buried. End card: Full video."
+    }
+  ]
+}

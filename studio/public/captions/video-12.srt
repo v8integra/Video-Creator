@@ -1,0 +1,394 @@
+1
+00:00:00,767 --> 00:00:04,109
+A normal server doesn't care how long your
+request is.
+
+2
+00:00:04,159 --> 00:00:05,769
+A model does.
+
+3
+00:00:05,819 --> 00:00:10,779
+Every word you send, and every word it
+sends back, ends up on the bill.
+
+4
+00:00:10,849 --> 00:00:13,869
+That changes how you design an AI feature.
+
+5
+00:00:13,919 --> 00:00:19,039
+Let's look at how server costs work, how
+token costs work, and what you can do
+
+6
+00:00:19,089 --> 00:00:21,454
+about it, with real prices.
+
+7
+00:00:21,504 --> 00:00:24,574
+With a regular cloud server, you pay for
+time.
+
+8
+00:00:24,624 --> 00:00:29,867
+Amazon's on-demand pricing bills compute
+by the hour or by the second, for as long
+
+9
+00:00:29,917 --> 00:00:31,674
+as the server runs.
+
+10
+00:00:31,724 --> 00:00:35,704
+A short request and a long request cost
+about the same.
+
+11
+00:00:35,754 --> 00:00:38,854
+So do a busy hour and a quiet one.
+
+12
+00:00:38,904 --> 00:00:44,260
+Your cost follows how many servers you
+run, not what's inside each request.
+
+13
+00:00:44,310 --> 00:00:47,090
+A model API flips that around.
+
+14
+00:00:47,140 --> 00:00:51,080
+You pay per token, on every request.
+
+15
+00:00:51,210 --> 00:00:53,820
+A token is a small piece of text.
+
+16
+00:00:53,870 --> 00:00:59,440
+OpenAI's rule of thumb is that a hundred
+tokens is about seventy-five words.
+
+17
+00:00:59,490 --> 00:01:02,820
+It's only an estimate, and it depends on
+the model.
+
+18
+00:01:02,870 --> 00:01:08,051
+Anthropic notes that its newer tokenizer
+produces about thirty percent more tokens
+
+19
+00:01:08,101 --> 00:01:09,824
+for the same text.
+
+20
+00:01:09,874 --> 00:01:14,384
+You pay for two things: the tokens you
+send in, and the tokens the model
+
+21
+00:01:14,434 --> 00:01:15,764
+writes back.
+
+22
+00:01:15,814 --> 00:01:19,514
+They're priced separately, and output
+costs more.
+
+23
+00:01:19,574 --> 00:01:25,335
+On Anthropic's pricing page right now,
+Claude Sonnet 5.5 is two dollars per
+
+24
+00:01:25,385 --> 00:01:30,844
+million input tokens, and ten dollars per
+million output tokens.
+
+25
+00:01:30,894 --> 00:01:34,857
+That's five times more for every word it
+writes.
+
+26
+00:01:34,907 --> 00:01:39,187
+Let's price a real feature, like the
+ticket summary from my last video.
+
+27
+00:01:39,237 --> 00:01:45,137
+Say each request sends two thousand
+tokens: your instructions plus the ticket.
+
+28
+00:01:45,227 --> 00:01:48,587
+The summary comes back at three hundred
+tokens.
+
+29
+00:01:48,637 --> 00:01:53,577
+That's less than one cent per ticket,
+about seven tenths of a cent.
+
+30
+00:01:53,637 --> 00:01:58,619
+At a thousand tickets a day, that's seven
+dollars a day, or around two hundred and
+
+31
+00:01:58,669 --> 00:02:00,483
+ten dollars a month.
+
+32
+00:02:00,533 --> 00:02:06,513
+Now someone adds a twenty-page help
+document to every prompt, just in case.
+
+33
+00:02:06,563 --> 00:02:12,643
+That's about twenty thousand more input
+tokens, on every single request.
+
+34
+00:02:12,703 --> 00:02:17,123
+The same feature now costs almost five
+cents per ticket.
+
+35
+00:02:17,173 --> 00:02:20,593
+That's around fourteen hundred dollars a
+month.
+
+36
+00:02:20,643 --> 00:02:21,703
+Nothing broke.
+
+37
+00:02:21,753 --> 00:02:23,623
+Nobody added a server.
+
+38
+00:02:23,673 --> 00:02:26,124
+The prompt just got longer.
+
+39
+00:02:26,174 --> 00:02:27,574
+There's an upside too.
+
+40
+00:02:27,624 --> 00:02:31,344
+When nobody uses the feature, it costs
+nothing.
+
+41
+00:02:31,394 --> 00:02:35,424
+A server costs money at three in the
+morning with zero visitors.
+
+42
+00:02:35,474 --> 00:02:39,394
+Tokens only cost money when someone
+actually asks.
+
+43
+00:02:39,444 --> 00:02:45,134
+So a small project with only a few users
+can be very cheap to run.
+
+44
+00:02:45,264 --> 00:02:48,884
+The flip side is that a server bill is
+easy to predict.
+
+45
+00:02:48,934 --> 00:02:54,263
+A token bill moves with every new user and
+every prompt change.
+
+46
+00:02:54,313 --> 00:02:56,763
+So how do you keep the bill down?
+
+47
+00:02:56,813 --> 00:02:59,673
+First, pick the model that fits the job.
+
+48
+00:02:59,723 --> 00:03:05,113
+Claude Haiku 5.5 costs ten cents per
+million input tokens and fifty cents per
+
+49
+00:03:05,163 --> 00:03:09,953
+million output, for prompts up to a
+hundred thousand tokens.
+
+50
+00:03:10,003 --> 00:03:14,107
+Our ticket summary would drop from about
+two hundred and ten dollars a month
+
+51
+00:03:14,157 --> 00:03:15,523
+to around ten.
+
+52
+00:03:15,603 --> 00:03:18,123
+Run your evals on the cheaper model first.
+
+53
+00:03:18,173 --> 00:03:22,132
+If the scores hold up, you've cut the bill
+twenty times.
+
+54
+00:03:22,182 --> 00:03:24,472
+Second, send less.
+
+55
+00:03:24,522 --> 00:03:27,872
+Only include the context the model
+actually needs.
+
+56
+00:03:27,922 --> 00:03:32,055
+That's retrieval: search for the right
+paragraph instead of pasting in the
+
+57
+00:03:32,105 --> 00:03:33,552
+whole document.
+
+58
+00:03:33,692 --> 00:03:37,461
+And use prompt caching for the parts that
+repeat on every call, like
+
+59
+00:03:37,511 --> 00:03:39,032
+your instructions.
+
+60
+00:03:39,082 --> 00:03:44,352
+On most models, reading from the cache
+costs a tenth of the normal input price.
+
+61
+00:03:44,409 --> 00:03:49,859
+Third, control the output, because output
+is the expensive side.
+
+62
+00:03:49,909 --> 00:03:54,449
+Ask for a short answer, or for JSON with
+just the fields you need.
+
+63
+00:03:54,499 --> 00:03:59,459
+And set max tokens, the hard limit on how
+much the model can write.
+
+64
+00:03:59,509 --> 00:04:03,215
+The model can stop sooner, but it can't go
+over.
+
+65
+00:04:03,265 --> 00:04:06,535
+Fourth, if the answer can wait, batch it.
+
+66
+00:04:06,585 --> 00:04:11,543
+Anthropic's Batch API handles large
+volumes of requests in the background, at
+
+67
+00:04:11,593 --> 00:04:15,385
+a fifty percent discount on both input and
+output.
+
+68
+00:04:15,435 --> 00:04:20,535
+Think nightly reports, tagging old
+tickets, or re-running your eval set.
+
+69
+00:04:20,585 --> 00:04:23,211
+Anything nobody is waiting on.
+
+70
+00:04:23,261 --> 00:04:25,381
+Finally, measure it.
+
+71
+00:04:25,431 --> 00:04:29,691
+Every response tells you how many input
+and output tokens it used.
+
+72
+00:04:29,741 --> 00:04:33,891
+Log that next to the feature's name, and
+you can see what each feature
+
+73
+00:04:33,941 --> 00:04:35,241
+really costs.
+
+74
+00:04:35,291 --> 00:04:40,081
+Anthropic also has a free endpoint that
+counts tokens before you send.
+
+75
+00:04:40,131 --> 00:04:45,515
+Then set an alert, so a prompt change that
+doubles the cost shows up the same day,
+
+76
+00:04:45,565 --> 00:04:48,021
+not on next month's invoice.
+
+77
+00:04:48,081 --> 00:04:52,736
+Treat tokens like any other resource
+limit, the same way you'd watch memory
+
+78
+00:04:52,786 --> 00:04:54,629
+or database queries.
+
+79
+00:04:54,679 --> 00:04:59,639
+So: servers cost by time, and tokens cost
+by size.
+
+80
+00:04:59,689 --> 00:05:06,309
+Every request is priced by what goes in
+and what comes out, and output costs more.
+
+81
+00:05:06,359 --> 00:05:12,478
+Pick the right model, send less, cap the
+output, batch what can wait, and log
+
+82
+00:05:12,528 --> 00:05:14,209
+every request.
+
+83
+00:05:14,259 --> 00:05:18,929
+Prices change often, so check the pricing
+page before you plan.
+
+84
+00:05:18,979 --> 00:05:22,879
+Next, we'll build your first AI app in an
+afternoon.
+
+85
+00:05:22,929 --> 00:05:25,289
+Subscribe so you don't miss it.

@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,326
+Adding AI to an app people already use?
+
+2
+00:00:03,376 --> 00:00:06,356
+Make sure it can never make the app worse.
+
+3
+00:00:06,406 --> 00:00:10,776
+Let the AI suggest, and keep a person
+clicking Save.
+
+4
+00:00:10,826 --> 00:00:12,896
+Give the model call a timeout.
+
+5
+00:00:12,946 --> 00:00:17,936
+If it fails, show nothing, and the app
+works exactly like it did before.
+
+6
+00:00:17,986 --> 00:00:20,656
+Put the feature behind a setting you can
+switch off.
+
+7
+00:00:20,706 --> 00:00:26,756
+And turn it on for one person first, so
+you learn before everyone sees it.
+
+8
+00:00:26,806 --> 00:00:28,784
+Full video on my channel.

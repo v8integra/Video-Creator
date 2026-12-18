@@ -1,0 +1,540 @@
+{
+  "id": "build-rec",
+  "title": "Build-along test: Tip Calculator, from the real recording",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "This is a build-along test. I'm building a tip calculator from a written plan, with Claude Code doing the typing, in six small slices. Everything you'll see is the real build, recorded start to finish. The slow parts are sped up, and the speed is always on screen.",
+      "visuals": "Title card over the finished app, blurred.",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null
+    },
+    {
+      "n": 2,
+      "narration": "The plan is already in the project folder. It lists the features, the money rules, and six slices to build in order. So my first message is short: read the plan, build slice one only, then stop.",
+      "visuals": "Chat: the kickoff message.",
+      "slice": 1,
+      "who": "me",
+      "label": "The kickoff",
+      "footage": {
+        "from": 208.4,
+        "to": 214,
+        "kind": "chat",
+        "crop": [
+          520,
+          300,
+          0,
+          740
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "narration": "Slice one is setup. Claude creates the project, installs only the tools the plan allows, and opens the app in a browser to make sure the blank page loads.",
+      "visuals": "Chat while Claude works.",
+      "slice": 1,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 214,
+        "to": 274.6,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 4,
+      "narration": "Then it stops and reports back. One detail I like: a security scan flagged warnings in the build tools. Claude explains they only affect development, and that the suggested fix would downgrade Vite, so it leaves them alone and tells me why.",
+      "visuals": "Chat: the slice 1 summary.",
+      "slice": 1,
+      "who": "claude",
+      "label": "Claude's summary",
+      "fact": "Flagged npm audit warnings, explained why it left them",
+      "footage": {
+        "from": 274.6,
+        "to": 300,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "n": 5,
+      "narration": "I check the blank page myself, then save a checkpoint. The checkpoint command runs the tests, writes my note into the build log, commits, and tags the slice. Every slice ends this way.",
+      "visuals": "Chat: the /checkpoint command and its commit hash.",
+      "slice": 1,
+      "who": "me",
+      "label": "Checkpoint",
+      "done": true,
+      "fact": "0fff063 · slice-1",
+      "footage": {
+        "from": 334,
+        "to": 367,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 6,
+      "narration": "Slice two is the math, and no screens yet. Every amount is stored in whole cents, so there are no floating-point surprises, and the tests are written right alongside the functions.",
+      "visuals": "Chat while Claude works.",
+      "slice": 2,
+      "who": "claude",
+      "label": "Claude builds it",
+      "fact": "All money in whole cents",
+      "footage": {
+        "from": 380,
+        "to": 426.5,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 7,
+      "narration": "This time Claude hands me two decisions: should the bill accept commas, and who pays the leftover cent when a bill doesn't split evenly? It also noticed one example in my own plan doesn't add up, and flagged it before it could cause a bad test.",
+      "visuals": "Chat: the slice 2 summary with its two choices.",
+      "slice": 2,
+      "who": "claude",
+      "label": "Claude's summary",
+      "fact": "Two decisions for me, and a mistake in my plan's example",
+      "footage": {
+        "from": 426.5,
+        "to": 446,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 8,
+      "narration": "I run the tests myself, and nineteen pass. For the leftover cent, I decide it goes to the first person, and that decision goes into my checkpoint note.",
+      "visuals": "Chat: the test result and my checkpoint being typed.",
+      "slice": 2,
+      "who": "me",
+      "label": "My test",
+      "tests": 19,
+      "footage": {
+        "from": 446,
+        "to": 476,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 9,
+      "narration": "Checkpoint two, saved with my decision.",
+      "visuals": "Chat: the checkpoint.",
+      "slice": 2,
+      "who": "me",
+      "label": "Checkpoint",
+      "done": true,
+      "fact": "f70212a · slice-2",
+      "footage": {
+        "from": 496,
+        "to": 521,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "narration": "Slice three is the input form: the bill field, the five tip buttons, and a people counter. Along the way, Claude finds a dev server it left running from slice one, and shuts it down.",
+      "visuals": "Chat while Claude works.",
+      "slice": 3,
+      "who": "claude",
+      "label": "Claude builds it",
+      "fact": "Found and stopped its own leftover server",
+      "footage": {
+        "from": 524,
+        "to": 600,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 11,
+      "narration": "Now I can click things. I type a hundred dollars, switch the tip to twenty-five percent, and push the people count up and back down. No results yet. Those come in the next slice.",
+      "visuals": "The app: the input form.",
+      "slice": 3,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 672,
+        "to": 694,
+        "kind": "app",
+        "crop": [
+          640,
+          480,
+          840,
+          250
+        ]
+      }
+    },
+    {
+      "n": 25,
+      "narration": "Before approving, I also read the code. This is the tip buttons component. Each button marks itself as pressed when it's the one selected, so a screen reader announces which tip is chosen, not just a row of numbers.",
+      "visuals": "VS Code: TipButtons.tsx, aria-pressed highlighted.",
+      "slice": 3,
+      "who": "me",
+      "label": "Reading the code",
+      "fact": "aria-pressed={percent === value}",
+      "footage": {
+        "from": 700,
+        "to": 712,
+        "kind": "code",
+        "crop": [
+          760,
+          480,
+          1160,
+          40
+        ]
+      },
+      "highlight": {
+        "y": 410,
+        "h": 22,
+        "phrase": "Each button marks"
+      }
+    },
+    {
+      "n": 26,
+      "narration": "And here's the heart of the app, from slice two. To split a total, it divides in whole cents, works out how many cents are left over, and gives one extra cent to each of the first few people. That's the rule I confirmed at the slice two checkpoint, now in code.",
+      "visuals": "VS Code: splitCents in money.ts.",
+      "slice": 3,
+      "who": "me",
+      "label": "Reading the code",
+      "fact": "i < remainder ? base + 1 : base",
+      "footage": {
+        "from": 642.5,
+        "to": 646.5,
+        "kind": "code",
+        "crop": [
+          760,
+          260,
+          1160,
+          40
+        ]
+      },
+      "highlight": {
+        "y": 185,
+        "h": 58,
+        "phrase": "works out how many"
+      }
+    },
+    {
+      "n": 12,
+      "narration": "The form works and the code is clean, so I save checkpoint three. Twenty-two tests are passing now.",
+      "visuals": "Chat: the checkpoint.",
+      "slice": 3,
+      "who": "me",
+      "label": "Checkpoint",
+      "done": true,
+      "tests": 22,
+      "fact": "b189bc7 · slice-3",
+      "footage": {
+        "from": 735,
+        "to": 764,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 13,
+      "narration": "Slice four adds the results. Claude writes the result card and the logic for uneven splits, then checks its own work in the browser, at desktop and phone width.",
+      "visuals": "Chat while Claude works.",
+      "slice": 4,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 768,
+        "to": 837.6,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "narration": "It even caught a problem on its own. On a phone-sized screen, one label wrapped onto two lines, so it fixed that before handing over.",
+      "visuals": "Chat: the slice 4 summary.",
+      "slice": 4,
+      "who": "claude",
+      "label": "Claude's summary",
+      "fact": "Caught on its own: a label wrapping at phone width",
+      "footage": {
+        "from": 837.6,
+        "to": 860,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          50
+        ]
+      }
+    },
+    {
+      "n": 27,
+      "narration": "The split line itself is built here. It finds the highest and lowest share, counts how many people pay each, and writes it the way a person would say it: one person pays thirty-eight thirty-four, two pay thirty-eight thirty-three.",
+      "visuals": "VS Code: summarizeShares in result.ts.",
+      "slice": 4,
+      "who": "me",
+      "label": "Reading the code",
+      "fact": "\"1 person pays $38.34, 2 pay $38.33\"",
+      "footage": {
+        "from": 848.5,
+        "to": 853.5,
+        "kind": "code",
+        "crop": [
+          760,
+          420,
+          1160,
+          40
+        ]
+      },
+      "highlight": {
+        "y": 297,
+        "h": 95,
+        "phrase": "counts how many"
+      }
+    },
+    {
+      "n": 15,
+      "narration": "Now it's my turn. A hundred dollars at fifteen percent: for two people, that's fifty-seven fifty each. With three people the split is uneven, so one person pays a cent more. Then ten percent, and an odd bill of twenty dollars and one cent. Every time, the shares add up to the total, to the cent.",
+      "visuals": "The app: my four test cases.",
+      "slice": 4,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 870,
+        "to": 897,
+        "kind": "app",
+        "crop": [
+          700,
+          530,
+          700,
+          300
+        ]
+      }
+    },
+    {
+      "n": 16,
+      "narration": "Every cent is accounted for, so checkpoint four goes in, with twenty-nine tests passing.",
+      "visuals": "Chat: the checkpoint.",
+      "slice": 4,
+      "who": "me",
+      "label": "Checkpoint",
+      "done": true,
+      "tests": 29,
+      "fact": "352d79e · slice-4",
+      "footage": {
+        "from": 925,
+        "to": 956,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 17,
+      "narration": "Slice five is rounding up: a toggle that rounds each share up to the next whole dollar, and shows the extra tip that creates.",
+      "visuals": "Chat while Claude works.",
+      "slice": 5,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 963,
+        "to": 1008.6,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 18,
+      "narration": "Claude found a case my plan didn't cover. With rounding on, two people can still pay different amounts, because one extra cent pushes a share into the next dollar. It kept the math exact and asked me, instead of guessing.",
+      "visuals": "Chat: the slice 5 summary with its question.",
+      "slice": 5,
+      "who": "claude",
+      "label": "Claude's summary",
+      "fact": "A case the plan missed, so it asked",
+      "footage": {
+        "from": 1008.6,
+        "to": 1035,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 19,
+      "narration": "I try it. A hundred dollars at fifteen percent for three people, with rounding on: everyone pays thirty-nine dollars, and the extra tip is two dollars. Turn it off, and the exact split comes back.",
+      "visuals": "The app: rounding up.",
+      "slice": 5,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 1043,
+        "to": 1056.5,
+        "kind": "app",
+        "crop": [
+          640,
+          600,
+          700,
+          290
+        ]
+      }
+    },
+    {
+      "n": 20,
+      "narration": "The math is right, so I keep the exact split and save checkpoint five. Thirty-four tests.",
+      "visuals": "Chat: the checkpoint.",
+      "slice": 5,
+      "who": "me",
+      "label": "Checkpoint",
+      "done": true,
+      "tests": 34,
+      "fact": "6cc045a · slice-5",
+      "footage": {
+        "from": 1110,
+        "to": 1141,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 21,
+      "narration": "Slice six is polish: keyboard focus, labels on every control, a phone layout, a production build, and a readme. Claude tests the whole app with the keyboard only.",
+      "visuals": "Chat while Claude works.",
+      "slice": 6,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 1168,
+        "to": 1215.5,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "narration": "I shrink the browser to phone width and run my own checks. Fifty dollars at twenty percent for three people rounds to exactly twenty each, with no extra tip. Then other tips, and an odd bill of twenty dollars and one cent.",
+      "visuals": "The app at phone width.",
+      "slice": 6,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 1246,
+        "to": 1300,
+        "kind": "app",
+        "crop": [
+          500,
+          480,
+          715,
+          555
+        ]
+      }
+    },
+    {
+      "n": 23,
+      "narration": "One last surprise: I typed the checkpoint with a capital C, so the command didn't run. Claude noticed and asked, cleaned up the leftover dev servers, and then saved the final checkpoint.",
+      "visuals": "Chat: the capital-C checkpoint, cleanup, final commit.",
+      "slice": 6,
+      "who": "me",
+      "label": "Checkpoint",
+      "done": true,
+      "tests": 34,
+      "fact": "b69ab37 · slice-6",
+      "footage": {
+        "from": 1360,
+        "to": 1437,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 24,
+      "narration": "That's the whole build: six slices, thirty-four tests, and about twenty-four minutes of real time. Claude did the typing. I made the calls: what to build, what counts as correct, and when a slice was done.",
+      "visuals": "Closing card: six slices done, 34 tests, 24 minutes.",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null
+    }
+  ]
+}

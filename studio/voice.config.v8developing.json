@@ -1,0 +1,46 @@
+{
+  "engine": "kokoro",
+  "elevenlabs": {
+    "voiceId": "",
+    "model": "eleven_multilingual_v2",
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "style": 0,
+    "speakerBoost": true,
+    "speed": 1.0,
+    "pronounce": {
+      "CLAUDE.md": "Claude dot M D",
+      "V8developing": "V eight developing",
+      "Vite": "Veet",
+      "Vitest": "Veet test",
+      "evals": "ee-vals",
+      "readme": "read me"
+    }
+  },
+  "voice": "af_bella",
+  "speed": 0.9,
+  "pronounce": {
+    "CLAUDE.md": "Claude dot M D",
+    "RAG": "rag",
+    "JSON": "Jason",
+    "GPT": "G P T",
+    "ML": "M L",
+    "PhD": "P H D",
+    "evals": "ee-vals",
+    "V8developing": "V eight developing",
+    "Vite": "Veet",
+    "Vitest": "Veet test",
+    "2020": "twenty twenty",
+    "2021": "twenty twenty-one",
+    "2022": "twenty twenty-two",
+    "2023": "twenty twenty-three",
+    "2024": "twenty twenty-four",
+    "2025": "twenty twenty-five",
+    "2026": "twenty twenty-six",
+    "2035": "twenty thirty-five",
+    "QA": "Q eh",
+    "readme": "read me",
+    "to-do": "two-do",
+    "CompTIA": "Comp T I eh"
+  }
+}

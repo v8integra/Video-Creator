@@ -1,0 +1,13 @@
+{
+  "id": "short-28",
+  "title": "Output costs five times more",
+  "hook": "The expensive half of every AI call",
+  "pointsTo": "Video 12",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Every AI request has two prices: what you send in, and what the model writes back. The second one costs more. On Anthropic's pricing page, Claude Sonnet 5.5 is two dollars per million tokens in, and ten dollars per million out. That's five times more. So ask for short answers, or JSON with only the fields you need, and set max tokens as a hard limit. Full video on my channel.",
+      "visuals": "Two bars \"In\" and \"Out\" with the price card and a \"5×\" badge (tag: \"List price, checked Dec 2026\"). A rambling answer card shrinks to a two-key JSON card. A `max_tokens` ruler line the output bar can't cross."
+    }
+  ]
+}

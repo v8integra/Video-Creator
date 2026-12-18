@@ -1,0 +1,36 @@
+{
+  "id": "build-sample",
+  "title": "Build-along format sample: Tip Calculator slice 4",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "This is a test of the new build-along format, using slice four of the tip calculator. Everything you'll see is the real build, recorded as it happened.",
+      "visuals": "Title card over a dimmed frame of the recording."
+    },
+    {
+      "n": 2,
+      "narration": "Every slice starts with one short message. The plan already spells out what slice four needs, so build slice four is enough.",
+      "visuals": "Chat zoom: typing 'Build slice 4'."
+    },
+    {
+      "n": 3,
+      "narration": "Claude writes the result card and the logic for uneven splits, with tests. Then it opens the app in a browser to check its own work. That took about a minute, so here it's sped up.",
+      "visuals": "Chat zoom while Claude works, sped up with a badge."
+    },
+    {
+      "n": 4,
+      "narration": "When it's done, it stops and tells me what changed and how to test it. It even caught a problem on its own: on a phone-sized screen, one label wrapped onto two lines, so it fixed that before handing over.",
+      "visuals": "Chat zoom on the summary."
+    },
+    {
+      "n": 5,
+      "narration": "Now it's my turn. A hundred dollars at fifteen percent: for two people, that's fifty-seven fifty each. With three people the split is uneven, so one person pays a cent more. Then ten percent, and an odd bill of twenty dollars and one cent. Every time, the shares add up to the total, to the cent.",
+      "visuals": "App zoom: the user's own test in the browser."
+    },
+    {
+      "n": 6,
+      "narration": "It all checks out, so I save a checkpoint. That runs the tests, adds my note to the build log, and commits the slice. On to slice five.",
+      "visuals": "Chat zoom: typing the checkpoint, then the commit hash."
+    }
+  ]
+}

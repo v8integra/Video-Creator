@@ -1,0 +1,420 @@
+{
+  "id": "build-rec",
+  "project": "Tip-Calculator-Test",
+  "planFile": "tip-calculator-plan.md",
+  "started": "2026-11-15T20:53:19.307Z",
+  "finished": "2026-11-18T09:37:35-07:00",
+  "slices": [
+    {
+      "id": "1",
+      "n": 1,
+      "extra": false,
+      "tag": "slice-1",
+      "commit": "0fff063",
+      "time": "2026-11-18T09:20:08-07:00",
+      "subject": "Slice 1: Setup",
+      "title": "Setup",
+      "note": "Everything looks good. Lets continue",
+      "planChanges": "None",
+      "changed": [
+        "Added a Vite + React + TypeScript project (package.json, index.html, tsconfig.json, vite.config.ts)",
+        "Added a blank page: src/main.tsx, src/App.tsx, src/styles.css with CSS variables",
+        "Added Vitest; `npm test` passes with no tests yet",
+        "Added the plan, CLAUDE.md, .gitignore and the /checkpoint command"
+      ],
+      "tests": "No tests yet",
+      "testsPassed": 0,
+      "stat": "13 files changed, 1961 insertions(+)",
+      "files": [
+        {
+          "file": ".claude/commands/checkpoint.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "file": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "file": "CLAUDE.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "file": "build-log.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "file": "index.html",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "file": "package.json",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "file": "src/App.tsx",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "file": "src/main.tsx",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "file": "src/styles.css",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "file": "tip-calculator-plan.md",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "file": "tsconfig.json",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "file": "vite.config.ts",
+          "add": 6,
+          "del": 0
+        }
+      ],
+      "prompts": [
+        {
+          "time": "2026-11-18T16:17:34.586Z",
+          "text": "Read tip-calculator-plan.md and CLAUDE.md. Build slice 1 only, then stop and summarize what changed and how I can test it.",
+          "kickoff": false,
+          "reply": "The folder has been reset to a fresh repo with no commits, so I'm starting slice 1 from scratch. First I'm checking whether the plan or `/checkpoint` changed.\n\nThe plan is unchanged, and `CLAUDE.md` is already there with your new \"Changes during the build\" section, so I'm leaving it as it is. Now the setup:\n\n`npm audit` reports 6 high-severity issues in the build tools, which didn't show up three days ago. Here's the detail:\n\nThe server probably wasn't ready yet. Trying again:\n\nSlice 1 (setup) is built and ready for your review. The folder had been reset to an empty repo with no commits, so I built it from scratch. Nothing is committed.\n\n**What changed**\n- I added a Vite + React + TypeScript project: `package.json`, `index.html`, `tsconfig.json`, `vite.config.ts`, and `src/main.tsx`, `src/App.tsx` and `src/styles.css`.\n- The page is blank apart from a \"Tip Calculator\" heading. `styles.css` has a few CSS variables and a narrow centered layout.\n- I installed only what the plan's tech stack lists: react, react-dom, vite, @vitejs/plugin-react, typescript, vitest and the React type packages.\n- `npm test` passes even though there are no tests yet. The money tests come in slice 2.\n- `npm run build` runs the type check first, then builds.\n- `CLAUDE.md` already existed, including your new \"Changes during the build\" section, so I left it as it was.\n\n**Checked:** `npm test`, `npx tsc --noEmit` and `npm run build` all pass. I opened the dev server in the browser: the page shows \"Tip Calculator\" and there are no console errors.\n\n**One thing to know:** `npm audit` reports 6 \"high\" warnings. They all come from a single issue in `picomatch`, a file-pattern library inside Vite and Vitest:\n- It can be made to run slowly by hostile patterns we never pass it.\n- It's only in the development tools, not in the app.\n- There's no fixed version yet.\n\nnpm's suggested fix would downgrade Vite from 8 to 6, so I left it alone.\n\n**How to test (PowerShell)**\n```bash\nnpm run dev\n```\nOpen the localhost link it prints. You should see the heading \"Tip Calculator\".\n```bash\nnpm test\n```\nIt should say \"No test files found\" and exit without an error.\n\nI'm stopping here until you approve."
+        }
+      ],
+      "summary": "Slice 1 (setup) is built and ready for your review. The folder had been reset to an empty repo with no commits, so I built it from scratch. Nothing is committed.\n\n**What changed**\n- I added a Vite + React + TypeScript project: `package.json`, `index.html`, `tsconfig.json`, `vite.config.ts`, and `src/main.tsx`, `src/App.tsx` and `src/styles.css`.\n- The page is blank apart from a \"Tip Calculator\" heading. `styles.css` has a few CSS variables and a narrow centered layout.\n- I installed only what the plan's tech stack lists: react, react-dom, vite, @vitejs/plugin-react, typescript, vitest and the React type packages.\n- `npm test` passes even though there are no tests yet. The money tests come in slice 2.\n- `npm run build` runs the type check first, then builds.\n- `CLAUDE.md` already existed, including your new \"Changes during the build\" section, so I left it as it was.\n\n**Checked:** `npm test`, `npx tsc --noEmit` and `npm run build` all pass. I opened the dev server in the browser: the page shows \"Tip Calculator\" and there are no console errors.\n\n**One thing to know:** `npm audit` reports 6 \"high\" warnings. They all come from a single issue in `picomatch`, a file-pattern library inside Vite and Vitest:\n- It can be made to run slowly by hostile patterns we never pass it.\n- It's only in the development tools, not in the app.\n- There's no fixed version yet.\n\nnpm's suggested fix would downgrade Vite from 8 to 6, so I left it alone.\n\n**How to test (PowerShell)**\n```bash\nnpm run dev\n```\nOpen the localhost link it prints. You should see the heading \"Tip Calculator\".\n```bash\nnpm test\n```\nIt should say \"No test files found\" and exit without an error.\n\nI'm stopping here until you approve."
+    },
+    {
+      "id": "2",
+      "n": 2,
+      "extra": false,
+      "tag": "slice-2",
+      "commit": "f70212a",
+      "time": "2026-11-18T09:22:42-07:00",
+      "subject": "Slice 2: Math + tests",
+      "title": "Math + tests",
+      "note": "All tests pass, everything looking good. For the decision, lets have the extra cent go to the first person.",
+      "planChanges": "None",
+      "changed": [
+        "Added src/lib/money.ts: parse dollars to cents, format cents, tip, total, split, round up, plus a `calculate` helper",
+        "Added src/lib/money.test.ts with every test case from the plan, plus half-cent rounding and split-sum checks",
+        "All math is in whole cents; leftover cents go one each to the first people; an empty, zero or invalid bill gives no result"
+      ],
+      "tests": "19 passed, 0 failed",
+      "testsPassed": 19,
+      "stat": "3 files changed, 255 insertions(+)",
+      "files": [
+        {
+          "file": "build-log.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "file": "src/lib/money.test.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "file": "src/lib/money.ts",
+          "add": 100,
+          "del": 0
+        }
+      ],
+      "prompts": [
+        {
+          "time": "2026-11-18T16:20:31.651Z",
+          "text": "Build slice 2",
+          "kickoff": false,
+          "reply": "Slice 2 (math and tests) is built and ready for your review. All 19 tests pass, and the type check and build pass too. There's no UI yet, and nothing is committed.\n\n**What changed**\n- [src/lib/money.ts](src/lib/money.ts) has pure functions, and all the math is in whole cents:\n  - `parseDollarsToCents`: turns \"33.33\", \"$50\" or \".5\" into cents. It reads the digits as text, so there's no floating-point step. Empty or invalid input gives \"no value\".\n  - `formatCents`: turns 3834 into \"$38.34\", always with two decimals.\n  - `tipCents`: tip rounded to the nearest cent, half rounds up.\n  - `totalCents`: bill plus tip.\n  - `splitCents`: shares that always add up exactly to the total. The first few people pay the extra cent.\n  - `roundUpShares`: rounds each share up to a whole dollar and gives the extra tip that creates.\n- I also added `calculate`, which puts the steps together and returns \"no result\" for an empty, zero or invalid bill. It isn't in the plan's list of functions, but the plan's \"no result\" test needs one function to check, and slice 4 will use it.\n- [src/lib/money.test.ts](src/lib/money.test.ts) has every test case from the plan, plus:\n  - half-cent rounding\n  - shares adding up exactly for every group size from 1 to 20\n  - rejecting invalid input\n\n**Two choices you might want to change**\n- The bill input doesn't accept commas, so \"1,000\" counts as invalid.\n- The extra cent goes to the first people in the list.\n\n**A heads-up for slice 4:** the plan's example line \"2 people pay $33.34, 1 pays $33.33\" doesn't fit a $100.00 total. $100.00 split 3 ways is 1 × $33.34 and 2 × $33.33; the example matches $100.01. The math is right either way. It only matters for which numbers the slice 4 test uses.\n\n**How to test (PowerShell)**\n```bash\nnpm test\n```\nIt should show 19 tests passing.\n\nI'm stopping here until you approve."
+        }
+      ],
+      "summary": "Slice 2 (math and tests) is built and ready for your review. All 19 tests pass, and the type check and build pass too. There's no UI yet, and nothing is committed.\n\n**What changed**\n- [src/lib/money.ts](src/lib/money.ts) has pure functions, and all the math is in whole cents:\n  - `parseDollarsToCents`: turns \"33.33\", \"$50\" or \".5\" into cents. It reads the digits as text, so there's no floating-point step. Empty or invalid input gives \"no value\".\n  - `formatCents`: turns 3834 into \"$38.34\", always with two decimals.\n  - `tipCents`: tip rounded to the nearest cent, half rounds up.\n  - `totalCents`: bill plus tip.\n  - `splitCents`: shares that always add up exactly to the total. The first few people pay the extra cent.\n  - `roundUpShares`: rounds each share up to a whole dollar and gives the extra tip that creates.\n- I also added `calculate`, which puts the steps together and returns \"no result\" for an empty, zero or invalid bill. It isn't in the plan's list of functions, but the plan's \"no result\" test needs one function to check, and slice 4 will use it.\n- [src/lib/money.test.ts](src/lib/money.test.ts) has every test case from the plan, plus:\n  - half-cent rounding\n  - shares adding up exactly for every group size from 1 to 20\n  - rejecting invalid input\n\n**Two choices you might want to change**\n- The bill input doesn't accept commas, so \"1,000\" counts as invalid.\n- The extra cent goes to the first people in the list.\n\n**A heads-up for slice 4:** the plan's example line \"2 people pay $33.34, 1 pays $33.33\" doesn't fit a $100.00 total. $100.00 split 3 ways is 1 × $33.34 and 2 × $33.33; the example matches $100.01. The math is right either way. It only matters for which numbers the slice 4 test uses.\n\n**How to test (PowerShell)**\n```bash\nnpm test\n```\nIt should show 19 tests passing.\n\nI'm stopping here until you approve."
+    },
+    {
+      "id": "3",
+      "n": 3,
+      "extra": false,
+      "tag": "slice-3",
+      "commit": "b189bc7",
+      "time": "2026-11-18T09:26:46-07:00",
+      "subject": "Slice 3: Input form",
+      "title": "Input form",
+      "note": "Everything looks good. Code is clean. App has basic functionality. all tests pass. Lets continue",
+      "planChanges": "None",
+      "changed": [
+        "Added src/components: BillInput, TipButtons, PeopleStepper (one per file)",
+        "Wired bill text, tip percent and people to state in src/App.tsx",
+        "Added src/lib/people.ts (`stepPeople`, keeps 1–20) with tests",
+        "Added form styles to src/styles.css"
+      ],
+      "tests": "22 passed, 0 failed",
+      "testsPassed": 22,
+      "stat": "8 files changed, 254 insertions(+)",
+      "files": [
+        {
+          "file": "build-log.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "file": "src/App.tsx",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "file": "src/components/BillInput.tsx",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "file": "src/components/PeopleStepper.tsx",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "file": "src/components/TipButtons.tsx",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "file": "src/lib/people.test.ts",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "file": "src/lib/people.ts",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "file": "src/styles.css",
+          "add": 107,
+          "del": 0
+        }
+      ],
+      "prompts": [
+        {
+          "time": "2026-11-18T16:22:51.085Z",
+          "text": "Build slice 3",
+          "kickoff": false,
+          "reply": "Same approach as last time: three components, the people stepper logic in `src/lib` with tests, and the state in App.\n\nThe dev server exited with an error, yet the page still loaded. Checking why:\n\nPort 5173 is already taken by another dev server. It could be yours from testing, or one I left running at slice 1. I'll check which before touching anything.\n\nEverything works as expected, and there are no console errors. Now I'm shutting down the leftover server I started (only that process and its parent shell):\n\nPort 5173 is free again (the exit code comes from the empty port lookup, not the shutdown).\n\nSlice 3 (input form) is built and ready for your review. All 22 tests pass, the type check and build pass too, and I checked it in the browser. Nothing is committed.\n\n**What changed**\n- I added three components, one per file, in `src/components`:\n  - [BillInput.tsx](src/components/BillInput.tsx): a labeled bill field with a \"$\" in front. It brings up the numeric keyboard with a decimal point on phones.\n  - [TipButtons.tsx](src/components/TipButtons.tsx): the five preset buttons. The selected one is highlighted and marked as pressed for screen readers.\n  - [PeopleStepper.tsx](src/components/PeopleStepper.tsx): − and + buttons around the count. They're disabled at 1 and at 20.\n- [App.tsx](src/App.tsx) holds the three inputs in state:\n  - bill text (starts empty)\n  - tip (starts at 15%)\n  - people (starts at 1)\n- I added `stepPeople` in [src/lib/people.ts](src/lib/people.ts), which keeps the count between 1 and 20, with 3 tests.\n- `styles.css` has new variables and styles for the form.\n\n**Checked in the browser:**\n- I typed 42.50, picked 20% and added 2 people.\n- The field kept \"42.50\", only 20% was highlighted, the count showed 3, and there were no console errors.\n\n**Housekeeping:** the dev server I started for the slice 1 check had kept running in the background on port 5173. I found it (it was mine, not yours) and stopped it, so port 5173 is free for your `npm run dev`.\n\n**Not here yet:** the result card and the hint (slice 4), and the round-up toggle (slice 5).\n\n**How to test (PowerShell)**\n```bash\nnpm run dev\n```\n- Type a bill amount and check that the field keeps what you typed.\n- Click each tip button. Only the one you clicked should be highlighted.\n- Press − and + on the stepper. It should stop at 1 and at 20, with the buttons greyed out at each end.\n\n```bash\nnpm test\n```\nIt should show 22 tests passing.\n\nI'm stopping here until you approve."
+        }
+      ],
+      "summary": "Slice 3 (input form) is built and ready for your review. All 22 tests pass, the type check and build pass too, and I checked it in the browser. Nothing is committed.\n\n**What changed**\n- I added three components, one per file, in `src/components`:\n  - [BillInput.tsx](src/components/BillInput.tsx): a labeled bill field with a \"$\" in front. It brings up the numeric keyboard with a decimal point on phones.\n  - [TipButtons.tsx](src/components/TipButtons.tsx): the five preset buttons. The selected one is highlighted and marked as pressed for screen readers.\n  - [PeopleStepper.tsx](src/components/PeopleStepper.tsx): − and + buttons around the count. They're disabled at 1 and at 20.\n- [App.tsx](src/App.tsx) holds the three inputs in state:\n  - bill text (starts empty)\n  - tip (starts at 15%)\n  - people (starts at 1)\n- I added `stepPeople` in [src/lib/people.ts](src/lib/people.ts), which keeps the count between 1 and 20, with 3 tests.\n- `styles.css` has new variables and styles for the form.\n\n**Checked in the browser:**\n- I typed 42.50, picked 20% and added 2 people.\n- The field kept \"42.50\", only 20% was highlighted, the count showed 3, and there were no console errors.\n\n**Housekeeping:** the dev server I started for the slice 1 check had kept running in the background on port 5173. I found it (it was mine, not yours) and stopped it, so port 5173 is free for your `npm run dev`.\n\n**Not here yet:** the result card and the hint (slice 4), and the round-up toggle (slice 5).\n\n**How to test (PowerShell)**\n```bash\nnpm run dev\n```\n- Type a bill amount and check that the field keeps what you typed.\n- Click each tip button. Only the one you clicked should be highlighted.\n- Press − and + on the stepper. It should stop at 1 and at 20, with the buttons greyed out at each end.\n\n```bash\nnpm test\n```\nIt should show 22 tests passing.\n\nI'm stopping here until you approve."
+    },
+    {
+      "id": "4",
+      "n": 4,
+      "extra": false,
+      "tag": "slice-4",
+      "commit": "352d79e",
+      "time": "2026-11-18T09:29:58-07:00",
+      "subject": "Slice 4: Results view",
+      "title": "Results view",
+      "note": "Everything looks good. App functioning, code looks clean. Tests passing. Lets continue",
+      "planChanges": "None",
+      "changed": [
+        "Added src/components/ResultCard.tsx: tip, total, each share or the uneven split line, or a hint",
+        "Added src/lib/result.ts (split line and hint text) with tests",
+        "Wired the parsed bill and result into src/App.tsx; added result card styles"
+      ],
+      "tests": "29 passed, 0 failed",
+      "testsPassed": 29,
+      "stat": "6 files changed, 185 insertions(+), 2 deletions(-)",
+      "files": [
+        {
+          "file": "build-log.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "file": "src/App.tsx",
+          "add": 7,
+          "del": 2
+        },
+        {
+          "file": "src/components/ResultCard.tsx",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "file": "src/lib/result.test.ts",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "file": "src/lib/result.ts",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "file": "src/styles.css",
+          "add": 55,
+          "del": 0
+        }
+      ],
+      "prompts": [
+        {
+          "time": "2026-11-18T16:26:54.555Z",
+          "text": "Build slice 4",
+          "kickoff": false,
+          "reply": "Now the browser check. This time I'll make sure to shut the server down afterwards.\n\nPort 5174 is taken too. If you ran `npm run dev` while my leftover server held 5173, Vite would have moved yours to 5174. I'm checking whose it is, and I won't stop it if it's yours.\n\nThat reads cleanly at phone width now. Resetting the viewport and running the checks again:\n\nSlice 4 (results view) is built and ready for your review. All 29 tests pass, the type check and build pass too, and I checked it in the browser. Nothing is committed.\n\n**What changed**\n- I added [ResultCard.tsx](src/components/ResultCard.tsx), which shows the tip, the total and the share per person.\n  - When the bill splits evenly, it shows one amount, like \"$20.00\".\n  - When it doesn't, it shows the split line, like \"1 person pays $38.34, 2 pay $38.33\".\n  - When there's no valid bill, it shows a hint instead, never \"NaN\" or \"$0.00 each\":\n    - empty: \"Enter the bill amount to see each share.\"\n    - zero or invalid: \"Enter an amount above $0, like 42.50.\"\n- I added [src/lib/result.ts](src/lib/result.ts), which builds the split line and picks the hint, with 7 tests. The test for the plan's example line uses $100.01, since that's the total the example actually fits (I mentioned this at slice 2).\n- [App.tsx](src/App.tsx) turns the typed bill into cents and passes the result to the card, which updates as you type.\n- `styles.css` has styles for the result card.\n\n**Checked in the browser:**\n- With an empty field I saw the first hint, and with \"0\" I saw the second.\n- $100 at 15% for 3 people showed tip $15.00, total $115.00, and \"1 person pays $38.34, 2 pay $38.33\".\n- There were no console errors.\n\n**Fixed while checking:** at large text size, the uneven split line squeezed the \"Each person\" label onto two lines. The label now stays on one line and the split line uses normal text size. It reads cleanly at 375 px.\n\n**Your dev servers:** you have two `npm run dev` servers running, on ports 5173 and 5174. I used the one on 5174 for the check and left both running. The one on 5174 probably started because my leftover server was holding 5173 at the time. You can close either one.\n\n**How to test (PowerShell):** use your running dev server, or start one:\n```bash\nnpm run dev\n```\n- Leave the bill empty, then type `0`, then `abc`. Each time you should see a hint.\n- Type `100`, pick 15%, set people to 3. You should see \"1 person pays $38.34, 2 pay $38.33\".\n- Type `50`, pick 20%, set people to 3. You should see \"Each person: $20.00\".\n\n```bash\nnpm test\n```\nIt should show 29 tests passing.\n\nI'm stopping here until you approve."
+        }
+      ],
+      "summary": "Slice 4 (results view) is built and ready for your review. All 29 tests pass, the type check and build pass too, and I checked it in the browser. Nothing is committed.\n\n**What changed**\n- I added [ResultCard.tsx](src/components/ResultCard.tsx), which shows the tip, the total and the share per person.\n  - When the bill splits evenly, it shows one amount, like \"$20.00\".\n  - When it doesn't, it shows the split line, like \"1 person pays $38.34, 2 pay $38.33\".\n  - When there's no valid bill, it shows a hint instead, never \"NaN\" or \"$0.00 each\":\n    - empty: \"Enter the bill amount to see each share.\"\n    - zero or invalid: \"Enter an amount above $0, like 42.50.\"\n- I added [src/lib/result.ts](src/lib/result.ts), which builds the split line and picks the hint, with 7 tests. The test for the plan's example line uses $100.01, since that's the total the example actually fits (I mentioned this at slice 2).\n- [App.tsx](src/App.tsx) turns the typed bill into cents and passes the result to the card, which updates as you type.\n- `styles.css` has styles for the result card.\n\n**Checked in the browser:**\n- With an empty field I saw the first hint, and with \"0\" I saw the second.\n- $100 at 15% for 3 people showed tip $15.00, total $115.00, and \"1 person pays $38.34, 2 pay $38.33\".\n- There were no console errors.\n\n**Fixed while checking:** at large text size, the uneven split line squeezed the \"Each person\" label onto two lines. The label now stays on one line and the split line uses normal text size. It reads cleanly at 375 px.\n\n**Your dev servers:** you have two `npm run dev` servers running, on ports 5173 and 5174. I used the one on 5174 for the check and left both running. The one on 5174 probably started because my leftover server was holding 5173 at the time. You can close either one.\n\n**How to test (PowerShell):** use your running dev server, or start one:\n```bash\nnpm run dev\n```\n- Leave the bill empty, then type `0`, then `abc`. Each time you should see a hint.\n- Type `100`, pick 15%, set people to 3. You should see \"1 person pays $38.34, 2 pay $38.33\".\n- Type `50`, pick 20%, set people to 3. You should see \"Each person: $20.00\".\n\n```bash\nnpm test\n```\nIt should show 29 tests passing.\n\nI'm stopping here until you approve."
+    },
+    {
+      "id": "5",
+      "n": 5,
+      "extra": false,
+      "tag": "slice-5",
+      "commit": "6cc045a",
+      "time": "2026-11-18T09:33:03-07:00",
+      "subject": "Slice 5: Rounding up",
+      "title": "Rounding up",
+      "note": "Everything looks good. Math is correct. lets continue",
+      "planChanges": "None",
+      "changed": [
+        "Added src/components/RoundUpToggle.tsx (\"Round up each share\" checkbox)",
+        "ResultCard shows rounded shares and \"Extra tip from rounding: $X.XX\" when the toggle is on",
+        "Added `extraTipLine` to src/lib/result.ts; new rounding tests in money.test.ts and result.test.ts"
+      ],
+      "tests": "34 passed, 0 failed",
+      "testsPassed": 34,
+      "stat": "8 files changed, 125 insertions(+), 26 deletions(-)",
+      "files": [
+        {
+          "file": "build-log.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "file": "src/App.tsx",
+          "add": 6,
+          "del": 2
+        },
+        {
+          "file": "src/components/ResultCard.tsx",
+          "add": 26,
+          "del": 22
+        },
+        {
+          "file": "src/components/RoundUpToggle.tsx",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "file": "src/lib/money.test.ts",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "file": "src/lib/result.test.ts",
+          "add": 25,
+          "del": 2
+        },
+        {
+          "file": "src/lib/result.ts",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "file": "src/styles.css",
+          "add": 22,
+          "del": 0
+        }
+      ],
+      "prompts": [
+        {
+          "time": "2026-11-18T16:30:09.730Z",
+          "text": "Build slice 5",
+          "kickoff": false,
+          "reply": "Now checking in the browser, using your dev server on 5174 again:\n\nSlice 5 (rounding up) is built and ready for your review. All 34 tests pass, the type check and build pass too, and I checked it in the browser. Nothing is committed.\n\n**What changed**\n- I added [RoundUpToggle.tsx](src/components/RoundUpToggle.tsx), a labeled \"Round up each share\" checkbox under the people stepper. It starts off.\n- When it's on, the result card changes in two ways:\n  - Each share is rounded up to the next whole dollar.\n  - A new line appears: \"Extra tip from rounding: $X.XX\".\n- Tip and Total keep showing the original amounts.\n- I added `extraTipLine` to [src/lib/result.ts](src/lib/result.ts).\n- I added 5 tests:\n  - a share one cent over a dollar: $20.01 becomes $21.00\n  - the extra tip always equals the rounded shares minus the total, for every group size\n  - the rounded shares show correctly on the card\n  - the extra-tip line's wording, in two cases\n- The plan's two round-up cases were already tested in slice 2.\n\n**Checked in the browser:**\n- $100 at 15% for 3 people with rounding on showed \"Each person: $39.00\" and \"Extra tip from rounding: $2.00\".\n- Turning it off brought back \"1 person pays $38.34, 2 pay $38.33\".\n- There were no console errors.\n\n**One thing to decide:** with rounding on, the shares can still differ by a dollar. For example, $40.01 split 2 ways becomes \"1 person pays $21.00, 1 pays $20.00\", because the extra cent pushes one share into the next dollar. The plan doesn't cover this case, so I kept the shares exact. If you'd rather everyone pay the same in this case, it would be a change to the plan, so I'd propose the plan edit first.\n\n**How to test (PowerShell):** use your running dev server, or start one:\n```bash\nnpm run dev\n```\n- Type `100`, pick 15%, set people to 3, and turn on the toggle. You should see \"Each person: $39.00\" and \"Extra tip from rounding: $2.00\".\n- Type `50`, pick 20%, set people to 3. You should see $20.00 each and an extra tip of $0.00.\n- Type `40.01`, set people to 2. You should see \"1 person pays $21.00, 1 pays $20.00\".\n\n```bash\nnpm test\n```\nIt should show 34 tests passing.\n\nI'm stopping here until you approve."
+        }
+      ],
+      "summary": "Slice 5 (rounding up) is built and ready for your review. All 34 tests pass, the type check and build pass too, and I checked it in the browser. Nothing is committed.\n\n**What changed**\n- I added [RoundUpToggle.tsx](src/components/RoundUpToggle.tsx), a labeled \"Round up each share\" checkbox under the people stepper. It starts off.\n- When it's on, the result card changes in two ways:\n  - Each share is rounded up to the next whole dollar.\n  - A new line appears: \"Extra tip from rounding: $X.XX\".\n- Tip and Total keep showing the original amounts.\n- I added `extraTipLine` to [src/lib/result.ts](src/lib/result.ts).\n- I added 5 tests:\n  - a share one cent over a dollar: $20.01 becomes $21.00\n  - the extra tip always equals the rounded shares minus the total, for every group size\n  - the rounded shares show correctly on the card\n  - the extra-tip line's wording, in two cases\n- The plan's two round-up cases were already tested in slice 2.\n\n**Checked in the browser:**\n- $100 at 15% for 3 people with rounding on showed \"Each person: $39.00\" and \"Extra tip from rounding: $2.00\".\n- Turning it off brought back \"1 person pays $38.34, 2 pay $38.33\".\n- There were no console errors.\n\n**One thing to decide:** with rounding on, the shares can still differ by a dollar. For example, $40.01 split 2 ways becomes \"1 person pays $21.00, 1 pays $20.00\", because the extra cent pushes one share into the next dollar. The plan doesn't cover this case, so I kept the shares exact. If you'd rather everyone pay the same in this case, it would be a change to the plan, so I'd propose the plan edit first.\n\n**How to test (PowerShell):** use your running dev server, or start one:\n```bash\nnpm run dev\n```\n- Type `100`, pick 15%, set people to 3, and turn on the toggle. You should see \"Each person: $39.00\" and \"Extra tip from rounding: $2.00\".\n- Type `50`, pick 20%, set people to 3. You should see $20.00 each and an extra tip of $0.00.\n- Type `40.01`, set people to 2. You should see \"1 person pays $21.00, 1 pays $20.00\".\n\n```bash\nnpm test\n```\nIt should show 34 tests passing.\n\nI'm stopping here until you approve."
+    },
+    {
+      "id": "6",
+      "n": 6,
+      "extra": false,
+      "tag": "slice-6",
+      "commit": "b69ab37",
+      "time": "2026-11-18T09:37:35-07:00",
+      "subject": "Slice 6: Polish and ship",
+      "title": "Polish and ship",
+      "note": "This looks good. A simple clean app. Everything works correctly. Lets finish. Ensure any servers that were started for testing are closed.",
+      "planChanges": "None",
+      "changed": [
+        "Keyboard focus rings and phone/desktop heading spacing in src/styles.css",
+        "index.html: page description and empty favicon (no console 404)",
+        "Added README.md (what it does, how to run it, commands, money rules, layout)"
+      ],
+      "tests": "34 passed, 0 failed",
+      "testsPassed": 34,
+      "stat": "4 files changed, 93 insertions(+)",
+      "files": [
+        {
+          "file": "README.md",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "file": "build-log.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "file": "index.html",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "file": "src/styles.css",
+          "add": 28,
+          "del": 0
+        }
+      ],
+      "prompts": [
+        {
+          "time": "2026-11-15T21:21:31.423Z",
+          "text": "Add the keep-all-amounts-even option from my note",
+          "kickoff": false,
+          "reply": "The \"Keep all shares even\" option from your note is built and ready for your review. All 38 tests pass, and the type check and build pass too. I didn't check it in the browser, and nothing is committed.\n\n**What changed**\n- **New option:** \"Keep all shares even\" appears just under \"Round up each share\", and only when rounding is on. It starts off.\n  - **Off** (same as before): only the share that crosses into the next dollar goes up. For $40.01 split 2 ways, that's \"1 person pays $21.00, 1 pays $20.00\", with an extra tip of $0.99.\n  - **On:** everyone pays the same, which is the largest rounded share. For $40.01 split 2 ways, that's \"Each person: $21.00\", with an extra tip of $1.99.\n- **Math:** `roundUpShares` in [money.ts](src/lib/money.ts) has a new `keepEven` option.\n- **Tests:** 4 new ones:\n  - the $40.01 case\n  - $115.00 and $60.00, which stay the same as before\n  - every share being equal, for every group size\n- **The extra-tip check** from before now runs with the option both on and off.\n- **Code change:** I renamed `RoundUpToggle.tsx` to [Toggle.tsx](src/components/Toggle.tsx) and gave it a label, so both checkboxes use it and I didn't need a near-copy. The rename is staged in git, but not committed.\n\n**How to test (PowerShell)**\n```bash\nnpm run dev\n```\n- Type `40.01`, set people to 2, and turn on \"Round up each share\". You should see \"1 person pays $21.00, 1 pays $20.00\" and an extra tip of $0.99.\n- Turn on \"Keep all shares even\". You should see \"Each person: $21.00\" and an extra tip of $1.99.\n- Turn rounding off. The second option should disappear.\n\n```bash\nnpm test\n```\nIt should show 38 tests passing.\n\nI'm stopping here until you approve."
+        },
+        {
+          "time": "2026-11-15T21:23:44.538Z",
+          "text": "This looks good, lets build slice 6",
+          "kickoff": false,
+          "reply": "Labels check out: the bill field, the tip group, the people group, the stepper buttons, both toggles and the result section are all labelled. Now the README.\n\nThe tree tool names the field by its placeholder and the checkbox \"on\". I'll check the real accessible labels before trusting that.\n\nThe labels are real; that was just how the tool displays them. Now I'm trying the flow with the keyboard.\n\nThe Tab keys don't seem to have landed, since focus is still on the bill field. I'll step through one key at a time and check where focus is.\n\nThe layout and focus ring look right at 375 px, but Return didn't press the button. I'll check whether it's the key name the tool uses.\n\nThe screenshot was just behind: Return did work (people is 2) and focus moved to the checkbox. Now I'm checking the checkbox state.\n\nSpace toggles it too (it was on, and I just turned it off). I'll turn it back on and try the nested option.\n\nAt 375 px everything works with the keyboard and there's no sideways scroll: $46.01 split 2 ways, kept even, gives $24.00 each with an extra tip of $1.99. Now 1440 px and the console.\n\nDesktop looks right and there are no console messages. I'm stopping the preview server.\n\nSlice 6 (polish and ship) is built and ready for your review. All 38 tests pass, the type check and production build pass, and I tried the built app in the browser. Nothing is committed.\n\n**What changed**\n- **Keyboard focus:** every button and checkbox shows a blue focus ring when you Tab to it. The bill field's border turns blue while you type in it.\n- **Layout:** the heading is sized for phones. Desktop screens get more space above it and a larger heading.\n- **Labels:** every control already had a label, and I confirmed that in the browser. They are:\n  - bill field: \"Bill amount\"\n  - tip buttons: grouped under \"Tip\"\n  - stepper buttons: \"Remove a person\" and \"Add a person\"\n  - the two checkboxes, by their own text\n- **`index.html`:** I added a page description and an empty icon, so the browser doesn't log a missing-favicon error.\n- **[README.md](README.md):** what the app does, how to run it in PowerShell, the commands, how the money math works, and the folder layout.\n\n**What I checked in the browser** (production build, served with `npm run preview`)\n- At 375 px, using only the keyboard, I entered $40.01 at 15% for 2 people with rounding on and \"keep even\" on. It showed $24.00 each and an extra tip of $1.99, which is correct. There's no sideways scrolling.\n- At 1440 px, the card stays centered and readable.\n- There were no console messages.\n\n**Before you run `/checkpoint 6`:** the \"Keep all shares even\" change has no checkpoint of its own, so it will go into the slice 6 commit too. If you want it as its own commit, check it in first.\n\n**How to test (PowerShell)**\n```bash\nnpm run build\n```\n```bash\nnpm run preview\n```\n- Open the link it prints and use Tab, Enter and Space to work every control.\n- Make the window narrow to check the phone layout.\n\nAll six slices in the plan are now built. I'm stopping here until you approve."
+        },
+        {
+          "time": "2026-11-15T21:27:34.010Z",
+          "text": "One issue I found in manual testing. When tabbing to the checkbox, hitting enter does not check the box. It must be checked by clicking. Lets check this.",
+          "kickoff": false,
+          "reply": "I checked this, and it's how browsers normally handle checkboxes rather than a bug in the app. On a checkbox, **Space** toggles it and **Enter** doesn't. That's the standard behavior in every browser, and screen-reader users expect it. In my browser test of the production build, Space checked and unchecked both boxes. Pressing Enter on a checkbox did nothing, the same as what you saw.\n\nBecause the controls sit inside a `<form>`, Enter would normally submit the form. The app blocks that, so Enter just does nothing.\n\nIf you'd still like Enter to toggle the box, that's a small change in [Toggle.tsx](src/components/Toggle.tsx): make Enter flip it the same way Space does, and leave Space working as it is. It's harmless, though it goes slightly against the usual convention. Or we can leave it as it is and add a note to the README that Space toggles the checkboxes.\n\nI haven't changed anything, so slice 6 is still waiting for your review."
+        },
+        {
+          "time": "2026-11-15T21:29:02.826Z",
+          "text": "This is good. We can leave standard functionality as is with just the space.",
+          "kickoff": false,
+          "reply": "Got it. Checkboxes stay standard, with Space to toggle and no code change. Slice 6 is ready for your `/checkpoint 6` whenever you are."
+        }
+      ],
+      "summary": "Got it. Checkboxes stay standard, with Space to toggle and no code change. Slice 6 is ready for your `/checkpoint 6` whenever you are."
+    }
+  ]
+}

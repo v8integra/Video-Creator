@@ -1,0 +1,467 @@
+1
+00:00:00,000 --> 00:00:03,311
+One headline says AI is killing coding
+jobs.
+
+2
+00:00:03,361 --> 00:00:06,290
+The next one says software jobs are coming
+back.
+
+3
+00:00:06,340 --> 00:00:10,089
+Both have numbers behind them, and both
+leave things out.
+
+4
+00:00:10,139 --> 00:00:15,574
+So in this video I'm going to skip the
+headlines and walk through the actual
+
+5
+00:00:15,624 --> 00:00:19,535
+data, from public sources, as of
+mid-November 2026.
+
+6
+00:00:19,585 --> 00:00:23,810
+You'll see what's really going on, who
+it's good for right now, and who it's
+
+7
+00:00:23,860 --> 00:00:24,817
+hard for.
+
+8
+00:00:24,867 --> 00:00:28,567
+First, a quick guide to the three kinds of
+numbers you'll see.
+
+9
+00:00:28,617 --> 00:00:33,566
+Job postings tell you how many companies
+are trying to hire right now.
+
+10
+00:00:33,616 --> 00:00:38,354
+They move fast, but a posting isn't a job,
+and some are never filled.
+
+11
+00:00:38,404 --> 00:00:43,810
+Layoff counts tell you how many people
+lost jobs at companies that announced it.
+
+12
+00:00:43,860 --> 00:00:48,441
+And government projections are a careful
+forecast of the next ten years.
+
+13
+00:00:48,491 --> 00:00:52,809
+Each one answers a different question, so
+mixing them up is how the scary
+
+14
+00:00:52,859 --> 00:00:54,350
+headlines happen.
+
+15
+00:00:54,400 --> 00:00:57,741
+Let's start with postings, using Indeed's
+data.
+
+16
+00:00:57,791 --> 00:01:04,472
+Back in 2021 and early 2022, companies
+were hiring developers like crazy.
+
+17
+00:01:04,522 --> 00:01:08,357
+Then interest rates went up, and postings
+fell off a cliff.
+
+18
+00:01:08,407 --> 00:01:13,665
+Even now, software development postings
+are still about nineteen percent below
+
+19
+00:01:13,715 --> 00:01:17,620
+where they were in February 2020, before
+the pandemic.
+
+20
+00:01:17,670 --> 00:01:22,460
+So if it feels harder to find a developer
+job than it did a few years ago, you're
+
+21
+00:01:22,510 --> 00:01:23,756
+not imagining it.
+
+22
+00:01:23,806 --> 00:01:24,950
+It is.
+
+23
+00:01:25,000 --> 00:01:26,516
+But here's the other half.
+
+24
+00:01:26,566 --> 00:01:32,059
+Over the past year, software development
+postings are up about twenty-four percent.
+
+25
+00:01:32,109 --> 00:01:37,189
+That's the biggest jump of any tech
+category Indeed tracks, and job postings
+
+26
+00:01:37,239 --> 00:01:40,169
+overall are only up about three percent.
+
+27
+00:01:40,219 --> 00:01:45,423
+Over the summer, the gap below 2020 was
+more than twenty-seven percent.
+
+28
+00:01:45,473 --> 00:01:47,095
+Now it's about nineteen.
+
+29
+00:01:47,145 --> 00:01:50,017
+The hole is still there, but it's filling
+in.
+
+30
+00:01:50,067 --> 00:01:51,678
+The timing is interesting.
+
+31
+00:01:51,728 --> 00:01:56,649
+Indeed measured from February 2025, when
+Claude Code launched.
+
+32
+00:01:56,699 --> 00:02:01,894
+Since then, software development postings
+rose almost fifteen percent, while
+
+33
+00:02:01,944 --> 00:02:04,659
+postings overall fell seven percent.
+
+34
+00:02:04,709 --> 00:02:07,580
+That doesn't prove AI tools caused the
+hiring.
+
+35
+00:02:07,630 --> 00:02:12,208
+But it's the opposite of what you'd expect
+if AI were replacing developers.
+
+36
+00:02:12,258 --> 00:02:17,275
+One likely reason: when building software
+gets cheaper, companies want more
+
+37
+00:02:17,325 --> 00:02:22,983
+software, and someone still has to plan
+it, steer the AI, and check the work.
+
+38
+00:02:23,033 --> 00:02:24,966
+Now, who is that growth for?
+
+39
+00:02:25,016 --> 00:02:27,685
+This is the part the good-news headlines
+skip.
+
+40
+00:02:27,735 --> 00:02:34,107
+Between May 2025 and May 2026, seventy-one
+percent of the increase in software
+
+41
+00:02:34,157 --> 00:02:37,021
+postings came from senior roles.
+
+42
+00:02:37,071 --> 00:02:42,024
+And thirty-seven percent came from jobs
+with AI right in the title.
+
+43
+00:02:42,074 --> 00:02:43,738
+Those two overlap a lot.
+
+44
+00:02:43,788 --> 00:02:49,378
+So the recovery is real, but it's mostly
+for experienced developers, and for people
+
+45
+00:02:49,428 --> 00:02:51,383
+who can build with AI.
+
+46
+00:02:51,433 --> 00:02:54,832
+And for people just starting out, the
+numbers are tough.
+
+47
+00:02:54,882 --> 00:03:00,888
+Stanford's 2026 AI Index found that
+employment for software developers aged
+
+48
+00:03:00,938 --> 00:03:06,819
+twenty-two to twenty-five has fallen
+nearly twenty percent since 2024.
+
+49
+00:03:06,869 --> 00:03:11,905
+Across all majors, recent college grads
+have an unemployment rate around five
+
+50
+00:03:11,955 --> 00:03:17,535
+percent, and more than four in ten are
+working jobs that don't need their degree.
+
+51
+00:03:17,585 --> 00:03:22,071
+The first rung of the ladder is the
+hardest part of this market right now.
+
+52
+00:03:22,121 --> 00:03:24,550
+I'm not going to pretend otherwise.
+
+53
+00:03:24,600 --> 00:03:25,875
+What about layoffs?
+
+54
+00:03:25,925 --> 00:03:32,258
+So far in 2026, the tracker at layoffs dot
+f y i counts about one hundred forty-four
+
+55
+00:03:32,308 --> 00:03:38,389
+thousand tech employees laid off, at more
+than three hundred fifty companies.
+
+56
+00:03:38,439 --> 00:03:44,431
+That's already more than all of 2025, but
+well below 2023, when it was about two
+
+57
+00:03:44,481 --> 00:03:46,750
+hundred sixty-six thousand.
+
+58
+00:03:46,800 --> 00:03:50,254
+And layoffs and hiring are happening at
+the same time.
+
+59
+00:03:50,304 --> 00:03:55,122
+Many companies are cutting in one area
+while hiring in another, often for
+
+60
+00:03:55,172 --> 00:03:56,183
+AI work.
+
+61
+00:03:56,233 --> 00:03:58,044
+Zoom out to the ten-year view.
+
+62
+00:03:58,094 --> 00:04:05,100
+The Bureau of Labor Statistics projects
+software developer jobs to grow about ten
+
+63
+00:04:05,150 --> 00:04:07,644
+percent from 2025 to 2035.
+
+64
+00:04:07,694 --> 00:04:12,731
+That's around one hundred seventy-five
+thousand more jobs, and faster than the
+
+65
+00:04:12,781 --> 00:04:14,837
+average for all occupations.
+
+66
+00:04:14,887 --> 00:04:20,081
+The median pay was about one hundred
+thirty-six thousand dollars a year
+
+67
+00:04:20,131 --> 00:04:20,951
+in 2025.
+
+68
+00:04:21,001 --> 00:04:26,183
+So the long-term picture for building
+software is still growing, not shrinking.
+
+69
+00:04:26,233 --> 00:04:29,048
+But look at one more line in that same
+report.
+
+70
+00:04:29,098 --> 00:04:34,229
+Computer programmers, the job of turning
+someone else's design into code, are
+
+71
+00:04:34,279 --> 00:04:36,998
+projected to shrink by seven percent.
+
+72
+00:04:37,048 --> 00:04:42,497
+Software developers, who decide what to
+build and how, are projected to grow.
+
+73
+00:04:42,547 --> 00:04:45,094
+That's the clearest signal in all of this
+data.
+
+74
+00:04:45,144 --> 00:04:48,467
+The typing part of the job is getting
+automated.
+
+75
+00:04:48,517 --> 00:04:53,717
+The thinking part, deciding what to build
+and checking that it works, is growing.
+
+76
+00:04:53,767 --> 00:04:56,422
+So what does this mean if you're trying to
+get in?
+
+77
+00:04:56,472 --> 00:05:01,663
+Getting the first job is harder than it
+was, so stand out with real things you've
+
+78
+00:05:01,713 --> 00:05:03,820
+built, not just certificates.
+
+79
+00:05:03,870 --> 00:05:09,156
+Learn to build with AI tools, because a
+third of the new demand mentions AI
+
+80
+00:05:09,206 --> 00:05:10,005
+by name.
+
+81
+00:05:10,055 --> 00:05:14,995
+Get good at the parts AI is weakest at:
+planning the work, reviewing the code,
+
+82
+00:05:15,045 --> 00:05:16,234
+and testing it.
+
+83
+00:05:16,284 --> 00:05:21,678
+And if a junior title is hard to land,
+look for adjacent roles, like support
+
+84
+00:05:21,728 --> 00:05:26,283
+engineering, QA or IT, where you can build
+your way over.
+
+85
+00:05:26,333 --> 00:05:27,580
+One last tip.
+
+86
+00:05:27,630 --> 00:05:32,663
+Job market numbers change every month, and
+a viral chart can tell almost any
+
+87
+00:05:32,713 --> 00:05:33,946
+story you want.
+
+88
+00:05:33,996 --> 00:05:38,791
+Before you believe a headline, check three
+things: where the data comes from, what
+
+89
+00:05:38,841 --> 00:05:41,907
+date it's from, and what it's being
+compared to.
+
+90
+00:05:41,957 --> 00:05:46,337
+Every number in this video has its source
+on screen, and they're all linked in
+
+91
+00:05:46,387 --> 00:05:47,525
+the description.
+
+92
+00:05:47,575 --> 00:05:50,350
+In three months, look up the new numbers.
+
+93
+00:05:50,400 --> 00:05:52,074
+So here's where things stand.
+
+94
+00:05:52,124 --> 00:05:56,373
+Software jobs took a big hit and haven't
+fully recovered, but they're
+
+95
+00:05:56,423 --> 00:05:57,588
+climbing again.
+
+96
+00:05:57,638 --> 00:06:01,861
+The recovery favors experienced developers
+and AI skills.
+
+97
+00:06:01,911 --> 00:06:05,274
+The first job is the hardest it's been in
+years.
+
+98
+00:06:05,324 --> 00:06:09,617
+And over ten years, the work of building
+software is still growing.
+
+99
+00:06:09,667 --> 00:06:14,547
+Next, I'll get into the biggest difference
+between normal code and AI.
+
+100
+00:06:14,597 --> 00:06:16,824
+Subscribe so you don't miss it.

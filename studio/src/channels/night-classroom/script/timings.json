@@ -1,0 +1,4037 @@
+{
+  "lesson-01": [
+    {
+      "n": 1,
+      "file": "audio/lesson-01/s01.wav",
+      "seconds": 25.563,
+      "sentences": [
+        {
+          "text": "Maybe you've thought about learning to code for years.",
+          "start": 0,
+          "end": 2.27
+        },
+        {
+          "text": "Maybe you started once, got lost somewhere around chapter three, and decided it just wasn't for you.",
+          "start": 2.69,
+          "end": 8.27
+        },
+        {
+          "text": "Or maybe you keep hearing that AI writes all the code now, and you're wondering if it's even worth starting.",
+          "start": 8.72,
+          "end": 13.63
+        },
+        {
+          "text": "If any of that sounds like you, you're in the right place.",
+          "start": 14.05,
+          "end": 16.83
+        },
+        {
+          "text": "It's not too late, and you're not behind.",
+          "start": 17.06,
+          "end": 18.96
+        },
+        {
+          "text": "Everyone who writes code today started from zero, one small piece at a time, and that's exactly how we're going to do it.",
+          "start": 19.27,
+          "end": 25.52
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "file": "audio/lesson-01/s02.wav",
+      "seconds": 16.921,
+      "sentences": [
+        {
+          "text": "Welcome to The Night Classroom.",
+          "start": 0.041,
+          "end": 1.351
+        },
+        {
+          "text": "This is Learn to Code for 2027: a full software engineering course, from your very first line of code to graduate-level topics, built for adults who are learning around jobs, families and everything else life throws at them.",
+          "start": 1.521,
+          "end": 13.861
+        },
+        {
+          "text": "New lessons come out every Monday, Wednesday and Friday.",
+          "start": 14.301,
+          "end": 16.881
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "file": "audio/lesson-01/s03.wav",
+      "seconds": 25.299,
+      "sentences": [
+        {
+          "text": "So who's teaching this?",
+          "start": 0.04,
+          "end": 1.02
+        },
+        {
+          "text": "I spent twelve years in the Marine Corps.",
+          "start": 1.4,
+          "end": 3.22
+        },
+        {
+          "text": "For four of those years I taught Lean Six Sigma, and for the last two and a half I was a senior instructor.",
+          "start": 3.43,
+          "end": 8.44
+        },
+        {
+          "text": "After the Marines I earned a bachelor's degree in computer science and a master's in information and communications technology, and I've worked as a full-stack engineer on enterprise software.",
+          "start": 8.9,
+          "end": 17.74
+        },
+        {
+          "text": "I've been the student who felt completely lost, and I've been the instructor at the front of the room.",
+          "start": 18.22,
+          "end": 22.76
+        },
+        {
+          "text": "This course is what I wish I'd had when I started.",
+          "start": 23.08,
+          "end": 25.25
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "file": "audio/lesson-01/s04.wav",
+      "seconds": 17.176,
+      "sentences": [
+        {
+          "text": "No code today.",
+          "start": 0.039,
+          "end": 0.999
+        },
+        {
+          "text": "Today has four goals.",
+          "start": 1.189,
+          "end": 2.379
+        },
+        {
+          "text": "One: see how the course is laid out.",
+          "start": 2.649,
+          "end": 4.499
+        },
+        {
+          "text": "Two: understand where AI fits, and why learning to code still matters.",
+          "start": 4.859,
+          "end": 8.859
+        },
+        {
+          "text": "Three: learn how to actually learn, so you don't stall out after a few weeks.",
+          "start": 9.099,
+          "end": 13.099
+        },
+        {
+          "text": "And four: set up GitHub, the place where all your work will live.",
+          "start": 13.539,
+          "end": 17.129
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "file": "audio/lesson-01/s05.wav",
+      "seconds": 36.659,
+      "sentences": [
+        {
+          "text": "This course is built like a degree.",
+          "start": 0.05,
+          "end": 1.6
+        },
+        {
+          "text": "Year 1 is foundations: how computers work, your first programs in JavaScript, and real web pages you can share.",
+          "start": 1.84,
+          "end": 8.09
+        },
+        {
+          "text": "Year 2 is core computer science: data structures, algorithms, TypeScript, testing, databases and building your own back end.",
+          "start": 8.31,
+          "end": 15.24
+        },
+        {
+          "text": "Year 3 is engineering: other languages like Python, C and Java, plus operating systems, networking, security, and how real teams ship software.",
+          "start": 15.72,
+          "end": 24.99
+        },
+        {
+          "text": "Year 4 covers advanced topics and system design, and it gets you ready for the job search.",
+          "start": 25.57,
+          "end": 30.25
+        },
+        {
+          "text": "Then we finish with a graduate-level overview, including how machine learning and large language models actually work.",
+          "start": 30.72,
+          "end": 36.6
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "file": "audio/lesson-01/s06.wav",
+      "seconds": 14.158,
+      "sentences": [
+        {
+          "text": "One note on those names.",
+          "start": 0.036,
+          "end": 1.386
+        },
+        {
+          "text": "A year here is a stage of the course, not a calendar year.",
+          "start": 1.566,
+          "end": 4.856
+        },
+        {
+          "text": "There are 78 lessons in all, three a week, so the whole course runs about six months.",
+          "start": 5.036,
+          "end": 9.706
+        },
+        {
+          "text": "Every lesson opens with this map, so you always know where you are and how far you've come.",
+          "start": 9.946,
+          "end": 14.116
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "file": "audio/lesson-01/s07.wav",
+      "seconds": 14.139,
+      "sentences": [
+        {
+          "text": "Every so often there's a project lesson: no new topics, just building.",
+          "start": 0.036,
+          "end": 3.896
+        },
+        {
+          "text": "At a university you don't only sit in lectures.",
+          "start": 4.066,
+          "end": 6.406
+        },
+        {
+          "text": "You do labs.",
+          "start": 6.406,
+          "end": 7.316
+        },
+        {
+          "text": "Project lessons are your labs.",
+          "start": 7.516,
+          "end": 9.106
+        },
+        {
+          "text": "By the end, you'll have eight portfolio projects, plus a capstone project you design yourself.",
+          "start": 9.286,
+          "end": 14.036
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "file": "audio/lesson-01/s08.wav",
+      "seconds": 12.263,
+      "sentences": [
+        {
+          "text": "What do you need to start?",
+          "start": 0.039,
+          "end": 0.809
+        },
+        {
+          "text": "A computer, a web browser and an internet connection.",
+          "start": 1.009,
+          "end": 3.729
+        },
+        {
+          "text": "That's it for today.",
+          "start": 3.929,
+          "end": 4.719
+        },
+        {
+          "text": "In Lesson 3 we'll install a code editor and the tools to run JavaScript on your own computer, step by step.",
+          "start": 4.869,
+          "end": 9.559
+        },
+        {
+          "text": "The tools we start with are free.",
+          "start": 9.739,
+          "end": 12.209
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "file": "audio/lesson-01/s09.wav",
+      "seconds": 18.824,
+      "sentences": [
+        {
+          "text": "And let's be honest about expectations.",
+          "start": 0.049,
+          "end": 1.899
+        },
+        {
+          "text": "This course covers the skills and the kinds of projects employers look for in entry-level developers.",
+          "start": 2.229,
+          "end": 6.969
+        },
+        {
+          "text": "But no course, degree or bootcamp can promise you a job.",
+          "start": 7.279,
+          "end": 9.919
+        },
+        {
+          "text": "What I can promise is this: if you do the practice, and not just watch, you'll understand how software really works, and you'll have a portfolio that shows it.",
+          "start": 10.399,
+          "end": 18.779
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "file": "audio/lesson-01/s10.wav",
+      "seconds": 17.234,
+      "sentences": [
+        {
+          "text": "Now the big question.",
+          "start": 0.041,
+          "end": 0.971
+        },
+        {
+          "text": "AI tools can now write working code from a plain-English request.",
+          "start": 1.241,
+          "end": 4.571
+        },
+        {
+          "text": "So why learn to code at all?",
+          "start": 4.841,
+          "end": 6.461
+        },
+        {
+          "text": "Here's the answer: AI writes code, but someone still has to decide what to build, check whether the code is right, and fix it when it isn't.",
+          "start": 6.941,
+          "end": 14.011
+        },
+        {
+          "text": "You can't steer, check or fix what you don't understand.",
+          "start": 14.491,
+          "end": 17.181
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "file": "audio/lesson-01/s11.wav",
+      "seconds": 19.023,
+      "sentences": [
+        {
+          "text": "Think of a calculator.",
+          "start": 0.057,
+          "end": 1.017
+        },
+        {
+          "text": "It does arithmetic faster than any person.",
+          "start": 1.317,
+          "end": 3.637
+        },
+        {
+          "text": "But if you don't understand the math, you can't tell when you've typed the wrong number, and the calculator won't tell you either.",
+          "start": 4.017,
+          "end": 9.657
+        },
+        {
+          "text": "AI is the same, only bigger.",
+          "start": 10.017,
+          "end": 11.987
+        },
+        {
+          "text": "It's fast, it's confident, and sometimes it's wrong.",
+          "start": 12.187,
+          "end": 15.017
+        },
+        {
+          "text": "The people who get the most out of it are the people who understand the work underneath.",
+          "start": 15.437,
+          "end": 18.977
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "file": "audio/lesson-01/s12.wav",
+      "seconds": 11.651,
+      "sentences": [
+        {
+          "text": "So this course has one rule about AI, and you'll hear it again and again: you first, then AI.",
+          "start": 0.042,
+          "end": 6.222
+        },
+        {
+          "text": "You learn each skill yourself first.",
+          "start": 6.532,
+          "end": 8.232
+        },
+        {
+          "text": "Then you learn how to use AI with it, and how to check what it gives you.",
+          "start": 8.422,
+          "end": 11.602
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "file": "audio/lesson-01/s13.wav",
+      "seconds": 21.741,
+      "sentences": [
+        {
+          "text": "As your skills grow, so does the AI's job.",
+          "start": 0.032,
+          "end": 2.472
+        },
+        {
+          "text": "In Year 1 it's a tutor: it explains errors and quizzes you, but it never writes your practice code.",
+          "start": 2.852,
+          "end": 7.872
+        },
+        {
+          "text": "In Year 2 it reviews your work and writes tests that you check.",
+          "start": 8.252,
+          "end": 11.282
+        },
+        {
+          "text": "In Year 3 it becomes a pair programmer on real projects.",
+          "start": 11.632,
+          "end": 14.462
+        },
+        {
+          "text": "And in Year 4 you build AI features of your own.",
+          "start": 14.862,
+          "end": 17.722
+        },
+        {
+          "text": "That's what this blue card is for.",
+          "start": 18.142,
+          "end": 19.692
+        },
+        {
+          "text": "You'll see it in every lesson.",
+          "start": 19.952,
+          "end": 21.672
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "file": "audio/lesson-01/s14.wav",
+      "seconds": 23.428,
+      "sentences": [
+        {
+          "text": "Now let's talk about how to actually learn this, because most people who quit don't quit for lack of talent.",
+          "start": 0.032,
+          "end": 5.472
+        },
+        {
+          "text": "They quit because of how they study.",
+          "start": 5.802,
+          "end": 7.292
+        },
+        {
+          "text": "The most common trap even has a name.",
+          "start": 7.832,
+          "end": 9.862
+        },
+        {
+          "text": "It's called tutorial hell.",
+          "start": 10.362,
+          "end": 11.612
+        },
+        {
+          "text": "You watch video after video, and everything makes sense while you're watching.",
+          "start": 11.912,
+          "end": 15.402
+        },
+        {
+          "text": "Then you open a blank file, and nothing comes out.",
+          "start": 15.842,
+          "end": 18.052
+        },
+        {
+          "text": "Watching someone code is like watching someone lift weights.",
+          "start": 18.382,
+          "end": 21.122
+        },
+        {
+          "text": "You don't get stronger until you do the reps.",
+          "start": 21.392,
+          "end": 23.392
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "file": "audio/lesson-01/s15.wav",
+      "seconds": 11.983,
+      "sentences": [
+        {
+          "text": "So, rule one: type it yourself.",
+          "start": 0.046,
+          "end": 1.176
+        },
+        {
+          "text": "When I show code, pause the video and type it out.",
+          "start": 1.386,
+          "end": 4.836
+        },
+        {
+          "text": "Don't copy and paste.",
+          "start": 5.196,
+          "end": 6.436
+        },
+        {
+          "text": "Then change something.",
+          "start": 6.436,
+          "end": 7.496
+        },
+        {
+          "text": "Break it on purpose, and see what happens.",
+          "start": 7.696,
+          "end": 9.876
+        },
+        {
+          "text": "Your fingers and your brain learn together.",
+          "start": 10.156,
+          "end": 11.946
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "file": "audio/lesson-01/s16.wav",
+      "seconds": 18.179,
+      "sentences": [
+        {
+          "text": "Rule two: a little, often.",
+          "start": 0.039,
+          "end": 1.759
+        },
+        {
+          "text": "Three lessons a week, plus twenty or thirty minutes of practice after each one, will take you further than one long weekend session.",
+          "start": 2.059,
+          "end": 8.449
+        },
+        {
+          "text": "If you work all day, that's fine.",
+          "start": 8.759,
+          "end": 10.289
+        },
+        {
+          "text": "Pick your study times now, the same way you'd schedule a class, and treat them like appointments.",
+          "start": 10.689,
+          "end": 15.189
+        },
+        {
+          "text": "That's where the name comes from: this is your night class.",
+          "start": 15.449,
+          "end": 18.129
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "file": "audio/lesson-01/s17.wav",
+      "seconds": 20.094,
+      "sentences": [
+        {
+          "text": "Rule three: get stuck the right way.",
+          "start": 0.036,
+          "end": 1.966
+        },
+        {
+          "text": "You will get stuck, and that's not a sign you're bad at this.",
+          "start": 2.216,
+          "end": 4.946
+        },
+        {
+          "text": "It's the moment you're actually learning.",
+          "start": 5.206,
+          "end": 6.866
+        },
+        {
+          "text": "Give it fifteen minutes on your own: reread the error, check your typing, and try one small change at a time.",
+          "start": 7.236,
+          "end": 12.916
+        },
+        {
+          "text": "If you're still stuck, ask for help, from a person or from an AI as a tutor.",
+          "start": 13.376,
+          "end": 17.316
+        },
+        {
+          "text": "Ask it to explain, not to fix it for you.",
+          "start": 17.586,
+          "end": 20.036
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "file": "audio/lesson-01/s18.wav",
+      "seconds": 20.136,
+      "sentences": [
+        {
+          "text": "Rule four: keep a learning journal.",
+          "start": 0.033,
+          "end": 2.153
+        },
+        {
+          "text": "After every lesson, write a few lines: what you learned, what confused you, and what you built.",
+          "start": 2.523,
+          "end": 7.943
+        },
+        {
+          "text": "On the days it feels slow, your journal will show you how far you've actually come.",
+          "start": 8.363,
+          "end": 12.043
+        },
+        {
+          "text": "And don't compare yourself to anyone online.",
+          "start": 12.433,
+          "end": 14.603
+        },
+        {
+          "text": "You can't see their first year.",
+          "start": 15.033,
+          "end": 16.463
+        },
+        {
+          "text": "The only comparison that matters is you today against you a month ago.",
+          "start": 16.613,
+          "end": 20.093
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "file": "audio/lesson-01/s19.wav",
+      "seconds": 14.541,
+      "sentences": [
+        {
+          "text": "That journal needs a home, so let's set one up.",
+          "start": 0.037,
+          "end": 2.307
+        },
+        {
+          "text": "Picture this: you've spent a week on a project.",
+          "start": 2.697,
+          "end": 5.007
+        },
+        {
+          "text": "You change one thing, it breaks, and you can't remember what it looked like when it worked.",
+          "start": 5.247,
+          "end": 8.977
+        },
+        {
+          "text": "Or your laptop dies, and the whole project is gone.",
+          "start": 9.427,
+          "end": 11.707
+        },
+        {
+          "text": "Developers solved this problem a long time ago.",
+          "start": 12.147,
+          "end": 14.507
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "file": "audio/lesson-01/s20.wav",
+      "seconds": 21.794,
+      "sentences": [
+        {
+          "text": "The solution is called version control, and the tool nearly everyone uses is Git.",
+          "start": 0.056,
+          "end": 4.456
+        },
+        {
+          "text": "In Stack Overflow's 2022 developer survey, about 94 percent of the developers who answered said they use it.",
+          "start": 4.766,
+          "end": 10.716
+        },
+        {
+          "text": "Git keeps a history of your project.",
+          "start": 11.076,
+          "end": 12.876
+        },
+        {
+          "text": "Every time you reach a good point, you save a snapshot called a commit.",
+          "start": 13.266,
+          "end": 16.616
+        },
+        {
+          "text": "Think of save points in a video game: if something breaks, you can always go back to an earlier save.",
+          "start": 17.016,
+          "end": 21.756
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "file": "audio/lesson-01/s21.wav",
+      "seconds": 15.094,
+      "sentences": [
+        {
+          "text": "Each commit has a short message that says what changed, like \"add my learning goals\".",
+          "start": 0.041,
+          "end": 4.661
+        },
+        {
+          "text": "Together, the commits tell the story of your project, one step at a time.",
+          "start": 5.051,
+          "end": 8.541
+        },
+        {
+          "text": "A project that Git tracks is called a repository, or repo for short.",
+          "start": 8.541,
+          "end": 12.311
+        },
+        {
+          "text": "It's simply a folder, plus its whole history.",
+          "start": 12.671,
+          "end": 15.051
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "file": "audio/lesson-01/s22.wav",
+      "seconds": 11.064,
+      "sentences": [
+        {
+          "text": "GitHub is something different.",
+          "start": 0.035,
+          "end": 1.215
+        },
+        {
+          "text": "GitHub is a website that stores your repositories online.",
+          "start": 1.595,
+          "end": 4.555
+        },
+        {
+          "text": "They're backed up, you can reach them from any computer, and you can share them.",
+          "start": 4.765,
+          "end": 8.385
+        },
+        {
+          "text": "So: Git is the tool.",
+          "start": 8.575,
+          "end": 9.895
+        },
+        {
+          "text": "GitHub is the place.",
+          "start": 10.095,
+          "end": 11.015
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "file": "audio/lesson-01/s23.wav",
+      "seconds": 20.069,
+      "sentences": [
+        {
+          "text": "Repositories can be public or private.",
+          "start": 0.035,
+          "end": 2.235
+        },
+        {
+          "text": "Anyone on the internet can see a public one.",
+          "start": 2.585,
+          "end": 4.515
+        },
+        {
+          "text": "A private one is only visible to you and the people you invite.",
+          "start": 4.905,
+          "end": 7.815
+        },
+        {
+          "text": "Your learning journal will be public, so it becomes part of your portfolio.",
+          "start": 8.295,
+          "end": 11.865
+        },
+        {
+          "text": "That makes one habit important from day one: never put passwords, keys, or personal details like your home address in a public repository.",
+          "start": 12.315,
+          "end": 20.015
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "file": "audio/lesson-01/s24.wav",
+      "seconds": 16.583,
+      "sentences": [
+        {
+          "text": "Your GitHub profile becomes your portfolio.",
+          "start": 0.043,
+          "end": 2.333
+        },
+        {
+          "text": "When you apply for developer jobs, many employers look at your GitHub to see what you've built and how you work.",
+          "start": 2.673,
+          "end": 8.233
+        },
+        {
+          "text": "Today we'll use GitHub entirely in your web browser.",
+          "start": 8.563,
+          "end": 11.513
+        },
+        {
+          "text": "In Lesson 13 we'll come back to Git and use it from the command line, the way professional developers do.",
+          "start": 11.903,
+          "end": 16.533
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "file": "audio/lesson-01/s25.wav",
+      "seconds": 12.125,
+      "sentences": [
+        {
+          "text": "Let's do it together.",
+          "start": 0.04,
+          "end": 0.9
+        },
+        {
+          "text": "Pause whenever you need to.",
+          "start": 1.08,
+          "end": 2.22
+        },
+        {
+          "text": "Step one: go to github.com and choose Sign up.",
+          "start": 2.45,
+          "end": 5.36
+        },
+        {
+          "text": "Enter your email address, make a strong password, and pick a username.",
+          "start": 5.65,
+          "end": 9.41
+        },
+        {
+          "text": "A free account is all you need for this whole course.",
+          "start": 9.68,
+          "end": 12.08
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "file": "audio/lesson-01/s26.wav",
+      "seconds": 14.082,
+      "sentences": [
+        {
+          "text": "A tip on usernames: future employers may see yours, so keep it simple and professional.",
+          "start": 0.041,
+          "end": 4.851
+        },
+        {
+          "text": "Your name, or your name plus a few letters, works well.",
+          "start": 5.181,
+          "end": 7.981
+        },
+        {
+          "text": "Step two: GitHub will ask you to confirm your email address, so check your inbox and follow the steps.",
+          "start": 8.641,
+          "end": 14.041
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "file": "audio/lesson-01/s27.wav",
+      "seconds": 18.01,
+      "sentences": [
+        {
+          "text": "Step three: create your first repository.",
+          "start": 0.046,
+          "end": 2.396
+        },
+        {
+          "text": "Look for the option to create a new repository.",
+          "start": 2.746,
+          "end": 5.006
+        },
+        {
+          "text": "Name it learning-journal: all lowercase, with a dash between the words.",
+          "start": 5.306,
+          "end": 9.206
+        },
+        {
+          "text": "Add a short description, like \"My notes and practice from Learn to Code.\"",
+          "start": 9.606,
+          "end": 12.756
+        },
+        {
+          "text": "Set it to public, and turn on the option to add a README file.",
+          "start": 13.196,
+          "end": 16.376
+        },
+        {
+          "text": "Then create the repository.",
+          "start": 16.586,
+          "end": 17.926
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "file": "audio/lesson-01/s28.wav",
+      "seconds": 10.449,
+      "sentences": [
+        {
+          "text": "That README file is the front page of your repository.",
+          "start": 0.039,
+          "end": 2.909
+        },
+        {
+          "text": "It's written in Markdown, a simple way to format text: a line that starts with a hash symbol becomes a heading.",
+          "start": 3.159,
+          "end": 8.579
+        },
+        {
+          "text": "Click the pencil icon to edit it.",
+          "start": 8.869,
+          "end": 10.409
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "file": "audio/lesson-01/s29.wav",
+      "seconds": 8.153,
+      "sentences": [
+        {
+          "text": "Under the heading, write a sentence about who you are and why you're learning to code.",
+          "start": 0.033,
+          "end": 4.013
+        },
+        {
+          "text": "Add your goal, like \"finish Year 1\", and the days and times you'll study.",
+          "start": 4.263,
+          "end": 8.113
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "file": "audio/lesson-01/s30.wav",
+      "seconds": 15.115,
+      "sentences": [
+        {
+          "text": "Now save your changes.",
+          "start": 0.035,
+          "end": 1.365
+        },
+        {
+          "text": "GitHub calls this committing.",
+          "start": 1.365,
+          "end": 2.765
+        },
+        {
+          "text": "Write a short commit message that says what you changed, like \"add my learning goals\", and commit.",
+          "start": 2.925,
+          "end": 7.405
+        },
+        {
+          "text": "That's it.",
+          "start": 7.565,
+          "end": 7.945
+        },
+        {
+          "text": "You just made your first commit.",
+          "start": 8.125,
+          "end": 9.525
+        },
+        {
+          "text": "Open the commit history, and there it is: a snapshot of your journal, with your message and the time you made it.",
+          "start": 9.975,
+          "end": 15.075
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "file": "audio/lesson-01/s31.wav",
+      "seconds": 20.632,
+      "sentences": [
+        {
+          "text": "Here's a good first way to use an AI assistant: as a tutor that checks your understanding.",
+          "start": 0.047,
+          "end": 3.987
+        },
+        {
+          "text": "Open any AI chat assistant and ask it: \"I'm learning Git.",
+          "start": 4.157,
+          "end": 7.457
+        },
+        {
+          "text": "Quiz me on the difference between Git, GitHub, a repository and a commit.",
+          "start": 7.637,
+          "end": 11.477
+        },
+        {
+          "text": "Ask one question at a time, and tell me whether I'm right.\"",
+          "start": 11.897,
+          "end": 14.967
+        },
+        {
+          "text": "Notice what you're asking for: questions, not answers.",
+          "start": 15.347,
+          "end": 18.287
+        },
+        {
+          "text": "You do the thinking.",
+          "start": 18.577,
+          "end": 19.487
+        },
+        {
+          "text": "The AI checks it.",
+          "start": 19.697,
+          "end": 20.587
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "file": "audio/lesson-01/s32.wav",
+      "seconds": 23.645,
+      "sentences": [
+        {
+          "text": "Here's your practice before the next lesson.",
+          "start": 0.046,
+          "end": 1.746
+        },
+        {
+          "text": "It should take about twenty to thirty minutes.",
+          "start": 2.216,
+          "end": 3.966
+        },
+        {
+          "text": "One: create your GitHub account and your learning-journal repository, if you haven't yet.",
+          "start": 4.236,
+          "end": 8.136
+        },
+        {
+          "text": "Two: write your README with who you are, your goal and your study times, and commit it.",
+          "start": 8.496,
+          "end": 12.846
+        },
+        {
+          "text": "Three: add a new file called journal.md, write your first entry, and commit that too.",
+          "start": 13.296,
+          "end": 18.786
+        },
+        {
+          "text": "Stretch goal: try the AI quiz, and write down any question you got wrong.",
+          "start": 19.327,
+          "end": 23.606
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "file": "audio/lesson-01/s33.wav",
+      "seconds": 25.023,
+      "sentences": [
+        {
+          "text": "Let's recap.",
+          "start": 0.055,
+          "end": 0.765
+        },
+        {
+          "text": "One: this course is built like a degree, 78 lessons over about six months, with projects along the way.",
+          "start": 1.095,
+          "end": 6.805
+        },
+        {
+          "text": "Two: you first, then AI.",
+          "start": 7.215,
+          "end": 9.285
+        },
+        {
+          "text": "Learn the skill, then learn to use AI with it and check its work.",
+          "start": 9.685,
+          "end": 12.795
+        },
+        {
+          "text": "Three: you learn to code by doing it, a little and often, and by getting stuck the right way.",
+          "start": 13.225,
+          "end": 17.625
+        },
+        {
+          "text": "And four: Git saves your project's history in commits, and GitHub stores your repositories online, where they become your portfolio.",
+          "start": 17.925,
+          "end": 24.985
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "file": "audio/lesson-01/s34.wav",
+      "seconds": 9.339,
+      "sentences": [
+        {
+          "text": "On Wednesday, we go inside the machine.",
+          "start": 0.042,
+          "end": 1.972
+        },
+        {
+          "text": "How does a computer actually work?",
+          "start": 1.972,
+          "end": 3.522
+        },
+        {
+          "text": "What are bits and bytes, and what really happens when you run a program?",
+          "start": 3.802,
+          "end": 6.862
+        },
+        {
+          "text": "See you then.",
+          "start": 7.112,
+          "end": 7.802
+        },
+        {
+          "text": "And go make that first commit.",
+          "start": 7.982,
+          "end": 9.339
+        }
+      ]
+    }
+  ],
+  "lesson-01-short-01": [
+    {
+      "n": 1,
+      "file": "audio/lesson-01-short-01/s01.wav",
+      "seconds": 35.977,
+      "sentences": [
+        {
+          "text": "AI can write code now.",
+          "start": 0,
+          "end": 1.58
+        },
+        {
+          "text": "So why would anyone learn to code in 2027?",
+          "start": 1.58,
+          "end": 4.23
+        },
+        {
+          "text": "Because writing code was never the whole job.",
+          "start": 4.58,
+          "end": 6.67
+        },
+        {
+          "text": "Someone has to decide what to build, check whether the code is right, and fix it when it isn't.",
+          "start": 6.9,
+          "end": 11.4
+        },
+        {
+          "text": "Think of a calculator.",
+          "start": 11.6,
+          "end": 12.53
+        },
+        {
+          "text": "It's faster than you at arithmetic, but if you don't understand the math, you can't tell when you typed the wrong number.",
+          "start": 12.94,
+          "end": 18.15
+        },
+        {
+          "text": "AI is the same, only bigger: fast, confident, and sometimes wrong.",
+          "start": 18.46,
+          "end": 23.1
+        },
+        {
+          "text": "So learn it in this order: you first, then AI.",
+          "start": 23.34,
+          "end": 26.1
+        },
+        {
+          "text": "Learn the skill yourself, then use AI with it, and check what it gives you.",
+          "start": 26.53,
+          "end": 30.49
+        },
+        {
+          "text": "That's the plan in Lesson 1 of Learn to Code on The Night Classroom.",
+          "start": 30.79,
+          "end": 34.12
+        },
+        {
+          "text": "Full lesson linked on this Short.",
+          "start": 34.43,
+          "end": 35.977
+        }
+      ]
+    }
+  ],
+  "lesson-02": [
+    {
+      "n": 1,
+      "file": "audio/lesson-02/s01.wav",
+      "seconds": 24.121,
+      "sentences": [
+        {
+          "text": "Everything on your computer right now is stored as numbers.",
+          "start": 0,
+          "end": 2.55
+        },
+        {
+          "text": "The words you type, the photos you take, the colors on your screen, even this video.",
+          "start": 2.93,
+          "end": 7.52
+        },
+        {
+          "text": "And not ordinary numbers, either.",
+          "start": 7.69,
+          "end": 9.11
+        },
+        {
+          "text": "Deep down, it's all made of just two digits: 0 and 1.",
+          "start": 9.48,
+          "end": 13.03
+        },
+        {
+          "text": "That sounds impossible at first.",
+          "start": 13.31,
+          "end": 14.89
+        },
+        {
+          "text": "How do you store a song, or a face, with nothing but zeros and ones?",
+          "start": 15.34,
+          "end": 19.18
+        },
+        {
+          "text": "By the end of this lesson, you'll know, and you'll be able to read numbers the way a computer stores them.",
+          "start": 19.46,
+          "end": 24.08
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "file": "audio/lesson-02/s02.wav",
+      "seconds": 21.795,
+      "sentences": [
+        {
+          "text": "Welcome back to The Night Classroom.",
+          "start": 0.032,
+          "end": 1.782
+        },
+        {
+          "text": "This is Lesson 2 of 78, and we're still at the very start of Year 1, foundations.",
+          "start": 1.782,
+          "end": 6.232
+        },
+        {
+          "text": "Last lesson, you set up GitHub, started your learning journal, and made your first commit.",
+          "start": 6.522,
+          "end": 11.002
+        },
+        {
+          "text": "Today we go inside the machine.",
+          "start": 11.202,
+          "end": 12.622
+        },
+        {
+          "text": "There's still no code today, but this is the lesson that makes the code make sense.",
+          "start": 13.082,
+          "end": 17.022
+        },
+        {
+          "text": "On Friday, you'll write your first program, and you'll know what the computer is actually doing when it runs it.",
+          "start": 17.472,
+          "end": 21.752
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "file": "audio/lesson-02/s03.wav",
+      "seconds": 21.619,
+      "sentences": [
+        {
+          "text": "Here are today's four goals.",
+          "start": 0.056,
+          "end": 2.056
+        },
+        {
+          "text": "One: understand what a bit is, and why computers use just two digits.",
+          "start": 2.316,
+          "end": 5.666
+        },
+        {
+          "text": "Two: count in binary, and turn binary into ordinary numbers.",
+          "start": 6.106,
+          "end": 9.906
+        },
+        {
+          "text": "Three: see how text, colors and pictures all become numbers.",
+          "start": 10.276,
+          "end": 13.826
+        },
+        {
+          "text": "And four: meet the main parts inside a computer, the CPU, memory, storage and the GPU, and see how they work together.",
+          "start": 14.286,
+          "end": 21.576
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "file": "audio/lesson-02/s04.wav",
+      "seconds": 19.246,
+      "sentences": [
+        {
+          "text": "Let me start with a story.",
+          "start": 0.04,
+          "end": 1.15
+        },
+        {
+          "text": "In the Marine Corps, I worked as an avionics calibration technician.",
+          "start": 1.49,
+          "end": 4.941
+        },
+        {
+          "text": "My job was keeping the test equipment for aircraft electronics accurate.",
+          "start": 5.2,
+          "end": 8.37
+        },
+        {
+          "text": "Calibration is all about small differences.",
+          "start": 8.54,
+          "end": 10.71
+        },
+        {
+          "text": "If a meter reads a little high or a little low, a technician can trust a wrong number and make the wrong call.",
+          "start": 11.1,
+          "end": 16.49
+        },
+        {
+          "text": "Keeping measurements precise takes constant care.",
+          "start": 16.82,
+          "end": 19.2
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "file": "audio/lesson-02/s05.wav",
+      "seconds": 27.069,
+      "sentences": [
+        {
+          "text": "Computers sidestep that problem with a simple idea.",
+          "start": 0.038,
+          "end": 2.529
+        },
+        {
+          "text": "Inside a chip, information travels as electrical voltage.",
+          "start": 2.849,
+          "end": 5.729
+        },
+        {
+          "text": "But the computer doesn't try to read the exact voltage.",
+          "start": 6.049,
+          "end": 8.508
+        },
+        {
+          "text": "It sorts each signal into one of two states.",
+          "start": 8.859,
+          "end": 11.229
+        },
+        {
+          "text": "A voltage in one range counts as high, and a voltage in a lower range counts as low.",
+          "start": 11.699,
+          "end": 16.959
+        },
+        {
+          "text": "High means 1.",
+          "start": 17.209,
+          "end": 17.939
+        },
+        {
+          "text": "Low means 0.",
+          "start": 18.199,
+          "end": 19.329
+        },
+        {
+          "text": "A signal can drift a little and still land in the right range, so the answer stays the same.",
+          "start": 19.618,
+          "end": 24.499
+        },
+        {
+          "text": "That's a big part of why computers are so reliable.",
+          "start": 24.779,
+          "end": 27.029
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "file": "audio/lesson-02/s06.wav",
+      "seconds": 22.754,
+      "sentences": [
+        {
+          "text": "Each of those single 0s or 1s is called a bit.",
+          "start": 0.036,
+          "end": 2.736
+        },
+        {
+          "text": "The word is short for binary digit.",
+          "start": 3.036,
+          "end": 4.716
+        },
+        {
+          "text": "Binary just means two: two possible values.",
+          "start": 5.036,
+          "end": 7.586
+        },
+        {
+          "text": "The name goes back to a 1948 paper by the engineer Claude Shannon, who credited his colleague John Tukey with the word.",
+          "start": 7.766,
+          "end": 13.716
+        },
+        {
+          "text": "One bit on its own can't say much.",
+          "start": 14.146,
+          "end": 16.146
+        },
+        {
+          "text": "It's a yes or a no, an on or an off.",
+          "start": 16.336,
+          "end": 18.536
+        },
+        {
+          "text": "But put bits together, and you can count, spell, draw and calculate.",
+          "start": 18.536,
+          "end": 22.696
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "file": "audio/lesson-02/s07.wav",
+      "seconds": 16.014,
+      "sentences": [
+        {
+          "text": "The tiny switches that hold and flip these bits are called transistors.",
+          "start": 0.034,
+          "end": 3.724
+        },
+        {
+          "text": "A modern chip is packed with them.",
+          "start": 3.984,
+          "end": 5.584
+        },
+        {
+          "text": "Apple's M4 chip, from 2024, has 28 billion transistors.",
+          "start": 5.784,
+          "end": 10.214
+        },
+        {
+          "text": "Each one is an electronic switch, either on or off, and everything a computer does is built on top of that.",
+          "start": 10.444,
+          "end": 15.964
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "file": "audio/lesson-02/s08.wav",
+      "seconds": 25.858,
+      "sentences": [
+        {
+          "text": "So how do you count with just two digits?",
+          "start": 0.038,
+          "end": 1.978
+        },
+        {
+          "text": "First, let's look at how you already count, because you've done it for so long you probably don't notice the rules.",
+          "start": 2.298,
+          "end": 7.608
+        },
+        {
+          "text": "Take the number 365.",
+          "start": 7.938,
+          "end": 9.898
+        },
+        {
+          "text": "The 5 is in the ones place.",
+          "start": 10.078,
+          "end": 11.548
+        },
+        {
+          "text": "The 6 is in the tens place, so it means sixty.",
+          "start": 11.758,
+          "end": 14.638
+        },
+        {
+          "text": "The 3 is in the hundreds place, so it means three hundred.",
+          "start": 15.038,
+          "end": 17.948
+        },
+        {
+          "text": "Each place is worth ten times the place to its right.",
+          "start": 18.188,
+          "end": 20.678
+        },
+        {
+          "text": "That's because we use ten digits, 0 through 9.",
+          "start": 20.958,
+          "end": 23.958
+        },
+        {
+          "text": "It's called base ten, or decimal.",
+          "start": 23.958,
+          "end": 25.808
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "file": "audio/lesson-02/s09.wav",
+      "seconds": 21.239,
+      "sentences": [
+        {
+          "text": "Binary works the same way, with one change.",
+          "start": 0.034,
+          "end": 2.594
+        },
+        {
+          "text": "There are only two digits, so each place is worth two times the place to its right.",
+          "start": 2.884,
+          "end": 6.914
+        },
+        {
+          "text": "Starting from the right, the places are worth 1, 2, 4, 8, 16, and so on, doubling every time.",
+          "start": 7.184,
+          "end": 13.604
+        },
+        {
+          "text": "To read a binary number, look at each place.",
+          "start": 13.934,
+          "end": 16.384
+        },
+        {
+          "text": "If it holds a 1, add that place's value.",
+          "start": 16.794,
+          "end": 19.174
+        },
+        {
+          "text": "If it holds a 0, skip it.",
+          "start": 19.584,
+          "end": 21.194
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "file": "audio/lesson-02/s10.wav",
+      "seconds": 21.049,
+      "sentences": [
+        {
+          "text": "Let's try one together: 1101.",
+          "start": 0.043,
+          "end": 2.594
+        },
+        {
+          "text": "Write the place values over it, from the right: 1, 2, 4, 8.",
+          "start": 2.883,
+          "end": 6.784
+        },
+        {
+          "text": "The rightmost digit is a 1, so add 1.",
+          "start": 7.034,
+          "end": 9.393
+        },
+        {
+          "text": "Next is a 0, so skip the 2.",
+          "start": 9.633,
+          "end": 11.594
+        },
+        {
+          "text": "Then a 1, so add 4.",
+          "start": 11.874,
+          "end": 13.383
+        },
+        {
+          "text": "Then another 1, so add 8.",
+          "start": 13.613,
+          "end": 15.154
+        },
+        {
+          "text": "8 plus 4 plus 1 is 13.",
+          "start": 15.434,
+          "end": 17.583
+        },
+        {
+          "text": "So 1101 in binary is 13 in decimal.",
+          "start": 17.583,
+          "end": 21.013
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "file": "audio/lesson-02/s11.wav",
+      "seconds": 21.053,
+      "sentences": [
+        {
+          "text": "Now it's your turn.",
+          "start": 0.039,
+          "end": 0.969
+        },
+        {
+          "text": "Pause the video, and convert 1011 to decimal.",
+          "start": 1.139,
+          "end": 4.239
+        },
+        {
+          "text": "Use the same place values: 8, 4, 2, 1.",
+          "start": 4.599,
+          "end": 7.269
+        },
+        {
+          "text": "Ready?",
+          "start": 10.329,
+          "end": 11.769
+        },
+        {
+          "text": "1011 is 8, plus 0, plus 2, plus 1.",
+          "start": 11.979,
+          "end": 14.459
+        },
+        {
+          "text": "That's 11.",
+          "start": 14.669,
+          "end": 15.309
+        },
+        {
+          "text": "If you got it, nice work.",
+          "start": 15.509,
+          "end": 16.849
+        },
+        {
+          "text": "If you didn't, check which places you added.",
+          "start": 16.849,
+          "end": 18.449
+        },
+        {
+          "text": "That's the whole skill: place values and addition.",
+          "start": 18.709,
+          "end": 21.009
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "file": "audio/lesson-02/s12.wav",
+      "seconds": 33.335,
+      "sentences": [
+        {
+          "text": "Here's a fun way to make it stick.",
+          "start": 0.048,
+          "end": 1.598
+        },
+        {
+          "text": "You can count in binary on one hand.",
+          "start": 1.948,
+          "end": 3.828
+        },
+        {
+          "text": "Each finger is one bit.",
+          "start": 4.148,
+          "end": 5.458
+        },
+        {
+          "text": "Your thumb is worth 1, your index finger 2, your middle finger 4, your ring finger 8, and your pinky 16.",
+          "start": 5.808,
+          "end": 12.228
+        },
+        {
+          "text": "A finger up is a 1.",
+          "start": 12.488,
+          "end": 13.718
+        },
+        {
+          "text": "A finger down is a 0.",
+          "start": 13.868,
+          "end": 15.218
+        },
+        {
+          "text": "Thumb up is one.",
+          "start": 15.438,
+          "end": 16.438
+        },
+        {
+          "text": "Index finger up is two.",
+          "start": 16.868,
+          "end": 18.418
+        },
+        {
+          "text": "Both together is three.",
+          "start": 18.738,
+          "end": 19.988
+        },
+        {
+          "text": "Keep going, and with all five fingers up you get 16 plus 8 plus 4 plus 2 plus 1, which is 31.",
+          "start": 20.288,
+          "end": 26.378
+        },
+        {
+          "text": "One hand gives you thirty-two different values, from zero to 31.",
+          "start": 26.548,
+          "end": 30.278
+        },
+        {
+          "text": "Use both hands, and you can count to 1,023.",
+          "start": 30.538,
+          "end": 33.298
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "file": "audio/lesson-02/s13.wav",
+      "seconds": 12.772,
+      "sentences": [
+        {
+          "text": "Notice the pattern.",
+          "start": 0.036,
+          "end": 1.016
+        },
+        {
+          "text": "Every bit you add doubles the number of values you can make.",
+          "start": 1.306,
+          "end": 4.076
+        },
+        {
+          "text": "Five bits give you 32 values.",
+          "start": 4.456,
+          "end": 6.216
+        },
+        {
+          "text": "Ten bits give you 1,024.",
+          "start": 6.496,
+          "end": 8.756
+        },
+        {
+          "text": "That doubling is why sizes in computing so often come in powers of two.",
+          "start": 8.996,
+          "end": 12.736
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "file": "audio/lesson-02/s14.wav",
+      "seconds": 35.289,
+      "sentences": [
+        {
+          "text": "Computers group bits into sets of eight, and a group of eight bits is called a byte.",
+          "start": 0.039,
+          "end": 4.339
+        },
+        {
+          "text": "Eight bits give you 256 different values, from 0 up to 255.",
+          "start": 4.849,
+          "end": 10.299
+        },
+        {
+          "text": "When every bit in a byte is 1, you get 128 plus 64 plus 32 plus 16 plus 8 plus 4 plus 2 plus 1, which adds up to 255.",
+          "start": 10.659,
+          "end": 20.739
+        },
+        {
+          "text": "Bytes are how we measure size.",
+          "start": 21.189,
+          "end": 22.899
+        },
+        {
+          "text": "A kilobyte is about a thousand bytes, a megabyte about a million, and a gigabyte about a billion.",
+          "start": 23.209,
+          "end": 28.669
+        },
+        {
+          "text": "Sometimes those are counted in powers of two instead, which is why the numbers can look slightly different from one place to another.",
+          "start": 29.039,
+          "end": 35.239
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "file": "audio/lesson-02/s15.wav",
+      "seconds": 34.356,
+      "sentences": [
+        {
+          "text": "So how does a byte become a letter?",
+          "start": 0.047,
+          "end": 1.557
+        },
+        {
+          "text": "We agree on a code.",
+          "start": 1.957,
+          "end": 3.007
+        },
+        {
+          "text": "Every character gets a number.",
+          "start": 3.307,
+          "end": 4.717
+        },
+        {
+          "text": "In Unicode, the standard modern computers use for text, a capital A is 65.",
+          "start": 5.127,
+          "end": 9.947
+        },
+        {
+          "text": "Stored as a single byte, 65 looks like this: 01000001.",
+          "start": 10.187,
+          "end": 16.667
+        },
+        {
+          "text": "A lowercase a is 97.",
+          "start": 16.957,
+          "end": 18.757
+        },
+        {
+          "text": "When you type your name, the computer stores a list of numbers, and when it shows your name on screen, it draws the shape that matches each number.",
+          "start": 19.237,
+          "end": 25.887
+        },
+        {
+          "text": "Unicode covers more than 150,000 characters: letters from writing systems all over the world, symbols, and the emoji you send in texts.",
+          "start": 26.297,
+          "end": 34.317
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "file": "audio/lesson-02/s16.wav",
+      "seconds": 28.868,
+      "sentences": [
+        {
+          "text": "Colors are numbers too.",
+          "start": 0.037,
+          "end": 1.147
+        },
+        {
+          "text": "A color on your screen is mixed from three lights: red, green and blue.",
+          "start": 1.487,
+          "end": 5.317
+        },
+        {
+          "text": "Each one gets a value from 0 to 255, one byte each.",
+          "start": 5.547,
+          "end": 9.407
+        },
+        {
+          "text": "Zero red, zero green and zero blue is black.",
+          "start": 9.617,
+          "end": 12.107
+        },
+        {
+          "text": "255 of all three is white.",
+          "start": 12.357,
+          "end": 14.487
+        },
+        {
+          "text": "255 red with nothing else is pure red.",
+          "start": 14.737,
+          "end": 17.957
+        },
+        {
+          "text": "Three bytes, with 256 choices each, gives you 256 times 256 times 256 combinations.",
+          "start": 18.387,
+          "end": 26.557
+        },
+        {
+          "text": "That's more than 16 million colors.",
+          "start": 26.897,
+          "end": 28.817
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "file": "audio/lesson-02/s17.wav",
+      "seconds": 20.322,
+      "sentences": [
+        {
+          "text": "And a picture is a grid of tiny colored dots called pixels.",
+          "start": 0.04,
+          "end": 3.13
+        },
+        {
+          "text": "Take a screen that's 1,920 pixels across and 1,080 down.",
+          "start": 3.52,
+          "end": 6.94
+        },
+        {
+          "text": "That's about two million pixels.",
+          "start": 7.21,
+          "end": 8.77
+        },
+        {
+          "text": "At three bytes each, one frame is about six million bytes, around six megabytes, before any compression.",
+          "start": 8.97,
+          "end": 14.68
+        },
+        {
+          "text": "Photos and videos are usually compressed to make them much smaller, but underneath, it's still numbers.",
+          "start": 15.11,
+          "end": 20.27
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "file": "audio/lesson-02/s18.wav",
+      "seconds": 18.615,
+      "sentences": [
+        {
+          "text": "Here's the big idea from this part.",
+          "start": 0.05,
+          "end": 1.649
+        },
+        {
+          "text": "The bits themselves don't know what they mean.",
+          "start": 1.899,
+          "end": 3.849
+        },
+        {
+          "text": "The byte 01000001 could be the number 65, the letter A, or one part of a pixel's color.",
+          "start": 4.019,
+          "end": 11.55
+        },
+        {
+          "text": "What it means depends on how the program reads it.",
+          "start": 11.909,
+          "end": 14.12
+        },
+        {
+          "text": "Programs keep track of that with data types, and that's coming up in Lesson 4.",
+          "start": 14.589,
+          "end": 18.579
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "file": "audio/lesson-02/s19.wav",
+      "seconds": 11.273,
+      "sentences": [
+        {
+          "text": "Now let's look at the hardware that does all this work.",
+          "start": 0.034,
+          "end": 2.324
+        },
+        {
+          "text": "The easiest way to picture it is a kitchen.",
+          "start": 2.664,
+          "end": 4.684
+        },
+        {
+          "text": "There's a chef, a spice rack, a counter, a pantry, and a team of line cooks.",
+          "start": 5.034,
+          "end": 9.184
+        },
+        {
+          "text": "Each one stands for a part of your computer.",
+          "start": 9.374,
+          "end": 11.224
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "file": "audio/lesson-02/s20.wav",
+      "seconds": 34.087,
+      "sentences": [
+        {
+          "text": "The chef is the CPU, the central processing unit.",
+          "start": 0.035,
+          "end": 2.815
+        },
+        {
+          "text": "It's the part that runs programs.",
+          "start": 3.245,
+          "end": 4.765
+        },
+        {
+          "text": "A program is a long list of small instructions: add these two numbers, compare these values, move this byte over there.",
+          "start": 5.015,
+          "end": 11.135
+        },
+        {
+          "text": "The CPU works through them in a loop.",
+          "start": 11.505,
+          "end": 13.295
+        },
+        {
+          "text": "It fetches the next instruction from memory, decodes it to figure out what it means, and executes it.",
+          "start": 13.725,
+          "end": 18.775
+        },
+        {
+          "text": "Then it does it again.",
+          "start": 18.995,
+          "end": 19.915
+        },
+        {
+          "text": "Fetch, decode, execute.",
+          "start": 20.285,
+          "end": 21.375
+        },
+        {
+          "text": "CPU speed is often given in gigahertz, which means billions of cycles per second, so this loop runs incredibly fast.",
+          "start": 21.575,
+          "end": 28.695
+        },
+        {
+          "text": "And a CPU usually has several cores, like several chefs working side by side.",
+          "start": 29.135,
+          "end": 34.035
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "file": "audio/lesson-02/s21.wav",
+      "seconds": 21.764,
+      "sentences": [
+        {
+          "text": "The counter is memory, also called RAM.",
+          "start": 0.035,
+          "end": 2.785
+        },
+        {
+          "text": "It's where the chef keeps everything for the dishes being made right now: the programs you have open and the data they're using.",
+          "start": 3.175,
+          "end": 8.875
+        },
+        {
+          "text": "The counter is quick to reach, but it isn't huge, and it gets cleared at the end of the night.",
+          "start": 9.145,
+          "end": 13.405
+        },
+        {
+          "text": "RAM is volatile, which means it loses everything when the power goes off.",
+          "start": 13.845,
+          "end": 17.975
+        },
+        {
+          "text": "A new laptop in 2026 might have 16 gigabytes of RAM.",
+          "start": 18.285,
+          "end": 21.725
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "file": "audio/lesson-02/s22.wav",
+      "seconds": 25.451,
+      "sentences": [
+        {
+          "text": "The pantry is storage: your SSD or hard drive.",
+          "start": 0.036,
+          "end": 3.126
+        },
+        {
+          "text": "It's much bigger, and it keeps everything when the power is off.",
+          "start": 3.376,
+          "end": 6.606
+        },
+        {
+          "text": "Your files, your apps and your photos live there.",
+          "start": 6.996,
+          "end": 9.546
+        },
+        {
+          "text": "That same laptop might have 512 gigabytes of storage.",
+          "start": 9.836,
+          "end": 13.206
+        },
+        {
+          "text": "But the pantry is much slower to reach than the counter.",
+          "start": 13.576,
+          "end": 16.016
+        },
+        {
+          "text": "So when you open an app, the computer copies what it needs from storage into RAM, the way a chef brings ingredients out of the pantry and onto the counter before cooking.",
+          "start": 16.506,
+          "end": 25.406
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "file": "audio/lesson-02/s23.wav",
+      "seconds": 20.388,
+      "sentences": [
+        {
+          "text": "Even the counter is a few steps away for a chef working this fast.",
+          "start": 0.034,
+          "end": 3.104
+        },
+        {
+          "text": "So right beside the chef there's a spice rack: the cache.",
+          "start": 3.384,
+          "end": 6.004
+        },
+        {
+          "text": "Cache is a small amount of very fast memory on the CPU itself.",
+          "start": 6.444,
+          "end": 10.074
+        },
+        {
+          "text": "It holds what the CPU is using most, so it doesn't have to wait on RAM every time.",
+          "start": 10.434,
+          "end": 14.664
+        },
+        {
+          "text": "Small and close is fast.",
+          "start": 14.824,
+          "end": 16.734
+        },
+        {
+          "text": "Big and far away is slow.",
+          "start": 16.734,
+          "end": 18.054
+        },
+        {
+          "text": "You'll see that trade-off all over computing.",
+          "start": 18.314,
+          "end": 20.354
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "file": "audio/lesson-02/s24.wav",
+      "seconds": 24.466,
+      "sentences": [
+        {
+          "text": "And the line cooks are the GPU, the graphics processing unit.",
+          "start": 0.043,
+          "end": 3.443
+        },
+        {
+          "text": "A line cook doesn't plan the menu.",
+          "start": 3.733,
+          "end": 5.723
+        },
+        {
+          "text": "Each one does a simple job, like chopping, over and over.",
+          "start": 5.723,
+          "end": 8.263
+        },
+        {
+          "text": "But there are lots of them, all working at once.",
+          "start": 8.673,
+          "end": 10.773
+        },
+        {
+          "text": "A GPU has hundreds of smaller cores that can work on thousands of tasks at the same time.",
+          "start": 11.183,
+          "end": 16.303
+        },
+        {
+          "text": "That's perfect for drawing a screen, where millions of pixels each need the same kind of math.",
+          "start": 16.683,
+          "end": 21.343
+        },
+        {
+          "text": "Keep the line cooks in mind, because they come back in a minute.",
+          "start": 21.773,
+          "end": 24.423
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "file": "audio/lesson-02/s25.wav",
+      "seconds": 24.026,
+      "sentences": [
+        {
+          "text": "You've seen all of this at work, even if you didn't know it.",
+          "start": 0.038,
+          "end": 2.718
+        },
+        {
+          "text": "When you have lots of programs and browser tabs open, the counter fills up.",
+          "start": 3.158,
+          "end": 7.138
+        },
+        {
+          "text": "Your computer starts moving things it hasn't used lately out of RAM and into storage to make room, then moving them back when you need them.",
+          "start": 7.478,
+          "end": 14.228
+        },
+        {
+          "text": "Storage is much slower, so everything starts to drag.",
+          "start": 14.638,
+          "end": 17.608
+        },
+        {
+          "text": "And when restarting fixes a problem, part of the reason is that RAM gets wiped clean, and every program starts fresh.",
+          "start": 17.958,
+          "end": 23.978
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "file": "audio/lesson-02/s26.wav",
+      "seconds": 9.603,
+      "sentences": [
+        {
+          "text": "So the next time you look at a computer's specs, you can read them.",
+          "start": 0.038,
+          "end": 3.248
+        },
+        {
+          "text": "The processor is the chef.",
+          "start": 3.408,
+          "end": 4.748
+        },
+        {
+          "text": "The memory is the counter.",
+          "start": 4.968,
+          "end": 6.208
+        },
+        {
+          "text": "The storage is the pantry.",
+          "start": 6.208,
+          "end": 7.468
+        },
+        {
+          "text": "And the graphics card is the line cooks.",
+          "start": 7.628,
+          "end": 9.558
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "file": "audio/lesson-02/s27.wav",
+      "seconds": 20.989,
+      "sentences": [
+        {
+          "text": "One last piece, and it sets up Friday.",
+          "start": 0.043,
+          "end": 1.993
+        },
+        {
+          "text": "The CPU's instructions are numbers too.",
+          "start": 2.293,
+          "end": 4.473
+        },
+        {
+          "text": "Each instruction is a pattern of bits that the CPU is built to recognize.",
+          "start": 4.823,
+          "end": 8.613
+        },
+        {
+          "text": "That's called machine code.",
+          "start": 8.763,
+          "end": 9.923
+        },
+        {
+          "text": "Different families of CPUs use different machine code, so a program built for one family won't run as-is on another.",
+          "start": 10.363,
+          "end": 16.793
+        },
+        {
+          "text": "And writing programs as raw bits would be slow, painful and easy to get wrong.",
+          "start": 17.113,
+          "end": 20.943
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "file": "audio/lesson-02/s28.wav",
+      "seconds": 16.8,
+      "sentences": [
+        {
+          "text": "That's why we have programming languages.",
+          "start": 0.04,
+          "end": 1.76
+        },
+        {
+          "text": "You write instructions as text that people can read, like \"add these two numbers\" or \"show this message\".",
+          "start": 1.97,
+          "end": 7.12
+        },
+        {
+          "text": "Then another program turns your text into something the machine can run.",
+          "start": 7.46,
+          "end": 10.68
+        },
+        {
+          "text": "On Friday, you'll install that kind of program for JavaScript, a tool called Node, and write your first real program.",
+          "start": 11.12,
+          "end": 16.76
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "file": "audio/lesson-02/s29.wav",
+      "seconds": 32.224,
+      "sentences": [
+        {
+          "text": "Now, here's where AI fits into today's lesson.",
+          "start": 0.042,
+          "end": 2.642
+        },
+        {
+          "text": "An AI model, like the ones behind chat assistants, is underneath a huge collection of numbers called parameters.",
+          "start": 2.992,
+          "end": 8.882
+        },
+        {
+          "text": "Meta's open model Llama 3.1 comes in a version with 405 billion of them.",
+          "start": 9.332,
+          "end": 14.132
+        },
+        {
+          "text": "Stored at 16 bits each, that's two bytes per number, or about 810 gigabytes.",
+          "start": 14.542,
+          "end": 20.162
+        },
+        {
+          "text": "Running the model takes an enormous amount of multiplying and adding those numbers.",
+          "start": 20.422,
+          "end": 24.442
+        },
+        {
+          "text": "Lots of simple math, all at once.",
+          "start": 24.772,
+          "end": 26.872
+        },
+        {
+          "text": "Sound familiar?",
+          "start": 26.872,
+          "end": 27.472
+        },
+        {
+          "text": "That's line-cook work.",
+          "start": 27.842,
+          "end": 29.052
+        },
+        {
+          "text": "It's a big reason AI models run on GPUs.",
+          "start": 29.252,
+          "end": 32.172
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "file": "audio/lesson-02/s30.wav",
+      "seconds": 25.913,
+      "sentences": [
+        {
+          "text": "And here's today's way to use AI as a tutor.",
+          "start": 0.04,
+          "end": 2.59
+        },
+        {
+          "text": "Open any AI chat assistant and ask it: \"I'm learning how computers work.",
+          "start": 2.96,
+          "end": 7.07
+        },
+        {
+          "text": "Quiz me on converting binary numbers to decimal.",
+          "start": 7.07,
+          "end": 9.77
+        },
+        {
+          "text": "Give me one 4-bit number at a time and wait for my answer.",
+          "start": 10.01,
+          "end": 13.45
+        },
+        {
+          "text": "If I get it wrong, show me which place values I missed instead of just giving me the answer.\"",
+          "start": 13.92,
+          "end": 18.78
+        },
+        {
+          "text": "Do the math yourself, on paper or on your fingers.",
+          "start": 19.07,
+          "end": 21.58
+        },
+        {
+          "text": "The AI checks your work and points to the mistake.",
+          "start": 21.92,
+          "end": 24.84
+        },
+        {
+          "text": "You first, then AI.",
+          "start": 25.09,
+          "end": 25.87
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "file": "audio/lesson-02/s31.wav",
+      "seconds": 32.237,
+      "sentences": [
+        {
+          "text": "Here's your practice before the next lesson.",
+          "start": 0.042,
+          "end": 1.822
+        },
+        {
+          "text": "It should take about twenty to thirty minutes.",
+          "start": 2.142,
+          "end": 4.062
+        },
+        {
+          "text": "One: convert the four binary numbers on screen to decimal.",
+          "start": 4.282,
+          "end": 7.532
+        },
+        {
+          "text": "Two: count from zero to 31 on one hand, slowly, at least once.",
+          "start": 7.862,
+          "end": 12.452
+        },
+        {
+          "text": "Three: find your own computer's specs.",
+          "start": 12.782,
+          "end": 14.842
+        },
+        {
+          "text": "Look up its processor, how much RAM it has, and how much storage, and write them in your learning journal, along with which part of the kitchen each one is.",
+          "start": 15.302,
+          "end": 23.502
+        },
+        {
+          "text": "Then commit it to GitHub, just like last lesson.",
+          "start": 23.872,
+          "end": 26.442
+        },
+        {
+          "text": "Stretch goal: find the Unicode numbers for the letters in your first name, and write each one in binary.",
+          "start": 26.822,
+          "end": 32.192
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "file": "audio/lesson-02/s32.wav",
+      "seconds": 30.03,
+      "sentences": [
+        {
+          "text": "Let's recap.",
+          "start": 0.039,
+          "end": 0.589
+        },
+        {
+          "text": "One: a bit is a single 0 or 1, and computers use two states because they're simple and reliable.",
+          "start": 1.029,
+          "end": 7.409
+        },
+        {
+          "text": "Two: binary is counting with place values that double: 1, 2, 4, 8, 16.",
+          "start": 7.729,
+          "end": 13.799
+        },
+        {
+          "text": "Three: eight bits make a byte, and with agreed codes, bytes become text, colors and pictures.",
+          "start": 14.139,
+          "end": 19.519
+        },
+        {
+          "text": "And four: the CPU is the chef running fetch, decode, execute.",
+          "start": 19.979,
+          "end": 24.149
+        },
+        {
+          "text": "The cache is the spice rack, RAM is the counter, storage is the pantry, and the GPU is the line cooks.",
+          "start": 24.329,
+          "end": 29.979
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "file": "audio/lesson-02/s33.wav",
+      "seconds": 10.798,
+      "sentences": [
+        {
+          "text": "On Friday, we write code.",
+          "start": 0.038,
+          "end": 1.438
+        },
+        {
+          "text": "You'll install a code editor and Node, learn what source code is, and run your first program.",
+          "start": 1.768,
+          "end": 6.538
+        },
+        {
+          "text": "See you then.",
+          "start": 6.768,
+          "end": 7.398
+        },
+        {
+          "text": "And if you've got a spare minute, try counting to 31 on one hand.",
+          "start": 7.748,
+          "end": 10.798
+        }
+      ]
+    }
+  ],
+  "lesson-02-short-01": [
+    {
+      "n": 1,
+      "file": "audio/lesson-02-short-01/s01.wav",
+      "seconds": 45.22,
+      "sentences": [
+        {
+          "text": "You can count to 31 on one hand.",
+          "start": 0,
+          "end": 2.012
+        },
+        {
+          "text": "Here's how.",
+          "start": 2.392,
+          "end": 3.042
+        },
+        {
+          "text": "Give each finger a value.",
+          "start": 3.042,
+          "end": 4.352
+        },
+        {
+          "text": "Your thumb is 1.",
+          "start": 4.732,
+          "end": 5.572
+        },
+        {
+          "text": "Your index finger is 2.",
+          "start": 5.802,
+          "end": 7.022
+        },
+        {
+          "text": "Your middle finger is 4.",
+          "start": 7.322,
+          "end": 8.422
+        },
+        {
+          "text": "Your ring finger is 8.",
+          "start": 8.792,
+          "end": 9.902
+        },
+        {
+          "text": "And your pinky is 16.",
+          "start": 10.252,
+          "end": 11.752
+        },
+        {
+          "text": "Each one is double the one before it.",
+          "start": 12.132,
+          "end": 13.832
+        },
+        {
+          "text": "A finger up counts.",
+          "start": 14.112,
+          "end": 15.162
+        },
+        {
+          "text": "A finger down doesn't.",
+          "start": 15.402,
+          "end": 16.522
+        },
+        {
+          "text": "So thumb up is 1.",
+          "start": 16.792,
+          "end": 18.172
+        },
+        {
+          "text": "Index finger up is 2.",
+          "start": 18.652,
+          "end": 20.212
+        },
+        {
+          "text": "Both together is 3.",
+          "start": 20.502,
+          "end": 21.722
+        },
+        {
+          "text": "Now put all five fingers up: 16 plus 8 plus 4 plus 2 plus 1.",
+          "start": 22.092,
+          "end": 26.372
+        },
+        {
+          "text": "That's 31.",
+          "start": 26.612,
+          "end": 27.592
+        },
+        {
+          "text": "Every number from zero to 31 gets its own pattern.",
+          "start": 27.772,
+          "end": 30.342
+        },
+        {
+          "text": "Use both hands, and you can count to 1,023.",
+          "start": 30.602,
+          "end": 33.692
+        },
+        {
+          "text": "This is binary, the way computers count: each finger is one bit, up for 1 and down for 0.",
+          "start": 34.062,
+          "end": 39.592
+        },
+        {
+          "text": "Learn the rest in Lesson 2 of Learn to Code on The Night Classroom.",
+          "start": 39.952,
+          "end": 43.322
+        },
+        {
+          "text": "Full lesson linked on this Short.",
+          "start": 43.652,
+          "end": 45.22
+        }
+      ]
+    }
+  ],
+  "lesson-03": [
+    {
+      "n": 1,
+      "file": "audio/lesson-03/s01.wav",
+      "seconds": 25.049,
+      "sentences": [
+        {
+          "text": "Last lesson ended with machine code: instructions written as bits, the language a CPU runs directly.",
+          "start": 0,
+          "end": 6.439
+        },
+        {
+          "text": "Nobody wants to write programs that way.",
+          "start": 6.669,
+          "end": 8.569
+        },
+        {
+          "text": "So today, you'll type one line of ordinary text, press Enter, and watch the computer do what it says.",
+          "start": 8.839,
+          "end": 14.149
+        },
+        {
+          "text": "By the end of this lesson, you'll have written and run your first program twice: once in your web browser, and once as a file on your own computer.",
+          "start": 14.599,
+          "end": 21.529
+        },
+        {
+          "text": "And you'll learn to read the error messages that show up when something goes wrong.",
+          "start": 21.869,
+          "end": 25.009
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "file": "audio/lesson-03/s02.wav",
+      "seconds": 20.016,
+      "sentences": [
+        {
+          "text": "Welcome back to The Night Classroom.",
+          "start": 0.046,
+          "end": 1.526
+        },
+        {
+          "text": "This is Lesson 3 of 78, still early in Year 1, foundations.",
+          "start": 1.726,
+          "end": 5.816
+        },
+        {
+          "text": "Last lesson, you saw that everything in a computer is stored as numbers, met the CPU, memory and storage in the kitchen, and learned why programming languages exist.",
+          "start": 6.036,
+          "end": 15.076
+        },
+        {
+          "text": "Today we finally use one.",
+          "start": 15.486,
+          "end": 17.026
+        },
+        {
+          "text": "Have your computer ready, and pause whenever you need to.",
+          "start": 17.286,
+          "end": 19.976
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "file": "audio/lesson-03/s03.wav",
+      "seconds": 22.347,
+      "sentences": [
+        {
+          "text": "Here are today's four goals.",
+          "start": 0.056,
+          "end": 1.366
+        },
+        {
+          "text": "One: understand the difference between source code and machine code, and how JavaScript actually runs.",
+          "start": 1.746,
+          "end": 7.326
+        },
+        {
+          "text": "Two: install two free tools: a code editor called VS Code, and Node, which runs JavaScript on your computer.",
+          "start": 7.586,
+          "end": 14.236
+        },
+        {
+          "text": "Three: write and run your first program, in the browser and from a file.",
+          "start": 14.656,
+          "end": 18.516
+        },
+        {
+          "text": "And four: read an error message, calmly, from top to bottom.",
+          "start": 18.756,
+          "end": 22.286
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "file": "audio/lesson-03/s04.wav",
+      "seconds": 19.951,
+      "sentences": [
+        {
+          "text": "Two words first.",
+          "start": 0.033,
+          "end": 0.923
+        },
+        {
+          "text": "Source code is the text you write: instructions in a programming language, saved in an ordinary text file.",
+          "start": 1.283,
+          "end": 7.193
+        },
+        {
+          "text": "Machine code is what the CPU actually runs: those patterns of bits from last lesson.",
+          "start": 7.513,
+          "end": 12.443
+        },
+        {
+          "text": "In the kitchen, the chef only follows machine code, and your source code is a recipe written for people.",
+          "start": 12.923,
+          "end": 18.233
+        },
+        {
+          "text": "Something has to translate it.",
+          "start": 18.553,
+          "end": 19.913
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "file": "audio/lesson-03/s05.wav",
+      "seconds": 24.644,
+      "sentences": [
+        {
+          "text": "So what is a programming language?",
+          "start": 0.052,
+          "end": 1.922
+        },
+        {
+          "text": "It's a set of words, symbols and rules for writing instructions, strict enough that a program can translate them without guessing.",
+          "start": 2.112,
+          "end": 8.312
+        },
+        {
+          "text": "The rules about where every bracket, quote and comma goes are called syntax.",
+          "start": 8.772,
+          "end": 12.932
+        },
+        {
+          "text": "A person can fill in the gaps when your English is sloppy.",
+          "start": 13.342,
+          "end": 16.022
+        },
+        {
+          "text": "A translating program can't.",
+          "start": 16.452,
+          "end": 17.892
+        },
+        {
+          "text": "Leave out one quote mark, and the translation stops.",
+          "start": 18.282,
+          "end": 21.172
+        },
+        {
+          "text": "That's not the computer being difficult.",
+          "start": 21.552,
+          "end": 23.022
+        },
+        {
+          "text": "It's being precise.",
+          "start": 23.432,
+          "end": 24.602
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "file": "audio/lesson-03/s06.wav",
+      "seconds": 18.281,
+      "sentences": [
+        {
+          "text": "There are many programming languages, and this course starts with JavaScript.",
+          "start": 0.045,
+          "end": 3.425
+        },
+        {
+          "text": "It runs in every major web browser, and with Node it runs on your computer and on servers too, so one language takes you from your first program to web pages and back ends.",
+          "start": 3.675,
+          "end": 12.985
+        },
+        {
+          "text": "In Year 3 we'll add Python, C and Java, and you'll find they share most of the same ideas.",
+          "start": 13.415,
+          "end": 18.235
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "file": "audio/lesson-03/s07.wav",
+      "seconds": 24.446,
+      "sentences": [
+        {
+          "text": "How does the translation happen?",
+          "start": 0.048,
+          "end": 1.428
+        },
+        {
+          "text": "There are two classic approaches.",
+          "start": 1.778,
+          "end": 3.258
+        },
+        {
+          "text": "A compiler translates the whole program ahead of time into machine code, and saves it as a file you can run later.",
+          "start": 3.538,
+          "end": 9.308
+        },
+        {
+          "text": "An interpreter reads your program and carries out each instruction as it goes.",
+          "start": 9.798,
+          "end": 13.228
+        },
+        {
+          "text": "Think of translating a whole book before it's published, versus an interpreter at a meeting, translating live.",
+          "start": 13.698,
+          "end": 19.408
+        },
+        {
+          "text": "C is a classic compiled language.",
+          "start": 19.638,
+          "end": 21.628
+        },
+        {
+          "text": "JavaScript has long been described as interpreted.",
+          "start": 21.958,
+          "end": 24.398
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "file": "audio/lesson-03/s08.wav",
+      "seconds": 23.201,
+      "sentences": [
+        {
+          "text": "In practice, modern JavaScript is a bit of both.",
+          "start": 0.038,
+          "end": 2.439
+        },
+        {
+          "text": "The program that runs JavaScript is called a JavaScript engine.",
+          "start": 2.809,
+          "end": 6.138
+        },
+        {
+          "text": "Chrome's engine is called V8.",
+          "start": 6.659,
+          "end": 8.538
+        },
+        {
+          "text": "The engine starts running your code right away, and while it runs, it compiles the busy parts into machine code so they run fast.",
+          "start": 9.159,
+          "end": 16.069
+        },
+        {
+          "text": "That's called just-in-time compiling.",
+          "start": 16.478,
+          "end": 18.349
+        },
+        {
+          "text": "For you, there's no separate build step.",
+          "start": 18.728,
+          "end": 20.788
+        },
+        {
+          "text": "You write it, you run it, you see the result.",
+          "start": 20.958,
+          "end": 23.149
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "file": "audio/lesson-03/s09.wav",
+      "seconds": 22.302,
+      "sentences": [
+        {
+          "text": "So where does Node fit in?",
+          "start": 0.037,
+          "end": 1.437
+        },
+        {
+          "text": "V8 lives inside the browser.",
+          "start": 1.727,
+          "end": 3.617
+        },
+        {
+          "text": "Node takes that same V8 engine and runs it outside the browser, on your own computer.",
+          "start": 3.997,
+          "end": 8.667
+        },
+        {
+          "text": "Officially it's called Node.js, but most people just say Node.",
+          "start": 8.667,
+          "end": 12.197
+        },
+        {
+          "text": "So the path from last lesson now has names.",
+          "start": 12.437,
+          "end": 14.827
+        },
+        {
+          "text": "Your source code, in a text file, goes to Node.",
+          "start": 15.277,
+          "end": 17.907
+        },
+        {
+          "text": "V8 inside Node turns it into machine code, and the CPU runs it.",
+          "start": 18.287,
+          "end": 22.257
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "file": "audio/lesson-03/s10.wav",
+      "seconds": 16.093,
+      "sentences": [
+        {
+          "text": "You already have a JavaScript engine: it's in your web browser.",
+          "start": 0.048,
+          "end": 3.228
+        },
+        {
+          "text": "So let's write the first program there.",
+          "start": 3.568,
+          "end": 5.308
+        },
+        {
+          "text": "In Chrome or Edge on Windows, press Ctrl+Shift+J.",
+          "start": 5.538,
+          "end": 7.208
+        },
+        {
+          "text": "On a Mac, press Command+Option+J.",
+          "start": 7.388,
+          "end": 10.498
+        },
+        {
+          "text": "That opens a panel called the Console, where you can type JavaScript and run it, one line at a time.",
+          "start": 10.938,
+          "end": 16.048
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "file": "audio/lesson-03/s11.wav",
+      "seconds": 15.367,
+      "sentences": [
+        {
+          "text": "Click in the Console and type this, character for character: console.log, then an opening parenthesis, a double quote, the words Hello, world, another double quote, and a closing parenthesis.",
+          "start": 0.037,
+          "end": 10.907
+        },
+        {
+          "text": "Then press Enter.",
+          "start": 11.177,
+          "end": 12.137
+        },
+        {
+          "text": "And there it is: Hello, world.",
+          "start": 12.327,
+          "end": 14.047
+        },
+        {
+          "text": "You just ran a program.",
+          "start": 14.217,
+          "end": 15.327
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "file": "audio/lesson-03/s12.wav",
+      "seconds": 25.39,
+      "sentences": [
+        {
+          "text": "Let's read it piece by piece.",
+          "start": 0.043,
+          "end": 1.533
+        },
+        {
+          "text": "console is a built-in tool for messages, and log is the part of it that writes one line.",
+          "start": 1.733,
+          "end": 6.493
+        },
+        {
+          "text": "The parentheses hold what you want to log.",
+          "start": 6.763,
+          "end": 8.773
+        },
+        {
+          "text": "And the quotes mark a piece of text.",
+          "start": 9.083,
+          "end": 10.763
+        },
+        {
+          "text": "In JavaScript, text in quotes is called a string.",
+          "start": 11.033,
+          "end": 13.903
+        },
+        {
+          "text": "You may also see the word undefined underneath.",
+          "start": 14.313,
+          "end": 16.813
+        },
+        {
+          "text": "That's the Console showing what the line gave back, and console.log gives back nothing, which JavaScript calls undefined.",
+          "start": 17.173,
+          "end": 24.113
+        },
+        {
+          "text": "It's not an error.",
+          "start": 24.443,
+          "end": 25.333
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "file": "audio/lesson-03/s13.wav",
+      "seconds": 25.203,
+      "sentences": [
+        {
+          "text": "Now try one more: console.log, and inside the parentheses, 2 + 3, with no quotes.",
+          "start": 0.04,
+          "end": 5.64
+        },
+        {
+          "text": "You get 5.",
+          "start": 5.64,
+          "end": 6.22
+        },
+        {
+          "text": "Then put quotes around it, so it's a string, and you get the text 2 + 3, just as you typed it.",
+          "start": 6.53,
+          "end": 11.72
+        },
+        {
+          "text": "Without quotes, JavaScript works it out.",
+          "start": 11.96,
+          "end": 14.02
+        },
+        {
+          "text": "With quotes, it's just text.",
+          "start": 14.02,
+          "end": 15.36
+        },
+        {
+          "text": "Hold on to that: it comes back at the end of this lesson.",
+          "start": 15.8,
+          "end": 18.22
+        },
+        {
+          "text": "The Console forgets everything when you close the tab, though.",
+          "start": 18.49,
+          "end": 21.04
+        },
+        {
+          "text": "Real programs live in files, and for that we need two tools.",
+          "start": 21.38,
+          "end": 25.16
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "file": "audio/lesson-03/s14.wav",
+      "seconds": 24.919,
+      "sentences": [
+        {
+          "text": "The first tool is a code editor.",
+          "start": 0.046,
+          "end": 1.566
+        },
+        {
+          "text": "Code has to be saved as plain text, so a word processor that adds fonts and formatting won't work.",
+          "start": 1.896,
+          "end": 7.066
+        },
+        {
+          "text": "We'll use Visual Studio Code, usually called VS Code.",
+          "start": 7.296,
+          "end": 9.956
+        },
+        {
+          "text": "It's free, it's made by Microsoft, and it runs on Windows, Mac and Linux.",
+          "start": 9.956,
+          "end": 14.266
+        },
+        {
+          "text": "It colors your code, points out some mistakes as you type, and has a terminal built in.",
+          "start": 14.736,
+          "end": 19.506
+        },
+        {
+          "text": "In Stack Overflow's 2025 survey, about three out of four developers who answered said they use it.",
+          "start": 19.806,
+          "end": 24.876
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "file": "audio/lesson-03/s15.wav",
+      "seconds": 21.295,
+      "sentences": [
+        {
+          "text": "Go to code.visualstudio.com and download the version for your system.",
+          "start": 0.035,
+          "end": 3.875
+        },
+        {
+          "text": "The screens in this course are from Windows.",
+          "start": 4.295,
+          "end": 6.335
+        },
+        {
+          "text": "On Windows, choose the User Installer, which Microsoft recommends for most people.",
+          "start": 6.745,
+          "end": 10.615
+        },
+        {
+          "text": "Run it and accept the license agreement.",
+          "start": 10.855,
+          "end": 12.715
+        },
+        {
+          "text": "On the Select Additional Tasks step, make sure Add to PATH is checked.",
+          "start": 12.885,
+          "end": 16.925
+        },
+        {
+          "text": "That lets you open VS Code by typing code in a terminal.",
+          "start": 17.165,
+          "end": 19.995
+        },
+        {
+          "text": "Then finish the install.",
+          "start": 20.145,
+          "end": 21.255
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "file": "audio/lesson-03/s16.wav",
+      "seconds": 19.812,
+      "sentences": [
+        {
+          "text": "On a Mac, open the downloaded disk image and drag Visual Studio Code into your Applications folder.",
+          "start": 0.034,
+          "end": 5.714
+        },
+        {
+          "text": "Then open VS Code, press Command+Shift+P to open the Command Palette, type shell command, and choose the option that installs the code command in PATH.",
+          "start": 6.004,
+          "end": 14.254
+        },
+        {
+          "text": "And Mac shortcuts use Command where Windows uses Ctrl, so Ctrl+S becomes Command+S.",
+          "start": 14.724,
+          "end": 19.754
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "file": "audio/lesson-03/s17.wav",
+      "seconds": 36.736,
+      "sentences": [
+        {
+          "text": "The second tool is Node.",
+          "start": 0.035,
+          "end": 1.145
+        },
+        {
+          "text": "Go to nodejs.org and download the LTS version.",
+          "start": 1.145,
+          "end": 5.145
+        },
+        {
+          "text": "LTS stands for long-term support: it gets important fixes for about two and a half years, and it's what the Node project says real applications should use.",
+          "start": 5.575,
+          "end": 13.695
+        },
+        {
+          "text": "In January 2027, that's version 26.",
+          "start": 13.695,
+          "end": 16.575
+        },
+        {
+          "text": "Node is free and open source.",
+          "start": 17.045,
+          "end": 18.695
+        },
+        {
+          "text": "On Windows, run the .msi installer.",
+          "start": 18.695,
+          "end": 21.355
+        },
+        {
+          "text": "On a Mac, run the .pkg installer.",
+          "start": 21.745,
+          "end": 24.465
+        },
+        {
+          "text": "In both, the default choices are fine.",
+          "start": 24.815,
+          "end": 26.705
+        },
+        {
+          "text": "The installer also adds npm, a tool for installing code other people have shared.",
+          "start": 27.035,
+          "end": 31.645
+        },
+        {
+          "text": "Many developers later switch to a version manager instead, but the installer is a fine place to start.",
+          "start": 31.975,
+          "end": 36.685
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "file": "audio/lesson-03/s18.wav",
+      "seconds": 27.613,
+      "sentences": [
+        {
+          "text": "Now let's check that it worked.",
+          "start": 0.041,
+          "end": 1.191
+        },
+        {
+          "text": "Open VS Code, then open the Terminal menu and choose New Terminal.",
+          "start": 1.401,
+          "end": 5.261
+        },
+        {
+          "text": "A terminal is where you type commands instead of clicking.",
+          "start": 5.561,
+          "end": 8.011
+        },
+        {
+          "text": "On Windows, it's PowerShell.",
+          "start": 8.391,
+          "end": 9.761
+        },
+        {
+          "text": "On a Mac, it's zsh.",
+          "start": 9.761,
+          "end": 10.571
+        },
+        {
+          "text": "Type node -v and press Enter.",
+          "start": 10.821,
+          "end": 13.911
+        },
+        {
+          "text": "You should see a v and a version number starting with 26.",
+          "start": 14.241,
+          "end": 17.141
+        },
+        {
+          "text": "If Windows says the term node is not recognized, close VS Code completely and open it again.",
+          "start": 17.381,
+          "end": 21.751
+        },
+        {
+          "text": "On a Mac, open a new terminal.",
+          "start": 21.941,
+          "end": 24.891
+        },
+        {
+          "text": "If that still doesn't work, restart your computer.",
+          "start": 25.341,
+          "end": 27.561
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "file": "audio/lesson-03/s19.wav",
+      "seconds": 18.357,
+      "sentences": [
+        {
+          "text": "Time for a real program file.",
+          "start": 0.035,
+          "end": 1.645
+        },
+        {
+          "text": "Make a folder called learn-to-code, somewhere easy to find.",
+          "start": 1.645,
+          "end": 4.945
+        },
+        {
+          "text": "In VS Code, choose File, then Open Folder, and pick it.",
+          "start": 4.945,
+          "end": 8.355
+        },
+        {
+          "text": "VS Code may ask whether you trust the files in this folder, or show a banner about Restricted Mode.",
+          "start": 8.705,
+          "end": 13.505
+        },
+        {
+          "text": "It's your own folder, so trust it.",
+          "start": 13.695,
+          "end": 15.215
+        },
+        {
+          "text": "In Restricted Mode, VS Code won't open a terminal.",
+          "start": 15.645,
+          "end": 18.305
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "file": "audio/lesson-03/s20.wav",
+      "seconds": 21.838,
+      "sentences": [
+        {
+          "text": "Now create a new file in that folder, and name it hello.js.",
+          "start": 0.039,
+          "end": 4.149
+        },
+        {
+          "text": "The .js tells VS Code and Node it holds JavaScript.",
+          "start": 4.519,
+          "end": 8.169
+        },
+        {
+          "text": "Type the same line as before, and this time end it with a semicolon.",
+          "start": 8.469,
+          "end": 12.409
+        },
+        {
+          "text": "A semicolon marks the end of a statement, one complete instruction.",
+          "start": 12.639,
+          "end": 16.089
+        },
+        {
+          "text": "JavaScript can often add a missing one for you, but we'll write them ourselves.",
+          "start": 16.579,
+          "end": 20.089
+        },
+        {
+          "text": "Then save with Ctrl+S.",
+          "start": 20.089,
+          "end": 21.789
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "file": "audio/lesson-03/s21.wav",
+      "seconds": 13.291,
+      "sentences": [
+        {
+          "text": "In the terminal, type node hello.js and press Enter.",
+          "start": 0.049,
+          "end": 3.289
+        },
+        {
+          "text": "Hello, world.",
+          "start": 3.569,
+          "end": 4.359
+        },
+        {
+          "text": "This time, Node read your text file, V8 turned it into machine code, and your CPU ran it.",
+          "start": 4.629,
+          "end": 10.079
+        },
+        {
+          "text": "That's the whole path from last lesson, and you just walked it.",
+          "start": 10.389,
+          "end": 13.249
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "file": "audio/lesson-03/s22.wav",
+      "seconds": 25.458,
+      "sentences": [
+        {
+          "text": "Programs run from top to bottom, one line at a time.",
+          "start": 0.035,
+          "end": 3.025
+        },
+        {
+          "text": "Add two more lines under the first one: console.log, My name is Sam, and console.log, I'm learning to code.",
+          "start": 3.375,
+          "end": 10.095
+        },
+        {
+          "text": "Use your own name.",
+          "start": 10.315,
+          "end": 11.165
+        },
+        {
+          "text": "Save, and run it again.",
+          "start": 11.565,
+          "end": 13.005
+        },
+        {
+          "text": "The three lines print in order.",
+          "start": 13.185,
+          "end": 14.555
+        },
+        {
+          "text": "Swap two of the lines, save, and run it again, and the output swaps too.",
+          "start": 14.715,
+          "end": 18.695
+        },
+        {
+          "text": "Later, decisions, loops and functions will let a program choose its own path, but the starting rule is one line, then the next.",
+          "start": 19.065,
+          "end": 25.415
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "file": "audio/lesson-03/s23.wav",
+      "seconds": 12.351,
+      "sentences": [
+        {
+          "text": "Now let's break it on purpose, just like Lesson 1 said.",
+          "start": 0.038,
+          "end": 2.928
+        },
+        {
+          "text": "Error messages look scary, but they tell you what went wrong, and where.",
+          "start": 3.218,
+          "end": 7.349
+        },
+        {
+          "text": "Change console on line 2 to consol, without the e.",
+          "start": 7.769,
+          "end": 10.879
+        },
+        {
+          "text": "Save, and run it.",
+          "start": 11.239,
+          "end": 12.318
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "file": "audio/lesson-03/s24.wav",
+      "seconds": 30.282,
+      "sentences": [
+        {
+          "text": "Here's what Node prints.",
+          "start": 0.043,
+          "end": 1.112
+        },
+        {
+          "text": "First, Hello, world.",
+          "start": 1.533,
+          "end": 2.942
+        },
+        {
+          "text": "Line 1 ran fine.",
+          "start": 3.153,
+          "end": 4.513
+        },
+        {
+          "text": "Then the file name, a colon, and the number 2.",
+          "start": 4.692,
+          "end": 7.313
+        },
+        {
+          "text": "That's the line where it went wrong.",
+          "start": 7.572,
+          "end": 9.102
+        },
+        {
+          "text": "Under that, Node shows the line itself, with a caret, a little up arrow, pointing at the spot.",
+          "start": 9.293,
+          "end": 13.883
+        },
+        {
+          "text": "Then the most important line: ReferenceError: consol is not defined.",
+          "start": 14.342,
+          "end": 18.852
+        },
+        {
+          "text": "ReferenceError is the type of error.",
+          "start": 19.303,
+          "end": 20.773
+        },
+        {
+          "text": "It means you used a name JavaScript doesn't know.",
+          "start": 20.773,
+          "end": 23.732
+        },
+        {
+          "text": "And notice what didn't happen.",
+          "start": 24.133,
+          "end": 25.303
+        },
+        {
+          "text": "Line 3 never ran.",
+          "start": 25.493,
+          "end": 26.863
+        },
+        {
+          "text": "When a program hits an error like this, it stops right there.",
+          "start": 27.253,
+          "end": 30.232
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "file": "audio/lesson-03/s25.wav",
+      "seconds": 15.099,
+      "sentences": [
+        {
+          "text": "The lines that start with \"at\" are a stack trace: what was running when the error happened.",
+          "start": 0.042,
+          "end": 4.232
+        },
+        {
+          "text": "The first one points to your file, line 2, column 1.",
+          "start": 4.572,
+          "end": 7.122
+        },
+        {
+          "text": "The rest come from inside Node, and you can skip them for now.",
+          "start": 7.122,
+          "end": 10.232
+        },
+        {
+          "text": "We'll dig into debugging in Lesson 15.",
+          "start": 10.452,
+          "end": 12.352
+        },
+        {
+          "text": "The last line is just your Node version.",
+          "start": 12.792,
+          "end": 15.032
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "file": "audio/lesson-03/s26.wav",
+      "seconds": 24.848,
+      "sentences": [
+        {
+          "text": "Fix the typo, and break it a different way: delete the closing quote mark after Sam.",
+          "start": 0.093,
+          "end": 4.713
+        },
+        {
+          "text": "Run it again.",
+          "start": 5.033,
+          "end": 5.713
+        },
+        {
+          "text": "This time it's a SyntaxError: Invalid or unexpected token.",
+          "start": 6.113,
+          "end": 9.583
+        },
+        {
+          "text": "A token is one piece of the code, like a word or a symbol.",
+          "start": 9.903,
+          "end": 12.943
+        },
+        {
+          "text": "And look: nothing printed.",
+          "start": 13.193,
+          "end": 14.773
+        },
+        {
+          "text": "Not even Hello, world, from line 1.",
+          "start": 14.953,
+          "end": 16.993
+        },
+        {
+          "text": "Node reads the whole file before it runs any of it, and a syntax error means it can't understand the file, so it stops before it starts.",
+          "start": 17.433,
+          "end": 24.803
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "file": "audio/lesson-03/s27.wav",
+      "seconds": 18.363,
+      "sentences": [
+        {
+          "text": "So here's how to read any error message.",
+          "start": 0.046,
+          "end": 2.206
+        },
+        {
+          "text": "One: find the type and the message, the line with the word Error in it.",
+          "start": 2.506,
+          "end": 6.426
+        },
+        {
+          "text": "Two: find the file name and line number.",
+          "start": 6.806,
+          "end": 9.006
+        },
+        {
+          "text": "Three: look where the caret points.",
+          "start": 9.356,
+          "end": 11.086
+        },
+        {
+          "text": "Sometimes the real mistake is a little earlier, so check the line above too.",
+          "start": 11.416,
+          "end": 14.956
+        },
+        {
+          "text": "Then write down what you think it means before you change anything.",
+          "start": 15.426,
+          "end": 18.326
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "file": "audio/lesson-03/s28.wav",
+      "seconds": 27.034,
+      "sentences": [
+        {
+          "text": "And that's where AI comes in today, as a tutor.",
+          "start": 0.035,
+          "end": 1.775
+        },
+        {
+          "text": "This is your first time asking AI to explain an error, and the rule is still you first, then AI.",
+          "start": 2.055,
+          "end": 7.065
+        },
+        {
+          "text": "Read the error yourself and write down your guess.",
+          "start": 7.235,
+          "end": 10.515
+        },
+        {
+          "text": "Then open any AI chat assistant and ask: \"I'm learning JavaScript.",
+          "start": 10.985,
+          "end": 14.755
+        },
+        {
+          "text": "I ran my program with Node and got the error below.",
+          "start": 15.175,
+          "end": 17.955
+        },
+        {
+          "text": "Explain what each part of the error message means.",
+          "start": 18.205,
+          "end": 20.635
+        },
+        {
+          "text": "Don't fix my code or show me the corrected line.",
+          "start": 21.005,
+          "end": 23.425
+        },
+        {
+          "text": "I want to find the fix myself.\"",
+          "start": 23.635,
+          "end": 25.025
+        },
+        {
+          "text": "Then paste the whole error underneath.",
+          "start": 25.325,
+          "end": 26.985
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "file": "audio/lesson-03/s29.wav",
+      "seconds": 22.265,
+      "sentences": [
+        {
+          "text": "Here's what came back when we asked.",
+          "start": 0.042,
+          "end": 1.662
+        },
+        {
+          "text": "It walked through each part, just as we did, and explained that a ReferenceError means a name JavaScript couldn't find.",
+          "start": 1.932,
+          "end": 7.851
+        },
+        {
+          "text": "Instead of fixing the code, it gave a hint: compare the name on line 2 with the name on line 1, which worked.",
+          "start": 8.072,
+          "end": 13.851
+        },
+        {
+          "text": "That's what a good tutor does.",
+          "start": 14.312,
+          "end": 15.642
+        },
+        {
+          "text": "Check its answer against your notes, and make the fix yourself.",
+          "start": 15.861,
+          "end": 18.712
+        },
+        {
+          "text": "If an AI ever hands you fixed code anyway, don't copy it.",
+          "start": 18.922,
+          "end": 22.221
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "file": "audio/lesson-03/s30.wav",
+      "seconds": 18.291,
+      "sentences": [
+        {
+          "text": "What you did today is what working developers do all day: write, run, read the error, fix, and run again.",
+          "start": 0.036,
+          "end": 6.396
+        },
+        {
+          "text": "And the tools are built from what you just learned.",
+          "start": 6.666,
+          "end": 8.746
+        },
+        {
+          "text": "VS Code runs on Electron, which combines the core of the Chrome browser with Node.",
+          "start": 9.116,
+          "end": 13.456
+        },
+        {
+          "text": "So the editor you just installed runs on the same kind of JavaScript engine you used today.",
+          "start": 13.816,
+          "end": 18.226
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "file": "audio/lesson-03/s31.wav",
+      "seconds": 18.331,
+      "sentences": [
+        {
+          "text": "Before the practice, a puzzle.",
+          "start": 0.04,
+          "end": 1.64
+        },
+        {
+          "text": "What do you think console.log of \"5\" + 3 prints?",
+          "start": 1.98,
+          "end": 5.19
+        },
+        {
+          "text": "The 5 is in quotes, so it's a string, and the 3 is a number.",
+          "start": 5.55,
+          "end": 8.76
+        },
+        {
+          "text": "Is it 8?",
+          "start": 9.11,
+          "end": 9.59
+        },
+        {
+          "text": "Is it an error?",
+          "start": 9.9,
+          "end": 10.22
+        },
+        {
+          "text": "Something else?",
+          "start": 10.22,
+          "end": 11.03
+        },
+        {
+          "text": "Write your guess in your journal, then run it and write down what you see.",
+          "start": 11.03,
+          "end": 14.64
+        },
+        {
+          "text": "In Lesson 5, we'll see why JavaScript does what it does.",
+          "start": 15.03,
+          "end": 18.28
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "file": "audio/lesson-03/s32.wav",
+      "seconds": 48.21,
+      "sentences": [
+        {
+          "text": "Here's your practice before the next lesson.",
+          "start": 0.047,
+          "end": 1.927
+        },
+        {
+          "text": "It should take about twenty to thirty minutes.",
+          "start": 2.157,
+          "end": 4.067
+        },
+        {
+          "text": "One: install VS Code and Node, and check node -v.",
+          "start": 4.417,
+          "end": 8.187
+        },
+        {
+          "text": "Two: in hello.js, write at least three lines that print your name, why you're learning to code, and one thing you learned today, then run it.",
+          "start": 8.187,
+          "end": 16.837
+        },
+        {
+          "text": "Three: break it twice on purpose, once with a misspelled name and once with a missing quote.",
+          "start": 17.177,
+          "end": 22.017
+        },
+        {
+          "text": "Write both error messages in your learning journal: the type, the line number, and what each one means in your own words.",
+          "start": 22.497,
+          "end": 28.577
+        },
+        {
+          "text": "Four: put hello.js in your learning-journal repository.",
+          "start": 28.957,
+          "end": 32.557
+        },
+        {
+          "text": "On GitHub, choose Add file, then Upload files, drag hello.js in, and commit with a message like \"add my first program\".",
+          "start": 32.997,
+          "end": 40.847
+        },
+        {
+          "text": "In Lesson 13, you'll do this with Git.",
+          "start": 41.017,
+          "end": 43.107
+        },
+        {
+          "text": "Stretch goal: ask an AI to explain one of your errors, without fixing it, and compare.",
+          "start": 43.457,
+          "end": 48.157
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "file": "audio/lesson-03/s33.wav",
+      "seconds": 29.113,
+      "sentences": [
+        {
+          "text": "Let's recap.",
+          "start": 0.038,
+          "end": 0.088
+        },
+        {
+          "text": "One: source code is text for people, machine code is bits for the CPU, and a programming language is the set of rules that lets one become the other.",
+          "start": 0.088,
+          "end": 9.668
+        },
+        {
+          "text": "Two: JavaScript runs in an engine, like V8, that compiles it just in time, and Node runs that engine outside the browser.",
+          "start": 10.058,
+          "end": 17.488
+        },
+        {
+          "text": "Three: console.log prints a line, and programs run from top to bottom.",
+          "start": 17.748,
+          "end": 21.898
+        },
+        {
+          "text": "And four: read an error message by its type, its line number and its caret, before you ask anyone else, even an AI.",
+          "start": 22.318,
+          "end": 29.058
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "file": "audio/lesson-03/s34.wav",
+      "seconds": 13.601,
+      "sentences": [
+        {
+          "text": "On Monday, in Lesson 4, your programs start to remember things.",
+          "start": 0.038,
+          "end": 3.238
+        },
+        {
+          "text": "We'll cover variables and the different types of data, and that gets you halfway to solving today's puzzle.",
+          "start": 3.518,
+          "end": 8.568
+        },
+        {
+          "text": "See you then.",
+          "start": 8.858,
+          "end": 9.368
+        },
+        {
+          "text": "And keep that hello.js.",
+          "start": 9.368,
+          "end": 11.258
+        },
+        {
+          "text": "It's the first program in your portfolio.",
+          "start": 11.618,
+          "end": 13.601
+        }
+      ]
+    }
+  ],
+  "lesson-03-short-01": [
+    {
+      "n": 1,
+      "file": "audio/lesson-03-short-01/s01.wav",
+      "seconds": 52.684,
+      "sentences": [
+        {
+          "text": "You can write your first program right now, without installing anything.",
+          "start": 0,
+          "end": 3.49
+        },
+        {
+          "text": "Open Chrome or Edge.",
+          "start": 3.8,
+          "end": 5.2
+        },
+        {
+          "text": "On Windows, press Ctrl+Shift+J.",
+          "start": 5.61,
+          "end": 7.15
+        },
+        {
+          "text": "On a Mac, press Command+Option+J.",
+          "start": 7.15,
+          "end": 9.47
+        },
+        {
+          "text": "That opens the Console, a place where your browser runs JavaScript.",
+          "start": 9.68,
+          "end": 13.31
+        },
+        {
+          "text": "Now type console.log, open a parenthesis, put Hello, world in double quotes, and close the parenthesis.",
+          "start": 13.63,
+          "end": 19.99
+        },
+        {
+          "text": "Press Enter.",
+          "start": 20.25,
+          "end": 20.88
+        },
+        {
+          "text": "Hello, world.",
+          "start": 21.1,
+          "end": 21.75
+        },
+        {
+          "text": "That's a real program.",
+          "start": 22.15,
+          "end": 23.12
+        },
+        {
+          "text": "console is a built-in tool for messages, log writes one line, and the quotes mark a piece of text.",
+          "start": 23.41,
+          "end": 29.02
+        },
+        {
+          "text": "If you see the word undefined underneath, that's normal.",
+          "start": 29.39,
+          "end": 32.39
+        },
+        {
+          "text": "It's just what the line gave back.",
+          "start": 32.62,
+          "end": 34.08
+        },
+        {
+          "text": "Now try console.log of 2 + 3, with no quotes.",
+          "start": 34.52,
+          "end": 38.04
+        },
+        {
+          "text": "You get 5.",
+          "start": 38.41,
+          "end": 39.15
+        },
+        {
+          "text": "Put quotes around it, and you get the text, just as you typed it.",
+          "start": 39.55,
+          "end": 42.83
+        },
+        {
+          "text": "That one difference matters more than you'd think.",
+          "start": 43.23,
+          "end": 45.34
+        },
+        {
+          "text": "Install real tools and run a program from a file in Lesson 3 of Learn to Code on The Night Classroom.",
+          "start": 45.59,
+          "end": 50.97
+        },
+        {
+          "text": "Full lesson linked on this Short.",
+          "start": 51.27,
+          "end": 52.684
+        }
+      ]
+    }
+  ]
+}

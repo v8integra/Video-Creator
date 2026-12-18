@@ -1,0 +1,695 @@
+[
+ {
+  "text": "AI engineer, machine learning engineer, software engineer.",
+  "startMs": 0,
+  "endMs": 4057,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The titles sound alike, and job posts mix them up all the time.",
+  "startMs": 4107,
+  "endMs": 8407,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Some \"AI engineer\" jobs are really machine learning jobs, and some are really",
+  "startMs": 8457,
+  "endMs": 14245,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "software jobs with one AI feature.",
+  "startMs": 14295,
+  "endMs": 17103,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "In the next few minutes I'll show you what each one actually does, and which one you",
+  "startMs": 17153,
+  "endMs": 22019,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "can start on right now.",
+  "startMs": 22069,
+  "endMs": 23883,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Let's use a restaurant.",
+  "startMs": 23933,
+  "endMs": 25487,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The machine learning engineer, and the research scientists they work with,",
+  "startMs": 25537,
+  "endMs": 30004,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "grow the ingredients.",
+  "startMs": 30054,
+  "endMs": 31565,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They train and improve the AI models themselves.",
+  "startMs": 31615,
+  "endMs": 35076,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The AI engineer is the chef.",
+  "startMs": 35126,
+  "endMs": 37164,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They take those ingredients and turn them into dishes people want.",
+  "startMs": 37214,
+  "endMs": 41321,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And the software engineer builds the restaurant: the kitchen, the ordering",
+  "startMs": 41371,
+  "endMs": 45933,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "system, the payments, everything that keeps it running.",
+  "startMs": 45983,
+  "endMs": 49641,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A great chef with no kitchen can't serve anyone.",
+  "startMs": 49691,
+  "endMs": 52970,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A great kitchen with no ingredients has nothing to cook.",
+  "startMs": 53020,
+  "endMs": 56628,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They need each other.",
+  "startMs": 56678,
+  "endMs": 58183,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The ML engineer works on the model itself.",
+  "startMs": 58233,
+  "endMs": 61391,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Collecting and cleaning training data, which is a much bigger job than it sounds.",
+  "startMs": 61441,
+  "endMs": 66374,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Training, tuning and measuring models.",
+  "startMs": 66424,
+  "endMs": 68985,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Running them on big computers efficiently.",
+  "startMs": 69035,
+  "endMs": 71909,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Some ML engineers work at the big labs on the largest models.",
+  "startMs": 71959,
+  "endMs": 76815,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Many more work at regular companies, on smaller models for things like spotting",
+  "startMs": 76865,
+  "endMs": 82049,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "fraud, recommending products, or forecasting demand.",
+  "startMs": 82099,
+  "endMs": 85773,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "This path leans on math, statistics and Python, and often a degree in a",
+  "startMs": 85823,
+  "endMs": 90911,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "related field.",
+  "startMs": 90961,
+  "endMs": 92450,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The AI engineer starts with a model that already exists and builds a product",
+  "startMs": 92500,
+  "endMs": 97288,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "around it.",
+  "startMs": 97338,
+  "endMs": 98205,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Writing instructions, connecting the right data, giving the model tools, testing",
+  "startMs": 98255,
+  "endMs": 103481,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "answers, keeping costs down, and building the app around it.",
+  "startMs": 103531,
+  "endMs": 107718,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A typical problem sounds like this: our support bot gives wrong answers about",
+  "startMs": 107768,
+  "endMs": 112865,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "refunds, so fix it.",
+  "startMs": 112915,
+  "endMs": 114415,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The fix is usually better context, better instructions and better tests, not a",
+  "startMs": 114465,
+  "endMs": 119707,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "new model.",
+  "startMs": 119757,
+  "endMs": 120665,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The skills here are mostly software skills: APIs, backend code, frontend",
+  "startMs": 120715,
+  "endMs": 126126,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "code, and testing.",
+  "startMs": 126176,
+  "endMs": 128017,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The software engineer builds and maintains software in general: websites, apps,",
+  "startMs": 128067,
+  "endMs": 133847,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "databases, the systems behind your bank or your phone.",
+  "startMs": 133897,
+  "endMs": 138112,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They care about things that have to work every single time: logins, payments,",
+  "startMs": 138162,
+  "endMs": 143626,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "saving data, staying online.",
+  "startMs": 143676,
+  "endMs": 145911,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Many software engineers are becoming part AI engineer, because AI features are",
+  "startMs": 145961,
+  "endMs": 151502,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "showing up in almost every product.",
+  "startMs": 151552,
+  "endMs": 154291,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If you're already a developer, you're closer to AI engineering than you think.",
+  "startMs": 154341,
+  "endMs": 159350,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Here's how the three roles show up in one app.",
+  "startMs": 159400,
+  "endMs": 162004,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Take the receipt app from the first video.",
+  "startMs": 162054,
+  "endMs": 164508,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Machine learning engineers at a lab trained the model that reads the photo.",
+  "startMs": 164558,
+  "endMs": 169558,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "An AI engineer wrote the instructions, built the check that the totals add up,",
+  "startMs": 169608,
+  "endMs": 174934,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and set up the evals.",
+  "startMs": 174984,
+  "endMs": 176662,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A software engineer built the login, the database that stores the receipts, and the",
+  "startMs": 176712,
+  "endMs": 181969,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "export to a spreadsheet.",
+  "startMs": 182019,
+  "endMs": 183783,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "On a small team, all of that might be one person.",
+  "startMs": 183833,
+  "endMs": 187350,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Since the titles get mixed up, here's how to read a job post.",
+  "startMs": 187400,
+  "endMs": 191284,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Look at the actual tasks, not the title.",
+  "startMs": 191334,
+  "endMs": 194101,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If it talks about training models, research, or deep learning frameworks,",
+  "startMs": 194151,
+  "endMs": 198576,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "it's a machine learning role.",
+  "startMs": 198626,
+  "endMs": 200634,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If it talks about building with model APIs, prompts, retrieval, or evals, it's",
+  "startMs": 200684,
+  "endMs": 206711,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "an AI engineering role.",
+  "startMs": 206761,
+  "endMs": 208783,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If it's mostly features, APIs and databases, with AI listed as a nice extra,",
+  "startMs": 208833,
+  "endMs": 214705,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "it's a software role with some AI in it.",
+  "startMs": 214755,
+  "endMs": 218350,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Here's the side by side.",
+  "startMs": 218400,
+  "endMs": 220048,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "ML engineers make models.",
+  "startMs": 220098,
+  "endMs": 222255,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "AI engineers build products with models.",
+  "startMs": 222305,
+  "endMs": 225475,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Software engineers build software, and more and more of that software has",
+  "startMs": 225525,
+  "endMs": 230392,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "AI inside.",
+  "startMs": 230442,
+  "endMs": 231345,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The lines are blurry, especially at small companies, and the same person can do all",
+  "startMs": 231395,
+  "endMs": 236845,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "three in one week.",
+  "startMs": 236895,
+  "endMs": 238550,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Here's something people miss: the three paths share a lot.",
+  "startMs": 238600,
+  "endMs": 242212,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "All three write code.",
+  "startMs": 242262,
+  "endMs": 243628,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "All three test their work.",
+  "startMs": 243678,
+  "endMs": 245258,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "All three have to explain what they built to other people.",
+  "startMs": 245308,
+  "endMs": 248681,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "So whichever way you start, the basics carry over.",
+  "startMs": 248731,
+  "endMs": 252078,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Learning to program well is never wasted, on any of these paths.",
+  "startMs": 252128,
+  "endMs": 256750,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "So where should you start?",
+  "startMs": 256800,
+  "endMs": 258206,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If you love math and research, ML engineering is a great path, but it's",
+  "startMs": 258256,
+  "endMs": 263299,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "a longer road.",
+  "startMs": 263349,
+  "endMs": 264583,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If you want to build things people use, soon, start with software basics and move",
+  "startMs": 264633,
+  "endMs": 269949,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "into AI engineering.",
+  "startMs": 269999,
+  "endMs": 271554,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You can build a useful AI-powered app without ever training a model.",
+  "startMs": 271604,
+  "endMs": 276191,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And nothing stops you from switching later.",
+  "startMs": 276241,
+  "endMs": 278573,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Plenty of people start by building, get curious about how models work, and go",
+  "startMs": 278623,
+  "endMs": 283251,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "deeper from there.",
+  "startMs": 283301,
+  "endMs": 284850,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A few mistakes I see people make when they pick a path.",
+  "startMs": 284900,
+  "endMs": 288358,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "One: thinking you have to learn all the math before you build anything.",
+  "startMs": 288408,
+  "endMs": 292748,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You don't, unless you want the machine learning path.",
+  "startMs": 292798,
+  "endMs": 295929,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Two: only watching tutorials.",
+  "startMs": 295979,
+  "endMs": 298404,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Building one real thing teaches you more.",
+  "startMs": 298454,
+  "endMs": 301256,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Three: chasing the title instead of the work.",
+  "startMs": 301306,
+  "endMs": 304171,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Pick the work you'd enjoy doing every day, and the title follows.",
+  "startMs": 304221,
+  "endMs": 308650,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If you pick the building path, here's a simple first step.",
+  "startMs": 308700,
+  "endMs": 312152,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Learn enough programming to read code, even if an AI writes most of it.",
+  "startMs": 312202,
+  "endMs": 317001,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then make one small app that calls a model through an API.",
+  "startMs": 317051,
+  "endMs": 321108,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then add one of the six parts from the first video, like an eval or a tool.",
+  "startMs": 321158,
+  "endMs": 326225,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Each small project teaches you more than another tutorial.",
+  "startMs": 326275,
+  "endMs": 329917,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That's exactly what this channel is for.",
+  "startMs": 329967,
+  "endMs": 332221,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The build-along series is coming next.",
+  "startMs": 332271,
+  "endMs": 334716,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Each one is a small AI engineering project: a real app, built with AI tools,",
+  "startMs": 334766,
+  "endMs": 340573,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "from plan to finished product.",
+  "startMs": 340623,
+  "endMs": 343417,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If this helped, check out the first video, \"What Is AI Engineering\", and subscribe so",
+  "startMs": 343467,
+  "endMs": 348885,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "you catch the first build-along.",
+  "startMs": 348935,
+  "endMs": 351544,
+  "timestampMs": null,
+  "confidence": 1
+ }
+]

@@ -1,0 +1,415 @@
+1
+00:00:00,767 --> 00:00:05,947
+In the last video, we saw that an AI model
+can give a different answer every time
+
+2
+00:00:05,997 --> 00:00:06,744
+you ask.
+
+3
+00:00:06,794 --> 00:00:08,425
+Which raises a problem.
+
+4
+00:00:08,475 --> 00:00:11,103
+How do you test something that changes its
+answers?
+
+5
+00:00:11,153 --> 00:00:13,397
+Normal software has unit tests.
+
+6
+00:00:13,447 --> 00:00:16,782
+AI apps need something extra, called
+evals.
+
+7
+00:00:16,832 --> 00:00:21,652
+In this video, I'll show you the
+difference, how to grade an AI's answers,
+
+8
+00:00:21,702 --> 00:00:24,617
+and how to build your first eval set.
+
+9
+00:00:24,667 --> 00:00:26,536
+Let's start with a unit test.
+
+10
+00:00:26,586 --> 00:00:29,830
+It's a small piece of code that checks one
+function.
+
+11
+00:00:29,880 --> 00:00:33,350
+Give it an input, and say exactly what
+should come out.
+
+12
+00:00:33,400 --> 00:00:36,638
+Add tax to ten dollars, expect ten eighty.
+
+13
+00:00:36,688 --> 00:00:41,669
+It runs in a fraction of a second, it
+either passes or fails, and you run it
+
+14
+00:00:41,719 --> 00:00:44,001
+every time you change the code.
+
+15
+00:00:44,051 --> 00:00:47,183
+If it fails, something you changed broke
+it.
+
+16
+00:00:47,233 --> 00:00:49,377
+Now try that on an AI feature.
+
+17
+00:00:49,427 --> 00:00:54,140
+Say your app summarizes support tickets,
+and you write a test that expects
+
+18
+00:00:54,190 --> 00:00:55,578
+one exact summary.
+
+19
+00:00:55,628 --> 00:01:00,238
+Run it, and it fails, even though the new
+summary is perfectly good.
+
+20
+00:01:00,288 --> 00:01:02,147
+It just uses different words.
+
+21
+00:01:02,197 --> 00:01:06,768
+Or worse, it passes today and fails
+tomorrow, with nothing changed.
+
+22
+00:01:06,818 --> 00:01:11,950
+A test that flips like that is called
+flaky, and people learn to ignore it.
+
+23
+00:01:12,000 --> 00:01:14,130
+That doesn't mean unit tests are out.
+
+24
+00:01:14,180 --> 00:01:19,738
+Most of an AI app is still normal code:
+building the prompt, reading the model's
+
+25
+00:01:19,788 --> 00:01:24,575
+JSON, checking that totals add up,
+retrying when something fails.
+
+26
+00:01:24,625 --> 00:01:26,259
+Unit test all of that.
+
+27
+00:01:26,309 --> 00:01:31,951
+For tests, you can swap the real model for
+a fake one that always returns the same
+
+28
+00:01:32,001 --> 00:01:36,283
+answer, so those tests stay fast, free and
+predictable.
+
+29
+00:01:36,333 --> 00:01:39,978
+Evals test the part that varies: the
+model's answers.
+
+30
+00:01:40,028 --> 00:01:45,008
+An eval is a set of example inputs, plus a
+way to grade each answer.
+
+31
+00:01:45,058 --> 00:01:50,341
+Instead of asking, is this exactly the
+right text, it asks, does this answer have
+
+32
+00:01:50,391 --> 00:01:52,069
+the qualities we need?
+
+33
+00:01:52,119 --> 00:01:54,754
+Does the summary include the order number?
+
+34
+00:01:54,804 --> 00:01:56,217
+Is it one sentence?
+
+35
+00:01:56,267 --> 00:01:57,360
+Is it polite?
+
+36
+00:01:57,410 --> 00:02:00,817
+And instead of one pass or fail, you get a
+score.
+
+37
+00:02:00,867 --> 00:02:02,568
+There are three ways to grade.
+
+38
+00:02:02,618 --> 00:02:04,221
+One: code checks.
+
+39
+00:02:04,271 --> 00:02:09,201
+Is the order number there, is the JSON
+valid, is it under fifty words.
+
+40
+00:02:09,251 --> 00:02:13,741
+These are fast and reliable, but they
+can't judge tone or meaning.
+
+41
+00:02:13,791 --> 00:02:17,973
+Two: another model grades the answer
+against a clear rubric.
+
+42
+00:02:18,023 --> 00:02:20,035
+That's flexible and scales well.
+
+43
+00:02:20,085 --> 00:02:24,270
+Anthropic's guide suggests using a
+different model from the one that
+
+44
+00:02:24,320 --> 00:02:25,609
+wrote the answer.
+
+45
+00:02:25,659 --> 00:02:27,065
+Three: people.
+
+46
+00:02:27,115 --> 00:02:31,803
+That's the highest quality, but it's slow
+and expensive, so you save it for
+
+47
+00:02:31,853 --> 00:02:33,083
+spot checks.
+
+48
+00:02:33,133 --> 00:02:36,881
+An eval gives you a score, like
+forty-seven out of fifty.
+
+49
+00:02:36,931 --> 00:02:41,222
+And because answers vary, you might run
+each example a few times.
+
+50
+00:02:41,272 --> 00:02:43,875
+One score on its own doesn't mean much.
+
+51
+00:02:43,925 --> 00:02:45,671
+The power is in comparing.
+
+52
+00:02:45,721 --> 00:02:48,906
+Run the evals, change the prompt, run them
+again.
+
+53
+00:02:48,956 --> 00:02:52,682
+Now you know whether your change made
+things better or worse, instead
+
+54
+00:02:52,732 --> 00:02:53,850
+of guessing.
+
+55
+00:02:53,900 --> 00:02:56,556
+Here's an example, with made-up numbers.
+
+56
+00:02:56,606 --> 00:02:59,165
+You shorten your prompt to get tighter
+summaries.
+
+57
+00:02:59,215 --> 00:03:03,245
+The one sentence check jumps from eighty
+percent to ninety-eight.
+
+58
+00:03:03,295 --> 00:03:04,165
+Great.
+
+59
+00:03:04,215 --> 00:03:07,883
+But order numbers drop from ninety-six to
+seventy percent.
+
+60
+00:03:07,933 --> 00:03:12,072
+Without evals, you'd ship that and hear
+about it from customers.
+
+61
+00:03:12,122 --> 00:03:15,650
+With evals, you catch it before anyone
+sees it.
+
+62
+00:03:15,700 --> 00:03:18,050
+So how do you build your first eval set?
+
+63
+00:03:18,100 --> 00:03:22,756
+Start with real examples, like twenty to
+fifty past support tickets.
+
+64
+00:03:22,806 --> 00:03:27,973
+Anthropic's guide says more test cases
+with simple automated grading beat a
+
+65
+00:03:28,023 --> 00:03:29,436
+few perfect ones.
+
+66
+00:03:29,486 --> 00:03:35,367
+Add the tricky cases: an empty ticket, a
+very long one, an angry customer, a ticket
+
+67
+00:03:35,417 --> 00:03:37,076
+in another language.
+
+68
+00:03:37,126 --> 00:03:41,083
+For each one, write down what a good
+answer must include.
+
+69
+00:03:41,133 --> 00:03:42,487
+Then keep it growing.
+
+70
+00:03:42,537 --> 00:03:47,720
+Every time a user reports a bad answer,
+add that input to your eval set.
+
+71
+00:03:47,770 --> 00:03:53,323
+It's the same idea as a regression test in
+normal code: once you've fixed a problem,
+
+72
+00:03:53,373 --> 00:03:57,050
+the evals make sure it never quietly comes
+back.
+
+73
+00:03:57,100 --> 00:03:58,547
+So when do you run what?
+
+74
+00:03:58,597 --> 00:04:00,770
+Unit tests run on every change.
+
+75
+00:04:00,820 --> 00:04:03,039
+They take seconds and cost nothing.
+
+76
+00:04:03,089 --> 00:04:08,821
+Evals cost time and money, because every
+example calls the model, so you run them
+
+77
+00:04:08,871 --> 00:04:14,597
+when the AI side changes: a new prompt, a
+new model version, or new settings.
+
+78
+00:04:14,647 --> 00:04:19,717
+And always before you switch to a newer
+model, because its answers will change.
+
+79
+00:04:19,767 --> 00:04:25,394
+Side by side: a unit test checks exact
+output, gives pass or fail, runs in
+
+80
+00:04:25,444 --> 00:04:28,973
+seconds for free, and tests code you
+wrote.
+
+81
+00:04:29,023 --> 00:04:34,001
+An eval checks qualities, gives a score,
+costs time and money, and tests how
+
+82
+00:04:34,051 --> 00:04:35,472
+the model behaves.
+
+83
+00:04:35,522 --> 00:04:37,850
+A good AI app uses both.
+
+84
+00:04:37,900 --> 00:04:41,050
+So, how do you test something that changes
+its answers?
+
+85
+00:04:41,100 --> 00:04:43,369
+Unit test the normal code around it.
+
+86
+00:04:43,419 --> 00:04:45,745
+Use evals for the model's answers.
+
+87
+00:04:45,795 --> 00:04:50,148
+Grade with code checks first, then a model
+or a person for the rest.
+
+88
+00:04:50,198 --> 00:04:53,199
+Compare scores before and after every
+change.
+
+89
+00:04:53,249 --> 00:04:56,717
+And turn every bad answer into a new
+example.
+
+90
+00:04:56,767 --> 00:05:02,382
+Next, I'll lay out how I'd become an AI
+engineer from zero, step by step.
+
+91
+00:05:02,432 --> 00:05:04,659
+Subscribe so you don't miss it.

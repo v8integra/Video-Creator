@@ -1,0 +1,62 @@
+{
+  "name": "video-creator-studio",
+  "version": "1.0.0",
+  "description": "Video-Creator: one Remotion project for V8developing and The Night Classroom",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/captions": "4.0.543",
+    "@remotion/cli": "4.0.543",
+    "@remotion/google-fonts": "4.0.543",
+    "@remotion/install-whisper-cpp": "4.0.543",
+    "@remotion/media": "4.0.543",
+    "kokoro-js": "^1.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.543",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.12.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "v8:script": "node scripts/v8developing/extract-script.mjs",
+    "v8:voice": "node scripts/v8developing/voice.mjs",
+    "v8:record": "node scripts/v8developing/record.mjs",
+    "v8:captions": "node scripts/v8developing/captions.mjs",
+    "v8:music": "node scripts/v8developing/music.mjs",
+    "v8:finalize": "node scripts/v8developing/finalize.mjs",
+    "v8:upload-kit": "node scripts/v8developing/upload-kit.mjs",
+    "v8:script:build": "node scripts/v8developing/extract-build.mjs",
+    "v8:import-voice": "node scripts/v8developing/import-voice.mjs",
+    "v8:stills": "node scripts/v8developing/stills.mjs",
+    "ntc:script": "node scripts/night-classroom/extract-script.mjs",
+    "ntc:voice": "node scripts/night-classroom/voice.mjs",
+    "ntc:captions": "node scripts/night-classroom/captions.mjs",
+    "ntc:music": "node scripts/night-classroom/music.mjs",
+    "ntc:finalize": "node scripts/night-classroom/finalize.mjs",
+    "ntc:upload-kit": "node scripts/night-classroom/upload-kit.mjs",
+    "ntc:import-voice": "node scripts/night-classroom/import-voice.mjs",
+    "ntc:join-audio": "node scripts/night-classroom/join-audio.mjs",
+    "ntc:voice-bench": "node scripts/night-classroom/voice-bench.mjs",
+    "ntc:stills": "node scripts/night-classroom/stills.mjs"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "onnxruntime-node@1.21.0": true,
+    "protobufjs@7.6.6": true,
+    "sharp@0.34.5": true
+  }
+}

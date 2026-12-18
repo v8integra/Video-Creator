@@ -1,0 +1,13 @@
+{
+  "id": "short-05",
+  "title": "AI vs ML engineer",
+  "hook": "AI engineer or ML engineer?",
+  "pointsTo": "Video 3",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Quick difference. A machine learning engineer makes the model: data, training, math. An AI engineer uses a model that already exists to build a product. Same field, different jobs. If you want to start building today, the AI engineering path is the faster way in. You don't need to train a model to build something useful. I compare all three roles, including software engineer, in my full video.",
+      "visuals": "Split screen: farm icon \"Makes the model\" vs chef icon \"Builds with the model\"; an arrow labelled \"start here\" points at the chef."
+    }
+  ]
+}

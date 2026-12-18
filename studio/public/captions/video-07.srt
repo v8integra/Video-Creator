@@ -1,0 +1,365 @@
+1
+00:00:00,767 --> 00:00:06,597
+If I had to become an AI engineer from
+zero today, I wouldn't start with AI.
+
+2
+00:00:06,647 --> 00:00:12,347
+I'd start with plain code, and add the AI
+parts one at a time, in a specific order.
+
+3
+00:00:12,397 --> 00:00:17,777
+This is that order: nine steps, what each
+one is for, and what I'd skip.
+
+4
+00:00:17,847 --> 00:00:19,157
+Go at your own pace.
+
+5
+00:00:19,207 --> 00:00:21,637
+The order matters more than the speed.
+
+6
+00:00:21,745 --> 00:00:24,325
+Step one: learn to program.
+
+7
+00:00:24,375 --> 00:00:25,765
+Pick one language.
+
+8
+00:00:25,815 --> 00:00:29,995
+Python is the most common choice for AI
+work, and TypeScript is great if you want
+
+9
+00:00:30,045 --> 00:00:31,465
+to build web apps.
+
+10
+00:00:31,515 --> 00:00:36,632
+Learn the basics: variables, functions,
+loops, lists and dictionaries,
+
+11
+00:00:36,682 --> 00:00:38,135
+reading files.
+
+12
+00:00:38,185 --> 00:00:40,425
+Then git and the command line.
+
+13
+00:00:40,475 --> 00:00:44,703
+AI engineering is software engineering
+with a model inside, so this is the
+
+14
+00:00:44,753 --> 00:00:47,095
+foundation for everything else.
+
+15
+00:00:47,145 --> 00:00:50,675
+Step two: learn how real apps fit
+together.
+
+16
+00:00:50,725 --> 00:00:52,855
+How a browser talks to a server.
+
+17
+00:00:52,905 --> 00:00:56,255
+What an API is, and how data moves as
+JSON.
+
+18
+00:00:56,305 --> 00:00:58,285
+How a database stores things.
+
+19
+00:00:58,335 --> 00:01:02,596
+Then build one small app and put it
+online, even something simple like a
+
+20
+00:01:02,646 --> 00:01:03,645
+to-do list.
+
+21
+00:01:03,695 --> 00:01:07,571
+Shipping one thing teaches you more than
+ten tutorials.
+
+22
+00:01:07,621 --> 00:01:12,079
+Step three happens alongside the first
+two: use AI to learn, not to
+
+23
+00:01:12,129 --> 00:01:13,601
+skip learning.
+
+24
+00:01:13,651 --> 00:01:17,661
+Ask it to explain an error, quiz you, or
+review code you wrote.
+
+25
+00:01:17,711 --> 00:01:19,921
+But write the code yourself first.
+
+26
+00:01:19,971 --> 00:01:24,070
+If AI writes everything, you won't be able
+to tell when it's wrong, and that's
+
+27
+00:01:24,120 --> 00:01:27,195
+exactly the skill an AI engineer gets paid
+for.
+
+28
+00:01:27,245 --> 00:01:30,525
+Step four: call a model from your own
+code.
+
+29
+00:01:30,575 --> 00:01:34,175
+Send a prompt through an API, and use the
+answer in your app.
+
+30
+00:01:34,225 --> 00:01:39,344
+This is where you learn the real basics:
+tokens, the context window, what each call
+
+31
+00:01:39,394 --> 00:01:42,285
+costs, and what to do when a call fails.
+
+32
+00:01:42,335 --> 00:01:47,367
+Ask for the answer as JSON, so your code
+always knows where to find each piece.
+
+33
+00:01:47,417 --> 00:01:50,567
+Step five: instructions and context.
+
+34
+00:01:50,617 --> 00:01:54,337
+Learn to write clear instructions, with
+examples of good answers.
+
+35
+00:01:54,387 --> 00:01:56,967
+Then give the model your own information.
+
+36
+00:01:57,017 --> 00:02:00,751
+That's called RAG: you search your
+documents for the parts that matter, and
+
+37
+00:02:00,801 --> 00:02:04,131
+put them in the prompt, so the model
+answers from your data instead
+
+38
+00:02:04,181 --> 00:02:05,387
+of guessing.
+
+39
+00:02:05,472 --> 00:02:07,442
+Step six: tools.
+
+40
+00:02:07,492 --> 00:02:11,139
+Let the model call functions you write,
+like looking up an order or checking
+
+41
+00:02:11,189 --> 00:02:12,252
+the weather.
+
+42
+00:02:12,302 --> 00:02:16,812
+When a model can use tools in a loop to
+finish a task, that's an agent.
+
+43
+00:02:16,862 --> 00:02:19,692
+Start with one tool and one clear job.
+
+44
+00:02:19,742 --> 00:02:23,312
+Most real problems don't need a big,
+complicated agent.
+
+45
+00:02:23,412 --> 00:02:26,312
+Step seven: evals and guardrails.
+
+46
+00:02:26,362 --> 00:02:29,032
+This is what separates a demo from a
+product.
+
+47
+00:02:29,082 --> 00:02:33,114
+Build a set of test examples, grade the
+answers, and check scores every time
+
+48
+00:02:33,164 --> 00:02:34,722
+you change something.
+
+49
+00:02:34,772 --> 00:02:39,372
+Add checks that catch bad answers before
+users see them, and log what happened.
+
+50
+00:02:39,422 --> 00:02:41,698
+I covered evals in the last video.
+
+51
+00:02:41,748 --> 00:02:46,258
+Step eight: build three projects that
+solve real problems.
+
+52
+00:02:46,308 --> 00:02:49,218
+Not another chatbot that just wraps a
+model.
+
+53
+00:02:49,268 --> 00:02:53,356
+Something like a tool that reads receipts
+into a spreadsheet, or answers questions
+
+54
+00:02:53,406 --> 00:02:55,198
+from a company's documents.
+
+55
+00:02:55,248 --> 00:03:00,068
+For each one, show the evals, what went
+wrong, and how you fixed it.
+
+56
+00:03:00,118 --> 00:03:03,978
+Put the code on GitHub with a clear readme
+and a live demo.
+
+57
+00:03:04,044 --> 00:03:07,544
+Step nine: share your work and start
+applying.
+
+58
+00:03:07,594 --> 00:03:10,804
+Write short posts about what you built and
+what you learned.
+
+59
+00:03:10,854 --> 00:03:15,458
+When you read job posts, look at the
+tasks, not the title, like I showed in the
+
+60
+00:03:15,508 --> 00:03:18,344
+video on AI engineer versus ML engineer.
+
+61
+00:03:18,394 --> 00:03:22,671
+Building with model APIs, retrieval and
+evals: that's the work you've
+
+62
+00:03:22,721 --> 00:03:24,324
+been practicing.
+
+63
+00:03:24,428 --> 00:03:27,298
+And here's what I'd skip, at least at
+first.
+
+64
+00:03:27,348 --> 00:03:30,938
+Training models from scratch: that's
+machine learning engineering, a
+
+65
+00:03:30,988 --> 00:03:32,218
+different job.
+
+66
+00:03:32,268 --> 00:03:36,126
+Heavy math before you've built anything:
+it helps later, but it isn't the
+
+67
+00:03:36,176 --> 00:03:37,478
+starting point.
+
+68
+00:03:37,528 --> 00:03:41,892
+And chasing every new framework: the
+basics underneath them change much
+
+69
+00:03:41,942 --> 00:03:43,288
+more slowly.
+
+70
+00:03:43,399 --> 00:03:44,629
+Notice the shape.
+
+71
+00:03:44,679 --> 00:03:50,346
+Steps four to seven are the six parts from
+the first video: instructions, context,
+
+72
+00:03:50,396 --> 00:03:55,309
+tools, evals, guardrails, and the
+interface your app already has.
+
+73
+00:03:55,359 --> 00:04:00,659
+The roadmap is just learning those parts,
+one at a time, on top of solid code.
+
+74
+00:04:00,746 --> 00:04:07,156
+So, from zero: learn to code, learn how
+apps fit together, and use AI as a tutor.
+
+75
+00:04:07,206 --> 00:04:12,366
+Then call a model, add instructions and
+context, add tools, and add evals
+
+76
+00:04:12,416 --> 00:04:13,856
+and guardrails.
+
+77
+00:04:13,906 --> 00:04:16,756
+Build three real projects, and share them.
+
+78
+00:04:16,806 --> 00:04:18,286
+One step at a time.
+
+79
+00:04:18,336 --> 00:04:23,376
+Next, I'll look at the data: are AI jobs
+growing while software jobs shrink?
+
+80
+00:04:23,426 --> 00:04:25,186
+Subscribe so you don't miss it.

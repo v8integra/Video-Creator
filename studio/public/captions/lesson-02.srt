@@ -1,0 +1,1195 @@
+1
+00:00:00,767 --> 00:00:03,647
+Everything on your computer right now is
+stored as numbers.
+
+2
+00:00:03,697 --> 00:00:07,628
+The words you type, the photos you take,
+the colors on your screen, even
+
+3
+00:00:07,678 --> 00:00:08,407
+this video.
+
+4
+00:00:08,457 --> 00:00:10,197
+And not ordinary numbers, either.
+
+5
+00:00:10,247 --> 00:00:14,027
+Deep down, it's all made of just two
+digits: 0 and 1.
+
+6
+00:00:14,077 --> 00:00:16,057
+That sounds impossible at first.
+
+7
+00:00:16,107 --> 00:00:20,177
+How do you store a song, or a face, with
+nothing but zeros and ones?
+
+8
+00:00:20,227 --> 00:00:23,785
+By the end of this lesson, you'll know,
+and you'll be able to read numbers the way
+
+9
+00:00:23,835 --> 00:00:25,382
+a computer stores them.
+
+10
+00:00:25,432 --> 00:00:27,132
+Welcome back to The Night Classroom.
+
+11
+00:00:27,182 --> 00:00:31,872
+This is Lesson 2 of 78, and we're still at
+the very start of Year 1, foundations.
+
+12
+00:00:31,922 --> 00:00:35,698
+Last lesson, you set up GitHub, started
+your learning journal, and made your
+
+13
+00:00:35,748 --> 00:00:36,552
+first commit.
+
+14
+00:00:36,602 --> 00:00:38,432
+Today we go inside the machine.
+
+15
+00:00:38,482 --> 00:00:42,822
+There's still no code today, but this is
+the lesson that makes the code make sense.
+
+16
+00:00:42,872 --> 00:00:45,791
+On Friday, you'll write your first
+program, and you'll know what the computer
+
+17
+00:00:45,841 --> 00:00:47,706
+is actually doing when it runs it.
+
+18
+00:00:47,756 --> 00:00:49,966
+Here are today's four goals.
+
+19
+00:00:50,016 --> 00:00:53,756
+One: understand what a bit is, and why
+computers use just two digits.
+
+20
+00:00:53,806 --> 00:00:57,926
+Two: count in binary, and turn binary into
+ordinary numbers.
+
+21
+00:00:57,976 --> 00:01:01,936
+Three: see how text, colors and pictures
+all become numbers.
+
+22
+00:01:01,986 --> 00:01:06,983
+And four: meet the main parts inside a
+computer, the CPU, memory, storage and the
+
+23
+00:01:07,033 --> 00:01:09,823
+GPU, and see how they work together.
+
+24
+00:01:09,873 --> 00:01:11,273
+Let me start with a story.
+
+25
+00:01:11,323 --> 00:01:14,983
+In the Marine Corps, I worked as an
+avionics calibration technician.
+
+26
+00:01:15,033 --> 00:01:18,323
+My job was keeping the test equipment for
+aircraft electronics accurate.
+
+27
+00:01:18,373 --> 00:01:20,883
+Calibration is all about small
+differences.
+
+28
+00:01:20,933 --> 00:01:25,087
+If a meter reads a little high or a little
+low, a technician can trust a wrong number
+
+29
+00:01:25,137 --> 00:01:26,603
+and make the wrong call.
+
+30
+00:01:26,653 --> 00:01:29,588
+Keeping measurements precise takes
+constant care.
+
+31
+00:01:29,638 --> 00:01:32,399
+Computers sidestep that problem with a
+simple idea.
+
+32
+00:01:32,449 --> 00:01:35,599
+Inside a chip, information travels as
+electrical voltage.
+
+33
+00:01:35,649 --> 00:01:38,409
+But the computer doesn't try to read the
+exact voltage.
+
+34
+00:01:38,459 --> 00:01:41,249
+It sorts each signal into one of two
+states.
+
+35
+00:01:41,299 --> 00:01:46,759
+A voltage in one range counts as high, and
+a voltage in a lower range counts as low.
+
+36
+00:01:46,809 --> 00:01:47,749
+High means 1.
+
+37
+00:01:47,799 --> 00:01:49,168
+Low means 0.
+
+38
+00:01:49,218 --> 00:01:53,244
+A signal can drift a little and still land
+in the right range, so the answer
+
+39
+00:01:53,294 --> 00:01:54,329
+stays the same.
+
+40
+00:01:54,379 --> 00:01:57,186
+That's a big part of why computers are so
+reliable.
+
+41
+00:01:57,236 --> 00:02:00,186
+Each of those single 0s or 1s is called a
+bit.
+
+42
+00:02:00,236 --> 00:02:02,186
+The word is short for binary digit.
+
+43
+00:02:02,236 --> 00:02:04,916
+Binary just means two: two possible
+values.
+
+44
+00:02:04,966 --> 00:02:09,101
+The name goes back to a 1948 paper by the
+engineer Claude Shannon, who credited his
+
+45
+00:02:09,151 --> 00:02:11,296
+colleague John Tukey with the word.
+
+46
+00:02:11,346 --> 00:02:13,486
+One bit on its own can't say much.
+
+47
+00:02:13,536 --> 00:02:15,686
+It's a yes or a no, an on or an off.
+
+48
+00:02:15,736 --> 00:02:20,451
+But put bits together, and you can count,
+spell, draw and calculate.
+
+49
+00:02:20,501 --> 00:02:24,401
+The tiny switches that hold and flip these
+bits are called transistors.
+
+50
+00:02:24,451 --> 00:02:26,201
+A modern chip is packed with them.
+
+51
+00:02:26,251 --> 00:02:30,861
+Apple's M4 chip, from 2024, has 28 billion
+transistors.
+
+52
+00:02:30,911 --> 00:02:35,131
+Each one is an electronic switch, either
+on or off, and everything a computer does
+
+53
+00:02:35,181 --> 00:02:36,988
+is built on top of that.
+
+54
+00:02:37,038 --> 00:02:39,248
+So how do you count with just two digits?
+
+55
+00:02:39,298 --> 00:02:42,881
+First, let's look at how you already
+count, because you've done it for so long
+
+56
+00:02:42,931 --> 00:02:44,888
+you probably don't notice the rules.
+
+57
+00:02:44,938 --> 00:02:47,028
+Take the number 365.
+
+58
+00:02:47,078 --> 00:02:48,708
+The 5 is in the ones place.
+
+59
+00:02:48,758 --> 00:02:51,988
+The 6 is in the tens place, so it means
+sixty.
+
+60
+00:02:52,038 --> 00:02:55,138
+The 3 is in the hundreds place, so it
+means three hundred.
+
+61
+00:02:55,188 --> 00:02:57,908
+Each place is worth ten times the place to
+its right.
+
+62
+00:02:57,958 --> 00:03:00,908
+That's because we use ten digits, 0
+through 9.
+
+63
+00:03:00,958 --> 00:03:03,351
+It's called base ten, or decimal.
+
+64
+00:03:03,401 --> 00:03:06,201
+Binary works the same way, with one
+change.
+
+65
+00:03:06,251 --> 00:03:10,501
+There are only two digits, so each place
+is worth two times the place to its right.
+
+66
+00:03:10,551 --> 00:03:15,525
+Starting from the right, the places are
+worth 1, 2, 4, 8, 16, and so on,
+
+67
+00:03:15,575 --> 00:03:17,251
+doubling every time.
+
+68
+00:03:17,301 --> 00:03:20,111
+To read a binary number, look at each
+place.
+
+69
+00:03:20,161 --> 00:03:22,901
+If it holds a 1, add that place's value.
+
+70
+00:03:22,951 --> 00:03:25,126
+If it holds a 0, skip it.
+
+71
+00:03:25,176 --> 00:03:27,966
+Let's try one together: 1101.
+
+72
+00:03:28,016 --> 00:03:32,117
+Write the place values over it, from the
+right: 1, 2, 4, 8.
+
+73
+00:03:32,167 --> 00:03:34,716
+The rightmost digit is a 1, so add 1.
+
+74
+00:03:34,766 --> 00:03:36,957
+Next is a 0, so skip the 2.
+
+75
+00:03:37,007 --> 00:03:38,696
+Then a 1, so add 4.
+
+76
+00:03:38,746 --> 00:03:40,517
+Then another 1, so add 8.
+
+77
+00:03:40,567 --> 00:03:42,666
+8 plus 4 plus 1 is 13.
+
+78
+00:03:42,716 --> 00:03:46,689
+So 1101 in binary is 13 in decimal.
+
+79
+00:03:46,739 --> 00:03:47,789
+Now it's your turn.
+
+80
+00:03:47,839 --> 00:03:51,249
+Pause the video, and convert 1011 to
+decimal.
+
+81
+00:03:51,299 --> 00:03:54,569
+Use the same place values: 8, 4, 2, 1.
+
+82
+00:03:57,029 --> 00:03:58,629
+Ready?
+
+83
+00:03:58,679 --> 00:04:01,319
+1011 is 8, plus 0, plus 2, plus 1.
+
+84
+00:04:01,369 --> 00:04:02,159
+That's 11.
+
+85
+00:04:02,209 --> 00:04:03,499
+If you got it, nice work.
+
+86
+00:04:03,549 --> 00:04:05,359
+If you didn't, check which places you
+added.
+
+87
+00:04:05,409 --> 00:04:08,265
+That's the whole skill: place values and
+addition.
+
+88
+00:04:08,315 --> 00:04:10,165
+Here's a fun way to make it stick.
+
+89
+00:04:10,215 --> 00:04:12,365
+You can count in binary on one hand.
+
+90
+00:04:12,415 --> 00:04:14,025
+Each finger is one bit.
+
+91
+00:04:14,075 --> 00:04:19,136
+Your thumb is worth 1, your index finger
+2, your middle finger 4, your ring finger
+
+92
+00:04:19,186 --> 00:04:20,705
+8, and your pinky 16.
+
+93
+00:04:20,755 --> 00:04:22,085
+A finger up is a 1.
+
+94
+00:04:22,135 --> 00:04:23,655
+A finger down is a 0.
+
+95
+00:04:23,705 --> 00:04:25,085
+Thumb up is one.
+
+96
+00:04:25,135 --> 00:04:26,955
+Index finger up is two.
+
+97
+00:04:27,005 --> 00:04:28,505
+Both together is three.
+
+98
+00:04:28,555 --> 00:04:33,800
+Keep going, and with all five fingers up
+you get 16 plus 8 plus 4 plus 2 plus 1,
+
+99
+00:04:33,850 --> 00:04:34,765
+which is 31.
+
+100
+00:04:34,815 --> 00:04:38,755
+One hand gives you thirty-two different
+values, from zero to 31.
+
+101
+00:04:38,805 --> 00:04:42,119
+Use both hands, and you can count to
+1,023.
+
+102
+00:04:42,169 --> 00:04:43,389
+Notice the pattern.
+
+103
+00:04:43,439 --> 00:04:46,539
+Every bit you add doubles the number of
+values you can make.
+
+104
+00:04:46,589 --> 00:04:48,579
+Five bits give you 32 values.
+
+105
+00:04:48,629 --> 00:04:51,079
+Ten bits give you 1,024.
+
+106
+00:04:51,129 --> 00:04:55,422
+That doubling is why sizes in computing so
+often come in powers of two.
+
+107
+00:04:55,472 --> 00:04:59,360
+Computers group bits into sets of eight,
+and a group of eight bits is called
+
+108
+00:04:59,410 --> 00:05:00,232
+a byte.
+
+109
+00:05:00,282 --> 00:05:06,042
+Eight bits give you 256 different values,
+from 0 up to 255.
+
+110
+00:05:06,092 --> 00:05:13,429
+When every bit in a byte is 1, you get 128
+plus 64 plus 32 plus 16 plus 8 plus 4 plus
+
+111
+00:05:13,479 --> 00:05:16,572
+2 plus 1, which adds up to 255.
+
+112
+00:05:16,622 --> 00:05:18,592
+Bytes are how we measure size.
+
+113
+00:05:18,642 --> 00:05:23,142
+A kilobyte is about a thousand bytes, a
+megabyte about a million, and a gigabyte
+
+114
+00:05:23,192 --> 00:05:24,422
+about a billion.
+
+115
+00:05:24,472 --> 00:05:28,274
+Sometimes those are counted in powers of
+two instead, which is why the numbers can
+
+116
+00:05:28,324 --> 00:05:31,230
+look slightly different from one place to
+another.
+
+117
+00:05:31,280 --> 00:05:33,140
+So how does a byte become a letter?
+
+118
+00:05:33,190 --> 00:05:34,490
+We agree on a code.
+
+119
+00:05:34,540 --> 00:05:36,310
+Every character gets a number.
+
+120
+00:05:36,360 --> 00:05:41,370
+In Unicode, the standard modern computers
+use for text, a capital A is 65.
+
+121
+00:05:41,420 --> 00:05:48,140
+Stored as a single byte, 65 looks like
+this: 01000001.
+
+122
+00:05:48,190 --> 00:05:50,420
+A lowercase a is 97.
+
+123
+00:05:50,470 --> 00:05:53,836
+When you type your name, the computer
+stores a list of numbers, and when it
+
+124
+00:05:53,886 --> 00:05:57,480
+shows your name on screen, it draws the
+shape that matches each number.
+
+125
+00:05:57,530 --> 00:06:01,849
+Unicode covers more than 150,000
+characters: letters from writing systems
+
+126
+00:06:01,899 --> 00:06:06,087
+all over the world, symbols, and the emoji
+you send in texts.
+
+127
+00:06:06,137 --> 00:06:07,537
+Colors are numbers too.
+
+128
+00:06:07,587 --> 00:06:11,597
+A color on your screen is mixed from three
+lights: red, green and blue.
+
+129
+00:06:11,647 --> 00:06:15,667
+Each one gets a value from 0 to 255, one
+byte each.
+
+130
+00:06:15,717 --> 00:06:18,407
+Zero red, zero green and zero blue is
+black.
+
+131
+00:06:18,457 --> 00:06:20,787
+255 of all three is white.
+
+132
+00:06:20,837 --> 00:06:24,437
+255 red with nothing else is pure red.
+
+133
+00:06:24,487 --> 00:06:32,947
+Three bytes, with 256 choices each, gives
+you 256 times 256 times 256 combinations.
+
+134
+00:06:32,997 --> 00:06:35,490
+That's more than 16 million colors.
+
+135
+00:06:35,540 --> 00:06:38,970
+And a picture is a grid of tiny colored
+dots called pixels.
+
+136
+00:06:39,020 --> 00:06:42,660
+Take a screen that's 1,920 pixels across
+and 1,080 down.
+
+137
+00:06:42,710 --> 00:06:44,420
+That's about two million pixels.
+
+138
+00:06:44,470 --> 00:06:48,855
+At three bytes each, one frame is about
+six million bytes, around six megabytes,
+
+139
+00:06:48,905 --> 00:06:50,560
+before any compression.
+
+140
+00:06:50,610 --> 00:06:54,759
+Photos and videos are usually compressed
+to make them much smaller, but underneath,
+
+141
+00:06:54,809 --> 00:06:56,333
+it's still numbers.
+
+142
+00:06:56,383 --> 00:06:58,182
+Here's the big idea from this part.
+
+143
+00:06:58,232 --> 00:07:00,302
+The bits themselves don't know what they
+mean.
+
+144
+00:07:00,352 --> 00:07:06,607
+The byte 01000001 could be the number 65,
+the letter A, or one part of a
+
+145
+00:07:06,657 --> 00:07:08,192
+pixel's color.
+
+146
+00:07:08,242 --> 00:07:10,872
+What it means depends on how the program
+reads it.
+
+147
+00:07:10,922 --> 00:07:15,451
+Programs keep track of that with data
+types, and that's coming up in Lesson 4.
+
+148
+00:07:15,501 --> 00:07:18,081
+Now let's look at the hardware that does
+all this work.
+
+149
+00:07:18,131 --> 00:07:20,451
+The easiest way to picture it is a
+kitchen.
+
+150
+00:07:20,501 --> 00:07:24,791
+There's a chef, a spice rack, a counter, a
+pantry, and a team of line cooks.
+
+151
+00:07:24,841 --> 00:07:27,252
+Each one stands for a part of your
+computer.
+
+152
+00:07:27,302 --> 00:07:30,462
+The chef is the CPU, the central
+processing unit.
+
+153
+00:07:30,512 --> 00:07:32,232
+It's the part that runs programs.
+
+154
+00:07:32,282 --> 00:07:35,862
+A program is a long list of small
+instructions: add these two numbers,
+
+155
+00:07:35,912 --> 00:07:38,722
+compare these values, move this byte over
+there.
+
+156
+00:07:38,772 --> 00:07:40,942
+The CPU works through them in a loop.
+
+157
+00:07:40,992 --> 00:07:44,830
+It fetches the next instruction from
+memory, decodes it to figure out what it
+
+158
+00:07:44,880 --> 00:07:46,212
+means, and executes it.
+
+159
+00:07:46,262 --> 00:07:47,502
+Then it does it again.
+
+160
+00:07:47,552 --> 00:07:48,792
+Fetch, decode, execute.
+
+161
+00:07:48,842 --> 00:07:53,807
+CPU speed is often given in gigahertz,
+which means billions of cycles per second,
+
+162
+00:07:53,857 --> 00:07:56,352
+so this loop runs incredibly fast.
+
+163
+00:07:56,402 --> 00:08:01,852
+And a CPU usually has several cores, like
+several chefs working side by side.
+
+164
+00:08:01,902 --> 00:08:04,992
+The counter is memory, also called RAM.
+
+165
+00:08:05,042 --> 00:08:08,448
+It's where the chef keeps everything for
+the dishes being made right now: the
+
+166
+00:08:08,498 --> 00:08:10,962
+programs you have open and the data
+they're using.
+
+167
+00:08:11,012 --> 00:08:14,626
+The counter is quick to reach, but it
+isn't huge, and it gets cleared at the end
+
+168
+00:08:14,676 --> 00:08:15,662
+of the night.
+
+169
+00:08:15,712 --> 00:08:20,102
+RAM is volatile, which means it loses
+everything when the power goes off.
+
+170
+00:08:20,152 --> 00:08:24,119
+A new laptop in 2026 might have 16
+gigabytes of RAM.
+
+171
+00:08:24,169 --> 00:08:27,459
+The pantry is storage: your SSD or hard
+drive.
+
+172
+00:08:27,509 --> 00:08:31,079
+It's much bigger, and it keeps everything
+when the power is off.
+
+173
+00:08:31,129 --> 00:08:33,919
+Your files, your apps and your photos live
+there.
+
+174
+00:08:33,969 --> 00:08:37,659
+That same laptop might have 512 gigabytes
+of storage.
+
+175
+00:08:37,709 --> 00:08:40,589
+But the pantry is much slower to reach
+than the counter.
+
+176
+00:08:40,639 --> 00:08:44,616
+So when you open an app, the computer
+copies what it needs from storage into
+
+177
+00:08:44,666 --> 00:08:48,695
+RAM, the way a chef brings ingredients out
+of the pantry and onto the counter
+
+178
+00:08:48,745 --> 00:08:50,084
+before cooking.
+
+179
+00:08:50,134 --> 00:08:53,434
+Even the counter is a few steps away for a
+chef working this fast.
+
+180
+00:08:53,484 --> 00:08:56,494
+So right beside the chef there's a spice
+rack: the cache.
+
+181
+00:08:56,544 --> 00:09:00,484
+Cache is a small amount of very fast
+memory on the CPU itself.
+
+182
+00:09:00,534 --> 00:09:04,874
+It holds what the CPU is using most, so it
+doesn't have to wait on RAM every time.
+
+183
+00:09:04,924 --> 00:09:06,784
+Small and close is fast.
+
+184
+00:09:06,834 --> 00:09:08,364
+Big and far away is slow.
+
+185
+00:09:08,414 --> 00:09:10,993
+You'll see that trade-off all over
+computing.
+
+186
+00:09:11,043 --> 00:09:14,683
+And the line cooks are the GPU, the
+graphics processing unit.
+
+187
+00:09:14,733 --> 00:09:16,673
+A line cook doesn't plan the menu.
+
+188
+00:09:16,723 --> 00:09:19,623
+Each one does a simple job, like chopping,
+over and over.
+
+189
+00:09:19,673 --> 00:09:22,133
+But there are lots of them, all working at
+once.
+
+190
+00:09:22,183 --> 00:09:26,671
+A GPU has hundreds of smaller cores that
+can work on thousands of tasks at the
+
+191
+00:09:26,721 --> 00:09:27,633
+same time.
+
+192
+00:09:27,683 --> 00:09:31,642
+That's perfect for drawing a screen, where
+millions of pixels each need the same
+
+193
+00:09:31,692 --> 00:09:32,723
+kind of math.
+
+194
+00:09:32,773 --> 00:09:35,955
+Keep the line cooks in mind, because they
+come back in a minute.
+
+195
+00:09:36,005 --> 00:09:39,075
+You've seen all of this at work, even if
+you didn't know it.
+
+196
+00:09:39,125 --> 00:09:43,395
+When you have lots of programs and browser
+tabs open, the counter fills up.
+
+197
+00:09:43,445 --> 00:09:47,085
+Your computer starts moving things it
+hasn't used lately out of RAM and into
+
+198
+00:09:47,135 --> 00:09:50,555
+storage to make room, then moving them
+back when you need them.
+
+199
+00:09:50,605 --> 00:09:53,875
+Storage is much slower, so everything
+starts to drag.
+
+200
+00:09:53,925 --> 00:09:57,923
+And when restarting fixes a problem, part
+of the reason is that RAM gets wiped
+
+201
+00:09:57,973 --> 00:10:00,488
+clean, and every program starts fresh.
+
+202
+00:10:00,538 --> 00:10:03,858
+So the next time you look at a computer's
+specs, you can read them.
+
+203
+00:10:03,908 --> 00:10:05,418
+The processor is the chef.
+
+204
+00:10:05,468 --> 00:10:06,658
+The memory is the counter.
+
+205
+00:10:06,708 --> 00:10:08,078
+The storage is the pantry.
+
+206
+00:10:08,128 --> 00:10:10,626
+And the graphics card is the line cooks.
+
+207
+00:10:10,676 --> 00:10:12,876
+One last piece, and it sets up Friday.
+
+208
+00:10:12,926 --> 00:10:15,406
+The CPU's instructions are numbers too.
+
+209
+00:10:15,456 --> 00:10:19,346
+Each instruction is a pattern of bits that
+the CPU is built to recognize.
+
+210
+00:10:19,396 --> 00:10:20,946
+That's called machine code.
+
+211
+00:10:20,996 --> 00:10:25,475
+Different families of CPUs use different
+machine code, so a program built for one
+
+212
+00:10:25,525 --> 00:10:27,696
+family won't run as-is on another.
+
+213
+00:10:27,746 --> 00:10:32,123
+And writing programs as raw bits would be
+slow, painful and easy to get wrong.
+
+214
+00:10:32,173 --> 00:10:34,053
+That's why we have programming languages.
+
+215
+00:10:34,103 --> 00:10:38,213
+You write instructions as text that people
+can read, like "add these two numbers" or
+
+216
+00:10:38,263 --> 00:10:39,543
+"show this message".
+
+217
+00:10:39,593 --> 00:10:43,203
+Then another program turns your text into
+something the machine can run.
+
+218
+00:10:43,253 --> 00:10:46,899
+On Friday, you'll install that kind of
+program for JavaScript, a tool called
+
+219
+00:10:46,949 --> 00:10:49,425
+Node, and write your first real program.
+
+220
+00:10:49,475 --> 00:10:52,375
+Now, here's where AI fits into today's
+lesson.
+
+221
+00:10:52,425 --> 00:10:56,143
+An AI model, like the ones behind chat
+assistants, is underneath a huge
+
+222
+00:10:56,193 --> 00:10:58,715
+collection of numbers called parameters.
+
+223
+00:10:58,765 --> 00:11:03,925
+Meta's open model Llama 3.1 comes in a
+version with 405 billion of them.
+
+224
+00:11:03,975 --> 00:11:09,805
+Stored at 16 bits each, that's two bytes
+per number, or about 810 gigabytes.
+
+225
+00:11:09,855 --> 00:11:14,155
+Running the model takes an enormous amount
+of multiplying and adding those numbers.
+
+226
+00:11:14,205 --> 00:11:16,255
+Lots of simple math, all at once.
+
+227
+00:11:16,305 --> 00:11:17,225
+Sound familiar?
+
+228
+00:11:17,275 --> 00:11:18,635
+That's line-cook work.
+
+229
+00:11:18,685 --> 00:11:22,157
+It's a big reason AI models run on GPUs.
+
+230
+00:11:22,207 --> 00:11:25,077
+And here's today's way to use AI as a
+tutor.
+
+231
+00:11:25,127 --> 00:11:29,187
+Open any AI chat assistant and ask it:
+"I'm learning how computers work.
+
+232
+00:11:29,237 --> 00:11:32,127
+Quiz me on converting binary numbers to
+decimal.
+
+233
+00:11:32,177 --> 00:11:36,037
+Give me one 4-bit number at a time and
+wait for my answer.
+
+234
+00:11:36,087 --> 00:11:40,104
+If I get it wrong, show me which place
+values I missed instead of just giving
+
+235
+00:11:40,154 --> 00:11:41,187
+me the answer."
+
+236
+00:11:41,237 --> 00:11:44,037
+Do the math yourself, on paper or on your
+fingers.
+
+237
+00:11:44,087 --> 00:11:47,207
+The AI checks your work and points to the
+mistake.
+
+238
+00:11:47,257 --> 00:11:48,592
+You first, then AI.
+
+239
+00:11:48,642 --> 00:11:50,692
+Here's your practice before the next
+lesson.
+
+240
+00:11:50,742 --> 00:11:52,832
+It should take about twenty to thirty
+minutes.
+
+241
+00:11:52,882 --> 00:11:56,412
+One: convert the four binary numbers on
+screen to decimal.
+
+242
+00:11:56,462 --> 00:12:01,332
+Two: count from zero to 31 on one hand,
+slowly, at least once.
+
+243
+00:12:01,382 --> 00:12:03,852
+Three: find your own computer's specs.
+
+244
+00:12:03,902 --> 00:12:08,084
+Look up its processor, how much RAM it
+has, and how much storage, and write them
+
+245
+00:12:08,134 --> 00:12:12,422
+in your learning journal, along with which
+part of the kitchen each one is.
+
+246
+00:12:12,472 --> 00:12:15,372
+Then commit it to GitHub, just like last
+lesson.
+
+247
+00:12:15,422 --> 00:12:19,751
+Stretch goal: find the Unicode numbers for
+the letters in your first name, and write
+
+248
+00:12:19,801 --> 00:12:21,356
+each one in binary.
+
+249
+00:12:21,406 --> 00:12:22,346
+Let's recap.
+
+250
+00:12:22,396 --> 00:12:27,383
+One: a bit is a single 0 or 1, and
+computers use two states because they're
+
+251
+00:12:27,433 --> 00:12:29,046
+simple and reliable.
+
+252
+00:12:29,096 --> 00:12:35,456
+Two: binary is counting with place values
+that double: 1, 2, 4, 8, 16.
+
+253
+00:12:35,506 --> 00:12:39,666
+Three: eight bits make a byte, and with
+agreed codes, bytes become text,
+
+254
+00:12:39,716 --> 00:12:41,296
+colors and pictures.
+
+255
+00:12:41,346 --> 00:12:45,646
+And four: the CPU is the chef running
+fetch, decode, execute.
+
+256
+00:12:45,696 --> 00:12:50,065
+The cache is the spice rack, RAM is the
+counter, storage is the pantry, and the
+
+257
+00:12:50,115 --> 00:12:51,888
+GPU is the line cooks.
+
+258
+00:12:51,938 --> 00:12:53,618
+On Friday, we write code.
+
+259
+00:12:53,668 --> 00:12:57,403
+You'll install a code editor and Node,
+learn what source code is, and run
+
+260
+00:12:57,453 --> 00:12:58,618
+your first program.
+
+261
+00:12:58,668 --> 00:12:59,598
+See you then.
+
+262
+00:12:59,648 --> 00:13:03,248
+And if you've got a spare minute, try
+counting to 31 on one hand.

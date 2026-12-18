@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:04,499
+If you're a software engineer, you already
+know most of AI engineering.
+
+2
+00:00:04,549 --> 00:00:08,929
+APIs, testing, debugging, system design,
+shipping.
+
+3
+00:00:08,979 --> 00:00:11,639
+All of that carries straight over.
+
+4
+00:00:11,709 --> 00:00:15,339
+But a few things are genuinely new.
+
+5
+00:00:15,399 --> 00:00:17,739
+Answers that change from run to run.
+
+6
+00:00:17,789 --> 00:00:19,349
+Paying by the token.
+
+7
+00:00:19,399 --> 00:00:22,899
+And testing with evals instead of exact
+checks.
+
+8
+00:00:22,969 --> 00:00:27,319
+I'll go through what transfers, and what's
+new, in my next video.

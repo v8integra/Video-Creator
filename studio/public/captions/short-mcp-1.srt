@@ -1,0 +1,36 @@
+1
+00:00:00,067 --> 00:00:02,317
+Here's the part that confuses most people.
+
+2
+00:00:02,367 --> 00:00:05,827
+The model never talks to an MCP server
+directly.
+
+3
+00:00:05,877 --> 00:00:07,107
+The host does.
+
+4
+00:00:07,157 --> 00:00:11,252
+The host asks each server what it offers,
+and passes those tool descriptions to
+
+5
+00:00:11,302 --> 00:00:12,247
+the model.
+
+6
+00:00:12,297 --> 00:00:16,272
+When the model asks for a tool, the host
+makes the call through the right client,
+
+7
+00:00:16,322 --> 00:00:19,127
+gets the result, and hands it back to the
+model.
+
+8
+00:00:19,177 --> 00:00:23,297
+Because the host stays in the middle, it
+can ask you for permission first.

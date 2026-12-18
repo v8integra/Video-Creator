@@ -1,0 +1,13 @@
+{
+  "id": "short-38",
+  "title": "Felt faster, took longer",
+  "hook": "Felt 20% faster. Took 19% longer.",
+  "pointsTo": "Video 16",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Developers using AI believed it made them 20% faster. Measured, their tasks took 19% longer. That's from a 2025 study by the research group METR, with sixteen experienced developers working on real issues in their own projects. A follow-up in 2026, with newer tools, points to a speedup, but METR says that data is unreliable. So don't trust the feeling. Time one task with AI and one without, and find your own number. Full video on my channel.",
+      "visuals": "Two tall gauges: \"Felt: +20%\" (amber) swings up, \"Measured: 19% longer\" (lime). Source tag \"METR, July 2025\". Sixteen developer dots. Then a card \"2026 update: speedup? · data unreliable\". Ends on a stopwatch pair: \"AI\" / \"No AI\", \"your number\"."
+    }
+  ]
+}

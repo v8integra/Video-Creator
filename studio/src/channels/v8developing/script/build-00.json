@@ -1,0 +1,237 @@
+{
+  "id": "build-00",
+  "number": 0,
+  "title": "Plan Before You Prompt: How I Plan Every App I Build With AI",
+  "parts": [
+    {
+      "n": 1,
+      "title": "The same idea, two results"
+    },
+    {
+      "n": 2,
+      "title": "Why a plan matters"
+    },
+    {
+      "n": 3,
+      "title": "The anatomy of a plan"
+    },
+    {
+      "n": 4,
+      "title": "Writing a plan from scratch"
+    },
+    {
+      "n": 5,
+      "title": "Using the plan during a build"
+    },
+    {
+      "n": 6,
+      "title": "How this series works, and what's next"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "Two people sit down with the same AI coding tool and the same idea: a habit tracker. The first person types one line: \"Build me a habit tracker app.\" The second person spends fifteen minutes writing a one-page plan first. An hour later, the first person has an app, but it isn't the app they pictured, and every fix seems to break something else. The second person has something very close to what they imagined, and they understand every piece of it. Same tool. Same idea. The difference is the plan.",
+      "visuals": "Split screen. Left: a single `ChatBubble` (\"Build me a habit tracker app.\") produces a messy app mock-up with red warning marks. Right: a one-page document feeds into the tool and produces a clean, tidy app mock-up. Title: \"The difference is the plan.\""
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "narration": "Welcome to the build-along series. Every week I build one useful app on Tuesday and one game on Saturday, from scratch, with Claude Code. And every one of them starts the same way: with a plan file. In this video I'll show you why that plan matters so much, what goes into one, how I write one from scratch, and how it guides the whole build. Whether you're brand new to coding or you already build software for a living, this one habit can change how your AI-built projects turn out.",
+      "visuals": "`LowerThird`: \"Build-Along #0\". A calendar strip shows Tuesday \"App\" and Saturday \"Game\" tags, each with a small document icon attached."
+    },
+    {
+      "n": 3,
+      "part": 2,
+      "narration": "Here's the core problem. An AI coding agent builds what you describe, not what you meant. When you say \"habit tracker\", you have a picture in your head: the screens, the colors, how streaks work. The AI doesn't have that picture. So it fills every gap with a guess. Does a habit repeat daily or weekly? Does it need an account? Where is the data saved? Some guesses are good. Many aren't. And every wrong guess is something you have to find and undo later.",
+      "visuals": "A thought bubble over a person holds a detailed app; the AI's thought bubble holds the same outline with question marks in every gap. Three question chips appear as they're asked: \"Daily or weekly?\", \"Account?\", \"Saved where?\". Each question mark becomes a small random choice."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "narration": "A plan closes those gaps before the first line of code is written. It's the cheapest place to make decisions. Changing one sentence in a plan takes ten seconds. Changing the same decision after it's built into twenty files takes an hour, and it might break something else.",
+      "visuals": "A cost line: \"Change in the plan: seconds\" vs \"Change after building: hours\", the second bar growing much longer."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "narration": "There's a second reason, and it's less obvious. AI coding tools don't remember your last conversation the way a teammate would. Start a new session tomorrow, and much of what you discussed today is gone. The plan file stays. It's the shared memory between you and the AI, and every session can start by reading it again.",
+      "visuals": "Two session windows, \"Monday\" and \"Tuesday\". Monday's chat history fades out; the plan file stays solid between them, with an arrow into Tuesday's session."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "narration": "And the third reason: a plan tells you when you're done. Without one, a project just keeps growing. One more feature, one more tweak, and it never ships. With a plan, you have a list, and when the list is checked off, you ship. For the habit tracker, that list is the build slices. When the last slice is done, the app ships, even if I've thought of new ideas along the way. Those go on a list for later.",
+      "visuals": "A checklist ticks off item by item, ending on a \"Ship it\" stamp."
+    },
+    {
+      "n": 7,
+      "part": 2,
+      "narration": "None of this is new, by the way. In my years as an engineer on enterprise software, nobody started coding without written requirements and a clear definition of done. And when I taught Lean Six Sigma, the very first phase of every improvement project was Define: what problem are we solving, for whom, and what does success look like. A plan file is the same idea, written for an AI teammate.",
+      "visuals": "`TermCard`: \"Define · the first phase of a Lean Six Sigma project: the problem, who it's for, what success looks like.\" The five DMAIC letters appear with D highlighted in amber."
+    },
+    {
+      "n": 8,
+      "part": 2,
+      "narration": "One thing a plan is not: a giant document. You don't need a stack of requirements for a small app. For most of the builds in this series, the plan fits on a page or two. The goal isn't to predict everything. It's to make the important decisions on purpose, and write them down where the AI can see them.",
+      "visuals": "A tall stack of papers fades out; a single one-to-two-page plan slides in. Teal `Callout`: \"Decide on purpose. Write it down.\""
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "narration": "Let's open the real plan I'm using for the first build, the habit tracker, and walk through each part. You'll see this same structure in every build.",
+      "visuals": "`PlanPeek` opens the habit tracker plan at the top."
+    },
+    {
+      "n": 10,
+      "part": 3,
+      "narration": "It starts with the goal, plus a one-sentence version: who it's for and what it does for them. \"For anyone building better habits, it shows at a glance what they did today and how long their streaks are.\" If I can't write that sentence, I'm not ready to build.",
+      "visuals": "`PlanPeek` highlights \"Goal\" and the one-sentence line."
+    },
+    {
+      "n": 11,
+      "part": 3,
+      "narration": "Next, instructions for the AI. This is how I want it to work: read the whole plan first, build one slice at a time, stop after each slice for my review, and ask instead of guessing. That last one matters most. An AI that asks a question is far cheaper than an AI that guesses wrong.",
+      "visuals": "`PlanPeek` highlights \"How to work\". The line \"ask instead of guessing\" glows amber."
+    },
+    {
+      "n": 12,
+      "part": 3,
+      "narration": "Then the must-haves: the features this version has to include. And right under it is the section I think matters most of all: not in this version. Accounts, cloud sync, reminders, weekly habits. All good ideas. None of them in this build. This list protects you from scope creep, and it tells the AI exactly where to stop. None of these ideas are bad. They're a great second version. A small app that works beats a big app that's half finished.",
+      "visuals": "`PlanPeek` highlights \"Must have\", then \"Not in this version\", which gets a shield icon."
+    },
+    {
+      "n": 13,
+      "part": 3,
+      "narration": "Next, the tech stack and its limits. Which framework, which libraries, and one rule I put in almost every plan: no new dependencies without asking me first. AI tools love to add packages. Each one is more code you didn't write and have to trust.",
+      "visuals": "`PlanPeek` highlights \"Tech stack\". A stack of package boxes tries to slide in and is stopped by an \"Ask first\" gate."
+    },
+    {
+      "n": 14,
+      "part": 3,
+      "narration": "Then the data model: the main pieces of information the app stores. For the habit tracker, that's the habits themselves, each with a name and a color, and the list of days each habit was completed. There's one rule in here that prevents a whole class of bugs: dates are saved as plain calendar days, not exact times, so a time zone can never move a check-off to the wrong day.",
+      "visuals": "`PlanPeek` highlights \"Data model\". Two small cards: \"Habit · name, color\" and \"Completed days · 2026-11-24, 2026-11-25…\". A clock icon with a coral cross: \"Not exact times\"."
+    },
+    {
+      "n": 15,
+      "part": 3,
+      "narration": "Then the tricky parts, written down as rules. For the habit tracker, that's the streak logic. What counts as a streak? What if today isn't checked yet? What happens at the end of a month or a year? I write the answers in plain words, plus the test cases that prove them. For example, if today isn't checked yet but yesterday was, the streak still counts, because you still have the rest of today to keep it alive. This is where AI-built apps most often go wrong, so it's where the plan should be most precise.",
+      "visuals": "`PlanPeek` highlights \"Streak rules\". A calendar shows Dec 31 → Jan 1 with a streak arrow crossing it; then \"Today: not yet ✓ · Yesterday: done ✓ → streak continues\"."
+    },
+    {
+      "n": 16,
+      "part": 3,
+      "narration": "Next, the screens, described simply: what's on each one and what you can do there. For the habit tracker, that's three screens: today's list of habits, a detail view with the streaks and a calendar heatmap, and a small settings page. Then the build slices: the whole app broken into about ten small steps, in order. Setup first, then the core logic with tests, then storage, then one screen at a time, then polish, then ship.",
+      "visuals": "`PlanPeek` highlights \"Screens\"; three small screen cards appear (\"Today\", \"Habit detail + heatmap\", \"Settings\"). Then \"Build slices\": the slice list animates into a staircase of ten steps."
+    },
+    {
+      "n": 17,
+      "part": 3,
+      "narration": "And finally, the definition of done: tests pass, no errors, works on a phone and a desktop, usable with the keyboard. Plus a starting CLAUDE.md file, the rules file Claude Code reads at the start of every session.",
+      "visuals": "`PlanPeek` highlights \"Definition of done\" and \"Suggested CLAUDE.md\"."
+    },
+    {
+      "n": 18,
+      "part": 3,
+      "narration": "That's the whole plan: goal, instructions, must-haves, not in this version, tech stack, data model, tricky rules, screens, build slices, and done. Notice what's not in it: code. The plan says what and why. The AI handles most of the how, and you review it.",
+      "visuals": "Summary `FlowDiagram` of the ten parts as a vertical stack, with a crossed-out code icon beside it."
+    },
+    {
+      "n": 19,
+      "part": 4,
+      "narration": "Now let's write one from nothing, fast, so you can see the thinking. Small example: a tip calculator. Step one: the sentence. \"For people splitting a restaurant bill, it shows each person's share with tip in a few taps.\"",
+      "visuals": "`LowerThird`: \"Writing a plan from scratch\". A blank document; the one-sentence line types in."
+    },
+    {
+      "n": 20,
+      "part": 4,
+      "narration": "Step two: brain-dump every feature I can think of. Bill amount. Tip percentage. Number of people. Rounding up. Custom tip. Saving favorite tip amounts. Splitting by item. Currency. Dark mode. Sharing the result.",
+      "visuals": "A messy list of ten feature chips scatters across the screen."
+    },
+    {
+      "n": 21,
+      "part": 4,
+      "narration": "Step three, the most important step: cut. Which of these does the one sentence actually need? Bill, tip percentage, number of people, and a clear result. Rounding up is nice and small, so it stays. Everything else moves to \"not in this version\". Writing that list down is what keeps it from sneaking back in.",
+      "visuals": "Chips sort into two columns: \"Must have\" (five chips) and \"Not in this version\" (five chips, shield icon)."
+    },
+    {
+      "n": 22,
+      "part": 4,
+      "narration": "Step four: the stack and the rules. A small web app with React and TypeScript, no backend, no new dependencies. Then I look for the tricky part. Here it's money. Rounding errors with cents are a classic bug, so the plan says: do the math in whole cents, show two decimal places, and here are test cases, like a hundred-dollar bill split three ways.",
+      "visuals": "`CodePanel` types the stack lines, then a \"Money rules\" block with the test case \"$100.00 ÷ 3\". A coral `Callout`: \"Classic bug: rounding with cents.\""
+    },
+    {
+      "n": 23,
+      "part": 4,
+      "narration": "Step five: the data and the definition of done. This app doesn't save anything, so the data is just three numbers: the bill, the tip percentage, and the number of people. And it's done when the tests pass, the math is right to the cent, and it works on a phone, because that's where people will use it, at the table.",
+      "visuals": "`CodePanel` adds a \"Data\" block (bill, tip %, people) and a \"Done when\" checklist: \"Tests pass\", \"Right to the cent\", \"Works on a phone\"."
+    },
+    {
+      "n": 24,
+      "part": 4,
+      "narration": "Step six: slices. Setup. The math functions with tests. The input form. The results view. Rounding up. Polish and ship. Six slices, each one small enough to review in a few minutes.",
+      "visuals": "Six numbered slice cards line up."
+    },
+    {
+      "n": 25,
+      "part": 4,
+      "narration": "That plan took me about ten minutes. It will save far more than that in fixes. And if you're not sure how to start, you can ask the AI to help draft the plan. Just make sure you are the one making the decisions, especially what goes in \"not in this version\". Here's one more tip. When the plan is written, ask the AI to read it back to you and list anything it thinks is missing or unclear. Gaps that are easy to miss when you write them jump out when someone else asks about them.",
+      "visuals": "A clock shows \"10 min\". A `ChatBubble`: \"Help me draft a plan for this idea\", with an amber note: \"You make the decisions.\" Then a second bubble: \"Read my plan back and list anything missing or unclear.\""
+    },
+    {
+      "n": 26,
+      "part": 5,
+      "narration": "Here's how the plan works once the build starts. I give it to Claude Code. It reads the whole thing, then builds slice one and stops. I review the changes, run them, and test. If it's good, I save a checkpoint with git and say \"next slice\". That's the loop from my workflow video, and the plan is what drives it.",
+      "visuals": "`FlowDiagram`: Plan → Build slice → Review → Test → Save → back to Build slice, looping with a lap counter."
+    },
+    {
+      "n": 27,
+      "part": 5,
+      "narration": "Here's something you notice right away. With a good plan, my prompts get really short. \"Read the plan and build slice two.\" That's often the whole message. Everything the AI needs is already written down, so I'm not retyping the same details every time, and I'm not forgetting any of them either. Compare that to the first person from the start of this video, who has to explain the whole app again every time something goes wrong.",
+      "visuals": "A `ChatBubble` types \"Read the plan and build slice two.\" An arrow points from the plan document into the bubble, labelled \"Everything else is already written down\"."
+    },
+    {
+      "n": 28,
+      "part": 5,
+      "narration": "Sometimes the AI pushes back on the plan. It might point out that two rules conflict, or that a slice depends on something that isn't built yet. That's a good thing. That's the plan doing its job: catching a problem while it's still just words. I decide what's right, update the plan, and then we keep going.",
+      "visuals": "An AI `ChatBubble`: \"Slice 4 needs something that slice 6 builds. Move it earlier?\" Then the two slice cards swap places in the plan, with an amber check: \"Fixed in the plan\"."
+    },
+    {
+      "n": 29,
+      "part": 5,
+      "narration": "A plan is a living document. If I change my mind halfway through, I update the plan first, then ask for the change. That way the plan always matches the app, and the next session doesn't undo my decision.",
+      "visuals": "The plan document gets one line edited, then an arrow into the build loop."
+    },
+    {
+      "n": 30,
+      "part": 5,
+      "narration": "Here are the four mistakes I see most. One: too vague. \"Make it look nice\" isn't a plan. Two: too detailed. If you're writing the code in the plan, you've gone too far. Three: no \"not in this version\" list, so the app keeps growing. And four: slices that are too big to review. If you can't check a slice in a few minutes, split it.",
+      "visuals": "Four coral warning cards in a row, each flipping to an amber fix: \"Be specific\", \"What and why, not code\", \"Write the not-yet list\", \"Small slices\"."
+    },
+    {
+      "n": 31,
+      "part": 5,
+      "narration": "And here's the AI engineering idea underneath all of this. A plan file is a form of what's called context engineering: giving an AI the right information, in the right form, at the right time. It's one of the most important skills in building with AI, and we'll go much deeper on it later in the channel.",
+      "visuals": "Blue `TermCard`: \"Context engineering · giving AI the right information, in the right form, at the right time.\""
+    },
+    {
+      "n": 32,
+      "part": 6,
+      "narration": "So here's how every build video will go. We open with a quick look at that project's plan, so you know exactly what we're building and what we're not. Then we build it slice by slice. You'll see the reviews, the tests, and the moments where the AI gets something wrong and I catch it. And we finish with the working app, plus a challenge for you.",
+      "visuals": "A five-step strip lights in order: \"Plan peek\", \"Slice by slice\", \"Reviews and tests\", \"Mistakes caught\", \"Finished app + challenge\"."
+    },
+    {
+      "n": 33,
+      "part": 6,
+      "narration": "Every build gets its own public GitHub repository, linked in the description, and the plan file is right there at the top. Use it to build along with me, or change it and build your own version. And because every plan is public, you can compare yours to mine and see exactly where our decisions were different. My challenge to you: pick one thing from the \"not in this version\" list and add it yourself.",
+      "visuals": "A mock repo page (original, no logo) titled `Habit-Tracker-With-Streaks`, with `habit-tracker-plan.md` at the top of the file list. A challenge card: \"Add one not-yet feature.\""
+    },
+    {
+      "n": 34,
+      "part": 6,
+      "narration": "The first build comes out next Tuesday: a habit tracker with streaks, built from the plan you just saw. See you there.",
+      "visuals": "`Outro`: next-video card \"Build-Along #1 · Habit Tracker With Streaks\" (coming soon) and subscribe reminder."
+    }
+  ]
+}

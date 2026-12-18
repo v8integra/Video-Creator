@@ -1,0 +1,15 @@
+{
+  "id": "lesson-03-short-01",
+  "title": "Your first program in 30 seconds",
+  "day": "Sat Jan 9",
+  "hook": "Write your first program right now. No install.",
+  "pointsTo": "lesson-03",
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "You can write your first program right now, without installing anything. Open Chrome or Edge. On Windows, press Ctrl+Shift+J. On a Mac, press Command+Option+J. That opens the Console, a place where your browser runs JavaScript. Now type console.log, open a parenthesis, put Hello, world in double quotes, and close the parenthesis. Press Enter. Hello, world. That's a real program. console is a built-in tool for messages, log writes one line, and the quotes mark a piece of text. If you see the word undefined underneath, that's normal. It's just what the line gave back. Now try console.log of 2 + 3, with no quotes. You get 5. Put quotes around it, and you get the text, just as you typed it. That one difference matters more than you'd think. Install real tools and run a program from a file in Lesson 3 of Learn to Code on The Night Classroom. Full lesson linked on this Short.",
+      "visuals": "Vertical frame. The mock browser Console from scenes 10–13, large; the shortcut chips on their words. `console.log(\"Hello, world\")` types in; `Hello, world` and grey `undefined` appear (real output). Each part gets its label. Then `console.log(2 + 3)` → `5` and `console.log(\"2 + 3\")` → `2 + 3`. A quick glimpse of VS Code and `node hello.js` on \"Install real tools\". Word-by-word captions. End card points to Lesson 3."
+    }
+  ]
+}

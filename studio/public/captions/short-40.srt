@@ -1,0 +1,37 @@
+1
+00:00:00,000 --> 00:00:02,519
+Thinking about a degree for AI
+engineering?
+
+2
+00:00:02,569 --> 00:00:04,559
+Here's something to know first.
+
+3
+00:00:04,609 --> 00:00:10,166
+Of the four live AI engineer job posts we
+read in Video 14, only one listed a
+
+4
+00:00:10,216 --> 00:00:12,129
+degree as required.
+
+5
+00:00:12,179 --> 00:00:17,572
+So if you do go to college, pick a program
+that teaches the job: building with
+
+6
+00:00:17,622 --> 00:00:22,549
+models, testing them, and shipping them,
+not just AI research.
+
+7
+00:00:22,629 --> 00:00:25,389
+Which colleges and degrees actually do
+that?
+
+8
+00:00:25,439 --> 00:00:28,619
+We'll look at real programs in my next
+video.

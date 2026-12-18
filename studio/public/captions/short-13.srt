@@ -1,0 +1,50 @@
+1
+00:00:00,000 --> 00:00:04,949
+Say you write a test for an AI feature:
+summarize this ticket, and expect
+
+2
+00:00:04,999 --> 00:00:06,599
+this exact sentence.
+
+3
+00:00:06,649 --> 00:00:07,696
+It fails.
+
+4
+00:00:07,746 --> 00:00:09,503
+But the new summary is fine.
+
+5
+00:00:09,553 --> 00:00:11,412
+It just uses different words.
+
+6
+00:00:11,462 --> 00:00:15,726
+AI answers vary, so exact-match tests
+don't work for them.
+
+7
+00:00:15,776 --> 00:00:17,749
+Instead, check what matters.
+
+8
+00:00:17,799 --> 00:00:19,306
+Is the order number there?
+
+9
+00:00:19,356 --> 00:00:20,769
+Is it one sentence?
+
+10
+00:00:20,819 --> 00:00:21,912
+Is it polite?
+
+11
+00:00:21,962 --> 00:00:26,556
+That's called an eval, and it's how you
+test something that changes its answers.
+
+12
+00:00:26,606 --> 00:00:28,571
+Full video on my channel.

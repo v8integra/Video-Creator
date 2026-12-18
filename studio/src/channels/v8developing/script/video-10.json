@@ -1,0 +1,71 @@
+{
+  "id": "video-10",
+  "title": "The 5 Words Every AI Beginner Needs",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If you're new to AI, you'll hear the same five words again and again. Tokens. Context window. Prompt. RAG. Agent. People use them as if everyone already knows what they mean. Most beginners don't, and that's completely fine. In the next few minutes, I'll explain each one in plain language, and show you how they fit together.",
+      "visuals": "Five word chips drop in one by one as they're said: \"Tokens\", \"Context window\", \"Prompt\", \"RAG\", \"Agent\". Each gets a small \"?\" that turns into a number 1–5. Title: \"5 words every AI beginner needs\"."
+    },
+    {
+      "n": 2,
+      "narration": "Word one: tokens. A model doesn't read text the way you do. It breaks the text into small pieces called tokens. A token can be a whole word, part of a word, or a bit of punctuation. A short, common word is often a single token. A long or unusual word might be split into several. And as we saw in Video 9, a model writes its answer the same way, one token at a time.",
+      "visuals": "Chip \"1 · Tokens\". `TermCard` \"Token · a small piece of text\". A sentence \"Can I return these sneakers?\" splits into coloured blocks, with \"sneakers\" split into two blocks (tag \"illustrative\"). Then a reply builds block by block on the blue core. A \"Video 9\" tag."
+    },
+    {
+      "n": 3,
+      "narration": "So how big is a token? OpenAI gives a rule of thumb for English: about four characters, or about three quarters of a word. So a hundred tokens is roughly seventy-five words. Anthropic's docs add that it depends on the model and the language. Tokens matter because they're how models measure text. The limits you'll run into are counted in tokens, not words.",
+      "visuals": "A rule-of-thumb card: \"1 token ≈ 4 characters ≈ ¾ of a word\" and \"100 tokens ≈ 75 words\". Source tag: OpenAI Help Center. A small note under it: \"Varies by model and language\" (source tag: Anthropic docs). Then a ruler labelled \"tokens\" replaces one labelled \"words\"."
+    },
+    {
+      "n": 4,
+      "narration": "Word two: context window. This is how much text a model can work with at once. Anthropic's docs call it the model's working memory. And it isn't only what you send. Everything in the request counts, and so does the answer the model writes back. Your question, any documents you paste in, the earlier messages in the chat, and the reply all have to fit inside it.",
+      "visuals": "Chip \"2 · Context window\". `TermCard` \"Context window · the model's working memory\". A tall box fills from the bottom with stacked strips: \"Instructions\", \"Earlier messages\", \"Your documents\", \"Your question\", then a blue \"The reply\" strip on top. Source tag: Anthropic docs."
+    },
+    {
+      "n": 5,
+      "narration": "How big is the window? It depends on the model, and it's measured in tokens. Anthropic lists one million tokens for its current models, and two hundred thousand for some older ones. That sounds huge, but it isn't unlimited. If a request is too big, it gets rejected, or the answer stops early. So what you choose to put in the window really matters. Which brings us to word three.",
+      "visuals": "Two boxes side by side: \"1,000,000 tokens · current Claude models\" and \"200,000 tokens · some older ones\". Source tag: Anthropic docs, models overview. Then a box overflows; one version shows a red \"Request too long\", the other a reply cut off mid-sentence with \"Stopped early\"."
+    },
+    {
+      "n": 6,
+      "narration": "Word three: prompt. The prompt is what you send to the model: your instructions, your question, and any examples or documents you include. In an app, there's often a part the user never sees. The developer writes it to set the rules, like: you're the support assistant for this shop, and you only answer questions about our products.",
+      "visuals": "Chip \"3 · Prompt\". `TermCard` \"Prompt · what you send the model\". A prompt card with labelled sections: \"Instructions\", \"Examples\", \"Documents\", \"Question\". Then a greyed amber card slides behind it: \"Set by the developer: You're the support assistant for this shop…\" (mock-up)."
+    },
+    {
+      "n": 7,
+      "narration": "A clear prompt usually gets better results than a vague one. Say what you want, give the model the facts it needs, and say what shape the answer should take. But remember Video 5: answers vary. The same prompt can give a different answer each time you run it. So a good prompt makes good answers more likely. It doesn't guarantee them.",
+      "visuals": "A vague prompt \"Tell me about returns\" vs a clear one \"Using the policy below, answer in two sentences: can I return worn sneakers?\" (mock-ups), with amber ticks on \"what\", \"facts\", \"shape\". Then one prompt fans out to three slightly different answer cards. A \"Video 5\" tag. Caption: \"More likely, not guaranteed\"."
+    },
+    {
+      "n": 8,
+      "narration": "Word four: RAG. It stands for retrieval augmented generation. A model only knows what it learned in training. It doesn't know your shop's return policy, or the notes from yesterday's meeting. With RAG, before the model answers, your app searches your own documents, finds the parts that matter, and puts them into the prompt. Then the model answers from those.",
+      "visuals": "Chip \"4 · RAG\". `TermCard` \"RAG · retrieval augmented generation\". The blue core shows a \"?\" over a \"Return policy\" card. Then a three-step strip lights up in amber: \"Search your documents\" → \"Pick the parts that matter\" → \"Put them in the prompt\", and the core answers (mock-up)."
+    },
+    {
+      "n": 9,
+      "narration": "Notice how this ties the first three words together. The documents you find go into the prompt, so they use up tokens in the context window. You can't paste in everything, so retrieval picks the few parts that matter most. Anthropic's glossary describes it the same way: the retrieved data is passed into the context window. And in Video 9, we saw that grounding answers in real documents is one of the best ways to reduce hallucinations.",
+      "visuals": "A big stack of documents; only three short snippets lift out and slide into the context-window box from scene 4, which fills a little. The chips \"Tokens\", \"Context window\", \"Prompt\" glow as they're linked. Source tag: Anthropic glossary. A \"Video 9\" tag with \"Grounding\"."
+    },
+    {
+      "n": 10,
+      "narration": "Word five: agent. So far, the model just answers. An agent can also act. It can use tools, like searching the web, running code, or looking up an order. Anthropic describes agents as models that direct their own process and their own use of tools. Usually that happens in a loop. Take a step, look at the result, decide the next step, and keep going until the job is done.",
+      "visuals": "Chip \"5 · Agent\". `TermCard` \"Agent · a model that uses tools in a loop\". Tool icons orbit the blue core: \"Search\", \"Run code\", \"Look up order\". A loop draws: \"Act\" → \"See the result\" → \"Decide next step\" → back to \"Act\", then exits to \"Done ✓\". Source tag: Anthropic, Dec 19, 2024."
+    },
+    {
+      "n": 11,
+      "narration": "Anthropic also separates agents from workflows, where your code decides the steps in a fixed order. Their advice is to find the simplest solution that works, and to add an agent only when you need one. More freedom means more ways to go wrong. So agents need clear limits, logs of what they did, and evals, like we covered in Video 6, to check that they really get the job done.",
+      "visuals": "Left: \"Workflow\" as a fixed amber path, step 1 → 2 → 3. Right: \"Agent\" as the loop from scene 10. A `Callout`: \"Start with the simplest thing that works\". Then three amber guard chips snap around the agent: \"Limits\", \"Logs\", \"Evals\". A \"Video 6\" tag. Source tag: Anthropic, Dec 19, 2024."
+    },
+    {
+      "n": 12,
+      "narration": "So here's how the five words fit together. Text is measured in tokens. Tokens fill the context window. What you put in that window is the prompt. RAG fills the prompt with the right facts. And an agent runs the model in a loop, with tools. If you watched the roadmap in Video 7, these are the words behind steps four, five and six. Almost everything else in AI engineering builds on them.",
+      "visuals": "A nested recap builds outward: small \"Tokens\" blocks → inside a \"Context window\" box → labelled \"Prompt\" → a \"RAG\" arrow feeding facts into it → an \"Agent\" loop with tools around the whole thing. Then the Video 7 roadmap strip appears with steps 4–6 highlighted. A \"Video 7\" tag."
+    },
+    {
+      "n": 13,
+      "narration": "Next, I'll look at moving from software engineer to AI engineer: what transfers, and what's new. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Software Engineer to AI Engineer: What Transfers and What's New\" (coming soon) and \"Bugs vs Hallucinations: Two Kinds of 'Wrong'\" (Video 9's thumbnail, already out)."
+    }
+  ]
+}

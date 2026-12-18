@@ -1,0 +1,415 @@
+1
+00:00:00,767 --> 00:00:04,027
+You've heard the headline: AI writes the
+code now.
+
+2
+00:00:04,077 --> 00:00:07,047
+So what's left for a software engineer to
+do?
+
+3
+00:00:07,097 --> 00:00:10,227
+Plenty, but the job is shifting.
+
+4
+00:00:10,277 --> 00:00:16,226
+In Stack Overflow's 2026 developer survey,
+83% of developers said they use AI
+
+5
+00:00:16,276 --> 00:00:17,787
+tools at work.
+
+6
+00:00:17,837 --> 00:00:22,937
+And more than half of those who answered
+use them for two hours or more a day.
+
+7
+00:00:23,027 --> 00:00:28,687
+So let's look at what actually changes,
+what doesn't, and what to do about it.
+
+8
+00:00:28,812 --> 00:00:31,052
+Start with where AI shows up.
+
+9
+00:00:31,102 --> 00:00:36,572
+In the same survey, about seven in ten use
+it to write code in an area they know.
+
+10
+00:00:36,622 --> 00:00:40,572
+Around six in ten use it for debugging,
+and for tests.
+
+11
+00:00:40,622 --> 00:00:43,892
+But only four in ten use it to review
+code.
+
+12
+00:00:43,942 --> 00:00:49,811
+And just one in five use it to deploy or
+run production systems, while over a third
+
+13
+00:00:49,861 --> 00:00:52,092
+say they don't plan to.
+
+14
+00:00:52,142 --> 00:00:57,854
+So AI has moved fast into writing code,
+and much more slowly into the parts
+
+15
+00:00:57,904 --> 00:01:00,228
+with real consequences.
+
+16
+00:01:00,278 --> 00:01:05,588
+Change one: typing gets cheap, so
+describing gets valuable.
+
+17
+00:01:05,758 --> 00:01:10,320
+When a model can write a function in
+seconds, the slow part is saying exactly
+
+18
+00:01:10,370 --> 00:01:11,648
+what you want.
+
+19
+00:01:11,698 --> 00:01:12,668
+What goes in?
+
+20
+00:01:12,718 --> 00:01:14,208
+What counts as done?
+
+21
+00:01:14,258 --> 00:01:16,478
+Which files should it leave alone?
+
+22
+00:01:16,528 --> 00:01:21,008
+A vague request gets you plausible code
+for the wrong problem.
+
+23
+00:01:21,058 --> 00:01:24,378
+A clear one gets you something worth
+reviewing.
+
+24
+00:01:24,441 --> 00:01:28,061
+Change two: you read more code than you
+write.
+
+25
+00:01:28,111 --> 00:01:33,611
+Someone still has to check what the model
+wrote, and that someone is you.
+
+26
+00:01:33,681 --> 00:01:38,522
+In the survey, the most common answer
+about trust was: I trust it when I can
+
+27
+00:01:38,572 --> 00:01:40,481
+easily verify the output.
+
+28
+00:01:40,531 --> 00:01:42,721
+That's 48%.
+
+29
+00:01:42,771 --> 00:01:46,761
+Only about 7% trust it for important
+decisions.
+
+30
+00:01:46,811 --> 00:01:50,001
+So reviewing isn't a side task anymore.
+
+31
+00:01:50,051 --> 00:01:52,361
+It's a big part of the job.
+
+32
+00:01:52,411 --> 00:01:57,051
+Change three: checking becomes a habit,
+not a phase.
+
+33
+00:01:57,101 --> 00:02:01,766
+After getting an AI answer, about three in
+four developers in the survey run
+
+34
+00:02:01,816 --> 00:02:03,111
+it locally first.
+
+35
+00:02:03,161 --> 00:02:06,731
+About half look at the tests and the
+security side.
+
+36
+00:02:06,781 --> 00:02:11,861
+That's the right instinct, because AI code
+can be almost right.
+
+37
+00:02:11,911 --> 00:02:18,551
+It runs, it looks clean, and it's wrong on
+the one edge case nobody mentioned.
+
+38
+00:02:18,601 --> 00:02:24,224
+Tests catch that cheaply, so the plain
+unit tests from Video 6 matter more
+
+39
+00:02:24,274 --> 00:02:25,598
+than ever.
+
+40
+00:02:25,648 --> 00:02:30,978
+Change four: feeling fast isn't the same
+as being fast.
+
+41
+00:02:31,028 --> 00:02:35,458
+In 2025, the research group METR ran a
+careful study.
+
+42
+00:02:35,508 --> 00:02:40,407
+Sixteen experienced open source developers
+worked on real issues in their
+
+43
+00:02:40,457 --> 00:02:41,838
+own projects.
+
+44
+00:02:41,888 --> 00:02:46,798
+Each issue was randomly assigned: AI
+allowed, or not.
+
+45
+00:02:46,848 --> 00:02:50,718
+With AI, the tasks took 19% longer.
+
+46
+00:02:50,768 --> 00:02:56,478
+But afterwards, the developers believed AI
+had made them 20% faster.
+
+47
+00:02:56,528 --> 00:03:01,578
+A follow-up in early 2026, with newer
+tools, points to a speedup.
+
+48
+00:03:01,628 --> 00:03:07,115
+But METR calls that data unreliable,
+partly because many developers refused to
+
+49
+00:03:07,165 --> 00:03:10,178
+work without AI, even for a study.
+
+50
+00:03:10,318 --> 00:03:12,718
+The lesson isn't that AI is slow.
+
+51
+00:03:12,768 --> 00:03:15,802
+It's that you should measure, not guess.
+
+52
+00:03:15,852 --> 00:03:19,142
+Change five: the bottleneck moves.
+
+53
+00:03:19,242 --> 00:03:24,607
+If code gets written faster, the slow
+parts are everything around it: reviews,
+
+54
+00:03:24,657 --> 00:03:27,112
+tests, builds, and deploys.
+
+55
+00:03:27,162 --> 00:03:32,279
+A team that writes twice as many changes,
+but reviews at the same speed, just builds
+
+56
+00:03:32,329 --> 00:03:33,782
+a longer queue.
+
+57
+00:03:33,832 --> 00:03:36,492
+So smaller changes win.
+
+58
+00:03:36,542 --> 00:03:41,962
+One clear change is quicker to review,
+quicker to test, and easier to roll back
+
+59
+00:03:42,012 --> 00:03:45,382
+than a giant one the AI wrote in one go.
+
+60
+00:03:46,113 --> 00:03:48,553
+Now, what doesn't change.
+
+61
+00:03:48,603 --> 00:03:52,670
+You still have to understand the problem,
+often by talking to the people who
+
+62
+00:03:52,720 --> 00:03:53,673
+have it.
+
+63
+00:03:53,723 --> 00:03:57,847
+You still decide how the system fits
+together: where the data lives, what
+
+64
+00:03:57,897 --> 00:04:02,213
+happens when a service is slow, and what
+you'll regret in a year.
+
+65
+00:04:02,283 --> 00:04:05,333
+And you still own what ships.
+
+66
+00:04:05,383 --> 00:04:10,723
+When something breaks in production at
+night, the model doesn't get the call.
+
+67
+00:04:10,783 --> 00:04:10,783
+You do.
+
+68
+00:04:10,833 --> 00:04:15,783
+The closer you get to real consequences,
+the more the human part matters.
+
+69
+00:04:15,833 --> 00:04:21,089
+Like we said in the last video: the AI
+suggests, and people decide.
+
+70
+00:04:21,139 --> 00:04:24,869
+If you're early in your career, this
+matters even more.
+
+71
+00:04:24,919 --> 00:04:29,272
+AI can write code you couldn't write yet,
+and that's a trap if you ship it
+
+72
+00:04:29,322 --> 00:04:31,379
+without understanding it.
+
+73
+00:04:31,429 --> 00:04:36,287
+So use it like a patient tutor: ask it to
+explain, and write some things
+
+74
+00:04:36,337 --> 00:04:37,859
+yourself first.
+
+75
+00:04:37,909 --> 00:04:42,122
+And never merge a line you couldn't
+explain to a teammate.
+
+76
+00:04:42,172 --> 00:04:44,222
+So what do you do this week?
+
+77
+00:04:44,272 --> 00:04:45,612
+Three things.
+
+78
+00:04:45,662 --> 00:04:50,422
+Before you ask an AI for code, write down
+what done looks like.
+
+79
+00:04:50,472 --> 00:04:55,062
+When the code comes back, review it like a
+pull request from a new teammate.
+
+80
+00:04:55,112 --> 00:05:00,875
+And time one real task with AI, and a
+similar one without, so you know your own
+
+81
+00:05:00,925 --> 00:05:03,729
+number instead of guessing it.
+
+82
+00:05:03,779 --> 00:05:05,739
+So here's the recap.
+
+83
+00:05:05,799 --> 00:05:11,409
+AI makes typing cheap, so describing the
+work clearly matters more.
+
+84
+00:05:11,459 --> 00:05:13,909
+You'll read more code than you write.
+
+85
+00:05:13,959 --> 00:05:18,039
+Checking becomes a habit, with tests doing
+the heavy lifting.
+
+86
+00:05:18,089 --> 00:05:21,959
+Feeling fast isn't proof, so measure.
+
+87
+00:05:22,009 --> 00:05:27,529
+The bottleneck moves to review and
+delivery, so keep changes small.
+
+88
+00:05:27,579 --> 00:05:33,157
+And the core of the job stays yours:
+understanding the problem, designing the
+
+89
+00:05:33,207 --> 00:05:35,999
+system, and owning what ships.
+
+90
+00:05:36,079 --> 00:05:40,599
+Next, we'll look at the colleges and
+degrees that teach AI engineering.
+
+91
+00:05:40,649 --> 00:05:42,889
+Subscribe so you don't miss it.

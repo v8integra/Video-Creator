@@ -1,0 +1,50 @@
+1
+00:00:00,000 --> 00:00:04,377
+Before writing a single line of my habit
+tracker, Claude read my plan and
+
+2
+00:00:04,427 --> 00:00:05,385
+pushed back.
+
+3
+00:00:05,435 --> 00:00:10,443
+It found two gaps in my workflow, and ten
+questions my plan never answered.
+
+4
+00:00:10,493 --> 00:00:13,026
+Should deleting a habit erase its history?
+
+5
+00:00:13,076 --> 00:00:15,806
+Does the calendar start on Sunday or
+Monday?
+
+6
+00:00:15,856 --> 00:00:19,237
+Can you check off a day before the habit
+even existed?
+
+7
+00:00:19,287 --> 00:00:24,087
+Then it proposed seven exact edits to the
+plan, and marked every answer it had
+
+8
+00:00:24,137 --> 00:00:25,238
+picked for me.
+
+9
+00:00:25,288 --> 00:00:30,151
+I read them, changed what I wanted, and
+only then did it start building.
+
+10
+00:00:30,201 --> 00:00:34,390
+A few minutes of questions saved hours of
+fixing the wrong app.
+
+11
+00:00:34,440 --> 00:00:36,335
+Full build on my channel.

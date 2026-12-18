@@ -1,0 +1,391 @@
+1
+00:00:00,767 --> 00:00:04,356
+In one afternoon, you can build a real AI
+app.
+
+2
+00:00:04,406 --> 00:00:05,666
+Not a chat window.
+
+3
+00:00:05,716 --> 00:00:10,666
+Your own code, sending a request to a
+model, and showing the answer on a page.
+
+4
+00:00:10,716 --> 00:00:15,343
+We'll build a small support ticket sorter,
+from an API key to a working page, and
+
+5
+00:00:15,393 --> 00:00:17,786
+then make it good enough to trust.
+
+6
+00:00:17,836 --> 00:00:21,396
+It's the feature from my last two videos,
+finally running.
+
+7
+00:00:21,454 --> 00:00:22,754
+Here's the afternoon.
+
+8
+00:00:22,804 --> 00:00:26,094
+Hour one: get a key and set up the
+project.
+
+9
+00:00:26,144 --> 00:00:29,374
+Hour two: send one request from your code.
+
+10
+00:00:29,424 --> 00:00:31,794
+Hour three: put it on a page.
+
+11
+00:00:31,844 --> 00:00:36,350
+Hour four: make it useful, with a clear
+prompt, a short answer, and a few
+
+12
+00:00:36,400 --> 00:00:37,744
+test examples.
+
+13
+00:00:37,794 --> 00:00:42,464
+We'll use Python, Anthropic's Python
+library, and Flask for the page.
+
+14
+00:00:42,514 --> 00:00:44,866
+The same steps work in any language.
+
+15
+00:00:44,916 --> 00:00:48,356
+Start in the Claude Console, on the API
+keys page.
+
+16
+00:00:48,406 --> 00:00:53,126
+Click Create key, and copy it right away,
+because it's only shown once.
+
+17
+00:00:53,176 --> 00:00:56,646
+One thing to know: the API has no free
+tier.
+
+18
+00:00:56,696 --> 00:01:00,206
+You buy credits first, and the minimum is
+five dollars.
+
+19
+00:01:00,256 --> 00:01:03,932
+For an app like this, five dollars goes a
+very long way.
+
+20
+00:01:03,982 --> 00:01:05,772
+Treat the key like a password.
+
+21
+00:01:05,822 --> 00:01:07,542
+Don't paste it into your code.
+
+22
+00:01:07,592 --> 00:01:12,002
+Put it in an environment variable called
+ANTHROPIC_API_KEY, and the library finds
+
+23
+00:01:12,052 --> 00:01:13,302
+it on its own.
+
+24
+00:01:13,352 --> 00:01:17,852
+Then make a project folder, create a
+virtual environment, and install two
+
+25
+00:01:17,902 --> 00:01:20,272
+packages: anthropic and flask.
+
+26
+00:01:20,322 --> 00:01:23,622
+The library needs Python 3.10 or newer.
+
+27
+00:01:23,674 --> 00:01:25,434
+Now the first request.
+
+28
+00:01:25,484 --> 00:01:28,544
+Create a client, and call messages.create.
+
+29
+00:01:28,594 --> 00:01:33,364
+Give it three things: the model, a max
+tokens limit, and your message.
+
+30
+00:01:33,414 --> 00:01:38,634
+We'll use Claude Haiku 5.5, the small,
+cheap model from my last video.
+
+31
+00:01:38,684 --> 00:01:43,024
+The answer comes back as a list of content
+blocks, and you read the text out of them.
+
+32
+00:01:43,074 --> 00:01:46,444
+Run it, and you've just called a model
+from your own code.
+
+33
+00:01:46,494 --> 00:01:49,164
+That's the core of every AI app.
+
+34
+00:01:49,243 --> 00:01:50,953
+Let's turn that into a function.
+
+35
+00:01:51,003 --> 00:01:53,953
+It takes a support ticket and returns a
+short answer.
+
+36
+00:01:54,003 --> 00:01:57,333
+The instructions go in the system prompt,
+separate from the ticket.
+
+37
+00:01:57,383 --> 00:02:00,423
+They say: you sort customer support
+tickets.
+
+38
+00:02:00,473 --> 00:02:04,403
+Reply with one category, billing, bug, or
+account.
+
+39
+00:02:04,453 --> 00:02:07,821
+Then a dash, and one sentence that sums up
+the ticket.
+
+40
+00:02:07,871 --> 00:02:09,991
+Hour three: the page.
+
+41
+00:02:10,041 --> 00:02:13,731
+Flask needs one route that answers both
+GET and POST.
+
+42
+00:02:13,781 --> 00:02:17,681
+On GET, it shows a form with a text box
+and a Summarize button.
+
+43
+00:02:17,731 --> 00:02:21,897
+On POST, it reads the ticket from the
+form, calls our function, and shows the
+
+44
+00:02:21,947 --> 00:02:23,691
+answer under the form.
+
+45
+00:02:23,741 --> 00:02:27,961
+Use a template, because Flask's templates
+escape HTML for you.
+
+46
+00:02:28,011 --> 00:02:33,731
+Start it with flask run, open localhost
+port 5000, paste a ticket, and click.
+
+47
+00:02:33,850 --> 00:02:34,960
+And there it is.
+
+48
+00:02:35,010 --> 00:02:39,770
+"I was charged twice this month" comes
+back as billing, with one short sentence.
+
+49
+00:02:39,820 --> 00:02:41,670
+That's a real AI app.
+
+50
+00:02:41,720 --> 00:02:44,820
+But working once isn't the same as
+working.
+
+51
+00:02:44,870 --> 00:02:48,340
+Hour four is about making it something you
+can trust.
+
+52
+00:02:48,416 --> 00:02:50,506
+First, a clear prompt.
+
+53
+00:02:50,556 --> 00:02:55,726
+Name the exact categories, and show one
+example of the exact format you want.
+
+54
+00:02:55,776 --> 00:03:00,197
+Vague instructions give you vague answers,
+and answers that change shape from one
+
+55
+00:03:00,247 --> 00:03:01,706
+ticket to the next.
+
+56
+00:03:01,756 --> 00:03:03,816
+Second, a short answer.
+
+57
+00:03:03,866 --> 00:03:07,716
+Set max tokens low, around a hundred, as a
+hard limit.
+
+58
+00:03:07,766 --> 00:03:12,126
+A short answer is cheaper, faster, and
+easier for your code to read.
+
+59
+00:03:12,217 --> 00:03:14,617
+Third, a few test examples.
+
+60
+00:03:14,667 --> 00:03:17,897
+Write three tickets where you already know
+the right category.
+
+61
+00:03:17,947 --> 00:03:22,607
+One about a double charge, one about a
+crash, and one about a password reset.
+
+62
+00:03:22,657 --> 00:03:26,197
+A small script runs each one and prints
+pass or fail.
+
+63
+00:03:26,247 --> 00:03:29,347
+That's your first eval, the idea from
+Video 6.
+
+64
+00:03:29,397 --> 00:03:32,277
+Run it every time you change the prompt or
+the model.
+
+65
+00:03:32,327 --> 00:03:36,565
+And because answers vary, run it a few
+times, not just once.
+
+66
+00:03:36,615 --> 00:03:38,455
+So what does this cost?
+
+67
+00:03:38,505 --> 00:03:43,975
+Our prompt plus a ticket is around 150
+tokens, and the answer is around 40.
+
+68
+00:03:44,025 --> 00:03:48,759
+At Haiku's list price, 10 cents per
+million tokens in and 50 cents per million
+
+69
+00:03:48,809 --> 00:03:52,125
+out, a thousand tickets come to under four
+cents.
+
+70
+00:03:52,175 --> 00:03:55,589
+Your first five dollars covers a lot of
+testing.
+
+71
+00:03:55,639 --> 00:03:58,649
+Before you show it to anyone, three quick
+checks.
+
+72
+00:03:58,699 --> 00:04:03,177
+The key stays on the server, never in the
+page's code, because anyone can read what
+
+73
+00:04:03,227 --> 00:04:04,649
+runs in a browser.
+
+74
+00:04:04,699 --> 00:04:08,789
+Catch errors, so a timeout shows a
+friendly message instead of a crash.
+
+75
+00:04:08,839 --> 00:04:12,559
+And Flask's built-in server is for
+development only.
+
+76
+00:04:12,609 --> 00:04:15,689
+Flask's own docs say not to use it in
+production.
+
+77
+00:04:15,739 --> 00:04:17,709
+So that's one afternoon.
+
+78
+00:04:17,759 --> 00:04:19,779
+Get a key, and keep it secret.
+
+79
+00:04:19,829 --> 00:04:21,869
+Send one request from your code.
+
+80
+00:04:21,919 --> 00:04:23,049
+Put it on a page.
+
+81
+00:04:23,099 --> 00:04:28,253
+Then make it useful: a clear prompt, a
+short answer, and a few test examples you
+
+82
+00:04:28,303 --> 00:04:30,179
+run after every change.
+
+83
+00:04:30,229 --> 00:04:34,435
+Next, we'll look at what companies
+actually want from AI engineers, using
+
+84
+00:04:34,485 --> 00:04:35,639
+real job posts.
+
+85
+00:04:35,689 --> 00:04:37,489
+Subscribe so you don't miss it.

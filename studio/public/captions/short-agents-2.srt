@@ -1,0 +1,67 @@
+1
+00:00:00,000 --> 00:00:00,840
+Look at our run.
+
+2
+00:00:00,890 --> 00:00:03,340
+The first call sent under eight hundred
+tokens.
+
+3
+00:00:03,390 --> 00:00:05,500
+The last one sent over eight thousand.
+
+4
+00:00:05,550 --> 00:00:08,820
+Ten times as much in six calls, on a tiny
+project.
+
+5
+00:00:08,870 --> 00:00:13,360
+The big jump came right after it read four
+files, because every file it reads rides
+
+6
+00:00:13,410 --> 00:00:15,405
+along in every call after that.
+
+7
+00:00:15,455 --> 00:00:19,475
+And we pay for it every time: the six
+calls added up to twenty-seven thousand
+
+8
+00:00:19,525 --> 00:00:23,203
+input tokens, for a conversation that
+ended at eight thousand.
+
+9
+00:00:23,253 --> 00:00:25,753
+And more context isn't just more cost.
+
+10
+00:00:25,803 --> 00:00:30,394
+Old file contents, failed attempts and
+stale test output stay in the window, next
+
+11
+00:00:30,444 --> 00:00:32,113
+to the things that matter now.
+
+12
+00:00:32,163 --> 00:00:33,973
+The model has to work around all of it.
+
+13
+00:00:34,023 --> 00:00:37,555
+Long runs get slower, more expensive, and
+less focused.
+
+14
+00:00:37,605 --> 00:00:40,693
+They repeat old mistakes, or forget the
+original task.
+
+15
+00:00:40,743 --> 00:00:42,668
+That's context pollution.

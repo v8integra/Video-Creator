@@ -1,0 +1,422 @@
+1
+00:00:00,767 --> 00:00:04,579
+If you already write software, you're
+closer to AI engineering than you
+
+2
+00:00:04,629 --> 00:00:05,882
+might think.
+
+3
+00:00:05,972 --> 00:00:10,410
+In Video 3, we saw that AI engineers
+mostly build with models that
+
+4
+00:00:10,460 --> 00:00:11,822
+already exist.
+
+5
+00:00:11,872 --> 00:00:13,552
+They don't train new ones.
+
+6
+00:00:13,602 --> 00:00:16,882
+So most of what you know carries straight
+over.
+
+7
+00:00:16,932 --> 00:00:22,402
+But a few things are genuinely new, and
+they're the parts that trip people up.
+
+8
+00:00:22,512 --> 00:00:28,222
+Let's go through what transfers, what's
+new, and one simple way to bridge the gap.
+
+9
+00:00:28,281 --> 00:00:30,471
+Start with what transfers.
+
+10
+00:00:30,521 --> 00:00:33,331
+Calling a model is calling an API.
+
+11
+00:00:33,381 --> 00:00:37,942
+You send a request, you get a response,
+and you handle errors, timeouts
+
+12
+00:00:37,992 --> 00:00:39,341
+and retries.
+
+13
+00:00:39,391 --> 00:00:43,796
+If you've ever called a payment service or
+a weather API, you already know the
+
+14
+00:00:43,846 --> 00:00:45,131
+shape of it.
+
+15
+00:00:45,231 --> 00:00:51,198
+In Video 7, step four of the roadmap was
+exactly this: call a model from your
+
+16
+00:00:51,248 --> 00:00:52,523
+own code.
+
+17
+00:00:52,573 --> 00:00:54,663
+Testing and debugging transfer too.
+
+18
+00:00:54,713 --> 00:00:59,213
+You still read logs, reproduce the
+problem, and narrow it down.
+
+19
+00:00:59,313 --> 00:01:04,473
+And most of an AI feature is still normal
+code: the part that builds the prompt,
+
+20
+00:01:04,523 --> 00:01:07,663
+reads the answer, and saves the result.
+
+21
+00:01:07,713 --> 00:01:12,425
+That code gets normal unit tests, just
+like anything else you've written.
+
+22
+00:01:12,475 --> 00:01:14,035
+So does system design.
+
+23
+00:01:14,085 --> 00:01:15,615
+Where does the data come from?
+
+24
+00:01:15,665 --> 00:01:17,945
+What happens when a service is slow?
+
+25
+00:01:17,995 --> 00:01:21,105
+What gets cached, and what gets logged?
+
+26
+00:01:21,175 --> 00:01:26,646
+Reading other people's code transfers, and
+so does shipping: version control, code
+
+27
+00:01:26,696 --> 00:01:31,605
+review, small releases, and watching what
+happens in production.
+
+28
+00:01:31,735 --> 00:01:35,095
+AI engineering is still software
+engineering.
+
+29
+00:01:35,145 --> 00:01:37,335
+There's just a model inside.
+
+30
+00:01:37,409 --> 00:01:39,459
+Now, what's new.
+
+31
+00:01:39,509 --> 00:01:42,339
+First, prompts and context.
+
+32
+00:01:42,399 --> 00:01:46,039
+With normal code, you write the logic step
+by step.
+
+33
+00:01:46,099 --> 00:01:50,656
+With a model, you describe what you want
+in plain language, and you choose what
+
+34
+00:01:50,706 --> 00:01:52,939
+information goes in with it.
+
+35
+00:01:53,079 --> 00:01:57,759
+As we saw in Video 10, all of it has to
+fit in the context window.
+
+36
+00:01:57,809 --> 00:02:03,279
+Deciding what goes in, and what stays out,
+becomes a real part of the job.
+
+37
+00:02:03,348 --> 00:02:06,138
+Second, tokens and cost.
+
+38
+00:02:06,188 --> 00:02:11,128
+A request to a normal server costs about
+the same whether it's short or long.
+
+39
+00:02:11,178 --> 00:02:14,068
+A model is priced by the token.
+
+40
+00:02:14,118 --> 00:02:19,489
+Anthropic's pricing page lists a price per
+million tokens, with input and output
+
+41
+00:02:19,539 --> 00:02:22,878
+priced separately, and output costs more.
+
+42
+00:02:22,928 --> 00:02:29,028
+So a longer prompt or a longer answer
+costs more, every single time.
+
+43
+00:02:29,078 --> 00:02:31,488
+My next video goes deeper on this.
+
+44
+00:02:31,590 --> 00:02:34,080
+Third, answers that vary.
+
+45
+00:02:34,130 --> 00:02:37,790
+Your code gives the same output for the
+same input.
+
+46
+00:02:37,840 --> 00:02:40,170
+A model often doesn't.
+
+47
+00:02:40,220 --> 00:02:45,560
+OpenAI's guide to evals says it plainly:
+models sometimes produce different output
+
+48
+00:02:45,610 --> 00:02:49,570
+from the same input, which makes
+traditional software testing
+
+49
+00:02:49,620 --> 00:02:51,560
+methods insufficient.
+
+50
+00:02:51,610 --> 00:02:54,855
+That was the whole idea of Video 5.
+
+51
+00:02:54,905 --> 00:02:59,335
+So, fourth: evals instead of exact tests.
+
+52
+00:02:59,385 --> 00:03:04,285
+For the model's part, you can't check that
+the answer equals one exact string.
+
+53
+00:03:04,335 --> 00:03:08,982
+Instead, you build a set of realistic
+examples, including the edge cases, and
+
+54
+00:03:09,032 --> 00:03:10,945
+you grade the answers.
+
+55
+00:03:10,995 --> 00:03:16,425
+Anthropic's docs list grading with code,
+by people, or by another model.
+
+56
+00:03:16,475 --> 00:03:20,145
+Then you run that set every time you
+change something.
+
+57
+00:03:20,195 --> 00:03:22,665
+Video 6 covers this in detail.
+
+58
+00:03:22,717 --> 00:03:26,397
+Fifth, retrieval, tools and agents.
+
+59
+00:03:26,507 --> 00:03:30,772
+A model only knows what it learned in
+training, so you often search your own
+
+60
+00:03:30,822 --> 00:03:33,967
+documents and put the right parts in the
+prompt.
+
+61
+00:03:34,017 --> 00:03:35,587
+That's RAG.
+
+62
+00:03:35,637 --> 00:03:38,987
+You can also let the model call functions
+you write, in a loop.
+
+63
+00:03:39,037 --> 00:03:40,707
+That's an agent.
+
+64
+00:03:40,757 --> 00:03:45,898
+Anthropic's advice is to find the simplest
+solution possible, and only add complexity
+
+65
+00:03:45,948 --> 00:03:47,587
+when it's needed.
+
+66
+00:03:47,650 --> 00:03:49,930
+Sixth, guardrails.
+
+67
+00:03:49,980 --> 00:03:54,666
+Users can type anything, and some will try
+to talk your model into ignoring
+
+68
+00:03:54,716 --> 00:03:56,300
+its instructions.
+
+69
+00:03:56,350 --> 00:04:02,197
+That's called prompt injection, and OWASP
+puts it first on its top ten list of risks
+
+70
+00:04:02,247 --> 00:04:03,890
+for these apps.
+
+71
+00:04:03,940 --> 00:04:09,636
+Its advice will sound familiar: limit what
+the model is allowed to do, check that the
+
+72
+00:04:09,686 --> 00:04:14,977
+output has the format you expect, give it
+the least access it needs, and have a
+
+73
+00:04:15,027 --> 00:04:17,487
+human approve risky actions.
+
+74
+00:04:17,537 --> 00:04:18,717
+Notice a pattern.
+
+75
+00:04:18,767 --> 00:04:21,997
+Most of the new things have an old cousin.
+
+76
+00:04:22,047 --> 00:04:26,527
+Evals are like tests, but scored instead
+of pass or fail.
+
+77
+00:04:26,577 --> 00:04:29,987
+Guardrails are like input validation and
+permissions.
+
+78
+00:04:30,037 --> 00:04:33,817
+A token budget is like any other resource
+limit.
+
+79
+00:04:33,877 --> 00:04:35,797
+Your instincts still work.
+
+80
+00:04:35,847 --> 00:04:40,428
+You just apply them to something that
+doesn't always give the same answer.
+
+81
+00:04:40,478 --> 00:04:42,898
+So how do you bridge the gap?
+
+82
+00:04:43,008 --> 00:04:46,228
+Don't start a brand new AI project.
+
+83
+00:04:46,278 --> 00:04:51,748
+Take an app you've already built, and add
+one small AI feature to it.
+
+84
+00:04:51,798 --> 00:04:57,038
+Maybe a summary of a long note, or sorting
+support tickets into categories.
+
+85
+00:04:57,088 --> 00:04:59,828
+Keep the rest of the app as it is.
+
+86
+00:04:59,878 --> 00:05:05,384
+Ask for the answer as JSON, write twenty
+test examples, and run them every time you
+
+87
+00:05:05,434 --> 00:05:07,098
+change the prompt.
+
+88
+00:05:07,148 --> 00:05:12,797
+You'll touch almost everything in this
+video, in code you already understand.
+
+89
+00:05:12,847 --> 00:05:19,097
+So: APIs, testing, debugging, system
+design, reading code and shipping
+
+90
+00:05:19,147 --> 00:05:21,097
+all carry over.
+
+91
+00:05:21,147 --> 00:05:27,887
+What's new is prompts and context, tokens
+and cost, answers that vary, evals,
+
+92
+00:05:27,937 --> 00:05:31,427
+retrieval, tools, and guardrails.
+
+93
+00:05:31,477 --> 00:05:36,577
+Next, I'll look at servers versus tokens,
+and how cost works differently.
+
+94
+00:05:36,627 --> 00:05:39,057
+Subscribe so you don't miss it.

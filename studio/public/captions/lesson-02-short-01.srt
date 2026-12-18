@@ -1,0 +1,92 @@
+1
+00:00:00,000 --> 00:00:02,342
+You can count to 31 on one hand.
+
+2
+00:00:02,392 --> 00:00:02,992
+Here's how.
+
+3
+00:00:03,042 --> 00:00:04,682
+Give each finger a value.
+
+4
+00:00:04,732 --> 00:00:05,752
+Your thumb is 1.
+
+5
+00:00:05,802 --> 00:00:07,272
+Your index finger is 2.
+
+6
+00:00:07,322 --> 00:00:08,742
+Your middle finger is 4.
+
+7
+00:00:08,792 --> 00:00:10,202
+Your ring finger is 8.
+
+8
+00:00:10,252 --> 00:00:12,082
+And your pinky is 16.
+
+9
+00:00:12,132 --> 00:00:14,062
+Each one is double the one before it.
+
+10
+00:00:14,112 --> 00:00:15,352
+A finger up counts.
+
+11
+00:00:15,402 --> 00:00:16,742
+A finger down doesn't.
+
+12
+00:00:16,792 --> 00:00:18,602
+So thumb up is 1.
+
+13
+00:00:18,652 --> 00:00:20,452
+Index finger up is 2.
+
+14
+00:00:20,502 --> 00:00:22,042
+Both together is 3.
+
+15
+00:00:22,092 --> 00:00:26,562
+Now put all five fingers up: 16 plus 8
+plus 4 plus 2 plus 1.
+
+16
+00:00:26,612 --> 00:00:27,722
+That's 31.
+
+17
+00:00:27,772 --> 00:00:30,552
+Every number from zero to 31 gets its own
+pattern.
+
+18
+00:00:30,602 --> 00:00:34,012
+Use both hands, and you can count to
+1,023.
+
+19
+00:00:34,062 --> 00:00:38,851
+This is binary, the way computers count:
+each finger is one bit, up for 1 and
+
+20
+00:00:38,901 --> 00:00:39,902
+down for 0.
+
+21
+00:00:39,952 --> 00:00:43,602
+Learn the rest in Lesson 2 of Learn to
+Code on The Night Classroom.
+
+22
+00:00:43,652 --> 00:00:45,770
+Full lesson linked on this Short.

@@ -1,0 +1,76 @@
+{
+  "id": "video-04",
+  "title": "The Software Job Market Right Now: What the Data Shows",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "One headline says AI is killing coding jobs. The next one says software jobs are coming back. Both have numbers behind them, and both leave things out. So in this video I'm going to skip the headlines and walk through the actual data, from public sources, as of mid-November 2026. You'll see what's really going on, who it's good for right now, and who it's hard for.",
+      "visuals": "Two fake headline cards (no real outlet names) slide in from opposite sides: red \"AI is killing coding jobs\" and green \"Software jobs are back\". They collide and fade to a clean dot grid. Title: \"What the data shows\". Small tag: \"Data as of Nov 2026\"."
+    },
+    {
+      "n": 2,
+      "narration": "First, a quick guide to the three kinds of numbers you'll see. Job postings tell you how many companies are trying to hire right now. They move fast, but a posting isn't a job, and some are never filled. Layoff counts tell you how many people lost jobs at companies that announced it. And government projections are a careful forecast of the next ten years. Each one answers a different question, so mixing them up is how the scary headlines happen.",
+      "visuals": "Three `TermCard`s in a row: \"Postings · who's hiring now\", \"Layoffs · who's cutting\", \"Projections · the next ten years\". Each gets a small icon: a megaphone, a box leaving a desk, a telescope."
+    },
+    {
+      "n": 3,
+      "narration": "Let's start with postings, using Indeed's data. Back in 2021 and early 2022, companies were hiring developers like crazy. Then interest rates went up, and postings fell off a cliff. Even now, software development postings are still about nineteen percent below where they were in February 2020, before the pandemic. So if it feels harder to find a developer job than it did a few years ago, you're not imagining it. It is.",
+      "visuals": "`LineChart` of the Indeed index, February 2020 = 100: a rise to a 2022 peak, a long drop, then today's point labelled \"−19.2% vs Feb 2020\". The 2022 peak is labelled \"Hiring boom\"; the drop \"Rates rise\". Source tag: \"Indeed Hiring Lab\"."
+    },
+    {
+      "n": 4,
+      "narration": "But here's the other half. Over the past year, software development postings are up about twenty-four percent. That's the biggest jump of any tech category Indeed tracks, and job postings overall are only up about three percent. Over the summer, the gap below 2020 was more than twenty-seven percent. Now it's about nineteen. The hole is still there, but it's filling in.",
+      "visuals": "The chart's last section lights green. A `StatCard` pops up: \"+23.8% · software dev postings, past year\" next to a smaller one \"+3.1% · all postings\". A bracket shows the gap shrinking: \"−27.5% (June)\" → \"−19.2% (Oct)\"."
+    },
+    {
+      "n": 5,
+      "narration": "The timing is interesting. Indeed measured from February 2025, when Claude Code launched. Since then, software development postings rose almost fifteen percent, while postings overall fell seven percent. That doesn't prove AI tools caused the hiring. But it's the opposite of what you'd expect if AI were replacing developers. One likely reason: when building software gets cheaper, companies want more software, and someone still has to plan it, steer the AI, and check the work.",
+      "visuals": "A small timeline marker \"Feb 2025 · Claude Code launches\". Two bars grow from it: \"Software dev postings +~15%\" (amber, up) and \"All postings −7%\" (muted, down). A small note fades in: \"Correlation, not proof\". Then the blue core and amber system from Video 1 appear briefly, with \"plan\", \"steer\" and \"check\" lighting up."
+    },
+    {
+      "n": 6,
+      "narration": "Now, who is that growth for? This is the part the good-news headlines skip. Between May 2025 and May 2026, seventy-one percent of the increase in software postings came from senior roles. And thirty-seven percent came from jobs with AI right in the title. Those two overlap a lot. So the recovery is real, but it's mostly for experienced developers, and for people who can build with AI.",
+      "visuals": "A stacked bar labelled \"The increase in postings\" fills: \"Senior roles 71%\" in amber, the rest muted. A second bar: \"AI in the job title 37%\" in blue. A small overlap note: \"These overlap\"."
+    },
+    {
+      "n": 7,
+      "narration": "And for people just starting out, the numbers are tough. Stanford's 2026 AI Index found that employment for software developers aged twenty-two to twenty-five has fallen nearly twenty percent since 2024. Across all majors, recent college grads have an unemployment rate around five percent, and more than four in ten are working jobs that don't need their degree. The first rung of the ladder is the hardest part of this market right now. I'm not going to pretend otherwise.",
+      "visuals": "A ladder graphic: the bottom rung is cracked and red, labelled \"Ages 22–25 · −~20% since 2024 (Stanford AI Index)\". Beside it two `StatCard`s: \"5.2% · recent grad unemployment\" and \"42.5% · underemployed\", tagged \"NY Fed · 2026 Q3, all majors\"."
+    },
+    {
+      "n": 8,
+      "narration": "What about layoffs? So far in 2026, the tracker at layoffs dot f y i counts about one hundred forty-four thousand tech employees laid off, at more than three hundred fifty companies. That's already more than all of 2025, but well below 2023, when it was about two hundred sixty-six thousand. And layoffs and hiring are happening at the same time. Many companies are cutting in one area while hiring in another, often for AI work.",
+      "visuals": "A bar chart by year: 2022 165k, 2023 266k (tallest), 2024 153k, 2025 123k, 2026 so far 144k with a striped \"so far\" fill. Source tag: \"layoffs.fyi · Nov 16, 2026\". Then one company outline splits into two arrows: red \"cut\" and amber \"hire · AI\"."
+    },
+    {
+      "n": 9,
+      "narration": "Zoom out to the ten-year view. The Bureau of Labor Statistics projects software developer jobs to grow about ten percent from 2025 to 2035. That's around one hundred seventy-five thousand more jobs, and faster than the average for all occupations. The median pay was about one hundred thirty-six thousand dollars a year in 2025. So the long-term picture for building software is still growing, not shrinking.",
+      "visuals": "A `LineChart` with two points and a dashed line: \"2025 · 1.72M\" → \"2035 · 1.89M (projected)\", labelled \"+10%\". A `StatCard`: \"$135,980 · median pay, May 2025\". Source tag: \"BLS · Aug 2026\"."
+    },
+    {
+      "n": 10,
+      "narration": "But look at one more line in that same report. Computer programmers, the job of turning someone else's design into code, are projected to shrink by seven percent. Software developers, who decide what to build and how, are projected to grow. That's the clearest signal in all of this data. The typing part of the job is getting automated. The thinking part, deciding what to build and checking that it works, is growing.",
+      "visuals": "Two cards side by side: \"Computer programmers · −7%\" in red with a down arrow, \"Software developers · +10%\" in amber with an up arrow. Under them, chips move apart: \"Typing code\" slides toward the red side, while \"Planning\", \"Reviewing\" and \"Testing\" slide toward the amber side."
+    },
+    {
+      "n": 11,
+      "narration": "So what does this mean if you're trying to get in? Getting the first job is harder than it was, so stand out with real things you've built, not just certificates. Learn to build with AI tools, because a third of the new demand mentions AI by name. Get good at the parts AI is weakest at: planning the work, reviewing the code, and testing it. And if a junior title is hard to land, look for adjacent roles, like support engineering, QA or IT, where you can build your way over.",
+      "visuals": "A checklist draws in, ticking one line at a time: \"Show real projects\", \"Build with AI tools\", \"Plan, review, test\", \"Try adjacent roles\". The third line reuses the plan-build-review-test loop from Video 2."
+    },
+    {
+      "n": 12,
+      "narration": "One last tip. Job market numbers change every month, and a viral chart can tell almost any story you want. Before you believe a headline, check three things: where the data comes from, what date it's from, and what it's being compared to. Every number in this video has its source on screen, and they're all linked in the description. In three months, look up the new numbers.",
+      "visuals": "Three magnifying-glass checks appear next to a sample chart: \"Source?\", \"Date?\", \"Compared to what?\". Then a stack of the video's source tags flies into a \"Sources in the description\" box."
+    },
+    {
+      "n": 13,
+      "narration": "So here's where things stand. Software jobs took a big hit and haven't fully recovered, but they're climbing again. The recovery favors experienced developers and AI skills. The first job is the hardest it's been in years. And over ten years, the work of building software is still growing.",
+      "visuals": "A four-row recap `Callout`: \"Still below 2020\", \"Climbing again\", \"Senior and AI first\", \"Long-term growth\". Each row gets a small up or down arrow in its color."
+    },
+    {
+      "n": 14,
+      "narration": "Next, I'll get into the biggest difference between normal code and AI. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Same Input, Same Output?\" (coming soon) and \"AI Engineer vs ML Engineer vs Software Engineer\" (Video 3's thumbnail, already out)."
+    }
+  ]
+}

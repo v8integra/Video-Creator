@@ -1,0 +1,13 @@
+{
+  "id": "short-34",
+  "title": "AI agent job posts exploded",
+  "hook": "151 → 16,541 job posts",
+  "pointsTo": "Video 14",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "In one year, job postings that mention agentic AI went from 151 to over 16,000. That's from Stanford's AI Index. At the same time, the share of AI postings that mention ChatGPT fell by about a third. So companies care less about whether you can use a chat tool, and more about whether you can build a system that finishes a task, and prove that it works. Full video on my channel.",
+      "visuals": "A counter races 151 → 16,541 with an agent-loop icon. A \"ChatGPT share −35%\" bar shrinks. A split: \"Uses a chat tool\" (fading) vs \"Builds a system that finishes a task\" (teal), then an \"Evals ✓\" chip. Source tag."
+    }
+  ]
+}

@@ -1,0 +1,235 @@
+{
+  "id": "lesson-02",
+  "number": 2,
+  "title": "How Computers Work",
+  "parts": [
+    {
+      "n": 1,
+      "title": "Inside the machine"
+    },
+    {
+      "n": 2,
+      "title": "Bits: just two states"
+    },
+    {
+      "n": 3,
+      "title": "Counting in binary"
+    },
+    {
+      "n": 4,
+      "title": "Bytes: how everything becomes numbers"
+    },
+    {
+      "n": 5,
+      "title": "Inside the computer: a kitchen"
+    },
+    {
+      "n": 6,
+      "title": "Machine code and AI"
+    },
+    {
+      "n": 7,
+      "title": "Practice and recap"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "Everything on your computer right now is stored as numbers. The words you type, the photos you take, the colors on your screen, even this video. And not ordinary numbers, either. Deep down, it's all made of just two digits: 0 and 1. That sounds impossible at first. How do you store a song, or a face, with nothing but zeros and ones? By the end of this lesson, you'll know, and you'll be able to read numbers the way a computer stores them.",
+      "visuals": "Night desk, laptop open. A photo, a line of text and a color swatch on the screen each dissolve into a stream of 0s and 1s on \"stored as numbers\". On \"just two digits\", a big teal 0 and amber 1."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "narration": "Welcome back to The Night Classroom. This is Lesson 2 of 78, and we're still at the very start of Year 1, foundations. Last lesson, you set up GitHub, started your learning journal, and made your first commit. Today we go inside the machine. There's still no code today, but this is the lesson that makes the code make sense. On Friday, you'll write your first program, and you'll know what the computer is actually doing when it runs it.",
+      "visuals": "`LessonTitleCard`: \"Learn to Code · Lesson 2 · How Computers Work\". Then `progress` with Lesson 2 marked; Lesson 1 shows a small \"first commit\" tick on \"Last lesson\"."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "narration": "Here are today's four goals. One: understand what a bit is, and why computers use just two digits. Two: count in binary, and turn binary into ordinary numbers. Three: see how text, colors and pictures all become numbers. And four: meet the main parts inside a computer, the CPU, memory, storage and the GPU, and see how they work together.",
+      "visuals": "`goals` with four items, each appearing on its number."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "narration": "Let me start with a story. In the Marine Corps, I worked as an avionics calibration technician. My job was keeping the test equipment for aircraft electronics accurate. Calibration is all about small differences. If a meter reads a little high or a little low, a technician can trust a wrong number and make the wrong call. Keeping measurements precise takes constant care.",
+      "visuals": "`timeline` single item \"Marine Corps · avionics calibration technician\". Then a simple original drawing of an analog meter whose needle sits slightly off a target mark; a teal band shows \"in tolerance\" and the needle drifts toward its edge. No photos, no insignia."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "narration": "Computers sidestep that problem with a simple idea. Inside a chip, information travels as electrical voltage. But the computer doesn't try to read the exact voltage. It sorts each signal into one of two states. A voltage in one range counts as high, and a voltage in a lower range counts as low. High means 1. Low means 0. A signal can drift a little and still land in the right range, so the answer stays the same. That's a big part of why computers are so reliable.",
+      "visuals": "Custom: a vertical voltage scale with two bands, \"High = 1\" (amber, top) and \"Low = 0\" (teal, bottom), a grey \"no man's land\" between. A wobbly signal line drifts but stays inside its band; the 1/0 readout never changes. Values follow the NI example (high about 2–5 V, low about 0–1 V) but no volt numbers are shown."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "narration": "Each of those single 0s or 1s is called a bit. The word is short for binary digit. Binary just means two: two possible values. The name goes back to a 1948 paper by the engineer Claude Shannon, who credited his colleague John Tukey with the word. One bit on its own can't say much. It's a yes or a no, an on or an off. But put bits together, and you can count, spell, draw and calculate.",
+      "visuals": "`concept`: \"Bit · a binary digit: 0 or 1\". Small source tag \"Shannon, 1948\". Then a row of 8 bit cells flipping on and off."
+    },
+    {
+      "n": 7,
+      "part": 2,
+      "narration": "The tiny switches that hold and flip these bits are called transistors. A modern chip is packed with them. Apple's M4 chip, from 2024, has 28 billion transistors. Each one is an electronic switch, either on or off, and everything a computer does is built on top of that.",
+      "visuals": "`concept`: \"Transistor · a tiny electronic switch\". A counter ticks up to \"28,000,000,000\" with source tag \"Apple, M4 chip (2024)\"."
+    },
+    {
+      "n": 8,
+      "part": 3,
+      "narration": "So how do you count with just two digits? First, let's look at how you already count, because you've done it for so long you probably don't notice the rules. Take the number 365. The 5 is in the ones place. The 6 is in the tens place, so it means sixty. The 3 is in the hundreds place, so it means three hundred. Each place is worth ten times the place to its right. That's because we use ten digits, 0 through 9. It's called base ten, or decimal.",
+      "visuals": "Custom place-value board: columns \"100 · 10 · 1\" over the digits 3 6 5; each column lights on its phrase with \"300\", \"60\", \"5\" beneath. Label \"Decimal · base 10\"."
+    },
+    {
+      "n": 9,
+      "part": 3,
+      "narration": "Binary works the same way, with one change. There are only two digits, so each place is worth two times the place to its right. Starting from the right, the places are worth 1, 2, 4, 8, 16, and so on, doubling every time. To read a binary number, look at each place. If it holds a 1, add that place's value. If it holds a 0, skip it.",
+      "visuals": "The same board switches to \"16 · 8 · 4 · 2 · 1\", each heading appearing right to left on its number, with small \"×2\" arrows between. Label \"Binary · base 2\". Chips \"1 → add it\", \"0 → skip it\"."
+    },
+    {
+      "n": 10,
+      "part": 3,
+      "narration": "Let's try one together: 1101. Write the place values over it, from the right: 1, 2, 4, 8. The rightmost digit is a 1, so add 1. Next is a 0, so skip the 2. Then a 1, so add 4. Then another 1, so add 8. 8 plus 4 plus 1 is 13. So 1101 in binary is 13 in decimal.",
+      "visuals": "Board shows `1101` under \"8 · 4 · 2 · 1\". Each digit lights right to left on its phrase; the 0 column greys out. A running sum builds \"8 + 4 + 1 = 13\". End: `1101` (binary) = `13` (decimal)."
+    },
+    {
+      "n": 11,
+      "part": 3,
+      "narration": "Now it's your turn. Pause the video, and convert 1011 to decimal. Use the same place values: 8, 4, 2, 1. Ready? 1011 is 8, plus 0, plus 2, plus 1. That's 11. If you got it, nice work. If you didn't, check which places you added. That's the whole skill: place values and addition.",
+      "visuals": "`callout` (pause): \"Pause · convert 1011 to decimal\". A 3-second countdown ring after \"8, 4, 2, 1\" (forced pause in voice-bench). Then the board fills in: \"8 + 0 + 2 + 1 = 11\"."
+    },
+    {
+      "n": 12,
+      "part": 3,
+      "narration": "Here's a fun way to make it stick. You can count in binary on one hand. Each finger is one bit. Your thumb is worth 1, your index finger 2, your middle finger 4, your ring finger 8, and your pinky 16. A finger up is a 1. A finger down is a 0. Thumb up is one. Index finger up is two. Both together is three. Keep going, and with all five fingers up you get 16 plus 8 plus 4 plus 2 plus 1, which is 31. One hand gives you thirty-two different values, from zero to 31. Use both hands, and you can count to 1,023.",
+      "visuals": "Custom: a simple flat-shaded hand (original art), palm facing the viewer. Each finger gets its value tag (1, 2, 4, 8, 16) on its phrase. Fingers raise for 1, 2, 3; then all five go up and \"16 + 8 + 4 + 2 + 1 = 31\" builds. On \"both hands\", a second hand appears with tags 32–512 and the total \"1,023\". Never show the middle finger raised alone."
+    },
+    {
+      "n": 13,
+      "part": 3,
+      "narration": "Notice the pattern. Every bit you add doubles the number of values you can make. Five bits give you 32 values. Ten bits give you 1,024. That doubling is why sizes in computing so often come in powers of two.",
+      "visuals": "A small table: \"5 bits → 32 values\", \"10 bits → 1,024 values\"; each row on its phrase."
+    },
+    {
+      "n": 14,
+      "part": 4,
+      "narration": "Computers group bits into sets of eight, and a group of eight bits is called a byte. Eight bits give you 256 different values, from 0 up to 255. When every bit in a byte is 1, you get 128 plus 64 plus 32 plus 16 plus 8 plus 4 plus 2 plus 1, which adds up to 255. Bytes are how we measure size. A kilobyte is about a thousand bytes, a megabyte about a million, and a gigabyte about a billion. Sometimes those are counted in powers of two instead, which is why the numbers can look slightly different from one place to another.",
+      "visuals": "`concept`: \"Byte · 8 bits · 256 values (0–255)\". An 8-cell byte `11111111` under \"128 · 64 · 32 · 16 · 8 · 4 · 2 · 1\" with the sum building to 255. Then `chips` in a column: \"Kilobyte · about 1,000 bytes\", \"Megabyte · about 1,000,000\", \"Gigabyte · about 1,000,000,000\". Small note: \"Also counted as 1,024 · 1,024² · 1,024³ (NIST)\"."
+    },
+    {
+      "n": 15,
+      "part": 4,
+      "narration": "So how does a byte become a letter? We agree on a code. Every character gets a number. In Unicode, the standard modern computers use for text, a capital A is 65. Stored as a single byte, 65 looks like this: 01000001. A lowercase a is 97. When you type your name, the computer stores a list of numbers, and when it shows your name on screen, it draws the shape that matches each number. Unicode covers more than 150,000 characters: letters from writing systems all over the world, symbols, and the emoji you send in texts.",
+      "visuals": "Custom: the letter \"A\" slides into a byte box showing `01000001` and \"65\"; then \"a\" → \"97\". Then the name \"Sam\" splits into \"83 · 97 · 109\". Finally a scattered field of characters from several scripts plus a few emoji, with \"150,000+ characters · Unicode 17.0\"."
+    },
+    {
+      "n": 16,
+      "part": 4,
+      "narration": "Colors are numbers too. A color on your screen is mixed from three lights: red, green and blue. Each one gets a value from 0 to 255, one byte each. Zero red, zero green and zero blue is black. 255 of all three is white. 255 red with nothing else is pure red. Three bytes, with 256 choices each, gives you 256 times 256 times 256 combinations. That's more than 16 million colors.",
+      "visuals": "Custom color mixer: three sliders R, G, B (0–255) with a swatch. They move to 0,0,0 (black), 255,255,255 (white), 255,0,0 (red) on their phrases. Then \"256 × 256 × 256 = 16,777,216\"."
+    },
+    {
+      "n": 17,
+      "part": 4,
+      "narration": "And a picture is a grid of tiny colored dots called pixels. Take a screen that's 1,920 pixels across and 1,080 down. That's about two million pixels. At three bytes each, one frame is about six million bytes, around six megabytes, before any compression. Photos and videos are usually compressed to make them much smaller, but underneath, it's still numbers.",
+      "visuals": "Custom: a simple original illustration (a moon over hills) zooms in until it becomes a pixel grid; one pixel opens to show \"R 37 · G 99 · B 235\". Then \"1,920 × 1,080 ≈ 2 million pixels\", \"× 3 bytes ≈ 6 MB\"."
+    },
+    {
+      "n": 18,
+      "part": 4,
+      "narration": "Here's the big idea from this part. The bits themselves don't know what they mean. The byte 01000001 could be the number 65, the letter A, or one part of a pixel's color. What it means depends on how the program reads it. Programs keep track of that with data types, and that's coming up in Lesson 4.",
+      "visuals": "One byte `01000001` in the middle; three arrows lead to \"65\", \"A\" and a reddish swatch, each on its phrase. `callout` (tip): \"Same bits, different meaning: it depends on how the program reads them.\" Small `progress` chip \"Lesson 4 · data types\"."
+    },
+    {
+      "n": 19,
+      "part": 5,
+      "narration": "Now let's look at the hardware that does all this work. The easiest way to picture it is a kitchen. There's a chef, a spice rack, a counter, a pantry, and a team of line cooks. Each one stands for a part of your computer.",
+      "visuals": "`Kitchen` with `slots` on and empty labels; parts fade up in order on their words."
+    },
+    {
+      "n": 20,
+      "part": 5,
+      "narration": "The chef is the CPU, the central processing unit. It's the part that runs programs. A program is a long list of small instructions: add these two numbers, compare these values, move this byte over there. The CPU works through them in a loop. It fetches the next instruction from memory, decodes it to figure out what it means, and executes it. Then it does it again. Fetch, decode, execute. CPU speed is often given in gigahertz, which means billions of cycles per second, so this loop runs incredibly fast. And a CPU usually has several cores, like several chefs working side by side.",
+      "visuals": "`Kitchen` focus on cpu, label \"CPU · the chef\" fills. Then `diagram` loop: \"Fetch\" → \"Decode\" → \"Execute\" → back to Fetch, each on its word, spinning faster on \"billions of cycles per second\". On \"several cores\", `Kitchen` `cores` goes 0 → 1 (four chefs, Core 1–4)."
+    },
+    {
+      "n": 21,
+      "part": 5,
+      "narration": "The counter is memory, also called RAM. It's where the chef keeps everything for the dishes being made right now: the programs you have open and the data they're using. The counter is quick to reach, but it isn't huge, and it gets cleared at the end of the night. RAM is volatile, which means it loses everything when the power goes off. A new laptop in 2026 might have 16 gigabytes of RAM.",
+      "visuals": "`Kitchen` focus on ram, label \"Memory (RAM) · the counter\". Items sit on the counter. On \"loses everything\", `lights` 1 → 0 → 1 and the counter is empty. Chip \"16 GB · a typical new laptop\"."
+    },
+    {
+      "n": 22,
+      "part": 5,
+      "narration": "The pantry is storage: your SSD or hard drive. It's much bigger, and it keeps everything when the power is off. Your files, your apps and your photos live there. That same laptop might have 512 gigabytes of storage. But the pantry is much slower to reach than the counter. So when you open an app, the computer copies what it needs from storage into RAM, the way a chef brings ingredients out of the pantry and onto the counter before cooking.",
+      "visuals": "`Kitchen` focus on storage, `pantryLabels` on (photos, games, documents). Chip \"512 GB\". On \"when you open an app\", `counterItems` travel pantry → counter."
+    },
+    {
+      "n": 23,
+      "part": 5,
+      "narration": "Even the counter is a few steps away for a chef working this fast. So right beside the chef there's a spice rack: the cache. Cache is a small amount of very fast memory on the CPU itself. It holds what the CPU is using most, so it doesn't have to wait on RAM every time. Small and close is fast. Big and far away is slow. You'll see that trade-off all over computing.",
+      "visuals": "`Kitchen` `cache` 0 → 1, focus on cache, label \"Cache · the spice rack\". Then a speed ladder: \"Cache · fastest, smallest\" → \"RAM\" → \"Storage · slowest, biggest\"."
+    },
+    {
+      "n": 24,
+      "part": 5,
+      "narration": "And the line cooks are the GPU, the graphics processing unit. A line cook doesn't plan the menu. Each one does a simple job, like chopping, over and over. But there are lots of them, all working at once. A GPU has hundreds of smaller cores that can work on thousands of tasks at the same time. That's perfect for drawing a screen, where millions of pixels each need the same kind of math. Keep the line cooks in mind, because they come back in a minute.",
+      "visuals": "`Kitchen` focus on gpu, label \"GPU · the line cooks\". Then `compare`: left \"CPU · a few powerful cores\"; right \"GPU · hundreds of simpler cores, thousands of tasks at once\". A pixel grid fills all at once."
+    },
+    {
+      "n": 25,
+      "part": 5,
+      "narration": "You've seen all of this at work, even if you didn't know it. When you have lots of programs and browser tabs open, the counter fills up. Your computer starts moving things it hasn't used lately out of RAM and into storage to make room, then moving them back when you need them. Storage is much slower, so everything starts to drag. And when restarting fixes a problem, part of the reason is that RAM gets wiped clean, and every program starts fresh.",
+      "visuals": "`realWorld`: \"Where you'll see this\". `Kitchen`: the counter overflows and items shuttle back to the pantry; a mock \"too many tabs\" browser strip. Then `lights` off and on, counter clear."
+    },
+    {
+      "n": 26,
+      "part": 5,
+      "narration": "So the next time you look at a computer's specs, you can read them. The processor is the chef. The memory is the counter. The storage is the pantry. And the graphics card is the line cooks.",
+      "visuals": "A mock system-specs panel (fake values, no brands): \"Processor · 8 cores\", \"Memory · 16 GB\", \"Storage · 512 GB\", \"Graphics · integrated\". Each row gets its kitchen icon on its phrase."
+    },
+    {
+      "n": 27,
+      "part": 6,
+      "narration": "One last piece, and it sets up Friday. The CPU's instructions are numbers too. Each instruction is a pattern of bits that the CPU is built to recognize. That's called machine code. Different families of CPUs use different machine code, so a program built for one family won't run as-is on another. And writing programs as raw bits would be slow, painful and easy to get wrong.",
+      "visuals": "`concept`: \"Machine code · instructions as bits the CPU runs directly\". A short wall of grouped binary scrolls past (made-up bytes, labelled \"illustration\"). Then two chips: \"CPU family A\" and \"CPU family B\", with a coral ✕ between them."
+    },
+    {
+      "n": 28,
+      "part": 6,
+      "narration": "That's why we have programming languages. You write instructions as text that people can read, like \"add these two numbers\" or \"show this message\". Then another program turns your text into something the machine can run. On Friday, you'll install that kind of program for JavaScript, a tool called Node, and write your first real program.",
+      "visuals": "`diagram`: \"Your code (text)\" → \"Node\" → \"Machine runs it\". The first box shows a blurred line of JavaScript (no readable code yet). `progress` chip \"Lesson 3 · Fri\"."
+    },
+    {
+      "n": 29,
+      "part": 6,
+      "narration": "Now, here's where AI fits into today's lesson. An AI model, like the ones behind chat assistants, is underneath a huge collection of numbers called parameters. Meta's open model Llama 3.1 comes in a version with 405 billion of them. Stored at 16 bits each, that's two bytes per number, or about 810 gigabytes. Running the model takes an enormous amount of multiplying and adding those numbers. Lots of simple math, all at once. Sound familiar? That's line-cook work. It's a big reason AI models run on GPUs.",
+      "visuals": "`aiTieIn` card. A counter \"405,000,000,000 parameters\", then \"× 2 bytes (16 bits) = 810 GB\". A grid of numbers multiplies row by column; the `Kitchen` line cooks light up on \"line-cook work\". Source tag \"Meta, Llama 3.1 (2024)\"."
+    },
+    {
+      "n": 30,
+      "part": 6,
+      "narration": "And here's today's way to use AI as a tutor. Open any AI chat assistant and ask it: \"I'm learning how computers work. Quiz me on converting binary numbers to decimal. Give me one 4-bit number at a time and wait for my answer. If I get it wrong, show me which place values I missed instead of just giving me the answer.\" Do the math yourself, on paper or on your fingers. The AI checks your work and points to the mistake. You first, then AI.",
+      "visuals": "`aiTieIn` card. A mock chat: the prompt, the AI's place-value table and first question, a sample wrong answer, then the AI's reply pointing at the missed place value. All AI text from a real `claude -p` run. `good` chip \"Ask it to quiz you\"; `bad` chip \"Ask it for the answers\"."
+    },
+    {
+      "n": 31,
+      "part": 7,
+      "narration": "Here's your practice before the next lesson. It should take about twenty to thirty minutes. One: convert the four binary numbers on screen to decimal. Two: count from zero to 31 on one hand, slowly, at least once. Three: find your own computer's specs. Look up its processor, how much RAM it has, and how much storage, and write them in your learning journal, along with which part of the kitchen each one is. Then commit it to GitHub, just like last lesson. Stretch goal: find the Unicode numbers for the letters in your first name, and write each one in binary.",
+      "visuals": "`practice` with the tasks; time \"20–30 min\"; note \"Answers are in the course repo\". Task 1 shows `0110 · 1001 · 1111 · 10100` (answers 6, 9, 15, 20, not on screen)."
+    },
+    {
+      "n": 32,
+      "part": 7,
+      "narration": "Let's recap. One: a bit is a single 0 or 1, and computers use two states because they're simple and reliable. Two: binary is counting with place values that double: 1, 2, 4, 8, 16. Three: eight bits make a byte, and with agreed codes, bytes become text, colors and pictures. And four: the CPU is the chef running fetch, decode, execute. The cache is the spice rack, RAM is the counter, storage is the pantry, and the GPU is the line cooks.",
+      "visuals": "`recap` with the four points, each on its number; the `goals` items from scene 3 tick off."
+    },
+    {
+      "n": 33,
+      "part": 7,
+      "narration": "On Friday, we write code. You'll install a code editor and Node, learn what source code is, and run your first program. See you then. And if you've got a spare minute, try counting to 31 on one hand.",
+      "visuals": "`next`: \"Lesson 3 · How Programs Run: Source Code, VS Code, Node and Your First Program\" with \"New lessons Mon · Wed · Fri · Subscribe\"."
+    }
+  ]
+}

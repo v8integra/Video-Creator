@@ -1,0 +1,127 @@
+{
+  "voice": "af_bella",
+  "speed": 0.9,
+  "pronounce": {
+    "C#": "C sharp",
+    "RAM": "ram",
+    "PATH": "path",
+    "JIT": "jit",
+    "C++": "C plus plus",
+    "Node.js": "Node J S"
+  },
+  "voiceBench": {
+    "_note": "Forced pauses for voice-bench. After the sentence ending with 'after', voice-bench inserts that many seconds of silence. Use when the voice runs two sentences together. Captions are unaffected.",
+    "pauses": [
+      {
+        "id": "lesson-01",
+        "after": "The most common trap even has a name.",
+        "seconds": 0.4
+      },
+      {
+        "id": "lesson-02",
+        "after": "Use the same place values: 8, 4, 2, 1.",
+        "seconds": 3
+      },
+      {
+        "id": "lesson-02",
+        "after": "So right beside the chef there's a spice rack: the cache.",
+        "seconds": 0.4
+      },
+      {
+        "id": "lesson-03",
+        "after": "Two words first.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "The rules about where every bracket, quote and comma goes are called syntax.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "A translating program can't.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "That's not the computer being difficult.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "That's called just-in-time compiling.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "Your source code, in a text file, goes to Node.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "That's the Console showing what the line gave back, and console.log gives back nothing, which JavaScript calls undefined.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "The screens in this course are from Windows.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "On Windows, run the .msi installer.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "A terminal is where you type commands instead of clicking.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "Use your own name.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "Error messages look scary, but they tell you what went wrong, and where.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "Change console on line 2 to consol, without the e.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "It means you used a name JavaScript doesn't know.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "Line 3 never ran.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "Run it again.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "And the tools are built from what you just learned.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03",
+        "after": "In Lesson 13, you'll do this with Git.",
+        "seconds": 0.3
+      },
+      {
+        "id": "lesson-03-short-01",
+        "after": "Open Chrome or Edge.",
+        "seconds": 0.3
+      }
+    ]
+  }
+}

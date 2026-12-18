@@ -1,0 +1,13 @@
+{
+  "id": "short-12",
+  "title": "Your AI bug might never happen again",
+  "hook": "Your AI bug might never happen again",
+  "pointsTo": "Video 5",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "With normal code, you can find a bug by running it again. The same input gives the same mistake. With AI, the weird answer might never happen again, because the model picks its words with a bit of chance. So save everything: the exact prompt, the answer, the model version and the settings. Then when a user reports something strange, you can see exactly what the model saw and said. Full video on my channel.",
+      "visuals": "Top: a code replay loop hits the same red bug three times (\"Same bug, every run\"). Below: an AI replay gives three different answers, the bug only once (\"Gone?\"). Then a log card fills in: \"prompt\", \"answer\", \"model version\", \"settings\", with an amber check."
+    }
+  ]
+}

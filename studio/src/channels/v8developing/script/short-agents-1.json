@@ -1,0 +1,13 @@
+{
+  "id": "short-agents-1",
+  "title": "An AI agent is just a loop",
+  "hook": "Every AI agent is this loop.",
+  "pointsTo": "Special-Agents",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Do that once, and you have a single tool call. Do it in a loop, where the model looks at each result and decides what to do next, and you have an agent. Read a file, notice something, read another, make a change, run the tests, look at what failed, fix it. The model, not your code, decides the steps, and decides when it's finished. That's the whole difference. Notice what's not here. No memory system, no planner, no task list, no framework. The model does the planning. The loop just keeps feeding it results. Everything that makes this an agent is in about twenty lines.",
+      "visuals": "Scenes 5 + 25 in vertical: one tool call vs the loop ring (the real run's steps lighting up), then the real 23-line loop from agent.py with \"memory system, planner, task list, framework\" struck out. End card: Full video."
+    }
+  ]
+}

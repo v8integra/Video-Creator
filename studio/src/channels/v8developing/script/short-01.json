@@ -1,0 +1,13 @@
+{
+  "id": "short-01",
+  "title": "AI engineering in 30 seconds",
+  "hook": "What is an AI engineer?",
+  "pointsTo": "Video 1",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "An AI engineer doesn't build the AI. They build with it. Big labs train models like Claude or GPT. AI engineers take those models and build real products around them: the instructions, the data, the tools, the testing, and the app people actually use. Think of the model as an engine. On its own, it just sits there. The AI engineer builds the car around it, so people can actually go somewhere. Full breakdown on my channel.",
+      "visuals": "Blue core in the center; amber parts snap on one by one until a car outline forms, then the car rolls forward."
+    }
+  ]
+}

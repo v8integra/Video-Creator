@@ -1,0 +1,58 @@
+1
+00:00:00,000 --> 00:00:01,530
+AI can write code now.
+
+2
+00:00:01,580 --> 00:00:04,530
+So why would anyone learn to code in 2027?
+
+3
+00:00:04,580 --> 00:00:06,850
+Because writing code was never the whole
+job.
+
+4
+00:00:06,900 --> 00:00:10,680
+Someone has to decide what to build, check
+whether the code is right, and fix it
+
+5
+00:00:10,730 --> 00:00:11,550
+when it isn't.
+
+6
+00:00:11,600 --> 00:00:12,890
+Think of a calculator.
+
+7
+00:00:12,940 --> 00:00:16,494
+It's faster than you at arithmetic, but if
+you don't understand the math, you can't
+
+8
+00:00:16,544 --> 00:00:18,410
+tell when you typed the wrong number.
+
+9
+00:00:18,460 --> 00:00:23,290
+AI is the same, only bigger: fast,
+confident, and sometimes wrong.
+
+10
+00:00:23,340 --> 00:00:26,480
+So learn it in this order: you first, then
+AI.
+
+11
+00:00:26,530 --> 00:00:30,740
+Learn the skill yourself, then use AI with
+it, and check what it gives you.
+
+12
+00:00:30,790 --> 00:00:34,380
+That's the plan in Lesson 1 of Learn to
+Code on The Night Classroom.
+
+13
+00:00:34,430 --> 00:00:36,527
+Full lesson linked on this Short.

@@ -1,0 +1,402 @@
+1
+00:00:00,767 --> 00:00:04,240
+Most AI features don't live in brand new
+apps.
+
+2
+00:00:04,290 --> 00:00:09,740
+They get added to apps that already exist,
+with real users and real data.
+
+3
+00:00:09,790 --> 00:00:13,697
+That's a different job from starting
+fresh, because you can't break
+
+4
+00:00:13,747 --> 00:00:15,470
+what already works.
+
+5
+00:00:15,520 --> 00:00:20,965
+So today we'll take a small app and add
+one AI feature to it, step by step,
+
+6
+00:00:21,015 --> 00:00:23,502
+without changing the rest.
+
+7
+00:00:23,552 --> 00:00:24,552
+Here's our app.
+
+8
+00:00:24,602 --> 00:00:29,182
+It's a booking app for a small restaurant,
+written in Python with Flask.
+
+9
+00:00:29,232 --> 00:00:34,033
+There's a booking list, a form, and a
+database that's been running for a year.
+
+10
+00:00:34,113 --> 00:00:36,332
+Booking requests arrive by email.
+
+11
+00:00:36,382 --> 00:00:41,644
+A staff member reads each one, and types
+the name, date, time, and party size
+
+12
+00:00:41,694 --> 00:00:43,093
+into a form.
+
+13
+00:00:43,143 --> 00:00:43,993
+It works.
+
+14
+00:00:44,043 --> 00:00:47,597
+It's just slow, and typos slip in.
+
+15
+00:00:47,647 --> 00:00:51,137
+Step one: pick one small job.
+
+16
+00:00:51,207 --> 00:00:56,162
+A good first AI feature is something
+people already do by hand, again
+
+17
+00:00:56,212 --> 00:00:57,477
+and again.
+
+18
+00:00:57,527 --> 00:01:02,576
+It's easy to check, a person still looks
+at the result, and a wrong answer is
+
+19
+00:01:02,626 --> 00:01:03,907
+cheap to fix.
+
+20
+00:01:03,957 --> 00:01:08,647
+Copying details from an email into a form
+ticks every box.
+
+21
+00:01:08,697 --> 00:01:13,727
+Leave anything that sends, pays, or
+deletes on its own for later.
+
+22
+00:01:13,777 --> 00:01:18,287
+Step two: the AI suggests, and people
+decide.
+
+23
+00:01:18,337 --> 00:01:21,707
+We'll add one button: Fill from email.
+
+24
+00:01:21,757 --> 00:01:27,019
+Staff paste the email, the model fills in
+the form, and nothing is saved until a
+
+25
+00:01:27,069 --> 00:01:31,168
+person checks it and clicks Save, exactly
+like today.
+
+26
+00:01:31,218 --> 00:01:36,348
+Step three: call the model from your
+server, never from the browser.
+
+27
+00:01:36,408 --> 00:01:40,408
+Your API key lives in an environment
+variable on the server.
+
+28
+00:01:40,458 --> 00:01:45,005
+The page sends the email to your own
+route, your server calls the model, and
+
+29
+00:01:45,055 --> 00:01:47,188
+only the answer comes back.
+
+30
+00:01:47,238 --> 00:01:50,838
+All of the AI code goes in one new file.
+
+31
+00:01:50,888 --> 00:01:51,938
+Here's the call.
+
+32
+00:01:51,988 --> 00:01:57,888
+We use Claude Haiku 5.5, the small, cheap
+model from Video 12.
+
+33
+00:01:58,008 --> 00:02:01,999
+The instructions include today's date, so
+the model can work out what this
+
+34
+00:02:02,049 --> 00:02:03,398
+Saturday means.
+
+35
+00:02:03,448 --> 00:02:08,028
+And this time, we don't read loose text
+like we did in Video 13.
+
+36
+00:02:08,078 --> 00:02:14,046
+We ask for structured output: JSON that
+matches a schema with a name, a date, a
+
+37
+00:02:14,096 --> 00:02:16,338
+time, and a party size.
+
+38
+00:02:16,388 --> 00:02:19,548
+That's exactly the shape our form needs.
+
+39
+00:02:19,608 --> 00:02:25,543
+Paste in an email asking for a table for
+four this Saturday at seven thirty, under
+
+40
+00:02:25,593 --> 00:02:30,704
+Sam Lee, and you get back the name, the
+date, 19:30, and four.
+
+41
+00:02:30,754 --> 00:02:33,774
+Step four: plan for failure.
+
+42
+00:02:33,824 --> 00:02:38,874
+Models can be slow, the network can drop,
+and an answer can get cut off.
+
+43
+00:02:38,924 --> 00:02:42,824
+So we set a ten second timeout and one
+retry.
+
+44
+00:02:42,874 --> 00:02:45,524
+We check that the answer actually
+finished.
+
+45
+00:02:45,574 --> 00:02:50,653
+And if anything goes wrong, the function
+returns nothing, and the form stays empty,
+
+46
+00:02:50,703 --> 00:02:52,304
+just like before.
+
+47
+00:02:52,354 --> 00:02:55,695
+The app is never worse than it was
+yesterday.
+
+48
+00:02:55,745 --> 00:02:58,115
+Step five: wire it in.
+
+49
+00:02:58,165 --> 00:03:03,485
+One new route, one button, and a setting
+that turns the feature on or off.
+
+50
+00:03:03,535 --> 00:03:05,515
+That's the whole change.
+
+51
+00:03:05,565 --> 00:03:11,128
+The booking list, the form, and the
+database all stay exactly as they were.
+
+52
+00:03:11,178 --> 00:03:15,418
+Step six: check the answers before you
+trust them.
+
+53
+00:03:15,468 --> 00:03:18,908
+And here, an existing app has a big
+advantage.
+
+54
+00:03:18,958 --> 00:03:21,658
+You already have the right answers.
+
+55
+00:03:21,708 --> 00:03:26,888
+Every past booking email, plus what your
+staff typed from it, is a test case.
+
+56
+00:03:26,948 --> 00:03:31,646
+A small script runs the old emails through
+the model, and compares each answer with
+
+57
+00:03:31,696 --> 00:03:33,188
+what staff typed.
+
+58
+00:03:33,238 --> 00:03:38,268
+It prints pass or fail for each one, and a
+score at the end.
+
+59
+00:03:38,318 --> 00:03:39,498
+Start with twenty.
+
+60
+00:03:39,548 --> 00:03:44,091
+It's the eval idea from Video 6, with your
+own real data.
+
+61
+00:03:44,141 --> 00:03:46,201
+When a case fails, read it.
+
+62
+00:03:46,251 --> 00:03:48,391
+Sometimes the prompt needs a fix.
+
+63
+00:03:48,441 --> 00:03:51,611
+Sometimes the email is honestly unclear.
+
+64
+00:03:51,661 --> 00:03:56,455
+"Next Friday," sent on a Monday, could
+mean two different days, and your staff
+
+65
+00:03:56,505 --> 00:03:58,471
+would have to ask too.
+
+66
+00:03:58,541 --> 00:04:03,928
+Those cases show you where a person needs
+to look, not just what to fix.
+
+67
+00:04:03,978 --> 00:04:06,598
+Step seven: ship it small.
+
+68
+00:04:06,648 --> 00:04:09,278
+Turn it on for one staff member first.
+
+69
+00:04:09,328 --> 00:04:13,898
+Log every call, whether it worked, and
+whether staff changed the fields
+
+70
+00:04:13,948 --> 00:04:15,458
+before saving.
+
+71
+00:04:15,508 --> 00:04:20,498
+If they fix most suggestions by hand, the
+feature isn't helping yet, and you'll know
+
+72
+00:04:20,548 --> 00:04:22,588
+before everyone sees it.
+
+73
+00:04:22,718 --> 00:04:24,628
+And keep that setting handy.
+
+74
+00:04:24,678 --> 00:04:29,020
+If something looks wrong, switch it off,
+and everyone is back to typing,
+
+75
+00:04:29,070 --> 00:04:30,730
+with nothing lost.
+
+76
+00:04:30,780 --> 00:04:32,670
+So what does it cost?
+
+77
+00:04:32,720 --> 00:04:38,228
+An email plus our instructions is around
+500 tokens in, and the answer is around
+
+78
+00:04:38,278 --> 00:04:39,830
+50 tokens out.
+
+79
+00:04:39,880 --> 00:04:44,920
+At Haiku's list price, a thousand emails
+come to under ten cents.
+
+80
+00:04:44,970 --> 00:04:48,130
+That's cheap enough to test as much as you
+like.
+
+81
+00:04:48,215 --> 00:04:49,995
+So here's the recap.
+
+82
+00:04:50,045 --> 00:04:53,995
+Pick one small job people already do by
+hand.
+
+83
+00:04:54,045 --> 00:04:57,375
+Let the AI suggest, and people decide.
+
+84
+00:04:57,425 --> 00:04:59,635
+Call the model from your server.
+
+85
+00:04:59,685 --> 00:05:03,215
+Plan for failure, so the app is never
+worse.
+
+86
+00:05:03,265 --> 00:05:05,395
+Test it with your own history.
+
+87
+00:05:05,445 --> 00:05:07,605
+And ship it small.
+
+88
+00:05:07,765 --> 00:05:13,005
+Next, we'll look at what AI actually
+changes about a software engineer's job.
+
+89
+00:05:13,055 --> 00:05:15,365
+Subscribe so you don't miss it.

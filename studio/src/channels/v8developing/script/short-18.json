@@ -1,0 +1,13 @@
+{
+  "id": "short-18",
+  "title": "AI postings passed their old record",
+  "hook": "AI job postings just doubled their old record",
+  "pointsTo": "Video 8",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "In twenty twenty-two, at the peak of the last hype wave, about three point three percent of US job postings on Indeed mentioned AI. This November, it's seven point eight percent, more than double. And a lot of it sits inside regular software jobs: thirty-seven percent of the recent growth in software postings came from jobs with AI in the title. Full breakdown on my channel.",
+      "visuals": "Two bars, \"2022 peak 3.3%\" and \"Nov 2026 7.8%\", with a \"2.4×\" tag. Then the 37% slice of a \"software growth\" bar lighting up amber. Source tags as in the video."
+    }
+  ]
+}

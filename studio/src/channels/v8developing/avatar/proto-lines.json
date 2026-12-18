@@ -1,0 +1,8 @@
+{
+  "hello": "Hi! Let's look at a bug the AI left behind.",
+  "line": "This line divides by the list's length. But what if the list is empty?",
+  "run": "Let's run the tests.",
+  "there": "There it is!",
+  "nan": "Zero divided by zero gives NaN: \"not a number\", not the zero we wanted.",
+  "next": "Next, we'll fix it with one if statement."
+}

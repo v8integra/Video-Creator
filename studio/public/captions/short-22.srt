@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:03,938
+When code has a bug, you open the file and
+fix the line.
+
+2
+00:00:03,988 --> 00:00:08,268
+When an AI model makes something up,
+there's no line to fix.
+
+3
+00:00:08,318 --> 00:00:10,018
+So you build around it.
+
+4
+00:00:10,068 --> 00:00:13,178
+Give it the real facts from your own
+documents.
+
+5
+00:00:13,228 --> 00:00:15,978
+Make it quote where each claim came from.
+
+6
+00:00:16,028 --> 00:00:19,668
+Check numbers and order IDs with plain
+code.
+
+7
+00:00:19,718 --> 00:00:24,618
+And run evals, so you know how often it
+still gets things wrong.
+
+8
+00:00:24,668 --> 00:00:26,568
+You don't fix the model.
+
+9
+00:00:26,618 --> 00:00:28,118
+You manage it.
+
+10
+00:00:28,168 --> 00:00:30,018
+Full video on my channel.

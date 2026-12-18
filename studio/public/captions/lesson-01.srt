@@ -1,0 +1,1025 @@
+1
+00:00:00,767 --> 00:00:03,407
+Maybe you've thought about learning to
+code for years.
+
+2
+00:00:03,457 --> 00:00:08,141
+Maybe you started once, got lost somewhere
+around chapter three, and decided it just
+
+3
+00:00:08,191 --> 00:00:09,437
+wasn't for you.
+
+4
+00:00:09,487 --> 00:00:13,199
+Or maybe you keep hearing that AI writes
+all the code now, and you're wondering if
+
+5
+00:00:13,249 --> 00:00:14,767
+it's even worth starting.
+
+6
+00:00:14,817 --> 00:00:17,777
+If any of that sounds like you, you're in
+the right place.
+
+7
+00:00:17,827 --> 00:00:19,987
+It's not too late, and you're not behind.
+
+8
+00:00:20,037 --> 00:00:24,153
+Everyone who writes code today started
+from zero, one small piece at a time, and
+
+9
+00:00:24,203 --> 00:00:26,824
+that's exactly how we're going to do it.
+
+10
+00:00:26,874 --> 00:00:28,304
+Welcome to The Night Classroom.
+
+11
+00:00:28,354 --> 00:00:32,584
+This is Learn to Code for 2027: a full
+software engineering course, from your
+
+12
+00:00:32,634 --> 00:00:37,198
+very first line of code to graduate-level
+topics, built for adults who are learning
+
+13
+00:00:37,248 --> 00:00:41,084
+around jobs, families and everything else
+life throws at them.
+
+14
+00:00:41,134 --> 00:00:44,257
+New lessons come out every Monday,
+Wednesday and Friday.
+
+15
+00:00:44,307 --> 00:00:45,617
+So who's teaching this?
+
+16
+00:00:45,667 --> 00:00:47,647
+I spent twelve years in the Marine Corps.
+
+17
+00:00:47,697 --> 00:00:51,522
+For four of those years I taught Lean Six
+Sigma, and for the last two and a half I
+
+18
+00:00:51,572 --> 00:00:53,117
+was a senior instructor.
+
+19
+00:00:53,167 --> 00:00:56,885
+After the Marines I earned a bachelor's
+degree in computer science and a master's
+
+20
+00:00:56,935 --> 00:00:59,956
+in information and communications
+technology, and I've worked as a
+
+21
+00:01:00,006 --> 00:01:02,437
+full-stack engineer on enterprise
+software.
+
+22
+00:01:02,487 --> 00:01:06,168
+I've been the student who felt completely
+lost, and I've been the instructor at the
+
+23
+00:01:06,218 --> 00:01:07,297
+front of the room.
+
+24
+00:01:07,347 --> 00:01:10,056
+This course is what I wish I'd had when I
+started.
+
+25
+00:01:10,106 --> 00:01:11,206
+No code today.
+
+26
+00:01:11,256 --> 00:01:12,666
+Today has four goals.
+
+27
+00:01:12,716 --> 00:01:14,876
+One: see how the course is laid out.
+
+28
+00:01:14,926 --> 00:01:19,116
+Two: understand where AI fits, and why
+learning to code still matters.
+
+29
+00:01:19,166 --> 00:01:23,556
+Three: learn how to actually learn, so you
+don't stall out after a few weeks.
+
+30
+00:01:23,606 --> 00:01:27,767
+And four: set up GitHub, the place where
+all your work will live.
+
+31
+00:01:27,817 --> 00:01:29,557
+This course is built like a degree.
+
+32
+00:01:29,607 --> 00:01:34,159
+Year 1 is foundations: how computers work,
+your first programs in JavaScript, and
+
+33
+00:01:34,209 --> 00:01:36,027
+real web pages you can share.
+
+34
+00:01:36,077 --> 00:01:40,140
+Year 2 is core computer science: data
+structures, algorithms, TypeScript,
+
+35
+00:01:40,190 --> 00:01:43,437
+testing, databases and building your own
+back end.
+
+36
+00:01:43,487 --> 00:01:48,529
+Year 3 is engineering: other languages
+like Python, C and Java, plus operating
+
+37
+00:01:48,579 --> 00:01:53,287
+systems, networking, security, and how
+real teams ship software.
+
+38
+00:01:53,337 --> 00:01:57,388
+Year 4 covers advanced topics and system
+design, and it gets you ready for the
+
+39
+00:01:57,438 --> 00:01:58,437
+job search.
+
+40
+00:01:58,487 --> 00:02:02,306
+Then we finish with a graduate-level
+overview, including how machine learning
+
+41
+00:02:02,356 --> 00:02:04,919
+and large language models actually work.
+
+42
+00:02:04,969 --> 00:02:06,449
+One note on those names.
+
+43
+00:02:06,499 --> 00:02:09,919
+A year here is a stage of the course, not
+a calendar year.
+
+44
+00:02:09,969 --> 00:02:14,829
+There are 78 lessons in all, three a week,
+so the whole course runs about six months.
+
+45
+00:02:14,879 --> 00:02:18,258
+Every lesson opens with this map, so you
+always know where you are and how
+
+46
+00:02:18,308 --> 00:02:19,586
+far you've come.
+
+47
+00:02:19,636 --> 00:02:23,616
+Every so often there's a project lesson:
+no new topics, just building.
+
+48
+00:02:23,666 --> 00:02:25,956
+At a university you don't only sit in
+lectures.
+
+49
+00:02:26,006 --> 00:02:27,066
+You do labs.
+
+50
+00:02:27,116 --> 00:02:28,836
+Project lessons are your labs.
+
+51
+00:02:28,886 --> 00:02:32,564
+By the end, you'll have eight portfolio
+projects, plus a capstone project
+
+52
+00:02:32,614 --> 00:02:34,236
+you design yourself.
+
+53
+00:02:34,306 --> 00:02:35,226
+What do you need to start?
+
+54
+00:02:35,276 --> 00:02:38,146
+A computer, a web browser and an internet
+connection.
+
+55
+00:02:38,196 --> 00:02:39,086
+That's it for today.
+
+56
+00:02:39,136 --> 00:02:42,581
+In Lesson 3 we'll install a code editor
+and the tools to run JavaScript on your
+
+57
+00:02:42,631 --> 00:02:43,956
+own computer, step by step.
+
+58
+00:02:44,006 --> 00:02:47,032
+The tools we start with are free.
+
+59
+00:02:47,082 --> 00:02:49,212
+And let's be honest about expectations.
+
+60
+00:02:49,262 --> 00:02:52,720
+This course covers the skills and the
+kinds of projects employers look for
+
+61
+00:02:52,770 --> 00:02:54,262
+in entry-level developers.
+
+62
+00:02:54,312 --> 00:02:57,382
+But no course, degree or bootcamp can
+promise you a job.
+
+63
+00:02:57,432 --> 00:03:01,519
+What I can promise is this: if you do the
+practice, and not just watch, you'll
+
+64
+00:03:01,569 --> 00:03:06,358
+understand how software really works, and
+you'll have a portfolio that shows it.
+
+65
+00:03:06,408 --> 00:03:07,558
+Now the big question.
+
+66
+00:03:07,608 --> 00:03:11,158
+AI tools can now write working code from a
+plain-English request.
+
+67
+00:03:11,208 --> 00:03:13,258
+So why learn to code at all?
+
+68
+00:03:13,308 --> 00:03:17,378
+Here's the answer: AI writes code, but
+someone still has to decide what to build,
+
+69
+00:03:17,428 --> 00:03:20,808
+check whether the code is right, and fix
+it when it isn't.
+
+70
+00:03:20,858 --> 00:03:24,140
+You can't steer, check or fix what you
+don't understand.
+
+71
+00:03:24,190 --> 00:03:25,400
+Think of a calculator.
+
+72
+00:03:25,450 --> 00:03:28,100
+It does arithmetic faster than any person.
+
+73
+00:03:28,150 --> 00:03:31,598
+But if you don't understand the math, you
+can't tell when you've typed the wrong
+
+74
+00:03:31,648 --> 00:03:34,100
+number, and the calculator won't tell you
+either.
+
+75
+00:03:34,150 --> 00:03:36,270
+AI is the same, only bigger.
+
+76
+00:03:36,320 --> 00:03:39,520
+It's fast, it's confident, and sometimes
+it's wrong.
+
+77
+00:03:39,570 --> 00:03:42,409
+The people who get the most out of it are
+the people who understand the
+
+78
+00:03:42,459 --> 00:03:43,659
+work underneath.
+
+79
+00:03:43,709 --> 00:03:48,831
+So this course has one rule about AI, and
+you'll hear it again and again: you
+
+80
+00:03:48,881 --> 00:03:50,149
+first, then AI.
+
+81
+00:03:50,199 --> 00:03:52,039
+You learn each skill yourself first.
+
+82
+00:03:52,089 --> 00:03:55,815
+Then you learn how to use AI with it, and
+how to check what it gives you.
+
+83
+00:03:55,865 --> 00:03:58,635
+As your skills grow, so does the AI's job.
+
+84
+00:03:58,685 --> 00:04:02,682
+In Year 1 it's a tutor: it explains errors
+and quizzes you, but it never writes
+
+85
+00:04:02,732 --> 00:04:04,035
+your practice code.
+
+86
+00:04:04,085 --> 00:04:07,415
+In Year 2 it reviews your work and writes
+tests that you check.
+
+87
+00:04:07,465 --> 00:04:10,645
+In Year 3 it becomes a pair programmer on
+real projects.
+
+88
+00:04:10,695 --> 00:04:13,925
+And in Year 4 you build AI features of
+your own.
+
+89
+00:04:13,975 --> 00:04:15,735
+That's what this blue card is for.
+
+90
+00:04:15,785 --> 00:04:18,082
+You'll see it in every lesson.
+
+91
+00:04:18,132 --> 00:04:22,302
+Now let's talk about how to actually learn
+this, because most people who quit don't
+
+92
+00:04:22,352 --> 00:04:23,852
+quit for lack of talent.
+
+93
+00:04:23,902 --> 00:04:25,882
+They quit because of how they study.
+
+94
+00:04:25,932 --> 00:04:28,412
+The most common trap even has a name.
+
+95
+00:04:28,462 --> 00:04:29,962
+It's called tutorial hell.
+
+96
+00:04:30,012 --> 00:04:32,727
+You watch video after video, and
+everything makes sense while
+
+97
+00:04:32,777 --> 00:04:33,892
+you're watching.
+
+98
+00:04:33,942 --> 00:04:36,432
+Then you open a blank file, and nothing
+comes out.
+
+99
+00:04:36,482 --> 00:04:39,442
+Watching someone code is like watching
+someone lift weights.
+
+100
+00:04:39,492 --> 00:04:42,029
+You don't get stronger until you do the
+reps.
+
+101
+00:04:42,079 --> 00:04:43,369
+So, rule one: type it yourself.
+
+102
+00:04:43,419 --> 00:04:47,179
+When I show code, pause the video and type
+it out.
+
+103
+00:04:47,229 --> 00:04:48,419
+Don't copy and paste.
+
+104
+00:04:48,469 --> 00:04:49,679
+Then change something.
+
+105
+00:04:49,729 --> 00:04:52,139
+Break it on purpose, and see what happens.
+
+106
+00:04:52,189 --> 00:04:54,522
+Your fingers and your brain learn
+together.
+
+107
+00:04:54,572 --> 00:04:56,542
+Rule two: a little, often.
+
+108
+00:04:56,592 --> 00:05:00,396
+Three lessons a week, plus twenty or
+thirty minutes of practice after each one,
+
+109
+00:05:00,446 --> 00:05:03,242
+will take you further than one long
+weekend session.
+
+110
+00:05:03,292 --> 00:05:05,172
+If you work all day, that's fine.
+
+111
+00:05:05,222 --> 00:05:08,594
+Pick your study times now, the same way
+you'd schedule a class, and treat
+
+112
+00:05:08,644 --> 00:05:09,932
+them like appointments.
+
+113
+00:05:09,982 --> 00:05:13,219
+That's where the name comes from: this is
+your night class.
+
+114
+00:05:13,269 --> 00:05:15,399
+Rule three: get stuck the right way.
+
+115
+00:05:15,449 --> 00:05:18,389
+You will get stuck, and that's not a sign
+you're bad at this.
+
+116
+00:05:18,439 --> 00:05:20,419
+It's the moment you're actually learning.
+
+117
+00:05:20,469 --> 00:05:24,469
+Give it fifteen minutes on your own:
+reread the error, check your typing, and
+
+118
+00:05:24,519 --> 00:05:26,559
+try one small change at a time.
+
+119
+00:05:26,609 --> 00:05:30,769
+If you're still stuck, ask for help, from
+a person or from an AI as a tutor.
+
+120
+00:05:30,819 --> 00:05:33,816
+Ask it to explain, not to fix it for you.
+
+121
+00:05:33,866 --> 00:05:36,306
+Rule four: keep a learning journal.
+
+122
+00:05:36,356 --> 00:05:40,861
+After every lesson, write a few lines:
+what you learned, what confused you, and
+
+123
+00:05:40,911 --> 00:05:42,146
+what you built.
+
+124
+00:05:42,196 --> 00:05:45,198
+On the days it feels slow, your journal
+will show you how far you've
+
+125
+00:05:45,248 --> 00:05:46,216
+actually come.
+
+126
+00:05:46,266 --> 00:05:48,816
+And don't compare yourself to anyone
+online.
+
+127
+00:05:48,866 --> 00:05:50,396
+You can't see their first year.
+
+128
+00:05:50,446 --> 00:05:54,487
+The only comparison that matters is you
+today against you a month ago.
+
+129
+00:05:54,537 --> 00:05:57,147
+That journal needs a home, so let's set
+one up.
+
+130
+00:05:57,197 --> 00:05:59,697
+Picture this: you've spent a week on a
+project.
+
+131
+00:05:59,747 --> 00:06:03,013
+You change one thing, it breaks, and you
+can't remember what it looked like when
+
+132
+00:06:03,063 --> 00:06:03,877
+it worked.
+
+133
+00:06:03,927 --> 00:06:06,597
+Or your laptop dies, and the whole project
+is gone.
+
+134
+00:06:06,647 --> 00:06:09,573
+Developers solved this problem a long time
+ago.
+
+135
+00:06:09,623 --> 00:06:14,283
+The solution is called version control,
+and the tool nearly everyone uses is Git.
+
+136
+00:06:14,333 --> 00:06:18,787
+In Stack Overflow's 2022 developer survey,
+about 94 percent of the developers who
+
+137
+00:06:18,837 --> 00:06:20,593
+answered said they use it.
+
+138
+00:06:20,643 --> 00:06:22,783
+Git keeps a history of your project.
+
+139
+00:06:22,833 --> 00:06:26,533
+Every time you reach a good point, you
+save a snapshot called a commit.
+
+140
+00:06:26,583 --> 00:06:30,372
+Think of save points in a video game: if
+something breaks, you can always go back
+
+141
+00:06:30,422 --> 00:06:31,858
+to an earlier save.
+
+142
+00:06:31,908 --> 00:06:35,598
+Each commit has a short message that says
+what changed, like "add my
+
+143
+00:06:35,648 --> 00:06:36,868
+learning goals".
+
+144
+00:06:36,918 --> 00:06:40,358
+Together, the commits tell the story of
+your project, one step at a time.
+
+145
+00:06:40,408 --> 00:06:44,488
+A project that Git tracks is called a
+repository, or repo for short.
+
+146
+00:06:44,538 --> 00:06:47,452
+It's simply a folder, plus its whole
+history.
+
+147
+00:06:47,502 --> 00:06:49,012
+GitHub is something different.
+
+148
+00:06:49,062 --> 00:06:52,182
+GitHub is a website that stores your
+repositories online.
+
+149
+00:06:52,232 --> 00:06:55,992
+They're backed up, you can reach them from
+any computer, and you can share them.
+
+150
+00:06:56,042 --> 00:06:57,512
+So: Git is the tool.
+
+151
+00:06:57,562 --> 00:06:59,018
+GitHub is the place.
+
+152
+00:06:59,068 --> 00:07:01,568
+Repositories can be public or private.
+
+153
+00:07:01,618 --> 00:07:03,888
+Anyone on the internet can see a public
+one.
+
+154
+00:07:03,938 --> 00:07:07,278
+A private one is only visible to you and
+the people you invite.
+
+155
+00:07:07,328 --> 00:07:11,298
+Your learning journal will be public, so
+it becomes part of your portfolio.
+
+156
+00:07:11,348 --> 00:07:15,457
+That makes one habit important from day
+one: never put passwords, keys, or
+
+157
+00:07:15,507 --> 00:07:19,626
+personal details like your home address in
+a public repository.
+
+158
+00:07:19,676 --> 00:07:22,256
+Your GitHub profile becomes your
+portfolio.
+
+159
+00:07:22,306 --> 00:07:26,314
+When you apply for developer jobs, many
+employers look at your GitHub to see what
+
+160
+00:07:26,364 --> 00:07:28,146
+you've built and how you work.
+
+161
+00:07:28,196 --> 00:07:31,486
+Today we'll use GitHub entirely in your
+web browser.
+
+162
+00:07:31,536 --> 00:07:34,914
+In Lesson 13 we'll come back to Git and
+use it from the command line, the way
+
+163
+00:07:34,964 --> 00:07:36,723
+professional developers do.
+
+164
+00:07:36,773 --> 00:07:37,763
+Let's do it together.
+
+165
+00:07:37,813 --> 00:07:39,133
+Pause whenever you need to.
+
+166
+00:07:39,183 --> 00:07:42,333
+Step one: go to github.com and choose Sign
+up.
+
+167
+00:07:42,383 --> 00:07:46,363
+Enter your email address, make a strong
+password, and pick a username.
+
+168
+00:07:46,413 --> 00:07:49,358
+A free account is all you need for this
+whole course.
+
+169
+00:07:49,408 --> 00:07:53,217
+A tip on usernames: future employers may
+see yours, so keep it simple
+
+170
+00:07:53,267 --> 00:07:54,498
+and professional.
+
+171
+00:07:54,548 --> 00:07:57,948
+Your name, or your name plus a few
+letters, works well.
+
+172
+00:07:58,008 --> 00:08:02,235
+Step two: GitHub will ask you to confirm
+your email address, so check your inbox
+
+173
+00:08:02,285 --> 00:08:03,963
+and follow the steps.
+
+174
+00:08:04,013 --> 00:08:06,663
+Step three: create your first repository.
+
+175
+00:08:06,713 --> 00:08:09,223
+Look for the option to create a new
+repository.
+
+176
+00:08:09,273 --> 00:08:13,523
+Name it learning-journal: all lowercase,
+with a dash between the words.
+
+177
+00:08:13,573 --> 00:08:17,113
+Add a short description, like "My notes
+and practice from Learn to Code."
+
+178
+00:08:17,163 --> 00:08:20,503
+Set it to public, and turn on the option
+to add a README file.
+
+179
+00:08:20,553 --> 00:08:22,489
+Then create the repository.
+
+180
+00:08:22,539 --> 00:08:25,609
+That README file is the front page of your
+repository.
+
+181
+00:08:25,659 --> 00:08:29,551
+It's written in Markdown, a simple way to
+format text: a line that starts with a
+
+182
+00:08:29,601 --> 00:08:31,319
+hash symbol becomes a heading.
+
+183
+00:08:31,369 --> 00:08:33,450
+Click the pencil icon to edit it.
+
+184
+00:08:33,500 --> 00:08:37,055
+Under the heading, write a sentence about
+who you are and why you're learning
+
+185
+00:08:37,105 --> 00:08:37,680
+to code.
+
+186
+00:08:37,730 --> 00:08:42,118
+Add your goal, like "finish Year 1", and
+the days and times you'll study.
+
+187
+00:08:42,168 --> 00:08:43,448
+Now save your changes.
+
+188
+00:08:43,498 --> 00:08:45,008
+GitHub calls this committing.
+
+189
+00:08:45,058 --> 00:08:48,611
+Write a short commit message that says
+what you changed, like "add my learning
+
+190
+00:08:48,661 --> 00:08:49,648
+goals", and commit.
+
+191
+00:08:49,698 --> 00:08:50,208
+That's it.
+
+192
+00:08:50,258 --> 00:08:52,058
+You just made your first commit.
+
+193
+00:08:52,108 --> 00:08:55,656
+Open the commit history, and there it is:
+a snapshot of your journal, with your
+
+194
+00:08:55,706 --> 00:08:57,764
+message and the time you made it.
+
+195
+00:08:57,814 --> 00:09:00,863
+Here's a good first way to use an AI
+assistant: as a tutor that checks
+
+196
+00:09:00,913 --> 00:09:01,874
+your understanding.
+
+197
+00:09:01,924 --> 00:09:05,354
+Open any AI chat assistant and ask it:
+"I'm learning Git.
+
+198
+00:09:05,404 --> 00:09:09,614
+Quiz me on the difference between Git,
+GitHub, a repository and a commit.
+
+199
+00:09:09,664 --> 00:09:13,064
+Ask one question at a time, and tell me
+whether I'm right."
+
+200
+00:09:13,114 --> 00:09:16,294
+Notice what you're asking for: questions,
+not answers.
+
+201
+00:09:16,344 --> 00:09:17,414
+You do the thinking.
+
+202
+00:09:17,464 --> 00:09:18,896
+The AI checks it.
+
+203
+00:09:18,946 --> 00:09:21,066
+Here's your practice before the next
+lesson.
+
+204
+00:09:21,116 --> 00:09:23,086
+It should take about twenty to thirty
+minutes.
+
+205
+00:09:23,136 --> 00:09:26,277
+One: create your GitHub account and your
+learning-journal repository, if
+
+206
+00:09:26,327 --> 00:09:27,346
+you haven't yet.
+
+207
+00:09:27,396 --> 00:09:31,190
+Two: write your README with who you are,
+your goal and your study times, and
+
+208
+00:09:31,240 --> 00:09:32,146
+commit it.
+
+209
+00:09:32,196 --> 00:09:37,048
+Three: add a new file called journal.md,
+write your first entry, and commit
+
+210
+00:09:37,098 --> 00:09:38,177
+that too.
+
+211
+00:09:38,227 --> 00:09:43,072
+Stretch goal: try the AI quiz, and write
+down any question you got wrong.
+
+212
+00:09:43,122 --> 00:09:44,112
+Let's recap.
+
+213
+00:09:44,162 --> 00:09:48,534
+One: this course is built like a degree,
+78 lessons over about six months, with
+
+214
+00:09:48,584 --> 00:09:50,232
+projects along the way.
+
+215
+00:09:50,282 --> 00:09:52,702
+Two: you first, then AI.
+
+216
+00:09:52,752 --> 00:09:56,242
+Learn the skill, then learn to use AI with
+it and check its work.
+
+217
+00:09:56,292 --> 00:09:59,972
+Three: you learn to code by doing it, a
+little and often, and by getting stuck
+
+218
+00:10:00,022 --> 00:10:00,942
+the right way.
+
+219
+00:10:00,992 --> 00:10:05,091
+And four: Git saves your project's history
+in commits, and GitHub stores your
+
+220
+00:10:05,141 --> 00:10:08,592
+repositories online, where they become
+your portfolio.
+
+221
+00:10:08,642 --> 00:10:10,522
+On Wednesday, we go inside the machine.
+
+222
+00:10:10,572 --> 00:10:12,352
+How does a computer actually work?
+
+223
+00:10:12,402 --> 00:10:15,662
+What are bits and bytes, and what really
+happens when you run a program?
+
+224
+00:10:15,712 --> 00:10:16,532
+See you then.
+
+225
+00:10:16,582 --> 00:10:18,489
+And go make that first commit.

@@ -1,0 +1,13 @@
+{
+  "id": "short-27",
+  "title": "Your first AI feature",
+  "hook": "Don't start a new AI project",
+  "pointsTo": "Video 11",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Want to learn AI engineering? Don't start a brand new AI project. Take an app you've already built, and add one small AI feature. A summary of a long note, or sorting support tickets into categories. Ask for the answer as JSON. Write twenty test examples, and run them every time you change the prompt. You'll learn prompts, tokens, evals and error handling, in code you already understand. Full video on my channel.",
+      "visuals": "A \"new AI project\" card crossed out. The scene 12 app frame (mock-up) gets one blue \"Sort ticket\" button; a ticket gets a category chip, then a JSON card. An eval sheet \"20 examples\" re-runs after a prompt edit. Four chips light up: \"Prompts\", \"Tokens\", \"Evals\", \"Errors\"."
+    }
+  ]
+}

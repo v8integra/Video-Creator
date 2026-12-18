@@ -1,0 +1,71 @@
+{
+  "id": "video-12",
+  "title": "Servers vs Tokens: How Cost Works Differently",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "A normal server doesn't care how long your request is. A model does. Every word you send, and every word it sends back, ends up on the bill. That changes how you design an AI feature. Let's look at how server costs work, how token costs work, and what you can do about it, with real prices.",
+      "visuals": "Title: \"Servers vs Tokens\". Split screen: a server box (amber) with a clock meter, and the blue core with a token meter. A short and a long request hit the server; its meter doesn't move. The same two hit the core; the token meter jumps on the long one. Caption: \"Every word is on the bill\"."
+    },
+    {
+      "n": 2,
+      "narration": "With a regular cloud server, you pay for time. Amazon's on-demand pricing bills compute by the hour or by the second, for as long as the server runs. A short request and a long request cost about the same. So do a busy hour and a quiet one. Your cost follows how many servers you run, not what's inside each request.",
+      "visuals": "Server meter alone. A clock hand sweeps; coins drop at a steady rate. Request cards of different lengths flow through: \"about the same\". A day strip: busy hour and quiet hour, same coin rate. Source tag: AWS, EC2 On-Demand pricing. Caption: \"Cost = servers × time\"."
+    },
+    {
+      "n": 3,
+      "narration": "A model API flips that around. You pay per token, on every request. A token is a small piece of text. OpenAI's rule of thumb is that a hundred tokens is about seventy-five words. It's only an estimate, and it depends on the model. Anthropic notes that its newer tokenizer produces about thirty percent more tokens for the same text.",
+      "visuals": "Token meter alone. A sentence (mock-up) splits into token chips. Counter: \"100 tokens ≈ 75 words\". Source tag: OpenAI Help Center. Then the same sentence run through a second tokenizer produces more chips: \"≈ 30% more tokens\". Source tag: Anthropic pricing docs. A \"Video 10\" tag on the token chips."
+    },
+    {
+      "n": 4,
+      "narration": "You pay for two things: the tokens you send in, and the tokens the model writes back. They're priced separately, and output costs more. On Anthropic's pricing page right now, Claude Sonnet 5.5 is two dollars per million input tokens, and ten dollars per million output tokens. That's five times more for every word it writes.",
+      "visuals": "Two bars: \"Input\" (amber arrow in) and \"Output\" (blue arrow out). Price card: \"Claude Sonnet 5.5 · $2 / 1M input · $10 / 1M output\". \"5×\" badge on the output bar. Tag: \"List price, checked Dec 2026\". Source tag: Anthropic pricing docs."
+    },
+    {
+      "n": 5,
+      "narration": "Let's price a real feature, like the ticket summary from my last video. Say each request sends two thousand tokens: your instructions plus the ticket. The summary comes back at three hundred tokens. That's less than one cent per ticket, about seven tenths of a cent. At a thousand tickets a day, that's seven dollars a day, or around two hundred and ten dollars a month.",
+      "visuals": "The Video 11 app frame (mock-up) with the blue \"Summarize\" button. A request card: \"Instructions + ticket · 2,000 tokens\" → core → \"Summary · 300 tokens\". Receipt (mock-up) adds up: \"$0.004 + $0.003 = $0.007\". Multiplier strip: \"× 1,000 / day = $7\" → \"× 30 days ≈ $210 / month\". A \"Video 11\" tag."
+    },
+    {
+      "n": 6,
+      "narration": "Now someone adds a twenty-page help document to every prompt, just in case. That's about twenty thousand more input tokens, on every single request. The same feature now costs almost five cents per ticket. That's around fourteen hundred dollars a month. Nothing broke. Nobody added a server. The prompt just got longer.",
+      "visuals": "A thick \"Help doc · 20 pages\" card stacks onto the request card: \"22,000 tokens\". The receipt redraws: \"$0.044 + $0.003 = $0.047\". The monthly figure counts up from $210 to \"$1,410 / month\", with a \"≈ 7×\" badge. Three amber chips: \"Nothing broke\", \"No new server\", \"Longer prompt\"."
+    },
+    {
+      "n": 7,
+      "narration": "There's an upside too. When nobody uses the feature, it costs nothing. A server costs money at three in the morning with zero visitors. Tokens only cost money when someone actually asks. So a small project with only a few users can be very cheap to run. The flip side is that a server bill is easy to predict. A token bill moves with every new user and every prompt change.",
+      "visuals": "Split screen again at \"3:00 AM\" (moon icon). The server meter still drops coins; the token meter sits at \"$0.00\". Then a small app with a handful of user dots: token meter barely moves. Caption: \"Idle costs nothing\". Then two forecast lines: the server line flat (\"Predictable\"), the token line wobbling with user and prompt-edit markers (\"Moves with use\")."
+    },
+    {
+      "n": 8,
+      "narration": "So how do you keep the bill down? First, pick the model that fits the job. Claude Haiku 5.5 costs ten cents per million input tokens and fifty cents per million output, for prompts up to a hundred thousand tokens. Our ticket summary would drop from about two hundred and ten dollars a month to around ten. Run your evals on the cheaper model first. If the scores hold up, you've cut the bill twenty times.",
+      "visuals": "Lever list appears (5 slots); \"1 · Pick the model\" lights green. Price card: \"Claude Haiku 5.5 · $0.10 / 1M in · $0.50 / 1M out (prompts ≤ 100k tokens)\". Monthly bar shrinks \"$210\" → \"≈ $10\". Eval sheet (mock-up) scores both models side by side; green ticks. \"20× cheaper\" badge. A \"Video 6\" tag."
+    },
+    {
+      "n": 9,
+      "narration": "Second, send less. Only include the context the model actually needs. That's retrieval: search for the right paragraph instead of pasting in the whole document. And use prompt caching for the parts that repeat on every call, like your instructions. On most models, reading from the cache costs a tenth of the normal input price.",
+      "visuals": "\"2 · Send less\" lights. The 20-page doc shrinks to one highlighted paragraph (RAG strip from Video 10: \"Search\" → \"Pick the part\" → \"Into the prompt\"). Then the instructions block gets a \"Cached\" chip and its price label drops to \"0.1×\". Source tag: Anthropic pricing docs. A \"Video 10\" tag."
+    },
+    {
+      "n": 10,
+      "narration": "Third, control the output, because output is the expensive side. Ask for a short answer, or for JSON with just the fields you need. And set max tokens, the hard limit on how much the model can write. The model can stop sooner, but it can't go over.",
+      "visuals": "\"3 · Cap the output\" lights. A long rambling answer card (mock-up) shrinks into a compact JSON card with two keys. A code chip `max_tokens: 300` (mock-up) and a ruler line the output bar can't cross."
+    },
+    {
+      "n": 11,
+      "narration": "Fourth, if the answer can wait, batch it. Anthropic's Batch API handles large volumes of requests in the background, at a fifty percent discount on both input and output. Think nightly reports, tagging old tickets, or re-running your eval set. Anything nobody is waiting on.",
+      "visuals": "\"4 · Batch what can wait\" lights. A stack of request cards goes into a \"Batch\" tray with a moon icon; the price label halves: \"−50%\". Three example chips: \"Nightly report\", \"Old tickets\", \"Eval set\". Source tag: Anthropic pricing docs."
+    },
+    {
+      "n": 12,
+      "narration": "Finally, measure it. Every response tells you how many input and output tokens it used. Log that next to the feature's name, and you can see what each feature really costs. Anthropic also has a free endpoint that counts tokens before you send. Then set an alert, so a prompt change that doubles the cost shows up the same day, not on next month's invoice. Treat tokens like any other resource limit, the same way you'd watch memory or database queries.",
+      "visuals": "\"5 · Measure\" lights. A response card (mock-up) with a `usage` block: `input_tokens: 2000`, `output_tokens: 300`. A log table (mock-up) with columns \"Feature · In · Out · Cost\" and two rows (\"Summarize\", \"Sort ticket\"). A \"Count tokens · free\" chip. A daily cost line jumps and a bell chip \"Alert: cost 2×\" rings. Source tag: Anthropic docs. Caption: \"A resource limit, like memory\". A \"Video 11\" tag."
+    },
+    {
+      "n": 13,
+      "narration": "So: servers cost by time, and tokens cost by size. Every request is priced by what goes in and what comes out, and output costs more. Pick the right model, send less, cap the output, batch what can wait, and log every request. Prices change often, so check the pricing page before you plan. Next, we'll build your first AI app in an afternoon. Subscribe so you don't miss it.",
+      "visuals": "The split screen returns with \"Time\" under the server and \"Size\" under the core. The five levers tick off in time with the narration. A \"Prices change · check before you plan\" chip. Then `Outro` with two cards: \"Your First AI App in an Afternoon\" (coming soon) and \"Software Engineer to AI Engineer\" (Video 11's thumbnail, already out)."
+    }
+  ]
+}

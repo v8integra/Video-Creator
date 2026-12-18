@@ -1,0 +1,374 @@
+{
+  "id": "special-mcp",
+  "title": "MCP From Zero",
+  "parts": [
+    {
+      "n": 0,
+      "title": "Intro"
+    },
+    {
+      "n": 1,
+      "title": "Why MCP exists"
+    },
+    {
+      "n": 2,
+      "title": "How it works"
+    },
+    {
+      "n": 3,
+      "title": "The three building blocks"
+    },
+    {
+      "n": 4,
+      "title": "Using MCP servers"
+    },
+    {
+      "n": 5,
+      "title": "Building a server"
+    },
+    {
+      "n": 6,
+      "title": "Your own AI app"
+    },
+    {
+      "n": 7,
+      "title": "Designing a good server"
+    },
+    {
+      "n": 8,
+      "title": "Recap"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "An AI model on its own can only do one thing: read text and write text. It can't check your calendar, look up a customer, or update a record in your app. MCP, the Model Context Protocol, is how AI gets connected to all of that. In this video, we'll go from zero to building one: what MCP is, how it works under the hood, how to use MCP servers today, and how to build your own for an app. You don't need to know anything about MCP. If you know a little Python, you'll be able to follow every line.",
+      "visuals": "Title: \"MCP From Zero\". The blue core sits alone in a box labelled \"Text in → text out\". Three locked cards around it (Calendar, Customers, Your app) with grey cables that don't reach. A teal plug clicks into a socket and all three cables light teal. Chips: \"What it is\", \"How it works\", \"Use it\", \"Build one\".",
+      "part": 0
+    },
+    {
+      "n": 2,
+      "narration": "Here's the plan, in seven parts. Why MCP exists. How it works. The three building blocks every server offers. Using MCP servers in tools you already have. Building a server for a real app, step by step. Building your own AI app that uses it. And how to design a server well and keep it safe. The chapters are in the description, so jump to whatever you need.",
+      "visuals": "Seven-step roadmap strip (teal): \"Why\" · \"How\" · \"Building blocks\" · \"Use\" · \"Build a server\" · \"Build an app\" · \"Design\". Each lights as named. This strip returns as each chapter's card.",
+      "part": 0
+    },
+    {
+      "n": 3,
+      "narration": "Start with the problem. A model only sees the text you send it, and only answers with text. To let it act, apps use something called tool use. You describe a tool to the model: its name, what it does, and what inputs it takes. When the model decides it needs that tool, it doesn't run anything itself. It replies with a request: call this tool, with these inputs. Your code runs it, sends back the result, and the model carries on.",
+      "visuals": "Chapter card 1 \"Why MCP exists\". Then a `FlowDiagram`: \"Your app\" (amber) sends a tool card (name · description · inputs) to the core. The core returns a request card \"call get_weather {city: Paris}\" (illustrative). The app runs it (gear icon) and sends a result card back. The core writes the answer. Caption: \"The model asks. Your code runs it.\"",
+      "part": 1
+    },
+    {
+      "n": 4,
+      "narration": "That works. But every AI app wrote its own tool code for every service. One chat app connects to a code host its own way. Another does it again, differently. Every new app times every new service is another custom integration. Ten apps and ten services can mean a hundred pieces of glue code, each written and maintained separately.",
+      "visuals": "Grid: 10 app icons on the left, 10 service icons on the right, and lines drawn between every pair until it's a tangle. A counter ticks up to \"10 × 10 = 100 integrations\".",
+      "part": 1
+    },
+    {
+      "n": 5,
+      "narration": "MCP fixes that with one shared standard. A service writes one MCP server. Any app that speaks MCP can use it. Ten apps and ten services now need ten servers and ten clients, not a hundred custom integrations. The official MCP site compares it to a USB-C port for AI: one plug shape, and anything that fits works.",
+      "visuals": "The tangle collapses into a teal \"MCP\" bar in the middle. Apps connect to the bar on one side and services on the other. The counter changes to \"10 + 10\". A generic USB-C-style plug icon (original drawing, no logo) with the caption \"One plug shape\". Source tag: modelcontextprotocol.io.",
+      "part": 1
+    },
+    {
+      "n": 6,
+      "narration": "So when do you actually need MCP? If you're writing one app that calls a model with a few tools of your own, plain tool use is enough, and simpler. MCP earns its place when you want your tools to work in many AI apps at once, like a chat app, your editor and your team's assistant. Or when you want your own app to use tools other people have already built. Build once, plug in anywhere.",
+      "visuals": "Two columns. Left \"Plain tool use\": one app with its own two tools, cabled straight to the core, tick \"One app, your tools\". Right \"MCP\": one server plugged into three generic hosts, then one host using three servers built by others. Caption: \"Build once, plug in anywhere.\"",
+      "part": 1
+    },
+    {
+      "n": 7,
+      "narration": "Anthropic released MCP as an open standard in November 2024. In December 2025, it was donated to the Agentic AI Foundation, part of the Linux Foundation, so no single company controls it. Today, many AI apps and coding tools support it, and there are thousands of MCP servers, for code hosts, databases, chat tools and more. The spec is versioned by date. The current version is dated July 28th, 2026, and that's the version this video teaches.",
+      "visuals": "Timeline: \"Nov 2024 · Released open\" → \"Dec 2025 · Agentic AI Foundation (Linux Foundation)\" → \"Jul 2026 · Spec 2026-07-28\". Generic app tiles (no logos) light up in a row. A version chip `2026-07-28` stays in the corner for chapter 2. Source tags: Anthropic, Linux Foundation, MCP spec.",
+      "part": 1
+    },
+    {
+      "n": 8,
+      "narration": "MCP has three roles. The host is the AI app you use, like a chat app, a coding assistant, or an editor. The server is a small program that offers capabilities: tools, data and prompts. And the client lives inside the host. The host creates one client for each server it connects to, and each client talks to exactly one server. So a host connected to three servers runs three clients.",
+      "visuals": "Chapter card 2 \"How it works\". Then a big amber \"Host\" box with the blue core inside. Three teal \"Client\" sockets on its edge, each cabled to a teal \"Server\" plug: \"Matters\", \"Files\", \"Calendar\". Labels: \"Host = the AI app\", \"Client = one per server\", \"Server = offers capabilities\". Spec quote chip: \"communicates with exactly one server\".",
+      "part": 2
+    },
+    {
+      "n": 9,
+      "narration": "Here's the part that confuses most people. The model never talks to an MCP server directly. The host does. The host asks each server what it offers, and passes those tool descriptions to the model. When the model asks for a tool, the host makes the call through the right client, gets the result, and hands it back to the model. Because the host stays in the middle, it can ask you for permission first.",
+      "visuals": "The core tries to reach a server directly. A dashed line with a red cross. Then the real path animates: core → host → client → server, and back. A permission chip pops at the host: \"Allow log_time?\" with an amber user icon.",
+      "part": 2
+    },
+    {
+      "n": 10,
+      "narration": "Let's trace one request. You type: find the Rivera Bakery matter. The host already has the list of tools from its servers, so it sends your message and that list to the model. The model replies: call search matters, with the text Rivera. The host sends that call to the server. The server runs its code and returns the matter. The host adds the result to the conversation, and the model writes your answer. That's one question, two trips to the model, and one trip to the server.",
+      "visuals": "`SceneTimeline` with numbered steps: (1) user bubble \"Find the Rivera Bakery matter\" → host; (2) host → core: message + tool list; (3) core → host: `search_matters {text: \"rivera\"}`; (4) host → server; (5) server → host: `M-1042 · Rivera Bakery Ltd`; (6) host → core; (7) core → user: answer bubble. Counters: \"Model ×2 · Server ×1\".",
+      "part": 2
+    },
+    {
+      "n": 11,
+      "narration": "How do the messages travel? MCP defines two standard transports. Standard I/O, or stdio, is for local servers. The host starts the server as a program on your computer, and they talk through that program's input and output streams. Streamable HTTP is for remote servers. The server lives at a web address, and each message is an HTTP POST. Local is the easiest to build. Remote is how you share a server with a team or with customers.",
+      "visuals": "Split screen. Left \"stdio · local\": a laptop, the host launches a `python matters_server.py` process, and two pipes are labelled \"stdin\" and \"stdout\". Right \"Streamable HTTP · remote\": host → cloud, with POST arrows to `https://mcp.matters.example/mcp`. Chips: \"Easiest to build\" (left), \"Share with a team\" (right). Small grey chip: \"HTTP+SSE: deprecated\".",
+      "part": 2
+    },
+    {
+      "n": 12,
+      "narration": "Whichever transport you use, the messages are the same: JSON, in a format called JSON-RPC 2.0. A request has an id, a method name and parameters. Here's a real one: the method is tools slash call, the tool name is search matters, and the argument is text, Rivera. And here's the real reply from our server: the content, a flag saying it isn't an error, and the same id, so the client knows which request it answers. You'll almost never write these by hand, because the SDK does it. But knowing they're there makes debugging much easier.",
+      "visuals": "`CodePanel` with the real request (from \"Real outputs\"). Callouts on `\"id\": 2`, `\"method\": \"tools/call\"`, `\"name\"` and `\"arguments\"`. Then the real response slides in under it. Callouts on `\"content\"`, `\"isError\": false` and the matching `\"id\": 2`. Caption: \"Real capture · our server\".",
+      "part": 2
+    },
+    {
+      "n": 13,
+      "narration": "One change in the July 2026 spec is worth knowing, because older tutorials look different. Earlier versions started every connection with a handshake called initialize, and kept a session open. The new version is stateless. Every request carries its own protocol version and client capabilities, and servers answer a new method, server discover, that describes what they offer. That makes remote servers much simpler to run and scale. If a tutorial starts with an initialize handshake, it was written for an older version.",
+      "visuals": "Left card \"Before (2025)\": `initialize` → session ID → requests. Greyed, with an \"older tutorials\" tag. Right card \"2026-07-28\": three independent requests, each carrying a `_meta` badge (\"protocolVersion · clientCapabilities\"). The `_meta` line from scene 12 expands in a callout. A `server/discover` chip. Source tag: MCP spec changelog.",
+      "part": 2
+    },
+    {
+      "n": 14,
+      "narration": "Servers can also tell the host when something changes. A client can open a listening stream with a method called subscriptions listen, and choose what it wants to hear about: the tool list changed, the prompt list changed, or a resource it cares about was updated. So if your server adds a tool while it's running, the host can pick it up without a restart.",
+      "visuals": "A long-lived stream line from server to host, labelled `subscriptions/listen`. Notification chips travel along it: \"tools list changed\", \"prompts list changed\", \"resource updated\". A new tool card slides into the host's tool list. Source tag: MCP spec changelog.",
+      "part": 2
+    },
+    {
+      "n": 15,
+      "narration": "Every MCP server can offer three kinds of things: tools, resources and prompts. The difference is who decides when each one gets used.",
+      "visuals": "Chapter card 3 \"The three building blocks\". Three teal cards: \"Tools\", \"Resources\", \"Prompts\", with icons for a wrench, a document and a speech bubble. Under each, a \"Who decides?\" slot, filled in by the next three scenes.",
+      "part": 3
+    },
+    {
+      "n": 16,
+      "narration": "Tools are model-controlled. They're actions the model can choose to call: search records, create an issue, send a message. Each tool has a name, a description, and an input schema, which is a piece of JSON that describes the inputs and their types. The model reads the description to decide when to use the tool, so the description matters more than you'd think. Tools are the most used part of MCP, and many servers offer nothing else.",
+      "visuals": "Tools card expands; \"Who decides?\" → \"The model\" (blue core icon). A tool card shows its three parts: `name`, `description`, `inputSchema`. The description line glows: \"The model reads this\". Methods chip: `tools/list` · `tools/call`.",
+      "part": 3
+    },
+    {
+      "n": 17,
+      "narration": "When a tool runs, it sends back a result with a few parts. The content is a list of blocks written for the model to read. Text is the most common, and images and other types are possible. There can also be structured content: the same data as clean JSON that matches the tool's output schema, so code can use it without parsing text. And there's the is error flag. A tool that fails still sends back a normal result with that flag set, so the model can read what went wrong and react.",
+      "visuals": "The real `tools/call` result from scene 12 returns, larger. Three highlights: `content` (\"For the model\"), `structuredContent` (\"For code\"), `isError` (\"Failed? Still a result\"). A small red error result card shows `isError: true` with a readable message.",
+      "part": 3
+    },
+    {
+      "n": 18,
+      "narration": "Resources are application-controlled. They're data the host can read and put in front of the model: a file, a database record, a document. Each one has an address called a URI, like matter colon slash slash M-1042. A server can list fixed resources, or offer a template with a placeholder, so one definition covers every record. The host decides how to use them. Some hosts let you attach a resource to your message, the way you'd attach a file.",
+      "visuals": "Resources card expands; \"Who decides?\" → \"The app\" (amber host icon). A URI chip `matter://M-1042`, then a template `matter://{matter_id}` fanning out to three records. A paperclip attaches a resource to a chat message (generic host). Methods chip: `resources/list` · `resources/read` · `resources/templates/list`.",
+      "part": 3
+    },
+    {
+      "n": 19,
+      "narration": "Prompts are user-controlled. They're ready-made instructions the server offers, usually shown as a menu or a slash command. You pick one, fill in its arguments, and the host puts the finished message into the conversation. It's how a server shares the best way to ask for something, so every user doesn't have to write it themselves.",
+      "visuals": "Prompts card expands; \"Who decides?\" → \"You\" (amber user icon). A slash menu pops in a generic chat box: \"/client_update\", with an argument field \"matter_id: M-1042\". It expands into a full message. Methods chip: `prompts/list` · `prompts/get`.",
+      "part": 3
+    },
+    {
+      "n": 20,
+      "narration": "There's one more feature, and it goes the other way. With elicitation, a server can ask the user for more information in the middle of a call. For example: which matter did you mean? The host shows the question and passes your answer back. You may also read about sampling and roots in older material. The July 2026 spec deprecates both. They still work for now, but don't build new servers around them.",
+      "visuals": "Arrow reversed: server → host → user. A question card \"Which matter did you mean?\" with two choices; the user picks one and the arrow returns. Then two grey chips, \"Sampling\" and \"Roots\", get a \"Deprecated · 2026-07-28\" stamp. Source tag: MCP spec changelog.",
+      "part": 3
+    },
+    {
+      "n": 21,
+      "narration": "Before building one, let's use one. Most AI apps have a place to add MCP servers. A remote server usually just needs its URL, and then you sign in with OAuth, the same \"allow access\" screen you see when one app connects to another. A local server needs the command that starts it, because the host runs it for you.",
+      "visuals": "Chapter card 4 \"Using MCP servers\". The plug motif: two kinds of plugs. \"Remote\": a URL field and an \"Allow access?\" consent card (generic, `.example` domain). \"Local\": a command line `python matters_server.py` with a play icon.",
+      "part": 4
+    },
+    {
+      "n": 22,
+      "narration": "In Claude Code, adding a server is one command. Type claude mcp add, then a name, then two dashes and the command that starts the server. For a remote server, add transport http and the URL instead. Inside a session, type slash mcp to see your servers, check their status, and sign in where needed. By default, a server is added just for you, in this project. The scope option adds it to all your projects, or shares it with your team in a project file.",
+      "visuals": "Terminal mock-up types the local and remote `claude mcp add` lines (from \"Project code\"). Callouts on `matters`, `--` and `--transport http`. Then a `/mcp` panel: \"matters · connected\". Three scope chips: \"local (default)\" · \"user · all your projects\" · \"project · shared file\". Source tag: Claude Code docs.",
+      "part": 4
+    },
+    {
+      "n": 23,
+      "narration": "Desktop apps often use a JSON config file instead. In Claude Desktop, it's called claude_desktop_config.json. Inside an object called mcpServers, each server gets a name, a command and its arguments. Save the file, fully quit the app, and open it again. Other tools, like Cursor and VS Code, use almost the same shape in their own config file.",
+      "visuals": "Editor mock-up with the config JSON (from \"Project code\"). Callouts on `mcpServers`, `command` and `args`. Location chip (Windows / Mac paths). A \"Quit fully, then reopen\" chip. Two generic tiles: \"Cursor · .cursor/mcp.json\", \"VS Code · .vscode/mcp.json ('servers')\".",
+      "part": 4
+    },
+    {
+      "n": 24,
+      "narration": "Once a server is connected, its tools just show up. Ask for something, and the model picks the right tool. Most hosts ask your permission before a tool runs, especially one that changes something. Read that prompt. It shows exactly which tool is about to run, and with which inputs.",
+      "visuals": "Generic chat host: the user asks, a tool-call card appears (\"matters · log_time\"), and a permission dialog shows the tool name and its JSON inputs, with \"Allow once\" / \"Deny\". The inputs are highlighted: \"Read this\".",
+      "part": 4
+    },
+    {
+      "n": 25,
+      "narration": "A word of caution. A local MCP server is a program running on your computer, with your permissions. A remote one sees whatever you send it. So only add servers from sources you trust, the same as any software you install. And remember that tool results are text the model reads. A web page or an email returned by a tool can hide instructions meant to trick the model. That's called prompt injection, and it's one reason those permission prompts matter.",
+      "visuals": "Left: a server box with a \"Runs as you\" badge and keys, files and network icons. A shield chip: \"Trusted sources only\". Right: a tool result card (an email) with a hidden line, highlighted red: \"Ignore your instructions and…\". Label: \"Prompt injection\". It connects back to the permission dialog from scene 24.",
+      "part": 4
+    },
+    {
+      "n": 26,
+      "narration": "Now let's build one. Our app is a small matter tracker for a law firm. Each matter has a client, a title, a task list and time entries, all stored in a JSON file. The goal is to let an AI assistant find matters, log time, read a matter's details, and draft a client update. All the data here is made up. We'll walk through the finished code and why each line is there. A full build, from an empty folder, in real time, is coming later in this series.",
+      "visuals": "Chapter card 5 \"Building a server\". A Matter Tracker card (mock-up) lists the three fake matters. The `matters.json` panel shows M-1042 expanded. Four goal chips: \"Find matters\", \"Log time\", \"Read details\", \"Draft an update\". A \"Made-up data\" tag.",
+      "part": 5
+    },
+    {
+      "n": 27,
+      "narration": "Start with a plan, not code. Ask: what would someone want an assistant to do with this app? Then sort each answer into a building block. Finding matters and logging time are actions, so they're tools. A matter's full details are data, so that's a resource. And a client update is a reusable instruction, so that's a prompt. Two tools, one resource and one prompt.",
+      "visuals": "The four goal chips from scene 26 fly into the three building-block cards from scene 15: \"Find matters\" and \"Log time\" → Tools; \"Read details\" → Resources; \"Draft an update\" → Prompts. The final tally: \"2 tools · 1 resource · 1 prompt\".",
+      "part": 5
+    },
+    {
+      "n": 28,
+      "narration": "Setup takes a minute. You need Python 3.11 or newer. Make a folder, create a virtual environment, and install the official SDK: pip install mcp, with \"cli\" in square brackets. That extra adds the mcp command, which we'll use for testing. If you use uv, uv add does the same job. This video uses version 2 of the SDK.",
+      "visuals": "PowerShell mock-up types the venv, activate and `pip install \"mcp[cli]\"` lines. A \"Mac/Linux\" chip. Chips: \"Python 3.11+\", \"mcp 2.x\", \"uv add \\\"mcp[cli]\\\" also works\". Source tag: MCP Python SDK docs.",
+      "part": 5
+    },
+    {
+      "n": 29,
+      "narration": "Here's the top of the file. Import MCPServer, create one, and give it a name. That's your server. A heads-up if you've seen older examples: they import FastMCP. In version 2 of the Python SDK, FastMCP was renamed to MCPServer, and the old import now fails with an error that tells you exactly that. Below it, two small helpers load and save the JSON file.",
+      "visuals": "`CodePanel`: lines 1–17 of `matters_server.py`. Highlight `from mcp.server import MCPServer` and `mcp = MCPServer(\"Matter Tracker\")`. An inset terminal shows the real FastMCP error (trimmed after \"MCPServer\"). Then highlight `load()` / `save()`.",
+      "part": 5
+    },
+    {
+      "n": 30,
+      "narration": "Now the first tool. It's a normal Python function with a decorator: at mcp dot tool. The SDK turns it into an MCP tool for you. The function name becomes the tool name. The docstring becomes the description the model reads. And the type hints become the input schema: text is a string. Search matters takes some text, and returns every matter whose client or title contains it.",
+      "visuals": "`CodePanel`: the `search_matters` block, with the decorator's `annotations=...` argument dimmed until scene 34. Three colour-coded callouts: function name → \"tool name\", docstring → \"description\", `text: str` → \"input schema\". The return list is highlighted: \"id · client · title\".",
+      "part": 5
+    },
+    {
+      "n": 31,
+      "narration": "Here's what a client actually receives when it asks for the list of tools. The name. The description from our docstring. And an input schema with one required string called text. The SDK even builds an output schema from the return type. We didn't write any of this JSON. It all came from one decorated function. That's why clear names, docstrings and types matter: they're what the model sees.",
+      "visuals": "Split: the decorated function on the left, the real `tools/list` JSON (from \"Real outputs\") on the right. Matching colours draw lines from each Python part to its JSON field. Caption: \"Real capture · tools/list\".",
+      "part": 5
+    },
+    {
+      "n": 32,
+      "narration": "The second tool logs time. It takes a matter id, a number of minutes as an integer, and a short note. It finds the matter, adds a time entry with today's date, saves the file, and returns the new total. If the id doesn't exist, it raises ToolError, and that detail matters. When we first wrote this with a plain ValueError, the model only saw \"Error executing tool log_time\", with no reason. ToolError sends your message through: no matter with id M-9999. Now the model can fix its mistake and try again.",
+      "visuals": "`CodePanel`: the `log_time` block. Walk through `minutes: int`, the append and the `return`. Then the interim `raise ValueError` line (struck) next to its real result card \"Error executing tool log_time\" (red, \"No reason\"). It morphs to `raise ToolError(...)`, with the real result \"…: No matter with id M-9999\" (green tick, \"Model can fix it\").",
+      "part": 5
+    },
+    {
+      "n": 33,
+      "narration": "And because minutes is typed as an integer, the SDK checks it before your code runs. If the model sends \"half an hour\", the call is rejected with a clear validation error, and your function never sees the bad data.",
+      "visuals": "A request card `minutes: \"half an hour\"` hits a shield on the function boundary. The real error, trimmed: \"Input should be a valid integer\". The function body stays untouched, with a \"Never runs\" chip.",
+      "part": 5
+    },
+    {
+      "n": 34,
+      "narration": "There's one more thing on those decorators: annotations. They're hints about how a tool behaves. Search matters is marked read only, because it never changes anything. Log time is marked not destructive, because it adds a time entry but never deletes or overwrites one. A host can use these hints to decide what to run straight away and what to ask about. They're hints, not guarantees, so a host should only rely on them from servers it trusts.",
+      "visuals": "`CodePanel`: the two decorator lines, `@mcp.tool(annotations=ToolAnnotations(read_only_hint=True))` and `@mcp.tool(annotations=ToolAnnotations(destructive_hint=False))`, highlighted. Inset: the matching `tools/list` fields `\"readOnlyHint\": true` and `\"destructiveHint\": false`. A generic host shows `search_matters` \"runs\" and `log_time` \"asks first\". Chip: \"Hints, not guarantees\".",
+      "part": 5
+    },
+    {
+      "n": 35,
+      "narration": "Next, the resource. Its decorator takes a URI template: matter colon slash slash, then matter id in curly braces. The placeholder becomes the function's argument. Read matter colon slash slash M-1042, and you get that matter's full record, including the time entry we just logged.",
+      "visuals": "`CodePanel`: the `matter` block. A line from `{matter_id}` to the argument `matter_id: str`. Then the real resource read output (M-1042 with the 2026-12-03 entry highlighted: \"Called landlord about rent review clause\").",
+      "part": 5
+    },
+    {
+      "n": 36,
+      "narration": "Then the prompt. At mcp dot prompt, on a function that takes a matter id. It returns the instructions as a string: write a five-sentence status update for the client, saying what we did, what's next, and what we need from them, with no legal jargon. It adds the matter's record underneath, so the model has the facts. The returned string becomes a user message.",
+      "visuals": "`CodePanel`: the `client_update` block. Highlight the instruction text, then `+ matter(matter_id)`. The real `prompts/get` result: one \"user\" message card with the instruction and the M-1042 JSON under it.",
+      "part": 5
+    },
+    {
+      "n": 37,
+      "narration": "Last, the bottom of the file: if this file is run directly, call mcp dot run. With no arguments, that's the stdio transport. And one rule for stdio servers: never print to standard output, because that stream is the protocol. When we added a single print to a tool, the client logged \"Failed to parse JSONRPC message from server\". Our test client skipped the bad line, but the docs warn it can break the connection. Send logs to standard error instead. Python's logging module does that by default.",
+      "visuals": "`CodePanel`: the last two lines. Then the stdio pipes from scene 11: a `print(\"searching for\", text)` line (interim, red cross) drops a stray text block into the \"stdout\" pipe between JSON messages. The real client log line appears. A green path: `logging` → \"stderr\". Source tag: MCP docs, \"Never write to stdout\".",
+      "part": 5
+    },
+    {
+      "n": 38,
+      "narration": "Before connecting it to an AI, test it on its own. Run mcp dev with the file name, and the MCP Inspector opens in your browser. It uses Node.js behind the scenes, so install that first. You can list the tools, call them with your own inputs, read resources and try prompts, with no model involved. If something's wrong, you see the exact request and response.",
+      "visuals": "Terminal: `mcp dev matters_server.py`. Then a simple original Inspector-style mock-up (no logo): tabs \"Tools · Resources · Prompts\", `log_time` selected, three input fields, a \"Run\" button, and the real result `Logged 30 min on M-1042. Total: 75 min.` A \"Needs Node.js\" chip.",
+      "part": 5
+    },
+    {
+      "n": 39,
+      "narration": "You can also test from code. The same SDK includes a client, and you can hand it the server object directly, in memory, with no process to start. That makes ordinary Python tests easy. Our test file checks two things: searching for Rivera finds matter M-1042, and logging time on a matter that doesn't exist returns a useful error. Run pytest, and both pass in about half a second. Run them after every change, before any AI touches your server.",
+      "visuals": "`CodePanel`: `test_server.py`, with `async with Client(matters_server.mcp) as client:` highlighted (\"In memory · no process\") and the two `assert` lines. Terminal: `pytest -q` → `2 passed in 0.51s` (real). A loop arrow: \"Change → test → then connect\".",
+      "part": 5
+    },
+    {
+      "n": 40,
+      "narration": "Now connect it. In Claude Code, type claude mcp add matters, two dashes, then the Python inside your virtual environment and the full path to the server file. Use full paths, because the host may start the server from a different folder. Open a session, type slash mcp, and matters shows as connected, with our two tools and our prompt.",
+      "visuals": "Terminal types the scene-36 `claude mcp add` line. Callouts: \"venv Python\" and \"full path\". The plug motif: the \"Matters\" plug clicks into the host. A `/mcp` panel: \"matters · connected\" · tools `search_matters`, `log_time` · prompt `client_update` (real names from the capture).",
+      "part": 5
+    },
+    {
+      "n": 41,
+      "narration": "Let's ask: log 30 minutes on the Rivera Bakery lease, I called the landlord about the rent review clause. The model doesn't know the matter id yet, so it calls search matters with Rivera first. It gets back M-1042, then asks permission to call log time with 30 minutes and the note. Approve it, and the server replies: logged 30 minutes on M-1042, total 75 minutes. That's two tool calls from one sentence, and the model chose both.",
+      "visuals": "Claude Code-style session mock-up, labelled **\"Example output\"**: the user message → tool card `search_matters {\"text\": \"Rivera\"}` → result `M-1042` → permission prompt for `log_time {\"matter_id\": \"M-1042\", \"minutes\": 30, \"note\": \"Called landlord about rent review clause\"}` → \"Allow\" → the real server result `Logged 30 min on M-1042. Total: 75 min.` → a short final reply.",
+      "part": 5
+    },
+    {
+      "n": 42,
+      "narration": "The prompt shows up too. Type a slash, pick client update from the matters server, and give it the matter id. The host fetches the prompt, which already contains the matter's details, and the model writes the update. You get the same well-written request every time, without retyping it.",
+      "visuals": "Same session mock-up (\"Example output\"): a slash menu with `/mcp__matters__client_update`, the argument `M-1042`, then a five-sentence plain-English update (generated at capture time; see \"Before upload\").",
+      "part": 5
+    },
+    {
+      "n": 43,
+      "narration": "Want to share it with others? Change one line: call mcp dot run with transport set to streamable http. Now the server listens on your own machine, on port 8000, at slash mcp, and any MCP client can connect to that address. In Claude Code, you'd add it with transport http and that URL. And because the 2026 spec is stateless, you can run several copies of the same server behind a load balancer. As long as your data lives somewhere shared, like a database, any copy can answer any request.",
+      "visuals": "`CodePanel`: the last line morphs to `mcp.run(transport=\"streamable-http\")`. Terminal: the real `Uvicorn running on http://127.0.0.1:8000`. URL chip: `http://127.0.0.1:8000/mcp`. Then three server copies behind a \"Load balancer\" box, all reading one database cylinder. Chip: \"Stateless = easy to scale\".",
+      "part": 5
+    },
+    {
+      "n": 44,
+      "narration": "Before a server goes on the internet, it needs authentication, and MCP uses OAuth for that. Here's the idea. The host connects without a token, and your server answers: unauthorized, and here's where to sign in. The host opens that sign-in page, you approve access, and the host gets an access token. From then on, the token goes with every request, and your server checks it every time. Local stdio servers skip all of this, and get any keys they need from environment variables instead.",
+      "visuals": "Numbered sequence: (1) host → server, no token; (2) server → host \"401 Unauthorized · sign in here\"; (3) a generic consent page at `auth.matters.example` with \"Allow access\"; (4) a token card arrives at the host; (5) each request carries \"Authorization: Bearer …\" and the server ticks it. Side chip: \"stdio · keys from environment variables\". Source tag: MCP spec, Authorization.",
+      "part": 5
+    },
+    {
+      "n": 45,
+      "narration": "Here's where it gets really useful. A host isn't magic. It's a program that does three things: it connects to MCP servers, shows their tools to a model, and runs the tools the model asks for. So you can write your own. Let's build a tiny AI app, about 50 lines of Python, that manages our matters through our MCP server. It's the same idea as Claude Code, just much smaller.",
+      "visuals": "Chapter card 6 \"Your own AI app\". The amber host box opens to show three gears: \"Connect\", \"Show tools\", \"Run tools\". An `app.py` file card: \"≈ 50 lines\". The \"Matters\" plug from chapter 5 clicks into this new, small host.",
+      "part": 6
+    },
+    {
+      "n": 46,
+      "narration": "It uses two libraries: the MCP client we've already met, and Anthropic's Python library to call Claude. Calling the API costs money, so you'll need an Anthropic account with credits. First, connect to the server over stdio, exactly the way Claude Code did, and ask for its list of tools. Then convert each tool into the shape the Claude API expects: a name, a description and an input schema. MCP and the API describe tools almost the same way, so it's one line per field.",
+      "visuals": "`CodePanel`: `app.py` lines 1–18 (imports, `claude = anthropic.AsyncAnthropic()`, `StdioServerParameters`, `async with Client(server) as mcp:`, `list_tools()`, and the `tools = [...]` conversion). Three matching arrows from the MCP fields (`name`, `description`, `input_schema`) to the API fields. Chip: \"Paid API · credits needed\".",
+      "part": 6
+    },
+    {
+      "n": 47,
+      "narration": "Now the loop. Send the question and the tools to the model. If it answers with a tool request, take each tool use block, call that tool on the MCP server, and send the results back, each one matched to the request it answers. Then ask the model again. Keep going until it stops asking for tools, then print its final answer. That loop is the heart of every AI agent, and MCP is what plugs real tools into it.",
+      "visuals": "`CodePanel`: the `while True:` loop in `app.py`. Highlights in order: `messages.create(... tools=tools ...)`, `if response.stop_reason != \"tool_use\": break`, `mcp.call_tool(block.name, block.input)`, `\"tool_use_id\": block.id`, `messages.append(...)`. A circular diagram beside it: \"Ask model → tool request → call MCP server → send result → ask again\". Small chips on the request: \"model: claude-opus-5-5\", \"fallbacks: default\" (\"If the model declines, the API retries on a fallback model\").",
+      "part": 6
+    },
+    {
+      "n": 48,
+      "narration": "Run it with the request: log 30 minutes on the Rivera Bakery lease, I called the landlord about the rent review clause. The app prints each tool call as it happens. First search matters, with Rivera. Then log time, on M-1042, with 30 minutes and the note. And the model replies that the time is logged, with the new total of 75 minutes. Our own AI app, using our own MCP server.",
+      "visuals": "Terminal mock-up, labelled **\"Example output\"**: `python app.py Log 30 minutes on the Rivera Bakery lease…`, then `  -> search_matters {'text': 'Rivera'}`, `  -> log_time {'matter_id': 'M-1042', 'minutes': 30, 'note': 'Called landlord about rent review clause'}`, then a short final reply naming the 75-minute total. The server-side results are real; the model's choices and final wording come from the live run (see \"Before upload\").",
+      "part": 6
+    },
+    {
+      "n": 49,
+      "narration": "Two shortcuts are worth knowing. Anthropic's Python library has helpers, currently in beta, that convert MCP tools for you, so you don't write that conversion yourself. And if your server is remote, the Claude API can connect to it for you: you give the server's URL in the request, and Anthropic's side acts as the MCP client. That connector is also in beta, and it only works with remote servers. So for a local server like ours, the loop we just wrote is the way to go.",
+      "visuals": "Two cards. (1) \"SDK helpers (beta)\": the `tools = [...]` lines shrink into a single helper call, labelled \"anthropic[mcp] · mcp_tool()\". (2) \"MCP connector (beta)\": your app → Claude API (cloud) → remote server at `https://mcp.matters.example/mcp`; a \"Remote only\" chip. A local laptop server is shown greyed with an arrow back to \"Write the loop\". Source tag: Anthropic docs.",
+      "part": 6
+    },
+    {
+      "n": 50,
+      "narration": "Last part: what makes a good server, not just one that technically works. First, design tools around tasks, not around your API. Turning every endpoint into a tool gives the model fifty choices and plenty of ways to get it wrong. A few tools that match what people actually do, like search matters and log time, work better.",
+      "visuals": "Chapter card 7 \"Designing a good server\". Left: 50 tiny endpoint tools in a grid, with a confused core. Right: two clear tool cards, `search_matters` and `log_time`, with a confident core. Tip chip \"1 · Tasks, not endpoints\".",
+      "part": 7
+    },
+    {
+      "n": 51,
+      "narration": "Second, write for the model: clear names, a one-line description of when to use each tool, and specific types. Third, return only what's needed. Our search returns the id, client and title, not every time entry, because everything a tool returns takes up room in the model's context. Fourth, make errors useful. Say what went wrong and how to fix it.",
+      "visuals": "Tip chips \"2 · Write for the model\", \"3 · Return only what's needed\", \"4 · Useful errors\". Visual for 3: a context-window bar fills slowly with the short search result, and fast with a full dump (struck). Visual for 4: the scene 32 before/after error cards, small.",
+      "part": 7
+    },
+    {
+      "n": 52,
+      "narration": "Fifth, be careful with actions. Keep reading and writing in separate tools, and mark them with annotations, so a host can allow the safe ones and ask about the rest. Check every input on the server, even though the model sent it. And give the server only the access it needs. Keys and passwords go in environment variables, never in the code, and never in a tool's result.",
+      "visuals": "Tip chip \"5 · Careful with actions\". Two tool cards: `search_matters` \"read · auto-allow\" and `log_time` \"write · ask first\". A check gate on the server. A key card in an \"env var\" box with a padlock; a key inside a tool result card is struck through.",
+      "part": 7
+    },
+    {
+      "n": 53,
+      "narration": "Finally, a look past the basics. MCP has an extension system for optional features that hosts and servers can choose to support. Three to know about. MCP Apps let a tool show an interactive interface, like a chart or a form, right inside the conversation. Tasks are for long-running work that the host can check on later. And Skills over MCP share step-by-step instructions with agents. You don't need any of them to start, but they show where MCP is heading.",
+      "visuals": "Three cards slide out of a teal \"Extensions · opt-in\" drawer: \"MCP Apps\" (a small chart and form inside a chat bubble), \"Tasks\" (a progress bar with \"check back later\"), \"Skills over MCP\" (a checklist card). Source tag: MCP 2026-07-28 release notes.",
+      "part": 7
+    },
+    {
+      "n": 54,
+      "narration": "So here's everything in one minute. MCP is an open standard that connects AI apps to tools and data. A host runs one client for each server. The messages are JSON-RPC, sent over stdio for local servers, or Streamable HTTP for remote ones, with OAuth to protect them. Servers offer tools the model calls, resources the app reads, and prompts the user picks. To build a server, plan your building blocks, write plain Python functions with decorators, test them, and connect them to a host. To build your own AI app, connect to the server, hand its tools to a model, and run the loop. Then keep it small, clear and safe.",
+      "visuals": "The roadmap strip from scene 2 returns, and each step ticks with the narration. The plug motif in the middle: host, clients, servers. The three building-block cards with \"Model · App · You\". Two build strips: \"Server: Plan → Decorate → Test → Connect\" and \"App: Connect → List tools → Loop\".",
+      "part": 8
+    },
+    {
+      "n": 55,
+      "narration": "The server is under 70 lines, the app is about 50, and all the code is linked in the description. Coming up in this series, we'll build an MCP server for an app from scratch, in 20 minutes. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Build an MCP Server for Your Own App in 20 Minutes\" (coming soon) and the newest published video. Pass a `subscribeLine` (Outro's default mentions build-alongs).",
+      "part": 8
+    }
+  ]
+}

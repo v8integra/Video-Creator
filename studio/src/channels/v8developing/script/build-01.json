@@ -1,0 +1,1280 @@
+{
+  "id": "build-01",
+  "title": "Building a Habit Tracker with Claude Code",
+  "scenes": [
+    {
+      "n": 1,
+      "type": "intro",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Today I'm building a habit tracker with Claude Code, from a written plan, in ten slices. Claude writes the code. I make the decisions, test the app, and read the code before anything gets committed. Here's what we're building.",
+      "part": 1
+    },
+    {
+      "n": 2,
+      "type": "demo",
+      "slice": 10,
+      "who": "me",
+      "label": "The finished app",
+      "narration": "You add the habits you want to build, each with its own color. Every day, you check them off, and the progress bar fills up as you go. Each habit keeps a streak, the little flame, that grows for every day in a row you keep it going. Tap a habit, and you get its stats and a twelve-week calendar. There's a settings page to back up your data and bring it back. Everything is saved in your browser, so there's no account and no server.",
+      "footage": {
+        "from": 4704,
+        "to": 4767,
+        "kind": "demo",
+        "crop": [
+          640,
+          614,
+          650,
+          282
+        ]
+      },
+      "part": 2
+    },
+    {
+      "n": 3,
+      "type": "plan",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "It all starts with a plan. It says what the app must do, what's left out on purpose, how the data is stored, the exact rules for counting a streak, and ten slices to build in order. Claude builds one slice, then stops and waits for my OK.",
+      "part": 3
+    },
+    {
+      "n": 4,
+      "type": "footage",
+      "slice": 0,
+      "who": "claude",
+      "label": "Plan review",
+      "narration": "Before writing any code, Claude reads the whole plan and pushes back. It finds two gaps in my workflow, and ten questions the plan doesn't answer. Should a deleted habit take its history with it? Does the calendar start on Sunday or Monday? Can you check off a day before the habit existed?",
+      "footage": {
+        "from": 88,
+        "to": 109,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 3
+    },
+    {
+      "n": 5,
+      "type": "problem",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This is the first fix of the build, and it happens before any code. Claude proposes seven exact edits to the plan and marks every answer it had to pick, so I can change it. I read them, approve them, and only then does slice one start.",
+      "problem": "My plan had two workflow gaps and ten questions it didn't answer.",
+      "fix": "Claude proposed seven plan edits, and marked its own picks. I approved them before any code.",
+      "fixPhrase": "Claude proposes seven",
+      "fixWho": "me",
+      "part": 3
+    },
+    {
+      "n": 10,
+      "type": "kickoff",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice one is setup: the project, the test runner, and a blank Today page, with the app and the tests both running. Most of these files come from Vite's starter template.",
+      "planLine": "Vite + React + TS, Vitest, folder structure, a blank Today page, `npm run dev` and `npm test` both working.",
+      "files": [
+        "package.json",
+        "vite.config.ts",
+        "tsconfig.app.json",
+        "src/main.tsx",
+        "src/App.tsx",
+        "TodayPage.tsx",
+        "styles.css",
+        "App.test.tsx"
+      ],
+      "filesPhrase": "Most of these files",
+      "part": 4
+    },
+    {
+      "n": 11,
+      "type": "footage",
+      "slice": 1,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude creates the project, installs the packages the plan allows, and opens the page in its own browser to make sure it loads.",
+      "footage": {
+        "from": 290,
+        "to": 412,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 4
+    },
+    {
+      "n": 12,
+      "type": "problem",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Then it finds a problem in my own setup. The type-check command in my CLAUDE dot M D file checks nothing at all. Claude proves it with a deliberate type error: my command reports success, and the right one catches it. So it adds a proper type-check script, and asks before changing my file.",
+      "problem": "The type-check command in my CLAUDE.md checked nothing.",
+      "fix": "Proved it with a deliberate type error, added `npm run typecheck`, and asked before editing my file.",
+      "fixPhrase": "Claude proves it",
+      "fixWho": "claude",
+      "part": 4
+    },
+    {
+      "n": 130,
+      "type": "footage",
+      "slice": 1,
+      "who": "me",
+      "label": "Checkpoint",
+      "narration": "When I'm happy with a slice, I run one command with a short note. The checkpoint runs the tests, writes my note into the build log, commits, and tags the slice.",
+      "footage": {
+        "from": 493,
+        "to": 522,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 4
+    },
+    {
+      "n": 13,
+      "type": "log",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "My note goes into the log word for word, so the history shows what I thought at each step. Every slice ends this way.",
+      "hash": "b69389a · slice-1",
+      "glowPhrase": "My note",
+      "lesson": "Test your checks: a check that never fails proves nothing.",
+      "lessonPhrase": "Every slice",
+      "log": {
+        "slice": 1,
+        "title": "Project setup",
+        "line": 5,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Yes, update the plan's suggested CLAUDE.md too. Lets continue",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "Vite + React + TS, strict mode, a blank Today page, Vitest"
+          },
+          {
+            "label": "Tests",
+            "text": "1 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 4
+    },
+    {
+      "n": 20,
+      "type": "kickoff",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice two is the heart of the app: the date and streak logic, as pure functions, with tests. No screens yet. Two code files and their tests.",
+      "planLine": "Pure functions in `src/lib/streaks.ts` and `src/lib/dates.ts` with the tests above. No UI yet.",
+      "files": [
+        "src/lib/dates.ts",
+        "src/lib/streaks.ts",
+        "dates.test.ts",
+        "streaks.test.ts"
+      ],
+      "filesPhrase": "Two code files",
+      "part": 5
+    },
+    {
+      "n": 21,
+      "type": "footage",
+      "slice": 2,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude writes the functions and the tests together, then runs them across six different time zones, because dates are where apps like this usually break.",
+      "footage": {
+        "from": 533,
+        "to": 612,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 41,
+      "part": 5
+    },
+    {
+      "n": 22,
+      "type": "code",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the current streak, written out line by line. If today isn't done yet but yesterday is, it counts from yesterday, so you still have today to keep it alive. Then it walks back one day at a time until it finds a gap.",
+      "note": "Counts from yesterday if today is not done yet",
+      "notePhrase": "If today",
+      "codeKey": "2",
+      "part": 5
+    },
+    {
+      "n": 23,
+      "type": "problem",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Then my first mistake. I run the tests and get an error, and I tell Claude the tests are pointing at the wrong folder. They weren't. My terminal had opened in my home folder instead of the project. Claude explains it, then opens a new terminal in the right place, and all forty-one tests pass.",
+      "problem": "I thought the tests were pointing at the wrong folder.",
+      "fix": "My terminal was in the wrong folder. Claude opened one in the project folder, and 41 tests passed.",
+      "fixPhrase": "Claude explains it",
+      "fixWho": "claude",
+      "part": 5
+    },
+    {
+      "n": 24,
+      "type": "log",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "My checkpoint note says it plainly: the code looks clean, but I need to check why my terminal opens in the wrong place.",
+      "hash": "f6d970f · slice-2",
+      "glowPhrase": "My checkpoint note",
+      "lesson": "When a test fails, check where you ran it before blaming the code.",
+      "lessonPhrase": "the wrong place",
+      "log": {
+        "slice": 2,
+        "title": "Date and streak logic",
+        "line": 17,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "The code looks clean. Need to check why the terminal is opening in incorrect locations.",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "dates.ts and streaks.ts, 40 tests incl. leap day and daylight saving"
+          },
+          {
+            "label": "Tests",
+            "text": "41 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 5
+    },
+    {
+      "n": 30,
+      "type": "kickoff",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice three is storage: loading and saving everything in the browser, and surviving missing or broken data without crashing. One types file, one storage file, and its tests.",
+      "planLine": "`src/lib/storage.ts` to load and save `AppData`, with safe handling of missing or broken data, plus tests.",
+      "files": [
+        "src/lib/types.ts",
+        "src/lib/storage.ts",
+        "storage.test.ts"
+      ],
+      "filesPhrase": "One types file",
+      "part": 6
+    },
+    {
+      "n": 31,
+      "type": "code",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Loading never throws. Instead it returns a status: ok, empty on a first visit, corrupt when the saved data can't be read, or unavailable when the browser blocks storage. The screen can then show the right notice.",
+      "note": "Never crashes: it returns ok, empty, corrupt or unavailable",
+      "notePhrase": "it returns a status",
+      "codeKey": "3",
+      "part": 6
+    },
+    {
+      "n": 32,
+      "type": "problem",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude spots a problem the plan didn't. When saved data is broken, the app starts fresh, but the very next save overwrites the broken copy, so someone could lose data that was only slightly damaged. That's a change to the plan, so I make the call: we add it as its own step, three b.",
+      "problem": "Broken saved data would be overwritten by the next save.",
+      "fix": "My call: a separate change, 3b, which backs up the broken copy first.",
+      "fixPhrase": "That's a change",
+      "fixWho": "me",
+      "part": 6
+    },
+    {
+      "n": 330,
+      "type": "footage",
+      "slice": 3,
+      "who": "me",
+      "label": "My call",
+      "narration": "My answer is short: yes, as a three b change. Claude doesn't build it yet. It writes the plan edit first, and waits.",
+      "footage": {
+        "from": 1040,
+        "to": 1062,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 6
+    },
+    {
+      "n": 33,
+      "type": "kickoff",
+      "slice": "3b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Three b goes into the plan under changes during the build, and gets built only after I approve the wording.",
+      "planLine": "before starting fresh from broken saved data, copy it to `habit-tracker:v1:backup` so the next save can't destroy it",
+      "files": [
+        "habit-tracker-plan.md",
+        "src/lib/storage.ts",
+        "storage.test.ts"
+      ],
+      "filesPhrase": "gets built only",
+      "section": "## Changes during the build",
+      "part": 6
+    },
+    {
+      "n": 34,
+      "type": "code",
+      "slice": "3b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The fix is small: copy the broken text to a backup key, and if even that fails, carry on anyway.",
+      "note": "Copy the broken data aside before starting fresh",
+      "notePhrase": "copy the broken text",
+      "codeKey": "3b",
+      "part": 6
+    },
+    {
+      "n": 35,
+      "type": "log",
+      "slice": "3b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Three b gets its own checkpoint, so the history shows exactly where the plan changed and why.",
+      "hash": "c51fc27 · slice-3b",
+      "glowPhrase": "exactly where the plan",
+      "lesson": "Changes go into the plan first, then into the code.",
+      "lessonPhrase": "and why",
+      "log": {
+        "slice": "3b",
+        "title": "Back up broken data",
+        "line": 38,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code looks good.",
+            "isNew": true
+          },
+          {
+            "label": "Plan changes",
+            "text": "3b · Back up broken data, from my slice 3 note"
+          },
+          {
+            "label": "Tests",
+            "text": "86 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 6
+    },
+    {
+      "n": 40,
+      "type": "kickoff",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice four is the biggest one: the Today screen. Adding habits, checking them off, the progress bar, and a friendly empty state. That's seven components, two hooks, and a few small helpers.",
+      "planLine": "Add habits, list them, check off today, progress bar, empty state.",
+      "files": [
+        "TodayPage",
+        "HabitCard",
+        "AddHabitForm",
+        "ColorPicker",
+        "ProgressBar",
+        "EmptyState",
+        "useAppData",
+        "useToday",
+        "colors.ts",
+        "ids.ts"
+      ],
+      "filesPhrase": "That's seven components",
+      "part": 7
+    },
+    {
+      "n": 41,
+      "type": "footage",
+      "slice": 4,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "This slice takes Claude about five minutes. It writes the screen, then adds three habits through the real page, reloads, and checks that everything is still there, at phone and desktop width.",
+      "footage": {
+        "from": 1266,
+        "to": 1560,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 130,
+      "part": 7
+    },
+    {
+      "n": 42,
+      "type": "problem",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "And here's a mistake from Claude. Its first version saved data from inside a React effect, a pattern that causes subtle bugs. The linter flagged it, and Claude moved the save into the change itself.",
+      "problem": "Claude saved data from inside a React effect.",
+      "fix": "The linter flagged it, and Claude moved the save into the change itself.",
+      "fixPhrase": "The linter flagged it",
+      "fixWho": "claude",
+      "part": 7
+    },
+    {
+      "n": 43,
+      "type": "code",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "It also changed one thing in the plan, and told me. The plan says to make IDs with random U U I D, but browsers only allow that on secure pages. Open the app on your phone over Wi-Fi, and adding a habit would crash. So there's a fallback.",
+      "note": "A fallback for phones on plain HTTP",
+      "notePhrase": "So there's a fallback",
+      "codeKey": "4",
+      "part": 7
+    },
+    {
+      "n": 44,
+      "type": "footage",
+      "slice": 4,
+      "who": "me",
+      "label": "My test",
+      "narration": "My turn. I add walking, push-ups and sprints, then a meditation habit, and pick a color for each. It all works.",
+      "footage": {
+        "from": 1766,
+        "to": 1808,
+        "kind": "chat",
+        "crop": [
+          800,
+          650,
+          520,
+          250
+        ]
+      },
+      "part": 7
+    },
+    {
+      "n": 45,
+      "type": "log",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint four: a hundred and thirty tests, and the app works.",
+      "hash": "1d43c9a · slice-4",
+      "glowPhrase": "Checkpoint four",
+      "lesson": "Ask the AI to tell you when it changes the plan, and why.",
+      "lessonPhrase": "and the app works",
+      "log": {
+        "slice": 4,
+        "title": "Today view",
+        "line": 49,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code is clean. App runs correctly. Lets continue",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "7 components, 2 hooks, colors.ts, habits.ts, ids.ts"
+          },
+          {
+            "label": "Tests",
+            "text": "130 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 7
+    },
+    {
+      "n": 50,
+      "type": "kickoff",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice five puts the streak on each card, and it has to update the moment you check a habit off. One new component, and small changes to the card.",
+      "planLine": "Show the current streak on each card; it updates when checking or unchecking.",
+      "files": [
+        "StreakBadge.tsx",
+        "HabitCard.tsx",
+        "TodayPage.tsx",
+        "styles.css",
+        "App.test.tsx"
+      ],
+      "filesPhrase": "One new component",
+      "part": 8
+    },
+    {
+      "n": 51,
+      "type": "code",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The badge shows a flame and a number, but a screen reader hears the words: twelve-day streak.",
+      "note": "Screen readers hear \"12-day streak\", not an emoji",
+      "notePhrase": "a screen reader",
+      "codeKey": "5",
+      "part": 8
+    },
+    {
+      "n": 510,
+      "type": "footage",
+      "slice": 5,
+      "who": "claude",
+      "label": "Claude's call",
+      "narration": "Claude also made one small call on its own, and said so. With no streak, the card shows nothing instead of a zero. The plan didn't say, and it's a one-line change if I disagree.",
+      "footage": {
+        "from": 1975,
+        "to": 2000,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 8
+    },
+    {
+      "n": 52,
+      "type": "footage",
+      "slice": 5,
+      "who": "me",
+      "label": "My test",
+      "narration": "I add walking, sit-ups and push-ups, then check two of them off. The flame shows up right away, and the progress bar moves.",
+      "footage": {
+        "from": 2121,
+        "to": 2157,
+        "kind": "chat",
+        "crop": [
+          760,
+          610,
+          560,
+          300
+        ]
+      },
+      "part": 8
+    },
+    {
+      "n": 53,
+      "type": "problem",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This time, the surprise is me. I liked it so much that I committed the code to GitHub myself, before running the checkpoint. Claude noticed, and adjusted: the checkpoint only adds the log entry, and the tag goes on top.",
+      "problem": "I committed the slice myself, before the checkpoint.",
+      "fix": "Claude noticed, and the checkpoint added only the log entry and the tag.",
+      "fixPhrase": "Claude noticed",
+      "fixWho": "claude",
+      "part": 8
+    },
+    {
+      "n": 54,
+      "type": "log",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So the log says exactly what happened: the code landed in my own commit.",
+      "hash": "32a308c · slice-5",
+      "glowPhrase": "So the log",
+      "lesson": "A good workflow bends when you break it, instead of failing.",
+      "lessonPhrase": "my own commit",
+      "log": {
+        "slice": 5,
+        "title": "Streaks on cards",
+        "line": 66,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code as been reviewed, all looks clean. App tested, full functional. Committed to Github.",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "The code landed in my own commit feab938; this adds the log entry"
+          },
+          {
+            "label": "Tests",
+            "text": "137 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 8
+    },
+    {
+      "n": 60,
+      "type": "kickoff",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice six is the habit detail screen: stats, and the twelve-week calendar heatmap, where you can still change the last seven days. This one touches the most files.",
+      "planLine": "Detail screen, stats, 12-week heatmap, toggling the last 7 days.",
+      "files": [
+        "heatmap.ts",
+        "HabitDetail.tsx",
+        "Heatmap.tsx",
+        "HeatmapCell.tsx",
+        "StatTile.tsx",
+        "useRoute.ts",
+        "App.tsx",
+        "HabitCard.tsx"
+      ],
+      "filesPhrase": "This one touches",
+      "part": 9
+    },
+    {
+      "n": 61,
+      "type": "footage",
+      "slice": 6,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude builds the screen, then tests it with sample data: tapping today moves the streak from eight to nine, and the back button returns to the right card.",
+      "footage": {
+        "from": 2320,
+        "to": 2568,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 177,
+      "part": 9
+    },
+    {
+      "n": 62,
+      "type": "code",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This is the rule from my plan review, now in code. A day can only be changed if it's within the last seven days, and not before the habit existed.",
+      "note": "Only the last 7 days, never before the habit existed",
+      "notePhrase": "A day can only",
+      "codeKey": "6",
+      "part": 9
+    },
+    {
+      "n": 620,
+      "type": "footage",
+      "slice": 6,
+      "who": "claude",
+      "label": "Not in the plan",
+      "narration": "It also flags something it added that wasn't in the plan. The screen's address changes, so a phone's back gesture returns to Today instead of leaving the app. About fifty lines, no new package, and it offers to take it out.",
+      "footage": {
+        "from": 2568,
+        "to": 2600,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 63,
+      "type": "footage",
+      "slice": 6,
+      "who": "me",
+      "label": "My test",
+      "narration": "I check things off from the cards, and every streak and the progress bar update together.",
+      "footage": {
+        "from": 2767,
+        "to": 2785,
+        "kind": "chat",
+        "crop": [
+          760,
+          620,
+          640,
+          270
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 64,
+      "type": "problem",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Then my second slip. I typed the checkpoint command with a dot instead of a slash, so it never ran. Claude recognized what I meant, and ran the same checkpoint steps for me.",
+      "problem": "I typed .checkpoint instead of /checkpoint.",
+      "fix": "Claude recognized it and ran the same checkpoint steps.",
+      "fixPhrase": "Claude recognized",
+      "fixWho": "claude",
+      "part": 9
+    },
+    {
+      "n": 65,
+      "type": "log",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint six, with a hundred and seventy-seven tests.",
+      "hash": "bcf5354 · slice-6",
+      "glowPhrase": "Checkpoint six",
+      "lesson": "Decisions made in the plan review show up as code later.",
+      "lessonPhrase": "seventy-seven tests",
+      "log": {
+        "slice": 6,
+        "title": "Habit detail + heatmap",
+        "line": 77,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code is clean. App works good.",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "heatmap.ts, detail screen, URL hash for the Back button"
+          },
+          {
+            "label": "Tests",
+            "text": "177 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 70,
+      "type": "kickoff",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice seven is editing and deleting: rename, recolor, and delete with a confirm step, so nobody loses a habit by accident.",
+      "planLine": "Rename, recolor, delete with a confirm.",
+      "files": [
+        "habits.ts",
+        "useAppData.ts",
+        "HabitForm.tsx",
+        "DeleteConfirm.tsx",
+        "HabitDetail.tsx",
+        "TodayPage.tsx"
+      ],
+      "filesPhrase": "so nobody loses",
+      "part": 10
+    },
+    {
+      "n": 71,
+      "type": "code",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the confirm step. Focus starts on Cancel, the safe choice, and the Escape key backs out.",
+      "note": "Focus starts on Cancel, the safe choice",
+      "notePhrase": "Focus starts on Cancel",
+      "codeKey": "7",
+      "part": 10
+    },
+    {
+      "n": 72,
+      "type": "problem",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude's own browser check caught two problems the tests missed. If you opened a habit from a link and deleted it, keyboard focus got lost. And an edit Claude made from the command line didn't reach the live preview, so the delete button wasn't red. It fixed both, and added tests.",
+      "problem": "Two bugs the tests missed: lost focus after deleting, and a stale preview.",
+      "fix": "Found in its own browser check, fixed, and covered by new tests.",
+      "fixPhrase": "It fixed both",
+      "fixWho": "claude",
+      "part": 10
+    },
+    {
+      "n": 73,
+      "type": "footage",
+      "slice": 7,
+      "who": "claude",
+      "label": "A reminder",
+      "narration": "Then I said let's continue, without saving a checkpoint. Claude stopped me: starting slice eight first would mix the two slices into one commit.",
+      "footage": {
+        "from": 3212,
+        "to": 3236,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 10
+    },
+    {
+      "n": 74,
+      "type": "log",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So I save checkpoint seven first.",
+      "hash": "72dc7a8 · slice-7",
+      "glowPhrase": "checkpoint seven",
+      "lesson": "Tests prove what you thought of. A real browser finds the rest.",
+      "lessonPhrase": "So I save",
+      "log": {
+        "slice": 7,
+        "title": "Edit and delete",
+        "line": 90,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code is clean, app is clean, tests passing.",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "updateHabit, deleteHabit, HabitForm, DeleteConfirm"
+          },
+          {
+            "label": "Tests",
+            "text": "198 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 10
+    },
+    {
+      "n": 80,
+      "type": "kickoff",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice eight is settings: export your data to a file, import it back, or clear everything.",
+      "planLine": "Export, import and clear data.",
+      "files": [
+        "backup.ts",
+        "download.ts",
+        "SettingsPage.tsx",
+        "ConfirmPanel.tsx",
+        "useRoute.ts",
+        "App.tsx"
+      ],
+      "filesPhrase": "export your data",
+      "part": 11
+    },
+    {
+      "n": 81,
+      "type": "footage",
+      "slice": 8,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude builds the settings page, then tests all three actions in its own browser, without saving a single file to my computer.",
+      "footage": {
+        "from": 3298,
+        "to": 3585,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 235,
+      "part": 11
+    },
+    {
+      "n": 82,
+      "type": "code",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Importing is where bad files show up, so it never throws. Each kind of bad file gets its own plain message, and the current data is left alone.",
+      "note": "Every bad file gets a clear message",
+      "notePhrase": "Each kind",
+      "codeKey": "8",
+      "part": 11
+    },
+    {
+      "n": 83,
+      "type": "problem",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "A tiny one, but the kind that makes an app feel unfinished: the confirm message said delete all one habit. Claude caught it and fixed the wording for zero, one, and many.",
+      "problem": "The confirm message said \"deletes all 1 habit\".",
+      "fix": "Fixed the wording for zero, one and many habits.",
+      "fixPhrase": "Claude caught it",
+      "fixWho": "claude",
+      "part": 11
+    },
+    {
+      "n": 84,
+      "type": "footage",
+      "slice": 8,
+      "who": "me",
+      "label": "My test",
+      "narration": "I add one more habit and check a few off. Then I export everything and import it back, and both work.",
+      "footage": {
+        "from": 3760,
+        "to": 3777,
+        "kind": "chat",
+        "crop": [
+          760,
+          620,
+          640,
+          270
+        ]
+      },
+      "part": 11
+    },
+    {
+      "n": 85,
+      "type": "log",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint eight: import and export both work.",
+      "hash": "37577a2 · slice-8",
+      "glowPhrase": "Checkpoint eight",
+      "lesson": "Read every message your app shows. Small wording bugs add up.",
+      "lessonPhrase": "both work",
+      "log": {
+        "slice": 8,
+        "title": "Settings",
+        "line": 101,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code looks good. Tested import and export, both work correctly. Lets continue",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "backup.ts, SettingsPage, a shared ConfirmPanel"
+          },
+          {
+            "label": "Tests",
+            "text": "235 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 11
+    },
+    {
+      "n": 90,
+      "type": "kickoff",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice nine is polish: dark mode contrast, keyboard focus, the phone layout, and a small animation when you check something off.",
+      "planLine": "Dark mode, phone layout, keyboard focus states, small animations on check-off, final pass for accessibility.",
+      "files": [
+        "colors.ts",
+        "styles.css",
+        "HabitCard.tsx",
+        "useDocumentTitle.ts",
+        "favicon.svg",
+        "Accessibility.test.tsx"
+      ],
+      "filesPhrase": "a small animation",
+      "part": 12
+    },
+    {
+      "n": 91,
+      "type": "footage",
+      "slice": 9,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude measures every color pair for contrast in both themes, then runs a test that uses the whole app with the keyboard alone.",
+      "footage": {
+        "from": 3910,
+        "to": 4160,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 243,
+      "part": 12
+    },
+    {
+      "n": 92,
+      "type": "code",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the check-off pop. It only plays when you check a habit, not when you uncheck it, and it switches off for anyone who asks their system to reduce motion.",
+      "note": "Only when checking, and off with reduced motion",
+      "notePhrase": "It only plays",
+      "codeKey": "9",
+      "part": 12
+    },
+    {
+      "n": 93,
+      "type": "problem",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "One honest trade-off: to pass contrast on a white background, yellow had to turn mustard in light mode. Claude explained why, and left the choice with me.",
+      "problem": "Bright yellow failed contrast in light mode.",
+      "fix": "A darker, mustard yellow, with the trade-off explained.",
+      "fixPhrase": "Claude explained",
+      "fixWho": "claude",
+      "part": 12
+    },
+    {
+      "n": 930,
+      "type": "footage",
+      "slice": 9,
+      "who": "claude",
+      "label": "A known limit",
+      "narration": "And one known limit, stated plainly. The heatmap squares are twenty-one pixels on a phone, a little small to tap. They still pass the guideline because of the gaps between them, but Claude says so instead of hiding it.",
+      "footage": {
+        "from": 4150,
+        "to": 4180,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 12
+    },
+    {
+      "n": 94,
+      "type": "log",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint nine. No issues noted.",
+      "hash": "d1adef0 · slice-9",
+      "glowPhrase": "Checkpoint nine",
+      "lesson": "Accessibility is checked, not assumed.",
+      "lessonPhrase": "No issues",
+      "log": {
+        "slice": 9,
+        "title": "Polish",
+        "line": 115,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good, app runs good. No issues noted.",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "Theme-aware colors, focus rings, check-off pop, page titles"
+          },
+          {
+            "label": "Tests",
+            "text": "243 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 12
+    },
+    {
+      "n": 100,
+      "type": "kickoff",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The last slice is ship: a production build, deploy steps for a free host, and a readme.",
+      "planLine": "A production build, and deploy steps for a free static host (I'll pick the host). README with what the app does and how to run it.",
+      "files": [
+        "vite.config.ts",
+        "package.json",
+        "README.md"
+      ],
+      "filesPhrase": "deploy steps",
+      "part": 13
+    },
+    {
+      "n": 101,
+      "type": "code",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "One line matters most: relative paths, so the same build works at a site's root and under a sub-folder on GitHub Pages.",
+      "note": "One build that works on any static host",
+      "notePhrase": "relative paths",
+      "codeKey": "10",
+      "part": 13
+    },
+    {
+      "n": 102,
+      "type": "footage",
+      "slice": 10,
+      "who": "claude",
+      "label": "Claude checks it",
+      "narration": "Claude serves the build the way GitHub Pages would, then adds a habit, checks it off, reloads straight onto a detail page, and walks through every item in the plan's definition of done.",
+      "footage": {
+        "from": 4403,
+        "to": 4528,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 243,
+      "done": true,
+      "part": 13
+    },
+    {
+      "n": 1020,
+      "type": "footage",
+      "slice": 10,
+      "who": "claude",
+      "label": "My decision",
+      "narration": "The plan left the host up to me, so Claude stops there. It lists what each host would need, and says it won't push or deploy anything on its own.",
+      "footage": {
+        "from": 4526,
+        "to": 4560,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 13
+    },
+    {
+      "n": 103,
+      "type": "log",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Final checkpoint. The app is ready to deploy.",
+      "hash": "f998f10 · slice-10",
+      "glowPhrase": "Final checkpoint",
+      "lesson": "Finish with the definition of done, not a feeling.",
+      "lessonPhrase": "ready to deploy",
+      "log": {
+        "slice": 10,
+        "title": "Ship",
+        "line": 131,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "This looks good. We'll deploy it to Github pages after I push the remaining changes.",
+            "isNew": true
+          },
+          {
+            "label": "What changed",
+            "text": "base './', version 1.0.0, README with deploy steps"
+          },
+          {
+            "label": "Tests",
+            "text": "243 passed, 0 failed"
+          }
+        ]
+      },
+      "part": 13
+    },
+    {
+      "n": 110,
+      "type": "time",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So, how much time did that save? With Claude, the whole build took seventy-three minutes, and that includes the plan review and all of my own testing. Writing the same code and tests by hand would take someone who knows React and TypeScript roughly twenty-one to thirty-five hours. Those hand-coding times are estimates, but the gap is real.",
+      "part": 14
+    },
+    {
+      "n": 111,
+      "type": "outro",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That's the whole build: ten slices, two hundred forty-three tests, and ten problems caught and fixed along the way. Claude did the typing. I made the calls: what to build, what counts as correct, and when a slice was done. The plan and the code are linked below. Next time, we build something new.",
+      "part": 14
+    }
+  ]
+}

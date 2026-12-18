@@ -1,0 +1,1239 @@
+1
+00:00:00,767 --> 00:00:05,855
+Last lesson ended with machine code:
+instructions written as bits, the language
+
+2
+00:00:05,905 --> 00:00:07,386
+a CPU runs directly.
+
+3
+00:00:07,436 --> 00:00:09,556
+Nobody wants to write programs that way.
+
+4
+00:00:09,606 --> 00:00:14,016
+So today, you'll type one line of ordinary
+text, press Enter, and watch the computer
+
+5
+00:00:14,066 --> 00:00:15,316
+do what it says.
+
+6
+00:00:15,366 --> 00:00:19,113
+By the end of this lesson, you'll have
+written and run your first program twice:
+
+7
+00:00:19,163 --> 00:00:22,586
+once in your web browser, and once as a
+file on your own computer.
+
+8
+00:00:22,636 --> 00:00:25,304
+And you'll learn to read the error
+messages that show up when something
+
+9
+00:00:25,354 --> 00:00:26,329
+goes wrong.
+
+10
+00:00:26,379 --> 00:00:28,009
+Welcome back to The Night Classroom.
+
+11
+00:00:28,059 --> 00:00:32,319
+This is Lesson 3 of 78, still early in
+Year 1, foundations.
+
+12
+00:00:32,369 --> 00:00:36,756
+Last lesson, you saw that everything in a
+computer is stored as numbers, met the
+
+13
+00:00:36,806 --> 00:00:40,472
+CPU, memory and storage in the kitchen,
+and learned why programming
+
+14
+00:00:40,522 --> 00:00:41,769
+languages exist.
+
+15
+00:00:41,819 --> 00:00:43,569
+Today we finally use one.
+
+16
+00:00:43,619 --> 00:00:46,873
+Have your computer ready, and pause
+whenever you need to.
+
+17
+00:00:46,923 --> 00:00:48,563
+Here are today's four goals.
+
+18
+00:00:48,613 --> 00:00:52,761
+One: understand the difference between
+source code and machine code, and how
+
+19
+00:00:52,811 --> 00:00:54,403
+JavaScript actually runs.
+
+20
+00:00:54,453 --> 00:00:59,312
+Two: install two free tools: a code editor
+called VS Code, and Node, which runs
+
+21
+00:00:59,362 --> 00:01:01,473
+JavaScript on your computer.
+
+22
+00:01:01,523 --> 00:01:05,573
+Three: write and run your first program,
+in the browser and from a file.
+
+23
+00:01:05,623 --> 00:01:09,716
+And four: read an error message, calmly,
+from top to bottom.
+
+24
+00:01:09,766 --> 00:01:10,966
+Two words first.
+
+25
+00:01:11,016 --> 00:01:15,131
+Source code is the text you write:
+instructions in a programming language,
+
+26
+00:01:15,181 --> 00:01:17,196
+saved in an ordinary text file.
+
+27
+00:01:17,246 --> 00:01:21,414
+Machine code is what the CPU actually
+runs: those patterns of bits from
+
+28
+00:01:21,464 --> 00:01:22,606
+last lesson.
+
+29
+00:01:22,656 --> 00:01:26,576
+In the kitchen, the chef only follows
+machine code, and your source code is a
+
+30
+00:01:26,626 --> 00:01:28,236
+recipe written for people.
+
+31
+00:01:28,286 --> 00:01:30,202
+Something has to translate it.
+
+32
+00:01:30,252 --> 00:01:32,262
+So what is a programming language?
+
+33
+00:01:32,312 --> 00:01:36,347
+It's a set of words, symbols and rules for
+writing instructions, strict enough that a
+
+34
+00:01:36,397 --> 00:01:38,922
+program can translate them without
+guessing.
+
+35
+00:01:38,972 --> 00:01:43,492
+The rules about where every bracket, quote
+and comma goes are called syntax.
+
+36
+00:01:43,542 --> 00:01:46,602
+A person can fill in the gaps when your
+English is sloppy.
+
+37
+00:01:46,652 --> 00:01:48,432
+A translating program can't.
+
+38
+00:01:48,482 --> 00:01:51,702
+Leave out one quote mark, and the
+translation stops.
+
+39
+00:01:51,752 --> 00:01:53,582
+That's not the computer being difficult.
+
+40
+00:01:53,632 --> 00:01:55,362
+It's being precise.
+
+41
+00:01:55,412 --> 00:01:58,992
+There are many programming languages, and
+this course starts with JavaScript.
+
+42
+00:01:59,042 --> 00:02:03,428
+It runs in every major web browser, and
+with Node it runs on your computer and on
+
+43
+00:02:03,478 --> 00:02:07,535
+servers too, so one language takes you
+from your first program to web pages
+
+44
+00:02:07,585 --> 00:02:08,732
+and back ends.
+
+45
+00:02:08,782 --> 00:02:12,739
+In Year 3 we'll add Python, C and Java,
+and you'll find they share most of
+
+46
+00:02:12,789 --> 00:02:14,165
+the same ideas.
+
+47
+00:02:14,215 --> 00:02:15,895
+How does the translation happen?
+
+48
+00:02:15,945 --> 00:02:17,655
+There are two classic approaches.
+
+49
+00:02:17,705 --> 00:02:21,842
+A compiler translates the whole program
+ahead of time into machine code, and saves
+
+50
+00:02:21,892 --> 00:02:23,915
+it as a file you can run later.
+
+51
+00:02:23,965 --> 00:02:27,815
+An interpreter reads your program and
+carries out each instruction as it goes.
+
+52
+00:02:27,865 --> 00:02:32,163
+Think of translating a whole book before
+it's published, versus an interpreter at a
+
+53
+00:02:32,213 --> 00:02:33,755
+meeting, translating live.
+
+54
+00:02:33,805 --> 00:02:36,075
+C is a classic compiled language.
+
+55
+00:02:36,125 --> 00:02:39,121
+JavaScript has long been described as
+interpreted.
+
+56
+00:02:39,171 --> 00:02:41,892
+In practice, modern JavaScript is a bit of
+both.
+
+57
+00:02:41,942 --> 00:02:45,742
+The program that runs JavaScript is called
+a JavaScript engine.
+
+58
+00:02:45,792 --> 00:02:48,242
+Chrome's engine is called V8.
+
+59
+00:02:48,292 --> 00:02:52,669
+The engine starts running your code right
+away, and while it runs, it compiles the
+
+60
+00:02:52,719 --> 00:02:55,561
+busy parts into machine code so they run
+fast.
+
+61
+00:02:55,611 --> 00:02:57,811
+That's called just-in-time compiling.
+
+62
+00:02:57,861 --> 00:03:00,041
+For you, there's no separate build step.
+
+63
+00:03:00,091 --> 00:03:02,854
+You write it, you run it, you see the
+result.
+
+64
+00:03:02,904 --> 00:03:04,544
+So where does Node fit in?
+
+65
+00:03:04,594 --> 00:03:06,814
+V8 lives inside the browser.
+
+66
+00:03:06,864 --> 00:03:11,484
+Node takes that same V8 engine and runs it
+outside the browser, on your own computer.
+
+67
+00:03:11,534 --> 00:03:15,254
+Officially it's called Node.js, but most
+people just say Node.
+
+68
+00:03:15,304 --> 00:03:18,094
+So the path from last lesson now has
+names.
+
+69
+00:03:18,144 --> 00:03:21,104
+Your source code, in a text file, goes to
+Node.
+
+70
+00:03:21,154 --> 00:03:25,698
+V8 inside Node turns it into machine code,
+and the CPU runs it.
+
+71
+00:03:25,748 --> 00:03:29,218
+You already have a JavaScript engine: it's
+in your web browser.
+
+72
+00:03:29,268 --> 00:03:31,188
+So let's write the first program there.
+
+73
+00:03:31,238 --> 00:03:33,038
+In Chrome or Edge on Windows, press
+Ctrl+Shift+J.
+
+74
+00:03:33,088 --> 00:03:36,588
+On a Mac, press Command+Option+J.
+
+75
+00:03:36,638 --> 00:03:40,717
+That opens a panel called the Console,
+where you can type JavaScript and run it,
+
+76
+00:03:40,767 --> 00:03:42,287
+one line at a time.
+
+77
+00:03:42,337 --> 00:03:46,773
+Click in the Console and type this,
+character for character: console.log, then
+
+78
+00:03:46,823 --> 00:03:51,259
+an opening parenthesis, a double quote,
+the words Hello, world, another double
+
+79
+00:03:51,309 --> 00:03:53,427
+quote, and a closing parenthesis.
+
+80
+00:03:53,477 --> 00:03:54,577
+Then press Enter.
+
+81
+00:03:54,627 --> 00:03:56,467
+And there it is: Hello, world.
+
+82
+00:03:56,517 --> 00:03:58,193
+You just ran a program.
+
+83
+00:03:58,243 --> 00:03:59,883
+Let's read it piece by piece.
+
+84
+00:03:59,933 --> 00:04:04,151
+console is a built-in tool for messages,
+and log is the part of it that writes
+
+85
+00:04:04,201 --> 00:04:04,913
+one line.
+
+86
+00:04:04,963 --> 00:04:07,233
+The parentheses hold what you want to log.
+
+87
+00:04:07,283 --> 00:04:09,183
+And the quotes mark a piece of text.
+
+88
+00:04:09,233 --> 00:04:12,463
+In JavaScript, text in quotes is called a
+string.
+
+89
+00:04:12,513 --> 00:04:15,323
+You may also see the word undefined
+underneath.
+
+90
+00:04:15,373 --> 00:04:19,834
+That's the Console showing what the line
+gave back, and console.log gives back
+
+91
+00:04:19,884 --> 00:04:22,593
+nothing, which JavaScript calls undefined.
+
+92
+00:04:22,643 --> 00:04:24,090
+It's not an error.
+
+93
+00:04:24,140 --> 00:04:29,690
+Now try one more: console.log, and inside
+the parentheses, 2 + 3, with no quotes.
+
+94
+00:04:29,740 --> 00:04:30,580
+You get 5.
+
+95
+00:04:30,630 --> 00:04:34,877
+Then put quotes around it, so it's a
+string, and you get the text 2 + 3, just
+
+96
+00:04:34,927 --> 00:04:36,010
+as you typed it.
+
+97
+00:04:36,060 --> 00:04:38,070
+Without quotes, JavaScript works it out.
+
+98
+00:04:38,120 --> 00:04:39,850
+With quotes, it's just text.
+
+99
+00:04:39,900 --> 00:04:42,540
+Hold on to that: it comes back at the end
+of this lesson.
+
+100
+00:04:42,590 --> 00:04:45,430
+The Console forgets everything when you
+close the tab, though.
+
+101
+00:04:45,480 --> 00:04:49,829
+Real programs live in files, and for that
+we need two tools.
+
+102
+00:04:49,879 --> 00:04:51,679
+The first tool is a code editor.
+
+103
+00:04:51,729 --> 00:04:55,677
+Code has to be saved as plain text, so a
+word processor that adds fonts and
+
+104
+00:04:55,727 --> 00:04:57,079
+formatting won't work.
+
+105
+00:04:57,129 --> 00:04:59,739
+We'll use Visual Studio Code, usually
+called VS Code.
+
+106
+00:04:59,789 --> 00:05:04,519
+It's free, it's made by Microsoft, and it
+runs on Windows, Mac and Linux.
+
+107
+00:05:04,569 --> 00:05:08,291
+It colors your code, points out some
+mistakes as you type, and has a
+
+108
+00:05:08,341 --> 00:05:09,589
+terminal built in.
+
+109
+00:05:09,639 --> 00:05:13,771
+In Stack Overflow's 2025 survey, about
+three out of four developers who answered
+
+110
+00:05:13,821 --> 00:05:15,252
+said they use it.
+
+111
+00:05:15,302 --> 00:05:19,512
+Go to code.visualstudio.com and download
+the version for your system.
+
+112
+00:05:19,562 --> 00:05:21,962
+The screens in this course are from
+Windows.
+
+113
+00:05:22,012 --> 00:05:25,258
+On Windows, choose the User Installer,
+which Microsoft recommends for
+
+114
+00:05:25,308 --> 00:05:26,072
+most people.
+
+115
+00:05:26,122 --> 00:05:28,102
+Run it and accept the license agreement.
+
+116
+00:05:28,152 --> 00:05:32,382
+On the Select Additional Tasks step, make
+sure Add to PATH is checked.
+
+117
+00:05:32,432 --> 00:05:35,362
+That lets you open VS Code by typing code
+in a terminal.
+
+118
+00:05:35,412 --> 00:05:37,051
+Then finish the install.
+
+119
+00:05:37,101 --> 00:05:41,282
+On a Mac, open the downloaded disk image
+and drag Visual Studio Code into
+
+120
+00:05:41,332 --> 00:05:43,021
+your Applications folder.
+
+121
+00:05:43,071 --> 00:05:47,421
+Then open VS Code, press Command+Shift+P
+to open the Command Palette, type shell
+
+122
+00:05:47,471 --> 00:05:51,741
+command, and choose the option that
+installs the code command in PATH.
+
+123
+00:05:51,791 --> 00:05:55,667
+And Mac shortcuts use Command where
+Windows uses Ctrl, so Ctrl+S
+
+124
+00:05:55,717 --> 00:05:57,385
+becomes Command+S.
+
+125
+00:05:57,435 --> 00:05:58,495
+The second tool is Node.
+
+126
+00:05:58,545 --> 00:06:02,925
+Go to nodejs.org and download the LTS
+version.
+
+127
+00:06:02,975 --> 00:06:07,249
+LTS stands for long-term support: it gets
+important fixes for about two and a half
+
+128
+00:06:07,299 --> 00:06:11,045
+years, and it's what the Node project says
+real applications should use.
+
+129
+00:06:11,095 --> 00:06:14,395
+In January 2027, that's version 26.
+
+130
+00:06:14,445 --> 00:06:16,045
+Node is free and open source.
+
+131
+00:06:16,095 --> 00:06:19,095
+On Windows, run the .msi installer.
+
+132
+00:06:19,145 --> 00:06:22,165
+On a Mac, run the .pkg installer.
+
+133
+00:06:22,215 --> 00:06:24,385
+In both, the default choices are fine.
+
+134
+00:06:24,435 --> 00:06:29,325
+The installer also adds npm, a tool for
+installing code other people have shared.
+
+135
+00:06:29,375 --> 00:06:33,102
+Many developers later switch to a version
+manager instead, but the installer is a
+
+136
+00:06:33,152 --> 00:06:34,658
+fine place to start.
+
+137
+00:06:34,708 --> 00:06:36,018
+Now let's check that it worked.
+
+138
+00:06:36,068 --> 00:06:40,178
+Open VS Code, then open the Terminal menu
+and choose New Terminal.
+
+139
+00:06:40,228 --> 00:06:43,008
+A terminal is where you type commands
+instead of clicking.
+
+140
+00:06:43,058 --> 00:06:44,378
+On Windows, it's PowerShell.
+
+141
+00:06:44,428 --> 00:06:45,438
+On a Mac, it's zsh.
+
+142
+00:06:45,488 --> 00:06:48,858
+Type node -v and press Enter.
+
+143
+00:06:48,908 --> 00:06:51,998
+You should see a v and a version number
+starting with 26.
+
+144
+00:06:52,048 --> 00:06:55,695
+If Windows says the term node is not
+recognized, close VS Code completely and
+
+145
+00:06:55,745 --> 00:06:56,558
+open it again.
+
+146
+00:06:56,608 --> 00:06:59,958
+On a Mac, open a new terminal.
+
+147
+00:07:00,008 --> 00:07:02,785
+If that still doesn't work, restart your
+computer.
+
+148
+00:07:02,835 --> 00:07:04,395
+Time for a real program file.
+
+149
+00:07:04,445 --> 00:07:07,695
+Make a folder called learn-to-code,
+somewhere easy to find.
+
+150
+00:07:07,745 --> 00:07:11,455
+In VS Code, choose File, then Open Folder,
+and pick it.
+
+151
+00:07:11,505 --> 00:07:15,177
+VS Code may ask whether you trust the
+files in this folder, or show a banner
+
+152
+00:07:15,227 --> 00:07:16,445
+about Restricted Mode.
+
+153
+00:07:16,495 --> 00:07:18,395
+It's your own folder, so trust it.
+
+154
+00:07:18,445 --> 00:07:21,656
+In Restricted Mode, VS Code won't open a
+terminal.
+
+155
+00:07:21,706 --> 00:07:26,136
+Now create a new file in that folder, and
+name it hello.js.
+
+156
+00:07:26,186 --> 00:07:30,086
+The .js tells VS Code and Node it holds
+JavaScript.
+
+157
+00:07:30,136 --> 00:07:34,256
+Type the same line as before, and this
+time end it with a semicolon.
+
+158
+00:07:34,306 --> 00:07:38,196
+A semicolon marks the end of a statement,
+one complete instruction.
+
+159
+00:07:38,246 --> 00:07:41,706
+JavaScript can often add a missing one for
+you, but we'll write them ourselves.
+
+160
+00:07:41,756 --> 00:07:44,032
+Then save with Ctrl+S.
+
+161
+00:07:44,082 --> 00:07:47,552
+In the terminal, type node hello.js and
+press Enter.
+
+162
+00:07:47,602 --> 00:07:48,612
+Hello, world.
+
+163
+00:07:48,662 --> 00:07:53,381
+This time, Node read your text file, V8
+turned it into machine code, and your
+
+164
+00:07:53,431 --> 00:07:54,372
+CPU ran it.
+
+165
+00:07:54,422 --> 00:07:57,818
+That's the whole path from last lesson,
+and you just walked it.
+
+166
+00:07:57,868 --> 00:08:01,158
+Programs run from top to bottom, one line
+at a time.
+
+167
+00:08:01,208 --> 00:08:05,723
+Add two more lines under the first one:
+console.log, My name is Sam, and
+
+168
+00:08:05,773 --> 00:08:08,098
+console.log, I'm learning to code.
+
+169
+00:08:08,148 --> 00:08:09,348
+Use your own name.
+
+170
+00:08:09,398 --> 00:08:10,968
+Save, and run it again.
+
+171
+00:08:11,018 --> 00:08:12,498
+The three lines print in order.
+
+172
+00:08:12,548 --> 00:08:16,848
+Swap two of the lines, save, and run it
+again, and the output swaps too.
+
+173
+00:08:16,898 --> 00:08:21,132
+Later, decisions, loops and functions will
+let a program choose its own path, but the
+
+174
+00:08:21,182 --> 00:08:23,788
+starting rule is one line, then the next.
+
+175
+00:08:23,838 --> 00:08:26,968
+Now let's break it on purpose, just like
+Lesson 1 said.
+
+176
+00:08:27,018 --> 00:08:31,519
+Error messages look scary, but they tell
+you what went wrong, and where.
+
+177
+00:08:31,569 --> 00:08:34,989
+Change console on line 2 to consol,
+without the e.
+
+178
+00:08:35,039 --> 00:08:36,660
+Save, and run it.
+
+179
+00:08:36,710 --> 00:08:38,150
+Here's what Node prints.
+
+180
+00:08:38,200 --> 00:08:39,770
+First, Hello, world.
+
+181
+00:08:39,820 --> 00:08:41,309
+Line 1 ran fine.
+
+182
+00:08:41,359 --> 00:08:44,189
+Then the file name, a colon, and the
+number 2.
+
+183
+00:08:44,239 --> 00:08:45,910
+That's the line where it went wrong.
+
+184
+00:08:45,960 --> 00:08:49,907
+Under that, Node shows the line itself,
+with a caret, a little up arrow, pointing
+
+185
+00:08:49,957 --> 00:08:50,959
+at the spot.
+
+186
+00:08:51,009 --> 00:08:55,920
+Then the most important line:
+ReferenceError: consol is not defined.
+
+187
+00:08:55,970 --> 00:08:57,390
+ReferenceError is the type of error.
+
+188
+00:08:57,440 --> 00:09:00,750
+It means you used a name JavaScript
+doesn't know.
+
+189
+00:09:00,800 --> 00:09:02,110
+And notice what didn't happen.
+
+190
+00:09:02,160 --> 00:09:03,870
+Line 3 never ran.
+
+191
+00:09:03,920 --> 00:09:07,459
+When a program hits an error like this, it
+stops right there.
+
+192
+00:09:07,509 --> 00:09:10,950
+The lines that start with "at" are a stack
+trace: what was running when the
+
+193
+00:09:11,000 --> 00:09:11,989
+error happened.
+
+194
+00:09:12,039 --> 00:09:14,539
+The first one points to your file, line 2,
+column 1.
+
+195
+00:09:14,589 --> 00:09:17,869
+The rest come from inside Node, and you
+can skip them for now.
+
+196
+00:09:17,919 --> 00:09:20,209
+We'll dig into debugging in Lesson 15.
+
+197
+00:09:20,259 --> 00:09:23,099
+The last line is just your Node version.
+
+198
+00:09:23,160 --> 00:09:27,173
+Fix the typo, and break it a different
+way: delete the closing quote mark
+
+199
+00:09:27,223 --> 00:09:28,050
+after Sam.
+
+200
+00:09:28,100 --> 00:09:29,130
+Run it again.
+
+201
+00:09:29,180 --> 00:09:32,920
+This time it's a SyntaxError: Invalid or
+unexpected token.
+
+202
+00:09:32,970 --> 00:09:36,210
+A token is one piece of the code, like a
+word or a symbol.
+
+203
+00:09:36,260 --> 00:09:37,970
+And look: nothing printed.
+
+204
+00:09:38,020 --> 00:09:40,450
+Not even Hello, world, from line 1.
+
+205
+00:09:40,500 --> 00:09:44,762
+Node reads the whole file before it runs
+any of it, and a syntax error means it
+
+206
+00:09:44,812 --> 00:09:48,429
+can't understand the file, so it stops
+before it starts.
+
+207
+00:09:48,479 --> 00:09:50,889
+So here's how to read any error message.
+
+208
+00:09:50,939 --> 00:09:55,189
+One: find the type and the message, the
+line with the word Error in it.
+
+209
+00:09:55,239 --> 00:09:57,739
+Two: find the file name and line number.
+
+210
+00:09:57,789 --> 00:09:59,799
+Three: look where the caret points.
+
+211
+00:09:59,849 --> 00:10:03,809
+Sometimes the real mistake is a little
+earlier, so check the line above too.
+
+212
+00:10:03,859 --> 00:10:07,285
+Then write down what you think it means
+before you change anything.
+
+213
+00:10:07,335 --> 00:10:09,305
+And that's where AI comes in today, as a
+tutor.
+
+214
+00:10:09,355 --> 00:10:13,313
+This is your first time asking AI to
+explain an error, and the rule is still
+
+215
+00:10:13,363 --> 00:10:14,485
+you first, then AI.
+
+216
+00:10:14,535 --> 00:10:18,235
+Read the error yourself and write down
+your guess.
+
+217
+00:10:18,285 --> 00:10:22,425
+Then open any AI chat assistant and ask:
+"I'm learning JavaScript.
+
+218
+00:10:22,475 --> 00:10:25,455
+I ran my program with Node and got the
+error below.
+
+219
+00:10:25,505 --> 00:10:28,255
+Explain what each part of the error
+message means.
+
+220
+00:10:28,305 --> 00:10:30,885
+Don't fix my code or show me the corrected
+line.
+
+221
+00:10:30,935 --> 00:10:32,575
+I want to find the fix myself."
+
+222
+00:10:32,625 --> 00:10:34,859
+Then paste the whole error underneath.
+
+223
+00:10:34,909 --> 00:10:36,749
+Here's what came back when we asked.
+
+224
+00:10:36,799 --> 00:10:40,762
+It walked through each part, just as we
+did, and explained that a ReferenceError
+
+225
+00:10:40,812 --> 00:10:42,889
+means a name JavaScript couldn't find.
+
+226
+00:10:42,939 --> 00:10:47,116
+Instead of fixing the code, it gave a
+hint: compare the name on line 2 with the
+
+227
+00:10:47,166 --> 00:10:49,129
+name on line 1, which worked.
+
+228
+00:10:49,179 --> 00:10:50,678
+That's what a good tutor does.
+
+229
+00:10:50,728 --> 00:10:53,739
+Check its answer against your notes, and
+make the fix yourself.
+
+230
+00:10:53,789 --> 00:10:57,619
+If an AI ever hands you fixed code anyway,
+don't copy it.
+
+231
+00:10:57,669 --> 00:11:02,145
+What you did today is what working
+developers do all day: write, run, read
+
+232
+00:11:02,195 --> 00:11:04,249
+the error, fix, and run again.
+
+233
+00:11:04,299 --> 00:11:06,699
+And the tools are built from what you just
+learned.
+
+234
+00:11:06,749 --> 00:11:11,399
+VS Code runs on Electron, which combines
+the core of the Chrome browser with Node.
+
+235
+00:11:11,449 --> 00:11:15,074
+So the editor you just installed runs on
+the same kind of JavaScript engine
+
+236
+00:11:15,124 --> 00:11:16,423
+you used today.
+
+237
+00:11:16,473 --> 00:11:18,363
+Before the practice, a puzzle.
+
+238
+00:11:18,413 --> 00:11:21,933
+What do you think console.log of "5" + 3
+prints?
+
+239
+00:11:21,983 --> 00:11:25,493
+The 5 is in quotes, so it's a string, and
+the 3 is a number.
+
+240
+00:11:25,543 --> 00:11:26,283
+Is it 8?
+
+241
+00:11:26,333 --> 00:11:26,603
+Is it an error?
+
+242
+00:11:26,653 --> 00:11:27,413
+Something else?
+
+243
+00:11:27,463 --> 00:11:31,413
+Write your guess in your journal, then run
+it and write down what you see.
+
+244
+00:11:31,463 --> 00:11:35,264
+In Lesson 5, we'll see why JavaScript does
+what it does.
+
+245
+00:11:35,314 --> 00:11:37,374
+Here's your practice before the next
+lesson.
+
+246
+00:11:37,424 --> 00:11:39,634
+It should take about twenty to thirty
+minutes.
+
+247
+00:11:39,684 --> 00:11:43,404
+One: install VS Code and Node, and check
+node -v.
+
+248
+00:11:43,454 --> 00:11:48,161
+Two: in hello.js, write at least three
+lines that print your name, why you're
+
+249
+00:11:48,211 --> 00:11:52,394
+learning to code, and one thing you
+learned today, then run it.
+
+250
+00:11:52,444 --> 00:11:56,383
+Three: break it twice on purpose, once
+with a misspelled name and once with
+
+251
+00:11:56,433 --> 00:11:57,714
+a missing quote.
+
+252
+00:11:57,764 --> 00:12:01,868
+Write both error messages in your learning
+journal: the type, the line number, and
+
+253
+00:12:01,918 --> 00:12:04,174
+what each one means in your own words.
+
+254
+00:12:04,224 --> 00:12:08,214
+Four: put hello.js in your
+learning-journal repository.
+
+255
+00:12:08,264 --> 00:12:13,669
+On GitHub, choose Add file, then Upload
+files, drag hello.js in, and commit with a
+
+256
+00:12:13,719 --> 00:12:16,234
+message like "add my first program".
+
+257
+00:12:16,284 --> 00:12:18,674
+In Lesson 13, you'll do this with Git.
+
+258
+00:12:18,724 --> 00:12:22,710
+Stretch goal: ask an AI to explain one of
+your errors, without fixing it,
+
+259
+00:12:22,760 --> 00:12:23,988
+and compare.
+
+260
+00:12:24,038 --> 00:12:24,038
+Let's recap.
+
+261
+00:12:24,088 --> 00:12:28,957
+One: source code is text for people,
+machine code is bits for the CPU, and a
+
+262
+00:12:29,007 --> 00:12:34,008
+programming language is the set of rules
+that lets one become the other.
+
+263
+00:12:34,058 --> 00:12:38,838
+Two: JavaScript runs in an engine, like
+V8, that compiles it just in time, and
+
+264
+00:12:38,888 --> 00:12:41,698
+Node runs that engine outside the browser.
+
+265
+00:12:41,748 --> 00:12:46,268
+Three: console.log prints a line, and
+programs run from top to bottom.
+
+266
+00:12:46,318 --> 00:12:50,702
+And four: read an error message by its
+type, its line number and its caret,
+
+267
+00:12:50,752 --> 00:12:53,621
+before you ask anyone else, even an AI.
+
+268
+00:12:53,671 --> 00:12:57,101
+On Monday, in Lesson 4, your programs
+start to remember things.
+
+269
+00:12:57,151 --> 00:13:00,913
+We'll cover variables and the different
+types of data, and that gets you halfway
+
+270
+00:13:00,963 --> 00:13:02,441
+to solving today's puzzle.
+
+271
+00:13:02,491 --> 00:13:02,951
+See you then.
+
+272
+00:13:03,001 --> 00:13:05,201
+And keep that hello.js.
+
+273
+00:13:05,251 --> 00:13:07,784
+It's the first program in your portfolio.

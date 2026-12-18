@@ -1,0 +1,13 @@
+{
+  "id": "short-39",
+  "title": "Where developers actually use AI",
+  "hook": "AI writes it. Who ships it?",
+  "pointsTo": "Video 16",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Developers use AI to write code. Far fewer use it where mistakes cost the most. In Stack Overflow's 2026 survey, about seven in ten use AI to write code in an area they know. Four in ten use it to review code. And only one in five use it to deploy or run production systems. So the job is shifting: less typing, more reviewing and testing. And the closer you get to production, the more it's still on you. Full video on my channel.",
+      "visuals": "Vertical bars grow as named: Write code 69.3% · Review code 40.5% · Deploy/run production 19.9%, source tag \"Stack Overflow Developer Survey 2026\". A lime arrow down the bars. Then the workday bar (tag \"Illustration\") with Write shrinking and Review/Test growing. Ends on an amber engineer by a \"Production\" server."
+    }
+  ]
+}

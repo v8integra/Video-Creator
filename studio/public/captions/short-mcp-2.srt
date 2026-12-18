@@ -1,0 +1,31 @@
+1
+00:00:00,047 --> 00:00:04,772
+And one rule for stdio servers: never
+print to standard output, because that
+
+2
+00:00:04,822 --> 00:00:06,707
+stream is the protocol.
+
+3
+00:00:06,757 --> 00:00:11,603
+When we added a single print to a tool,
+the client logged "Failed to parse JSONRPC
+
+4
+00:00:11,653 --> 00:00:13,277
+message from server".
+
+5
+00:00:13,327 --> 00:00:18,057
+Our test client skipped the bad line, but
+the docs warn it can break the connection.
+
+6
+00:00:18,107 --> 00:00:20,637
+Send logs to standard error instead.
+
+7
+00:00:20,687 --> 00:00:23,527
+Python's logging module does that by
+default.

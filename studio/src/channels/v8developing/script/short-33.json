@@ -1,0 +1,13 @@
+{
+  "id": "short-33",
+  "title": "The #1 skill in AI job posts isn't AI",
+  "hook": "The #1 AI job skill isn't AI",
+  "pointsTo": "Video 14",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "The number one skill in AI job postings isn't AI. It's Python. Stanford's AI Index counted it in about 259,000 postings last year. And the rest of the top ten? Computer science, scalability, automation, SQL, data analysis, project management, and Amazon Web Services. That's a software engineering list. So if you want an AI job, get good at software first, then add the AI layer on top. Full video on my channel.",
+      "visuals": "A vertical bar chart builds bottom-up, Python on top in teal: \"258,674\". The other nine bars stack below as named. A stamp: \"Software engineering\". Then the three-layer stack, layer 1 amber, with \"AI layer\" (blue) landing on top. Source tag: \"Stanford AI Index 2026 · Lightcast\"."
+    }
+  ]
+}

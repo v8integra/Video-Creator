@@ -1,0 +1,1243 @@
+{
+  "id": "build-02",
+  "title": "Building a Snake Game with Claude Code",
+  "scenes": [
+    {
+      "n": 1,
+      "type": "intro",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Today I'm building a snake game with three power-ups, using Claude Code, from a written plan, in ten slices. Claude writes the code. I make the decisions, test the game, and read the code before anything gets committed. And at the end, I add something new to this series: a real engineering document. Here's the game.",
+      "part": 1
+    },
+    {
+      "n": 2,
+      "type": "demo",
+      "slice": 10,
+      "who": "me",
+      "label": "The finished game",
+      "narration": "It's classic snake, with a twist. Eat food to grow and score points. Grab a power-up: Boost makes you faster and doubles your points, Slow-mo gives you room to breathe, and Shrink cuts three pieces off your tail. Reach a hundred points and walls appear. It keeps your top five scores, works with a keyboard or a phone, and follows your system's dark mode.",
+      "footage": {
+        "from": 5398,
+        "to": 5426,
+        "kind": "demo",
+        "crop": [
+          800,
+          660,
+          540,
+          240
+        ]
+      },
+      "part": 2
+    },
+    {
+      "n": 3,
+      "type": "plan",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "It starts with a plan. It says what the game must do, what's left out on purpose, and the exact rules, with test cases: how the snake turns, what happens when it follows its own tail, and how the power-ups count down. Then ten slices to build in order.",
+      "part": 3
+    },
+    {
+      "n": 4,
+      "type": "footage",
+      "slice": 0,
+      "who": "claude",
+      "label": "Setup check",
+      "narration": "Before writing any code, Claude checks the setup and finds two problems. The updated checkpoint command is missing from this folder, so it writes it. And this session is open in the wrong folder, the one I use for other projects, not the build folder. I kept going anyway.",
+      "footage": {
+        "from": 63,
+        "to": 112,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 3
+    },
+    {
+      "n": 5,
+      "type": "problem",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That came back right away. Because the session wasn't in the build folder, my checkpoint command never loaded. So for every slice, Claude followed the checkpoint file by hand: run the tests, write the log entry, commit, and tag. And it refused to commit without my note.",
+      "problem": "The session was open in the wrong folder, so the /checkpoint command never loaded.",
+      "fix": "Claude ran every checkpoint by hand from the command file, and still asked for my note each time.",
+      "fixPhrase": "So for every slice",
+      "fixWho": "claude",
+      "part": 3
+    },
+    {
+      "n": 10,
+      "type": "kickoff",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice one is setup: Vite and TypeScript, with no framework, the test runner, and a blank page with a canvas for the board. Just the files the plan names.",
+      "planLine": "Vite + TypeScript (no framework), Vitest, a blank page with a canvas, `npm run dev`, `npm test` and `npm run typecheck` all working.",
+      "files": [
+        "package.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "index.html",
+        "src/main.ts",
+        "src/style.css"
+      ],
+      "filesPhrase": "Just the files",
+      "part": 4
+    },
+    {
+      "n": 11,
+      "type": "footage",
+      "slice": 1,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude installs only the three tools the plan allows, then proves every script runs before writing a single line of game code.",
+      "footage": {
+        "from": 230,
+        "to": 300,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 1,
+      "part": 4
+    },
+    {
+      "n": 12,
+      "type": "log",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint one. And this time, the build log has new lines: problems and fixes, a lesson for anyone building along, and a hand-coding estimate. Every slice gets them now.",
+      "hash": "285b8ac · slice-1",
+      "glowPhrase": "has new lines",
+      "log": {
+        "slice": 1,
+        "title": "Project setup",
+        "line": 11,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "None",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Keep setup to just what the plan names and prove every script runs before writing any game code.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "1 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "15–30 minutes"
+          }
+        ]
+      },
+      "part": 4
+    },
+    {
+      "n": 20,
+      "type": "kickoff",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice two is the core of the game: the rules, as pure code with tests, and nothing drawn yet. One function moves the snake a single step at a time.",
+      "planLine": "Pure `step()` and helpers in `src/game/` with the movement tests above. Seeded random number generator. No drawing yet.",
+      "files": [
+        "src/game/step.ts",
+        "src/game/turns.ts",
+        "src/game/grid.ts",
+        "src/game/rng.ts",
+        "src/game/types.ts",
+        "step.test.ts"
+      ],
+      "filesPhrase": "One function",
+      "part": 5
+    },
+    {
+      "n": 21,
+      "type": "footage",
+      "slice": 2,
+      "who": "claude",
+      "label": "Claude builds it",
+      "narration": "Claude writes the rules and twenty-eight tests: turning, hitting walls, eating, and winning on a full board. Press two keys faster than the snake moves, and both turns are queued, so a quick U-turn still works.",
+      "footage": {
+        "from": 438,
+        "to": 554,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 28,
+      "part": 5
+    },
+    {
+      "n": 22,
+      "type": "code",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the rule almost every snake clone gets wrong. When the snake moves, its tail moves out of the way, so following your own tail is fine. But on a tick where the snake grows, the tail stays put, and running into it ends the game.",
+      "note": "Growing keeps the tail, so that tick it counts as a wall",
+      "notePhrase": "But on a tick",
+      "codeKey": "2",
+      "part": 5
+    },
+    {
+      "n": 23,
+      "type": "problem",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "To prove that test actually guards the rule, Claude broke the rule on purpose. Its first try broke too much: six tests failed. So it narrowed the break until exactly one test failed, the tail test. Now we know that test is doing its job.",
+      "problem": "Breaking the rule on purpose made six tests fail, not one.",
+      "fix": "Narrowed the break until only the tail test failed, which proves the test guards the rule.",
+      "fixPhrase": "So it narrowed",
+      "fixWho": "claude",
+      "part": 5
+    },
+    {
+      "n": 24,
+      "type": "log",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint two, with twenty-eight tests.",
+      "hash": "152a95f · slice-2",
+      "glowPhrase": "Checkpoint two",
+      "log": {
+        "slice": 2,
+        "title": "Core game logic",
+        "line": 26,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Code loks good, lets continue"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "The first deliberate-bug check was too broad; narrowed it to the collision check alone",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Break a rule on purpose to prove its test actually guards it.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "28 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–3 hours"
+          }
+        ]
+      },
+      "part": 5
+    },
+    {
+      "n": 30,
+      "type": "kickoff",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice three makes it playable: a game loop, the board drawn on the canvas, keyboard controls, and screens for ready, paused, and game over.",
+      "planLine": "A fixed-timestep game loop, drawing the board on the canvas, keyboard controls, and the Ready, Paused and Game over states.",
+      "files": [
+        "src/loop.ts",
+        "src/render.ts",
+        "src/input.ts",
+        "src/overlay.ts",
+        "src/game/status.ts",
+        "src/main.ts"
+      ],
+      "filesPhrase": "a game loop",
+      "part": 6
+    },
+    {
+      "n": 31,
+      "type": "code",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The loop is the interesting part. Screens refresh at sixty, a hundred and forty-four, or anything in between. This clock turns the time that passed into whole game ticks and carries the leftover, so the snake moves at the same speed on every screen. Claude tested it at thirty, sixty, and a hundred and forty-four frames a second.",
+      "note": "Same speed on a 60 Hz or a 144 Hz screen",
+      "notePhrase": "This clock turns",
+      "codeKey": "3",
+      "part": 6
+    },
+    {
+      "n": 32,
+      "type": "problem",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "One small catch before the tests even ran. The first loop test measured exactly one second, right on a tick boundary, where rounding could give the wrong count. Claude moved it to one point one seconds.",
+      "problem": "A clock test sat exactly on a tick boundary, where rounding could flip the result.",
+      "fix": "Moved the test to 1.1 seconds before running it.",
+      "fixPhrase": "Claude moved it",
+      "fixWho": "claude",
+      "part": 6
+    },
+    {
+      "n": 33,
+      "type": "footage",
+      "slice": 3,
+      "who": "me",
+      "label": "My test",
+      "narration": "My turn. I start a game, steer the snake, crash it, and press Enter to play again.",
+      "footage": {
+        "from": 912,
+        "to": 951,
+        "kind": "chat",
+        "crop": [
+          760,
+          700,
+          560,
+          250
+        ]
+      },
+      "tests": 42,
+      "part": 6
+    },
+    {
+      "n": 34,
+      "type": "log",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint three. The game has correct controls.",
+      "hash": "f6cc2ca · slice-3",
+      "glowPhrase": "Checkpoint three",
+      "log": {
+        "slice": 3,
+        "title": "Playable game",
+        "line": 43,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. Game has correct controls"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "A loop test on a tick boundary; moved to 1.1 s",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Count game time in ticks fed by a fixed-timestep clock.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "42 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–3 hours"
+          }
+        ]
+      },
+      "part": 6
+    },
+    {
+      "n": 40,
+      "type": "kickoff",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice four adds scoring and difficulty: the game speeds up every five food, and once you reach a hundred points, inner walls appear.",
+      "planLine": "Score display, the speed-up every 5 food, and the inner walls at 100, with tests.",
+      "files": [
+        "src/game/speed.ts",
+        "src/game/walls.ts",
+        "src/game/step.ts",
+        "src/main.ts",
+        "index.html"
+      ],
+      "filesPhrase": "the game speeds up",
+      "part": 7
+    },
+    {
+      "n": 41,
+      "type": "code",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Speed starts at seven moves a second, adds half a move every five food, and stops at fourteen. Small numbers, but they decide how the whole game feels.",
+      "note": "Seven moves a second, plus 0.5 every 5 food, up to 14",
+      "notePhrase": "adds half a move",
+      "codeKey": "4",
+      "part": 7
+    },
+    {
+      "n": 42,
+      "type": "footage",
+      "slice": 4,
+      "who": "me",
+      "label": "My test",
+      "narration": "I play until a hundred points, and the four corner walls appear, right where the plan says.",
+      "footage": {
+        "from": 1244,
+        "to": 1287,
+        "kind": "chat",
+        "crop": [
+          760,
+          690,
+          640,
+          240
+        ]
+      },
+      "tests": 59,
+      "part": 7
+    },
+    {
+      "n": 43,
+      "type": "problem",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude also caught its own mistake. Its kickoff said the walls use thirty-six cells. They use thirty-two, because each corner bracket shares its corner cell. It said so in the log instead of hiding it.",
+      "problem": "The kickoff said the wall layout has 36 cells.",
+      "fix": "It has 32, since each bracket shares its corner. Claude corrected itself in the log.",
+      "fixPhrase": "It said so in the log",
+      "fixWho": "claude",
+      "part": 7
+    },
+    {
+      "n": 44,
+      "type": "log",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "And I committed the code myself before the checkpoint, again. The log notes that too.",
+      "hash": "d66a1e5 · slice-4",
+      "glowPhrase": "The log notes",
+      "log": {
+        "slice": 4,
+        "title": "Scoring and difficulty",
+        "line": 61,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. Lets continue"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "The kickoff said 36 wall cells; it has 32",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Derive state you can already compute instead of adding a field that can get out of sync.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "59 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1–2 hours"
+          }
+        ]
+      },
+      "part": 7
+    },
+    {
+      "n": 50,
+      "type": "kickoff",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice five is the power-up rules: when they appear, when they expire, and what each one does, all tested before anything is drawn.",
+      "planLine": "Spawning, expiring, the three effects and their timers, with the tests above. Nothing drawn yet.",
+      "files": [
+        "src/game/powerups.ts",
+        "src/game/speed.ts",
+        "src/game/step.ts",
+        "powerups.test.ts"
+      ],
+      "filesPhrase": "all tested",
+      "part": 8
+    },
+    {
+      "n": 51,
+      "type": "code",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Shrink cuts three pieces off the tail, but never below three. Boost and Slow-mo are timed effects, and only one can run at a time, so a new one replaces the old one and its timer.",
+      "note": "Only one timed effect at a time",
+      "notePhrase": "only one can run",
+      "codeKey": "5",
+      "part": 8
+    },
+    {
+      "n": 52,
+      "type": "problem",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Testing timers in a moving game is tricky. Claude's first timer tests let the snake wander off the board before the time was up. So it wrote a helper that keeps a short snake circling a tiny square, long enough to measure every tick.",
+      "problem": "Timer tests let the snake run off the board before the timer ended.",
+      "fix": "A helper keeps a short snake circling a 2×2 square, so every tick can be measured.",
+      "fixPhrase": "So it wrote a helper",
+      "fixWho": "claude",
+      "part": 8
+    },
+    {
+      "n": 53,
+      "type": "log",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint five, with eighty-six tests. And once again, I'd committed the code myself first.",
+      "hash": "7396628 · slice-5",
+      "glowPhrase": "Checkpoint five",
+      "log": {
+        "slice": 5,
+        "title": "Power-up logic",
+        "line": 80,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "The code is looking good. Everything is clean. Game is running good."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Timer tests let the snake run off the board; fixed with a circling helper",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Pin down tick order before writing timer tests.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "86 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–3 hours"
+          }
+        ]
+      },
+      "part": 8
+    },
+    {
+      "n": 60,
+      "type": "kickoff",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice six puts the power-ups on screen: colored tiles with a letter on each, a bar for the effect's time left, and a quick flash when you grab one.",
+      "planLine": "Draw the power-ups with their symbols, the effect bar, and a short flash when one is taken.",
+      "files": [
+        "src/render.ts",
+        "src/hud.ts",
+        "index.html",
+        "src/style.css"
+      ],
+      "filesPhrase": "colored tiles",
+      "part": 9
+    },
+    {
+      "n": 61,
+      "type": "code",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Each tile gets a color and a symbol: B for Boost, S for Slow-mo, and a minus for Shrink. Color is never the only clue.",
+      "note": "Color plus a letter, never color alone",
+      "notePhrase": "Color is never",
+      "codeKey": "6",
+      "part": 9
+    },
+    {
+      "n": 62,
+      "type": "footage",
+      "slice": 6,
+      "who": "me",
+      "label": "My test",
+      "narration": "I grab a Boost, and the bar starts counting down.",
+      "footage": {
+        "from": 1901,
+        "to": 1926,
+        "kind": "chat",
+        "crop": [
+          760,
+          640,
+          650,
+          250
+        ]
+      },
+      "tests": 90,
+      "part": 9
+    },
+    {
+      "n": 63,
+      "type": "problem",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude checked its own colors, too. The first Boost color was too faint for the small label next to the bar, about three to one. It darkened it to pass, before I ever saw it.",
+      "problem": "The first Boost color was too faint for the small label.",
+      "fix": "Darkened it from about 3:1 to 4.5:1 contrast.",
+      "fixPhrase": "It darkened it",
+      "fixWho": "claude",
+      "part": 9
+    },
+    {
+      "n": 64,
+      "type": "log",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint six: boosts are working.",
+      "hash": "f270ab7 · slice-6",
+      "glowPhrase": "Checkpoint six",
+      "log": {
+        "slice": 6,
+        "title": "Power-ups on screen",
+        "line": 98,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looking good. Boosts are working correctly."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Boost color about 3:1 for small text; darkened to about 4.5:1",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Give every color-coded thing a second clue, and check small text against its background.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "90 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1–2 hours"
+          }
+        ]
+      },
+      "part": 9
+    },
+    {
+      "n": 70,
+      "type": "kickoff",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice seven is high scores: the top five, saved in the browser, with a panel to view and clear them.",
+      "planLine": "`src/storage.ts` with safe handling of missing or broken data, the high-score panel, and \"New high score!\", with tests.",
+      "files": [
+        "src/game/highscores.ts",
+        "src/storage.ts",
+        "src/scoresPanel.ts",
+        "index.html",
+        "storage.test.ts"
+      ],
+      "filesPhrase": "the top five",
+      "part": 10
+    },
+    {
+      "n": 71,
+      "type": "code",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This is the lesson from the habit tracker, reused. If the saved scores are broken, the game copies them to a backup before starting fresh, so nothing is lost for good. And if the browser blocks storage, the game still runs.",
+      "note": "Broken data gets backed up, not thrown away",
+      "notePhrase": "copies them to a backup",
+      "codeKey": "7",
+      "part": 10
+    },
+    {
+      "n": 72,
+      "type": "footage",
+      "slice": 7,
+      "who": "me",
+      "label": "My test",
+      "narration": "I play until the game ends, and there's my new high score, with the best score kept next to the current one.",
+      "footage": {
+        "from": 2454,
+        "to": 2567,
+        "kind": "chat",
+        "crop": [
+          800,
+          660,
+          540,
+          255
+        ]
+      },
+      "tests": 115,
+      "part": 10
+    },
+    {
+      "n": 73,
+      "type": "log",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint seven. High scores work, and delete works. One detail I liked: opening the scores in the middle of a game pauses it first.",
+      "hash": "0dd9e43 · slice-7",
+      "glowPhrase": "Checkpoint seven",
+      "log": {
+        "slice": 7,
+        "title": "High scores",
+        "line": 114,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. High score is showing. Delete works correctly."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Console errors from hot reloads between edits; a full reload ran clean",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Pass storage in as a parameter so tests can hand it broken, missing and blocked data.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "115 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "2–3 hours"
+          }
+        ]
+      },
+      "part": 10
+    },
+    {
+      "n": 80,
+      "type": "kickoff",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice eight is phones: swipe on the board to turn, or use an on-screen direction pad, in a layout that fits a small screen.",
+      "planLine": "Swipe on the board, the on-screen direction pad, and a layout that fits a 375 px wide screen.",
+      "files": [
+        "src/swipe.ts",
+        "src/touch.ts",
+        "src/style.css",
+        "index.html",
+        "swipe.test.ts"
+      ],
+      "filesPhrase": "swipe on the board",
+      "part": 11
+    },
+    {
+      "n": 81,
+      "type": "code",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "A swipe only counts after twenty pixels, and the longer direction wins, so a slightly crooked swipe still turns the way you meant.",
+      "note": "The longer direction wins",
+      "notePhrase": "the longer direction",
+      "codeKey": "8",
+      "part": 11
+    },
+    {
+      "n": 82,
+      "type": "problem",
+      "slice": 8,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude tested the small screen with the longest real content: a four-digit score with Slow-mo active. The label wrapped onto two lines and pushed the board down, so it fixed the spacing.",
+      "problem": "At phone width, a 4-digit score with Slow-mo wrapped and pushed the board down.",
+      "fix": "Stopped the wrap and tightened the narrow-screen spacing.",
+      "fixPhrase": "so it fixed",
+      "fixWho": "claude",
+      "part": 11
+    },
+    {
+      "n": 83,
+      "type": "footage",
+      "slice": 8,
+      "who": "me",
+      "label": "My test",
+      "narration": "I test it on a phone-sized screen. And Claude's review flagged a gap: a phone has no space bar, so there's no way to pause. It suggested a fix, and I said yes.",
+      "footage": {
+        "from": 2863,
+        "to": 2952,
+        "kind": "chat",
+        "crop": [
+          760,
+          660,
+          650,
+          255
+        ]
+      },
+      "tests": 123,
+      "part": 11
+    },
+    {
+      "n": 84,
+      "type": "kickoff",
+      "slice": "8b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That's a change to the plan, so it becomes its own step: eight b, a pause button on the phone pad. It goes into the plan first, and gets built only after I approve it.",
+      "planLine": "a Pause/Resume button beside the direction pad on touch screens, since phones have no Space or P key",
+      "files": [
+        "snake-with-power-ups-plan.md",
+        "src/touch.ts",
+        "index.html"
+      ],
+      "filesPhrase": "It goes into",
+      "section": "## Changes during the build",
+      "part": 11
+    },
+    {
+      "n": 85,
+      "type": "footage",
+      "slice": "8b",
+      "who": "me",
+      "label": "My test",
+      "narration": "On a phone-sized screen, the new button sits in the middle of the pad. Pause, resume, and it works.",
+      "footage": {
+        "from": 3320,
+        "to": 3378,
+        "kind": "chat",
+        "crop": [
+          420,
+          660,
+          690,
+          240
+        ]
+      },
+      "tests": 123,
+      "part": 11
+    },
+    {
+      "n": 86,
+      "type": "problem",
+      "slice": "8b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude even walked back one of its own ideas. It planned to mark the button as pressed for screen readers, then realized a button that also changes its label would be read as resume, pressed. The label alone says it better.",
+      "problem": "Its plan marked the button as \"pressed\", which would read as \"Resume, pressed\".",
+      "fix": "Dropped it: the changing label alone tells a screen reader what a tap will do.",
+      "fixPhrase": "then realized",
+      "fixWho": "claude",
+      "part": 11
+    },
+    {
+      "n": 87,
+      "type": "log",
+      "slice": "8b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Eight b gets its own checkpoint.",
+      "hash": "099e91c · slice-8b",
+      "glowPhrase": "its own checkpoint",
+      "log": {
+        "slice": "8b",
+        "title": "Phone pause button",
+        "line": 148,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. Checked mobile size, game runs good. Pause button works correctly"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Dropped aria-pressed: \"Resume, pressed\" would confuse a screen reader",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "When an input method is missing, every action bound to it needs a second way in.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "123 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "20–40 minutes"
+          }
+        ]
+      },
+      "part": 11
+    },
+    {
+      "n": 90,
+      "type": "kickoff",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice nine is polish: dark mode, pausing when you switch tabs, announcements for screen readers, and keyboard focus.",
+      "planLine": "Dark mode, auto-pause when the tab is hidden, screen reader announcements, keyboard focus, and \"reduce motion\" respected.",
+      "files": [
+        "src/style.css",
+        "src/announce.ts",
+        "src/main.ts",
+        "index.html"
+      ],
+      "filesPhrase": "dark mode",
+      "part": 12
+    },
+    {
+      "n": 91,
+      "type": "code",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the first version of the announcer. It waits for the next animation frame before speaking. That turned out to be a bug.",
+      "note": "This first version waited for an animation frame",
+      "notePhrase": "That turned out",
+      "codeKey": "9",
+      "part": 12
+    },
+    {
+      "n": 92,
+      "type": "problem",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "When the tab is in the background, animation frames slow down, so announcements came late. Claude switched to a short timer. It also stopped a new game from announcing score zero, which isn't news to anyone. And after clicking play again, the space bar pressed that button again instead of pausing, so now focus moves to the board when play starts.",
+      "problem": "Announcements arrived late in background tabs, and a new game announced \"Score 0\".",
+      "fix": "Switched to a 50 ms timer, and only score gains are announced now.",
+      "fixPhrase": "Claude switched",
+      "fixWho": "claude",
+      "part": 12
+    },
+    {
+      "n": 93,
+      "type": "footage",
+      "slice": 9,
+      "who": "me",
+      "label": "My test",
+      "narration": "Dark mode looks great. And I check that a zero score never lands in the high scores.",
+      "footage": {
+        "from": 3745,
+        "to": 3790,
+        "kind": "chat",
+        "crop": [
+          760,
+          660,
+          600,
+          240
+        ]
+      },
+      "tests": 127,
+      "part": 12
+    },
+    {
+      "n": 94,
+      "type": "log",
+      "slice": 9,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint nine.",
+      "hash": "d865ce2 · slice-9",
+      "glowPhrase": "Checkpoint nine",
+      "log": {
+        "slice": 9,
+        "title": "Polish",
+        "line": 167,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Darkmode looks great. Also checked to make sure 0 score didn't show on high scores. It does not, this is good."
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Score 0 announced on a new game; late announcements in a hidden tab",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Accessibility bugs hide in state changes; test the transitions, not just the steady screens.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "127 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1.5–2.5 hours"
+          }
+        ]
+      },
+      "part": 12
+    },
+    {
+      "n": 100,
+      "type": "kickoff",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The last slice is ship: a workflow that tests, builds, and publishes the game to GitHub Pages on every push, and a readme.",
+      "planLine": "A production build, deploy steps for GitHub Pages, and a README with how to play and how to run it.",
+      "files": [
+        ".github/workflows/deploy.yml",
+        "README.md"
+      ],
+      "filesPhrase": "a workflow",
+      "part": 13
+    },
+    {
+      "n": 101,
+      "type": "code",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This time the deploy is set up from the start, after the blank page we hit last build. Every push runs the tests, builds the game, and publishes it.",
+      "note": "Test, build, publish on every push",
+      "notePhrase": "Every push runs",
+      "codeKey": "10",
+      "part": 13
+    },
+    {
+      "n": 102,
+      "type": "problem",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Claude tested the built game the way GitHub Pages serves it. Its first test server sent the code with the wrong file type, so the page didn't run. It switched to Vite's own preview server, and the game loaded.",
+      "problem": "The first test server sent the JavaScript as plain text, so the page did not run.",
+      "fix": "Switched to Vite's preview server under the real sub-path, and the game loaded.",
+      "fixPhrase": "It switched",
+      "fixWho": "claude",
+      "part": 13
+    },
+    {
+      "n": 103,
+      "type": "footage",
+      "slice": 10,
+      "who": "claude",
+      "label": "Final pass",
+      "narration": "Then I asked for a final pass. Claude checked every must-have, every rule, and every test case in the plan, and found one gap: on a phone, the pause screen still told you to press space.",
+      "footage": {
+        "from": 4109,
+        "to": 4178,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "tests": 127,
+      "part": 13
+    },
+    {
+      "n": 104,
+      "type": "kickoff",
+      "slice": "10b",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So that becomes change ten b, and then ten c. I asked to remove press enter as well, and I typed tab when I meant tap. Claude read it as tap, and said so.",
+      "planLine": "on touch screens the Paused overlay says \"Tap the board or press Resume to continue\", and the Ready overlay says \"Tap to start\"",
+      "files": [
+        "snake-with-power-ups-plan.md",
+        "src/overlay.ts"
+      ],
+      "filesPhrase": "I asked to remove",
+      "section": "## Changes during the build",
+      "part": 13
+    },
+    {
+      "n": 105,
+      "type": "log",
+      "slice": "10c",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "After ten c, no screen on a phone names a key it doesn't have.",
+      "hash": "cafac4b · slice-10c",
+      "glowPhrase": "no screen on a phone",
+      "log": {
+        "slice": "10c",
+        "title": "Phone Ready hint",
+        "line": 215,
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Adjustments for mobile are good. Using Enter or P has been removed from mobile size"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "None",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Wording the plan pins down still needs a check on every device.",
+            "isNew": true
+          },
+          {
+            "label": "Tests",
+            "text": "127 passed, 0 failed"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "5 minutes"
+          }
+        ]
+      },
+      "part": 13
+    },
+    {
+      "n": 110,
+      "type": "kickoff",
+      "slice": "10d",
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Then I added one more thing, which wasn't in the plan. On real teams, changes get written down, so when something breaks months later, someone can trace it back. So change ten d is an engineering document.",
+      "planLine": "a `docs/` folder with `ENGINEERING.md`: the architecture, every module and function, the rules and their tick order, design decisions, and a change history mapping each slice tag to what it changed",
+      "files": [
+        "docs/ENGINEERING.md",
+        "README.md",
+        "snake-with-power-ups-plan.md"
+      ],
+      "filesPhrase": "So change ten d",
+      "section": "## Changes during the build",
+      "part": 14
+    },
+    {
+      "n": 111,
+      "type": "footage",
+      "slice": "10d",
+      "who": "claude",
+      "label": "Claude writes it",
+      "narration": "Claude reads every source file first, so every function name and signature in the document matches the code exactly. Then it writes the document and checks it against the code.",
+      "footage": {
+        "from": 4910,
+        "to": 5185,
+        "kind": "chat",
+        "crop": [
+          800,
+          900,
+          80,
+          40
+        ]
+      },
+      "part": 14
+    },
+    {
+      "n": 112,
+      "type": "doc",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's what's in it. How the game is put together, every module and what each function does, and the exact order of the game rules. A change history that maps every slice tag to its commit and files. And a troubleshooting guide: start with a symptom, like the snake dying when it follows its tail, and it points to the file and the slice that introduced that code. That's the document I'd want on a real team.",
+      "part": 14
+    },
+    {
+      "n": 113,
+      "type": "docnote",
+      "slice": 10,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "From now on, every build in this series ends with one of these. It's already part of my plan template.",
+      "part": 14
+    },
+    {
+      "n": 120,
+      "type": "time",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So, how much time did that save? With Claude, the whole build took about ninety minutes, including my testing and every plan change. Writing the same code, tests, and document by hand would take someone who knows TypeScript roughly eighteen to thirty hours. Those hand-coding times are estimates, but the gap is real.",
+      "part": 15
+    },
+    {
+      "n": 121,
+      "type": "outro",
+      "slice": 11,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That's the whole build: ten slices, four plan changes, a hundred and twenty-seven tests, and an engineering document. Claude did the typing. I made the calls: what to build, what counts as correct, and when a slice was done. The game and the code are linked below.",
+      "part": 15
+    }
+  ]
+}

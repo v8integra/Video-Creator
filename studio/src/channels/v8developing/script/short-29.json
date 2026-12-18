@@ -1,0 +1,13 @@
+{
+  "id": "short-29",
+  "title": "Twenty times cheaper",
+  "hook": "Same feature, 20× cheaper",
+  "pointsTo": "Video 12",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Here's how to make an AI feature twenty times cheaper. A ticket summary on Claude Sonnet 5.5 costs about seven tenths of a cent. At a thousand tickets a day, that's around two hundred and ten dollars a month. The same job on Haiku 5.5 is around ten dollars. The catch: a smaller model might do worse. So run your evals on it first. If the scores hold up, switch. Full video on my channel.",
+      "visuals": "The ticket request card → core → summary. Monthly bar \"$210\" shrinks to \"≈ $10\" as the model card swaps from Sonnet 5.5 to Haiku 5.5. An eval sheet (mock-up) scores both; green ticks. Ends on \"Test first. Then switch.\""
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+1
+00:00:00,767 --> 00:00:03,947
+You've probably heard two stories at the
+same time.
+
+2
+00:00:03,997 --> 00:00:05,927
+AI jobs are booming.
+
+3
+00:00:05,977 --> 00:00:09,197
+And software jobs are disappearing.
+
+4
+00:00:09,257 --> 00:00:13,847
+They can't both be fully true, so let's
+look at this month's data.
+
+5
+00:00:13,897 --> 00:00:19,656
+The short answer: AI is growing fast,
+software is growing too, and they're
+
+6
+00:00:19,706 --> 00:00:22,327
+turning into the same job.
+
+7
+00:00:22,377 --> 00:00:23,897
+Start with software.
+
+8
+00:00:23,947 --> 00:00:28,212
+On Indeed, software development job
+postings are up about twenty-three percent
+
+9
+00:00:28,262 --> 00:00:29,597
+from a year ago.
+
+10
+00:00:29,647 --> 00:00:34,857
+That sounds like a boom, but it's a
+rebound from a deep dip.
+
+11
+00:00:34,927 --> 00:00:38,777
+The postings index is still around
+eighty-two, where a hundred is
+
+12
+00:00:38,827 --> 00:00:40,747
+February twenty twenty.
+
+13
+00:00:40,797 --> 00:00:46,497
+So software hiring is recovering, but it's
+still about eighteen percent below where
+
+14
+00:00:46,547 --> 00:00:48,988
+it was before the pandemic.
+
+15
+00:00:49,038 --> 00:00:50,508
+Now AI.
+
+16
+00:00:50,558 --> 00:00:55,558
+Indeed also tracks how many of all job
+postings mention AI.
+
+17
+00:00:55,608 --> 00:00:59,168
+In November, it reached seven point eight
+percent.
+
+18
+00:00:59,218 --> 00:01:03,758
+The last peak, back in twenty twenty-two,
+was three point three.
+
+19
+00:01:03,808 --> 00:01:09,678
+So the share of postings that mention AI
+is now more than double its old record.
+
+20
+00:01:09,807 --> 00:01:11,367
+A second source agrees.
+
+21
+00:01:11,417 --> 00:01:16,324
+CompTIA counted about six hundred thirty
+thousand active tech job postings in
+
+22
+00:01:16,374 --> 00:01:20,697
+October, up eighteen and a half percent
+from a year earlier.
+
+23
+00:01:20,747 --> 00:01:26,528
+And about three hundred sixty-six thousand
+postings asked for AI skills, up six
+
+24
+00:01:26,578 --> 00:01:29,097
+percent in a single month.
+
+25
+00:01:29,862 --> 00:01:31,892
+Here's the part the headlines miss.
+
+26
+00:01:31,942 --> 00:01:36,206
+Indeed looked at where the software job
+growth came from, between May twenty
+
+27
+00:01:36,256 --> 00:01:39,012
+twenty-five and May twenty twenty-six.
+
+28
+00:01:39,152 --> 00:01:44,062
+Thirty-seven percent of the increase came
+from jobs with AI in the title.
+
+29
+00:01:44,112 --> 00:01:48,472
+So a big piece of the software rebound is
+AI work.
+
+30
+00:01:48,522 --> 00:01:52,182
+It's not AI jobs versus software jobs.
+
+31
+00:01:52,232 --> 00:01:56,402
+More and more, the AI jobs are software
+jobs.
+
+32
+00:01:56,857 --> 00:02:00,607
+And many of those aren't research jobs
+training new models.
+
+33
+00:02:00,657 --> 00:02:06,240
+They're engineers building products with
+models: calling a model's API, adding
+
+34
+00:02:06,290 --> 00:02:11,873
+search over a company's documents, writing
+evals, and shipping it all inside a
+
+35
+00:02:11,923 --> 00:02:12,997
+normal app.
+
+36
+00:02:13,047 --> 00:02:17,837
+That's AI engineering, the work this whole
+series is about.
+
+37
+00:02:18,136 --> 00:02:20,346
+But the rebound isn't even.
+
+38
+00:02:20,396 --> 00:02:25,645
+In that same Indeed analysis, seventy-one
+percent of the growth in software postings
+
+39
+00:02:25,695 --> 00:02:27,666
+came from senior roles.
+
+40
+00:02:27,716 --> 00:02:32,385
+And Stanford's AI Index found that
+employment for developers aged twenty-two
+
+41
+00:02:32,435 --> 00:02:37,186
+to twenty-five fell nearly twenty percent
+since twenty twenty-four.
+
+42
+00:02:37,236 --> 00:02:41,046
+Entry level is still the hardest door to
+get through.
+
+43
+00:02:41,343 --> 00:02:46,063
+Looking further out, the government's
+ten-year forecast still has software
+
+44
+00:02:46,113 --> 00:02:50,898
+developers growing ten percent, while
+computer programmers, who mostly turn
+
+45
+00:02:50,948 --> 00:02:54,663
+other people's designs into code, shrink
+seven percent.
+
+46
+00:02:54,713 --> 00:02:59,104
+The pattern is the same: the work that's
+growing is deciding what to build and
+
+47
+00:02:59,154 --> 00:03:01,062
+checking that it works.
+
+48
+00:03:01,112 --> 00:03:05,302
+So, are AI jobs growing while software
+jobs shrink?
+
+49
+00:03:05,402 --> 00:03:06,772
+Not quite.
+
+50
+00:03:06,822 --> 00:03:11,600
+AI postings are growing faster, and
+software postings are growing too, from a
+
+51
+00:03:11,650 --> 00:03:13,442
+low starting point.
+
+52
+00:03:13,532 --> 00:03:18,208
+What's shrinking is the plain coding job:
+the role that only writes code
+
+53
+00:03:18,258 --> 00:03:20,292
+someone else designed.
+
+54
+00:03:20,342 --> 00:03:22,972
+If you're getting in now, that points one
+way.
+
+55
+00:03:23,022 --> 00:03:30,472
+Learn software well, then add the AI layer
+on top: model APIs, retrieval, and evals.
+
+56
+00:03:30,522 --> 00:03:33,152
+Build real projects that show both.
+
+57
+00:03:33,202 --> 00:03:38,251
+And read job posts by their tasks, not
+their titles, because an AI engineer
+
+58
+00:03:38,301 --> 00:03:43,921
+posting and a software engineer posting
+can describe nearly the same work.
+
+59
+00:03:43,971 --> 00:03:46,031
+One honest caveat.
+
+60
+00:03:46,081 --> 00:03:51,121
+Job postings aren't hires, and these
+numbers move from month to month.
+
+61
+00:03:51,171 --> 00:03:54,991
+A posting that mentions AI might mention
+it only once.
+
+62
+00:03:55,041 --> 00:04:00,488
+So treat this as direction, not destiny,
+and check the sources in the description,
+
+63
+00:04:00,538 --> 00:04:02,863
+because they update often.
+
+64
+00:04:02,913 --> 00:04:04,673
+So here's the recap.
+
+65
+00:04:04,723 --> 00:04:09,203
+Software postings are recovering but still
+below twenty twenty.
+
+66
+00:04:09,253 --> 00:04:13,293
+AI's share of postings is more than double
+its old record.
+
+67
+00:04:13,343 --> 00:04:16,863
+A big piece of the software rebound is AI
+work.
+
+68
+00:04:16,913 --> 00:04:19,463
+Senior roles are getting most of it.
+
+69
+00:04:19,513 --> 00:04:23,759
+And the job that's shrinking is the one
+that only writes code.
+
+70
+00:04:23,809 --> 00:04:29,419
+Next, bugs versus hallucinations: two very
+different kinds of wrong.
+
+71
+00:04:29,469 --> 00:04:31,904
+Subscribe so you don't miss it.

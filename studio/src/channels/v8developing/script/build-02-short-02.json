@@ -1,0 +1,13 @@
+{
+  "id": "build-02-short-02",
+  "title": "Why my game counts ticks, not seconds",
+  "hook": "Why my game counts ticks, not seconds",
+  "pointsTo": "build-02",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Screens refresh at different speeds: sixty times a second, a hundred and forty-four, sometimes uneven. If the snake moved once per frame, a faster screen would play a faster game. So a clock turns real time into whole game ticks, and the snake moves once per tick. And when you pause, the ticks stop, so your Boost doesn't run out while you're away. Full build on my channel.",
+      "visuals": "Two screens at 60 and 144 Hz, a clock turning time into ticks, then a paused Boost bar that stays put."
+    }
+  ]
+}

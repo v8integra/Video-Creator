@@ -1,0 +1,38 @@
+1
+00:00:00,000 --> 00:00:02,830
+An AI engineer doesn't build the AI.
+
+2
+00:00:02,880 --> 00:00:04,140
+They build with it.
+
+3
+00:00:04,190 --> 00:00:07,566
+Big labs train models like Claude or GPT.
+
+4
+00:00:07,616 --> 00:00:12,753
+AI engineers take those models and build
+real products around them: the
+
+5
+00:00:12,803 --> 00:00:18,878
+instructions, the data, the tools, the
+testing, and the app people actually use.
+
+6
+00:00:18,928 --> 00:00:21,194
+Think of the model as an engine.
+
+7
+00:00:21,244 --> 00:00:23,358
+On its own, it just sits there.
+
+8
+00:00:23,408 --> 00:00:28,779
+The AI engineer builds the car around it,
+so people can actually go somewhere.
+
+9
+00:00:28,829 --> 00:00:30,987
+Full breakdown on my channel.

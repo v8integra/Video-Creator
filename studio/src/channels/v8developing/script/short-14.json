@@ -1,0 +1,13 @@
+{
+  "id": "short-14",
+  "title": "3 ways to grade an AI's answer",
+  "hook": "3 ways to grade an AI's answer",
+  "pointsTo": "Video 6",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "How do you grade an AI's answer when it's different every time? Three ways. One: code checks. Is the order number there, is it valid JSON, is it short enough. Fast and reliable, but blind to tone. Two: another model, grading against a clear rubric. Flexible, and it scales. Three: a person. The best judgment, but slow and expensive. Start with code checks, then add the others where you need them. Full video on my channel.",
+      "visuals": "Three numbered cards stack up: amber \"Code checks\" (tags \"Fast\", \"Reliable\"), blue \"Another model\" (a rubric card), off-white \"A person\" (tags \"Best\", \"Slow\"). Ends on \"Code checks first.\""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "short-06",
+  "title": "How to read an AI job post",
+  "hook": "Read the tasks, not the title",
+  "pointsTo": "Video 3",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Job titles in AI are a mess, so here's how to read a job post. Skip the title and read the tasks. Training models, research, deep learning frameworks? That's a machine learning job. Building with model APIs, prompts, retrieval and evals? That's AI engineering. Mostly features, APIs and databases, with AI as a nice extra? That's a software job with some AI in it. Same title, three different jobs. I compare all three roles in my full video.",
+      "visuals": "A plain job post card titled \"AI Engineer\" (no real company). Its task lines highlight one group at a time and fly down into three buckets: blue \"ML\", amber \"AI engineering\", off-white \"Software\". The title gets a stamp at the end: \"Same title, three jobs\"."
+    }
+  ]
+}

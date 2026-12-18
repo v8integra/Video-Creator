@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:02,517
+Thinking about moving into AI engineering?
+
+2
+00:00:02,567 --> 00:00:05,907
+Most of an AI feature is still normal
+code.
+
+3
+00:00:05,957 --> 00:00:10,264
+You call an API, handle errors and
+retries, build the prompt, read the
+
+4
+00:00:10,314 --> 00:00:12,637
+answer, and save the result.
+
+5
+00:00:12,687 --> 00:00:15,007
+All of that gets normal tests.
+
+6
+00:00:15,057 --> 00:00:17,637
+The model is one part in the middle.
+
+7
+00:00:17,687 --> 00:00:22,923
+The new part is that its answers can vary,
+so you grade them with evals instead
+
+8
+00:00:22,973 --> 00:00:24,557
+of exact tests.
+
+9
+00:00:24,607 --> 00:00:27,657
+AI engineering is still software
+engineering.
+
+10
+00:00:27,707 --> 00:00:29,747
+There's just a model inside.
+
+11
+00:00:29,797 --> 00:00:31,825
+Full video on my channel.

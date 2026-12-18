@@ -1,0 +1,919 @@
+[
+ {
+  "text": "You've probably seen videos where someone types one prompt and a finished app",
+  "startMs": 0,
+  "endMs": 4711,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "pops out.",
+  "startMs": 4761,
+  "endMs": 5547,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It looks like magic.",
+  "startMs": 5597,
+  "endMs": 7058,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "But that's not how real apps get built, even with AI.",
+  "startMs": 7108,
+  "endMs": 10887,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That kind of demo app usually falls apart the moment a real person uses it.",
+  "startMs": 10937,
+  "endMs": 16120,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "In this video I'll show you the actual process I use to build and ship apps with",
+  "startMs": 16170,
+  "endMs": 21454,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Claude Code, step by step.",
+  "startMs": 21504,
+  "endMs": 23717,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I've used this process to build several apps, and three of them are live on the",
+  "startMs": 23767,
+  "endMs": 29096,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Microsoft Store right now: a job search app, a document studio, and a",
+  "startMs": 29146,
+  "endMs": 33794,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "family binder app.",
+  "startMs": 33844,
+  "endMs": 35301,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The process has eight steps, and the middle of it is a loop you'll repeat",
+  "startMs": 35351,
+  "endMs": 39520,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "many times.",
+  "startMs": 39570,
+  "endMs": 40436,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Let's go.",
+  "startMs": 40486,
+  "endMs": 41750,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step one: pick a real problem.",
+  "startMs": 41800,
+  "endMs": 44248,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Not \"build an AI app\", but something specific, like \"turn my receipts into a",
+  "startMs": 44298,
+  "endMs": 49727,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "spreadsheet\" or \"track my job applications in one place\".",
+  "startMs": 49777,
+  "endMs": 54116,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The best problems are ones you've had yourself, because you already know what a",
+  "startMs": 54166,
+  "endMs": 58349,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "good answer looks like.",
+  "startMs": 58399,
+  "endMs": 59861,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Write one sentence: who is this for, and what does it do for them?",
+  "startMs": 59911,
+  "endMs": 63836,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If you can't write that sentence, the AI can't build it either.",
+  "startMs": 63886,
+  "endMs": 68017,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step two: write a plan.",
+  "startMs": 68067,
+  "endMs": 69952,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Before any code, I write a short plan document.",
+  "startMs": 70002,
+  "endMs": 73162,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What the app must do.",
+  "startMs": 73212,
+  "endMs": 74613,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What it will not do yet.",
+  "startMs": 74663,
+  "endMs": 76085,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What tech it uses.",
+  "startMs": 76135,
+  "endMs": 77523,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What the screens are.",
+  "startMs": 77573,
+  "endMs": 78815,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The \"not yet\" list matters more than people think.",
+  "startMs": 78865,
+  "endMs": 82156,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It stops the app from growing forever and never shipping.",
+  "startMs": 82206,
+  "endMs": 85744,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "This plan is the most valuable thing you can give an AI coding agent.",
+  "startMs": 85794,
+  "endMs": 90700,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A vague request gets a vague app.",
+  "startMs": 90750,
+  "endMs": 92943,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A clear plan gets something close to what you pictured.",
+  "startMs": 92993,
+  "endMs": 96215,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And you don't have to write it alone.",
+  "startMs": 96265,
+  "endMs": 98185,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I often ask the AI to question my plan and point out what's missing before we start.",
+  "startMs": 98235,
+  "endMs": 104250,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step three: set up the project context.",
+  "startMs": 104300,
+  "endMs": 107217,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Claude Code reads a file called CLAUDE.md at the root of your project at the start",
+  "startMs": 107267,
+  "endMs": 113008,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "of every session.",
+  "startMs": 113058,
+  "endMs": 114489,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I put the rules in there: how to run the app, how to run tests, which libraries to",
+  "startMs": 114539,
+  "endMs": 119975,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "use, and how I like code written.",
+  "startMs": 120025,
+  "endMs": 122463,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Keep it short and specific.",
+  "startMs": 122513,
+  "endMs": 124162,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It's like onboarding a new teammate once, instead of repeating yourself",
+  "startMs": 124212,
+  "endMs": 128286,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "every session.",
+  "startMs": 128336,
+  "endMs": 129617,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step four is where the loop starts: build in small slices.",
+  "startMs": 129667,
+  "endMs": 133646,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I never ask for the whole app at once.",
+  "startMs": 133696,
+  "endMs": 135967,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I ask for one feature: \"Add a screen where I can upload a receipt photo.\"",
+  "startMs": 136017,
+  "endMs": 140704,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Small requests are easier for the AI to get right, and much easier for me",
+  "startMs": 140754,
+  "endMs": 145557,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "to check.",
+  "startMs": 145607,
+  "endMs": 146436,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If a big request goes wrong, you don't know which part broke.",
+  "startMs": 146486,
+  "endMs": 150278,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If a small one goes wrong, you know exactly where to look.",
+  "startMs": 150328,
+  "endMs": 153953,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "For bigger features, I ask the agent to plan first and show me the steps before it",
+  "startMs": 154003,
+  "endMs": 159108,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "writes any code.",
+  "startMs": 159158,
+  "endMs": 160617,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What does a good slice request look like?",
+  "startMs": 160667,
+  "endMs": 163018,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Say what to build, where it goes, and how you'll know it's done.",
+  "startMs": 163068,
+  "endMs": 166818,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "For example: \"Add an upload button to the home screen.",
+  "startMs": 166868,
+  "endMs": 170442,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Accept photos only.",
+  "startMs": 170492,
+  "endMs": 172101,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Show the photo once it's uploaded, and add a test for it.\"",
+  "startMs": 172151,
+  "endMs": 175687,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That's one clear slice with a clear finish line.",
+  "startMs": 175737,
+  "endMs": 178701,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Compare that to \"make the upload better\".",
+  "startMs": 178751,
+  "endMs": 181041,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The agent has to guess what \"better\" means, and it won't guess the way",
+  "startMs": 181091,
+  "endMs": 185036,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "you would.",
+  "startMs": 185086,
+  "endMs": 186117,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step five: review the changes.",
+  "startMs": 186167,
+  "endMs": 188565,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The agent shows me what it changed, file by file.",
+  "startMs": 188615,
+  "endMs": 192108,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I read it.",
+  "startMs": 192158,
+  "endMs": 193151,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Does it do what I asked?",
+  "startMs": 193201,
+  "endMs": 194604,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Did it touch things it shouldn't have?",
+  "startMs": 194654,
+  "endMs": 196514,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Did it invent something that doesn't exist?",
+  "startMs": 196564,
+  "endMs": 198995,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You don't have to understand every line on day one.",
+  "startMs": 199045,
+  "endMs": 202211,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Start by checking which files changed, and whether that makes sense for what",
+  "startMs": 202261,
+  "endMs": 206605,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "you asked.",
+  "startMs": 206655,
+  "endMs": 207463,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "This is the step people skip, and it's the one that matters most.",
+  "startMs": 207513,
+  "endMs": 211588,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You're the senior engineer now.",
+  "startMs": 211638,
+  "endMs": 213429,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The AI is a fast junior teammate.",
+  "startMs": 213479,
+  "endMs": 216117,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step six: test it.",
+  "startMs": 216167,
+  "endMs": 217747,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I run the app and try the feature like a real user would.",
+  "startMs": 217797,
+  "endMs": 221605,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I click the wrong buttons on purpose.",
+  "startMs": 221655,
+  "endMs": 223852,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I upload a blurry photo.",
+  "startMs": 223902,
+  "endMs": 225619,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I also have the agent write automated tests, so later changes don't quietly",
+  "startMs": 225669,
+  "endMs": 230668,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "break earlier work.",
+  "startMs": 230718,
+  "endMs": 232227,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If something fails, I paste the exact error back in.",
+  "startMs": 232277,
+  "endMs": 235936,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Specific errors get specific fixes.",
+  "startMs": 235986,
+  "endMs": 238563,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "\"It doesn't work\" gets a guess.",
+  "startMs": 238613,
+  "endMs": 240650,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then I save a checkpoint with git.",
+  "startMs": 240700,
+  "endMs": 242802,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Git saves snapshots of your project, so if the next change goes badly, you can roll",
+  "startMs": 242852,
+  "endMs": 248090,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "back to a version that worked.",
+  "startMs": 248140,
+  "endMs": 250281,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then I go back to step four for the next slice.",
+  "startMs": 250331,
+  "endMs": 252935,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Build, review, test, save.",
+  "startMs": 252985,
+  "endMs": 254980,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Over and over.",
+  "startMs": 255030,
+  "endMs": 256130,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That loop is most of the work, and it's where the real progress happens.",
+  "startMs": 256180,
+  "endMs": 260717,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Let me show you one real lap with the receipt app.",
+  "startMs": 260767,
+  "endMs": 263891,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The slice: let users fix a total the AI read wrong.",
+  "startMs": 263941,
+  "endMs": 267988,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I ask the agent for just that.",
+  "startMs": 268038,
+  "endMs": 270070,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It edits a couple of files and adds an edit button.",
+  "startMs": 270120,
+  "endMs": 273623,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I review the change and notice it also renamed a function I didn't ask it to",
+  "startMs": 273673,
+  "endMs": 278456,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "touch, so I tell it to put that back.",
+  "startMs": 278506,
+  "endMs": 281090,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then I test it: I change a total, refresh the page, and the fix is still there.",
+  "startMs": 281140,
+  "endMs": 286530,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The tests pass.",
+  "startMs": 286580,
+  "endMs": 287815,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I save a checkpoint.",
+  "startMs": 287865,
+  "endMs": 289276,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That's one lap.",
+  "startMs": 289326,
+  "endMs": 290487,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then the next slice.",
+  "startMs": 290537,
+  "endMs": 292150,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step seven: ship it.",
+  "startMs": 292200,
+  "endMs": 293915,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Package the app, put it online or in a store, and get it in front of real people.",
+  "startMs": 293965,
+  "endMs": 299362,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Shipping has its own small jobs: an app icon, a description, a privacy policy,",
+  "startMs": 299412,
+  "endMs": 305115,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and store images.",
+  "startMs": 305165,
+  "endMs": 306648,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The AI can help with those too.",
+  "startMs": 306698,
+  "endMs": 308611,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A finished small app teaches you more than a perfect big one that never ships.",
+  "startMs": 308661,
+  "endMs": 313517,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step eight: learn and update.",
+  "startMs": 313567,
+  "endMs": 315718,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What did users struggle with?",
+  "startMs": 315768,
+  "endMs": 317573,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What did the AI keep getting wrong?",
+  "startMs": 317623,
+  "endMs": 319721,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I add those lessons to the plan and to CLAUDE.md, so the next round goes faster.",
+  "startMs": 319771,
+  "endMs": 326011,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Over time, that file becomes a record of everything the project has taught you.",
+  "startMs": 326061,
+  "endMs": 331283,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A few honest warnings.",
+  "startMs": 331333,
+  "endMs": 332858,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "AI coding agents can sound sure and still be wrong.",
+  "startMs": 332908,
+  "endMs": 336519,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They sometimes make up functions or settings that don't exist.",
+  "startMs": 336569,
+  "endMs": 340676,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They can fix one bug and quietly create another.",
+  "startMs": 340726,
+  "endMs": 344067,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And they'll happily build the wrong thing if your plan is unclear.",
+  "startMs": 344117,
+  "endMs": 347796,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "None of that is a reason not to use them.",
+  "startMs": 347846,
+  "endMs": 350747,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It's the reason the review and test steps exist.",
+  "startMs": 350797,
+  "endMs": 354117,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "One more habit that saves me a lot of time.",
+  "startMs": 354167,
+  "endMs": 357056,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Sometimes the agent gets stuck going in circles, trying the same fix again",
+  "startMs": 357106,
+  "endMs": 361765,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and again.",
+  "startMs": 361815,
+  "endMs": 362682,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "When that happens, stop.",
+  "startMs": 362732,
+  "endMs": 364410,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Don't keep saying \"try again\".",
+  "startMs": 364460,
+  "endMs": 366562,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Step back and explain the problem a different way, or undo to your last",
+  "startMs": 366612,
+  "endMs": 371112,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "checkpoint and start that slice fresh.",
+  "startMs": 371162,
+  "endMs": 373827,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A clean restart is often faster than a long argument.",
+  "startMs": 373877,
+  "endMs": 377950,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "So here's the whole process: pick a real problem, write a plan, set up context,",
+  "startMs": 378000,
+  "endMs": 383382,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "then loop through build, review, test and save.",
+  "startMs": 383432,
+  "endMs": 386894,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then ship it, and learn from it.",
+  "startMs": 386944,
+  "endMs": 389150,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Next up, we put this into practice.",
+  "startMs": 389200,
+  "endMs": 391697,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The build-along series starts next.",
+  "startMs": 391747,
+  "endMs": 393954,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I'll build a real app from scratch with Claude Code, using exactly this process.",
+  "startMs": 394004,
+  "endMs": 399282,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Subscribe so you don't miss the first one.",
+  "startMs": 399332,
+  "endMs": 402239,
+  "timestampMs": null,
+  "confidence": 1
+ }
+]

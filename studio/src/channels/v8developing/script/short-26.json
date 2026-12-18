@@ -1,0 +1,13 @@
+{
+  "id": "short-26",
+  "title": "AI engineering is still software engineering",
+  "hook": "Most of an AI feature is normal code",
+  "pointsTo": "Video 11",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Thinking about moving into AI engineering? Most of an AI feature is still normal code. You call an API, handle errors and retries, build the prompt, read the answer, and save the result. All of that gets normal tests. The model is one part in the middle. The new part is that its answers can vary, so you grade them with evals instead of exact tests. AI engineering is still software engineering. There's just a model inside. Full video on my channel.",
+      "visuals": "The scene 3 pipeline, vertical: \"Call API\" → \"Build prompt\" → blue core → \"Read answer\" → \"Save result\". Every amber box gets a green test tick. The core gets an eval score card instead. Ends on \"Still software engineering. Just a model inside.\""
+    }
+  ]
+}

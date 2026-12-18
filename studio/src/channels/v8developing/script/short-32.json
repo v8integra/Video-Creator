@@ -1,0 +1,13 @@
+{
+  "id": "short-32",
+  "title": "Three tests before you trust it",
+  "hook": "3 tests before you trust it",
+  "pointsTo": "Video 13",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Before you trust an AI app, give it three tests. Write three inputs where you already know the right answer. For a ticket sorter: a double charge is billing, a crash is a bug, and a password reset is account. A tiny script runs all three and prints pass or fail. Run it every time you change the prompt or the model. And run it a few times, because answers vary. Full video on my channel.",
+      "visuals": "Three ticket cards, each with its expected chip (billing / bug / account). The `check.py` code panel, then the terminal prints three green `PASS` lines (Example output). A loop arrow: \"Change prompt → run again\". A \"× 3\" chip. Ends on \"Test first. Then trust it.\""
+    }
+  ]
+}

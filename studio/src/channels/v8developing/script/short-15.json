@@ -1,0 +1,13 @@
+{
+  "id": "short-15",
+  "title": "Teaser: AI engineer from zero",
+  "hook": "If I started AI engineering from zero",
+  "pointsTo": "Video 7",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If I had to become an AI engineer from zero, I wouldn't start with AI. I'd learn plain code first, then how apps fit together. Only then would I call a model from my own code, and add the AI parts one at a time: instructions, context, tools, and evals. Nine steps, in a specific order. The full roadmap is in my next video.",
+      "visuals": "The nine-stop path builds bottom to top: \"Code\" and \"Apps\" stops fill first, then the AI stops light up blue one by one. Ends on \"9 steps · tomorrow\"."
+    }
+  ]
+}

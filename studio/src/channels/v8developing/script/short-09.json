@@ -1,0 +1,13 @@
+{
+  "id": "short-09",
+  "title": "Programmers shrink, developers grow",
+  "hook": "This coding job is shrinking. This one is growing.",
+  "pointsTo": "Video 4",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "The government's ten-year job forecast has two lines that tell the whole story. Computer programmers, who turn someone else's design into code, are projected to shrink seven percent. Software developers, who decide what to build and check that it works, are projected to grow ten percent. The typing is getting automated. The thinking isn't. So learn to plan, review and test, not just write code. Full breakdown of the job market on my channel.",
+      "visuals": "Two cards: \"Programmers −7%\" in red and \"Developers +10%\" in amber. Chips slide apart: \"Typing code\" to the red card; \"Plan\", \"Review\", \"Test\" to the amber card. Source tag: \"BLS · 2025–2035\"."
+    }
+  ]
+}

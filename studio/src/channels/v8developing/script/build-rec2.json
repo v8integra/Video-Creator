@@ -1,0 +1,840 @@
+{
+  "id": "build-rec2",
+  "title": "Building a Tip Calculator with Claude Code",
+  "scenes": [
+    {
+      "n": 1,
+      "type": "intro",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Today I'm building a tip calculator with Claude Code, from a written plan, in six slices. Claude writes the code. I make the decisions, test every slice, and read the code before it goes in. First, here's what we're building."
+    },
+    {
+      "n": 2,
+      "type": "demo",
+      "slice": 6,
+      "who": "me",
+      "label": "The finished app",
+      "narration": "Type in the bill, pick a tip, and set how many people are paying. You get the tip, the total, and each person's share, to the cent. When the bill doesn't split evenly, it tells you who pays the extra cent. And one switch rounds every share up to the next dollar.",
+      "footage": {
+        "from": 1246,
+        "to": 1300,
+        "kind": "demo",
+        "crop": [
+          500,
+          480,
+          715,
+          555
+        ]
+      }
+    },
+    {
+      "n": 3,
+      "type": "plan",
+      "slice": 0,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "It all starts with this plan. It lists the features, what's left out on purpose, the money rules, and six slices to build in order. Claude builds one slice, stops, and waits for my OK."
+    },
+    {
+      "n": 4,
+      "type": "footage",
+      "narration": "So my first message is short: read the plan, build slice one only, then stop.",
+      "slice": 1,
+      "who": "me",
+      "label": "The kickoff",
+      "footage": {
+        "from": 208.4,
+        "to": 214,
+        "kind": "chat",
+        "crop": [
+          520,
+          300,
+          0,
+          740
+        ]
+      }
+    },
+    {
+      "n": 10,
+      "type": "kickoff",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice one: setup. The plan asks for the project, the test runner, and a blank page, with both the app and the tests running. Here are the files it will create.",
+      "planLine": "Vite + React + TS, Vitest, a blank page, `npm run dev` and `npm test` working. Create `CLAUDE.md`.",
+      "files": [
+        "package.json",
+        "vite.config.ts",
+        "tsconfig.json",
+        "index.html",
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/styles.css",
+        "CLAUDE.md"
+      ],
+      "filesPhrase": "Here are the files"
+    },
+    {
+      "n": 11,
+      "type": "footage",
+      "narration": "Slice one is setup. Claude creates the project, installs only the tools the plan allows, and opens the app in a browser to make sure the blank page loads.",
+      "slice": 1,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 214,
+        "to": 274.6,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 12,
+      "type": "problem",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The first problem shows up right away. The security scan flags warnings in the build tools. Claude checks them, explains they only affect development, and that the suggested fix would downgrade Vite. So it leaves them alone, and tells me why.",
+      "problem": "npm's security scan flagged warnings in the build tools.",
+      "fix": "Checked them: development only, and the suggested fix would downgrade Vite. Left them alone and explained why.",
+      "fixPhrase": "Claude checks them",
+      "fixWho": "claude"
+    },
+    {
+      "n": 13,
+      "type": "footage",
+      "narration": "I check the blank page myself and save a checkpoint. The command runs the tests, writes my note into the build log, commits, and tags the slice.",
+      "slice": 1,
+      "who": "me",
+      "label": "Checkpoint",
+      "fact": "0fff063 · slice-1",
+      "footage": {
+        "from": 334,
+        "to": 367,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 14,
+      "type": "log",
+      "slice": 1,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the entry it writes. Under problems and fixes, the security warnings and why they stayed. And the lesson: ask the AI to explain a warning before you let it change anything.",
+      "hash": "0fff063 · slice-1",
+      "glowPhrase": "Under problems",
+      "log": {
+        "title": "Setup",
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. Lets continue"
+          },
+          {
+            "label": "What changed",
+            "text": "Vite + React + TS project, blank page, Vitest"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "npm audit warnings in dev tools; left as is (fix would downgrade Vite)",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Ask the AI to explain a warning before letting it change anything",
+            "isNew": true
+          },
+          {
+            "label": "Size",
+            "text": "13 files, +1,961 lines (mostly package-lock)"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "15–30 min"
+          },
+          {
+            "label": "Tests",
+            "text": "No tests yet"
+          }
+        ],
+        "slice": 1,
+        "line": 5
+      }
+    },
+    {
+      "n": 20,
+      "type": "kickoff",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice two is the math, and no screens yet. Every amount is stored in whole cents, so there are no floating-point surprises. The work goes into two files: the money functions, and their tests.",
+      "planLine": "Pure functions in `src/lib/money.ts` (parse, format, tip, total, split, round up) with all test cases above. No UI yet.",
+      "files": [
+        "src/lib/money.ts",
+        "src/lib/money.test.ts"
+      ],
+      "filesPhrase": "The work goes"
+    },
+    {
+      "n": 21,
+      "type": "footage",
+      "narration": "Claude writes the tests right alongside the functions, then runs them.",
+      "slice": 2,
+      "who": "claude",
+      "label": "Claude builds it",
+      "fact": "All money in whole cents",
+      "footage": {
+        "from": 380,
+        "to": 426.5,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 22,
+      "type": "code",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Here's the split function as Claude wrote it. It divides the total in whole cents, works out how many cents are left over, and gives one extra cent to each of the first few people. Below it, rounding up: each share goes up to the next whole dollar, and the difference becomes extra tip.",
+      "note": "Leftover cents go one each to the first few people",
+      "notePhrase": "works out how many"
+    },
+    {
+      "n": 23,
+      "type": "problem",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Then a mistake, and this one is mine. One example in my plan doesn't add up. Claude flags it before it can turn into a bad test, and hands me two decisions: should the bill accept commas, and who pays the leftover cent?",
+      "problem": "One example in my own plan didn't add up.",
+      "fix": "Flagged before it became a bad test, plus two questions for me: commas in the bill, and who pays the leftover cent.",
+      "fixPhrase": "Claude flags it",
+      "fixWho": "claude"
+    },
+    {
+      "n": 24,
+      "type": "footage",
+      "narration": "I run the tests myself, and nineteen pass. For the leftover cent, I decide it goes to the first person.",
+      "slice": 2,
+      "who": "me",
+      "label": "My test",
+      "tests": 19,
+      "footage": {
+        "from": 446,
+        "to": 476,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 25,
+      "type": "log",
+      "slice": 2,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That decision goes straight into the log, next to the plan mistake Claude caught. The lesson: write your examples carefully, because the AI builds tests from them.",
+      "hash": "f70212a · slice-2",
+      "glowPhrase": "next to the plan",
+      "log": {
+        "title": "Math + tests",
+        "lines": [
+          {
+            "label": "My note",
+            "text": "All tests pass... lets have the extra cent go to the first person."
+          },
+          {
+            "label": "What changed",
+            "text": "money.ts and money.test.ts, all math in whole cents"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "An example in the plan didn't add up; flagged before testing",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Write examples carefully: the AI turns them into tests",
+            "isNew": true
+          },
+          {
+            "label": "Size",
+            "text": "3 files, +255 lines"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1.5–2.5 h"
+          },
+          {
+            "label": "Tests",
+            "text": "19 passed, 0 failed"
+          }
+        ],
+        "slice": 2,
+        "line": 14
+      }
+    },
+    {
+      "n": 30,
+      "type": "kickoff",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice three is the input form: the bill field, five tip buttons, and a people counter, all wired to state. Claude splits it into small components, one per file.",
+      "planLine": "Bill input, tip buttons, people stepper, wired to state.",
+      "files": [
+        "BillInput.tsx",
+        "TipButtons.tsx",
+        "PeopleStepper.tsx",
+        "src/lib/people.ts",
+        "src/App.tsx",
+        "src/styles.css"
+      ],
+      "filesPhrase": "Claude splits it"
+    },
+    {
+      "n": 31,
+      "type": "footage",
+      "narration": "Claude builds the three components and wires them up.",
+      "slice": 3,
+      "who": "claude",
+      "label": "Claude builds it",
+      "fact": "Found and stopped its own leftover server",
+      "footage": {
+        "from": 524,
+        "to": 600,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 32,
+      "type": "code",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This is the tip buttons component, written line by line. Each button marks itself as pressed when it's the one selected, so a screen reader announces which tip is chosen, not just a row of numbers.",
+      "note": "aria-pressed tells a screen reader which tip is picked",
+      "notePhrase": "Each button marks"
+    },
+    {
+      "n": 33,
+      "type": "problem",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "A smaller problem: a dev server from slice one is still running in the background. Claude notices its own leftover and shuts it down before starting a new one.",
+      "problem": "A dev server from slice one was still running in the background.",
+      "fix": "Claude found its own leftover server and shut it down.",
+      "fixPhrase": "Claude notices",
+      "fixWho": "claude"
+    },
+    {
+      "n": 34,
+      "type": "footage",
+      "narration": "Now I can click things. I type a hundred dollars, switch the tip to twenty-five percent, and push the people count up and back down. No results yet. Those come in the next slice.",
+      "slice": 3,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 672,
+        "to": 694,
+        "kind": "app",
+        "crop": [
+          640,
+          480,
+          840,
+          250
+        ]
+      }
+    },
+    {
+      "n": 35,
+      "type": "log",
+      "slice": 3,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint three, with twenty-two tests passing, and the log records the leftover server. The lesson: AI tools leave things running too, so check what's still open.",
+      "hash": "b189bc7 · slice-3",
+      "glowPhrase": "and the log records",
+      "log": {
+        "title": "Input form",
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. Code is clean... Lets continue"
+          },
+          {
+            "label": "What changed",
+            "text": "BillInput, TipButtons, PeopleStepper; state in App.tsx"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Leftover dev server from slice 1; found and stopped",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "AI tools leave things running too: check what's still open",
+            "isNew": true
+          },
+          {
+            "label": "Size",
+            "text": "8 files, +254 lines"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "1–1.5 h"
+          },
+          {
+            "label": "Tests",
+            "text": "22 passed, 0 failed"
+          }
+        ],
+        "slice": 3,
+        "line": 23
+      }
+    },
+    {
+      "n": 40,
+      "type": "kickoff",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice four adds the results: the tip, the total, and each share, plus the line for uneven splits. When there's no valid bill, it shows a hint instead. That means a result card, and one more logic file.",
+      "planLine": "Result card showing tip, total and shares, including the uneven split line; hint when there's no valid bill.",
+      "files": [
+        "ResultCard.tsx",
+        "src/lib/result.ts",
+        "result.test.ts",
+        "src/App.tsx",
+        "src/styles.css"
+      ],
+      "filesPhrase": "That means"
+    },
+    {
+      "n": 41,
+      "type": "footage",
+      "narration": "Claude writes the card and the split logic, then checks its own work in the browser, at desktop and phone width.",
+      "slice": 4,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 768,
+        "to": 837.6,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 42,
+      "type": "code",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This is how it writes the uneven split. It finds the highest and lowest share, counts how many people pay each, and writes it the way a person would say it: one person pays thirty-eight thirty-four, two pay thirty-eight thirty-three.",
+      "note": "\"1 person pays $38.34, 2 pay $38.33\"",
+      "notePhrase": "counts how many"
+    },
+    {
+      "n": 43,
+      "type": "problem",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "This time Claude catches its own mistake. On a phone-sized screen, one label wraps onto two lines. It spots that in its own browser check and fixes it before handing over.",
+      "problem": "On a phone-sized screen, one label wrapped onto two lines.",
+      "fix": "Caught in its own browser check and fixed before handing over.",
+      "fixPhrase": "It spots that",
+      "fixWho": "claude"
+    },
+    {
+      "n": 44,
+      "type": "footage",
+      "narration": "Now it's my turn. A hundred dollars at fifteen percent: for two people, that's fifty-seven fifty each. With three people the split is uneven, so one person pays a cent more. Then ten percent, and an odd bill of twenty dollars and one cent. Every time, the shares add up to the total, to the cent.",
+      "slice": 4,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 870,
+        "to": 897,
+        "kind": "app",
+        "crop": [
+          700,
+          530,
+          700,
+          300
+        ]
+      }
+    },
+    {
+      "n": 45,
+      "type": "log",
+      "slice": 4,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint four, twenty-nine tests. The lesson here: ask the AI to check its work at phone size, not just on the desktop.",
+      "hash": "352d79e · slice-4",
+      "glowPhrase": "The lesson here",
+      "log": {
+        "title": "Results view",
+        "lines": [
+          {
+            "label": "My note",
+            "text": "App functioning, code looks clean. Tests passing."
+          },
+          {
+            "label": "What changed",
+            "text": "ResultCard.tsx, result.ts with tests, wired into App"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Label wrapped at phone width; caught and fixed by Claude",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Have the AI check its work at phone size too",
+            "isNew": true
+          },
+          {
+            "label": "Size",
+            "text": "6 files, +185 −2 lines"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "45 min–1.5 h"
+          },
+          {
+            "label": "Tests",
+            "text": "29 passed, 0 failed"
+          }
+        ],
+        "slice": 4,
+        "line": 32
+      }
+    },
+    {
+      "n": 50,
+      "type": "kickoff",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Slice five is rounding up: a toggle that rounds each share up to the next whole dollar, and shows the extra tip that creates. It's one new component, plus changes to the result card and the tests.",
+      "planLine": "The toggle, rounded shares and the extra-tip line, with tests.",
+      "files": [
+        "RoundUpToggle.tsx",
+        "ResultCard.tsx",
+        "src/lib/result.ts",
+        "money.test.ts",
+        "result.test.ts"
+      ],
+      "filesPhrase": "one new component"
+    },
+    {
+      "n": 51,
+      "type": "footage",
+      "narration": "Claude writes the new tests first, then the toggle.",
+      "slice": 5,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 963,
+        "to": 1008.6,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 52,
+      "type": "code",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The toggle itself is small: one checkbox inside a label, so clicking the words works too, and a screen reader knows what it's for.",
+      "note": "The label makes the text clickable, and names the checkbox",
+      "notePhrase": "so clicking the words"
+    },
+    {
+      "n": 53,
+      "type": "problem",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Then a gap in my plan. With rounding on, two people can still pay different amounts, because one extra cent pushes a share into the next dollar. Claude keeps the math exact and asks me, instead of guessing. I decide to keep the exact split.",
+      "problem": "My plan didn't cover it: with rounding on, two people can still pay different amounts.",
+      "fix": "Claude kept the math exact and asked. I chose to keep the exact split.",
+      "fixPhrase": "Claude keeps the math",
+      "fixWho": "me"
+    },
+    {
+      "n": 54,
+      "type": "footage",
+      "narration": "I try it. A hundred dollars at fifteen percent for three people, with rounding on: everyone pays thirty-nine dollars, and the extra tip is two dollars. Turn it off, and the exact split comes back.",
+      "slice": 5,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 1043,
+        "to": 1056.5,
+        "kind": "app",
+        "crop": [
+          640,
+          600,
+          700,
+          290
+        ]
+      }
+    },
+    {
+      "n": 55,
+      "type": "log",
+      "slice": 5,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint five, thirty-four tests, with my decision in the log. The lesson: when the AI asks instead of guessing, that's the plan doing its job.",
+      "hash": "6cc045a · slice-5",
+      "glowPhrase": "with my decision",
+      "log": {
+        "title": "Rounding up",
+        "lines": [
+          {
+            "label": "My note",
+            "text": "Everything looks good. Math is correct. lets continue"
+          },
+          {
+            "label": "What changed",
+            "text": "RoundUpToggle.tsx, extra tip line, rounding tests"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Plan gap: uneven rounded shares; kept exact split (my call)",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "An AI that asks instead of guessing is the plan working",
+            "isNew": true
+          },
+          {
+            "label": "Size",
+            "text": "8 files, +125 −26 lines"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "30 min–1 h"
+          },
+          {
+            "label": "Tests",
+            "text": "34 passed, 0 failed"
+          }
+        ],
+        "slice": 5,
+        "line": 41
+      }
+    },
+    {
+      "n": 60,
+      "type": "kickoff",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The last slice is polish and ship: a phone layout, keyboard focus, labels on every control, a production build, and a readme. Mostly styles, plus the page itself and the readme.",
+      "planLine": "Phone layout, keyboard focus states, labels on every control, a production build that runs, and a README.",
+      "files": [
+        "src/styles.css",
+        "index.html",
+        "README.md"
+      ],
+      "filesPhrase": "Mostly styles"
+    },
+    {
+      "n": 61,
+      "type": "footage",
+      "narration": "Claude tests the whole app with the keyboard only.",
+      "slice": 6,
+      "who": "claude",
+      "label": "Claude builds it",
+      "footage": {
+        "from": 1168,
+        "to": 1215.5,
+        "kind": "chat",
+        "crop": [
+          520,
+          590,
+          0,
+          450
+        ]
+      }
+    },
+    {
+      "n": 62,
+      "type": "code",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "One piece of that: a clear focus ring on every button and checkbox, so anyone using a keyboard can always see where they are.",
+      "note": "Focus rings for keyboard users",
+      "notePhrase": "a clear focus ring"
+    },
+    {
+      "n": 63,
+      "type": "footage",
+      "narration": "I shrink the browser to phone width and run my own checks. Fifty dollars at twenty percent for three people rounds to exactly twenty each, with no extra tip. Then other tips, and an odd bill of twenty dollars and one cent.",
+      "slice": 6,
+      "who": "me",
+      "label": "My test",
+      "footage": {
+        "from": 1246,
+        "to": 1300,
+        "kind": "app",
+        "crop": [
+          500,
+          480,
+          715,
+          555
+        ]
+      }
+    },
+    {
+      "n": 64,
+      "type": "problem",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "The last mistake is mine again. I type the checkpoint with a capital C, so the command doesn't run. Claude notices and asks, cleans up the leftover dev servers, and then saves the final checkpoint.",
+      "problem": "I typed /Checkpoint with a capital C, so the command didn't run.",
+      "fix": "Claude noticed and asked, cleaned up leftover dev servers, then saved the checkpoint.",
+      "fixPhrase": "Claude notices",
+      "fixWho": "claude"
+    },
+    {
+      "n": 65,
+      "type": "log",
+      "slice": 6,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "Checkpoint six. The lesson: commands are picky about spelling, and it helps when the AI asks before it assumes.",
+      "hash": "b69ab37 · slice-6",
+      "glowPhrase": "The lesson",
+      "log": {
+        "title": "Polish and ship",
+        "lines": [
+          {
+            "label": "My note",
+            "text": "A simple clean app. Everything works correctly."
+          },
+          {
+            "label": "What changed",
+            "text": "Focus rings, phone spacing, page description, README"
+          },
+          {
+            "label": "Problems and fixes",
+            "text": "Command typed with a capital C; Claude asked, then ran it",
+            "isNew": true
+          },
+          {
+            "label": "Lesson",
+            "text": "Commands are picky; an AI that asks first saves a mess",
+            "isNew": true
+          },
+          {
+            "label": "Size",
+            "text": "4 files, +93 lines"
+          },
+          {
+            "label": "Hand-coding estimate",
+            "text": "45 min–1.25 h"
+          },
+          {
+            "label": "Tests",
+            "text": "34 passed, 0 failed"
+          }
+        ],
+        "slice": 6,
+        "line": 50
+      }
+    },
+    {
+      "n": 90,
+      "type": "time",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "So, how much time did that save? With Claude, each slice took a few minutes, about twenty minutes in all, and that includes my own testing. Writing the same code by hand would take someone who knows React and TypeScript roughly five to eight hours. Those hand-coding times are estimates, but the gap is real."
+    },
+    {
+      "n": 91,
+      "type": "outro",
+      "slice": 7,
+      "who": "me",
+      "label": "",
+      "footage": null,
+      "narration": "That's the whole build: six slices, thirty-four tests, and six problems caught and fixed along the way. Claude did the typing. I made the calls: what to build, what counts as correct, and when a slice was done."
+    }
+  ]
+}

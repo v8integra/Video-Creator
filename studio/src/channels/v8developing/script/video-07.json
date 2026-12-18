@@ -1,0 +1,76 @@
+{
+  "id": "video-07",
+  "title": "How I'd Become an AI Engineer From Zero (Roadmap)",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If I had to become an AI engineer from zero today, I wouldn't start with AI. I'd start with plain code, and add the AI parts one at a time, in a specific order. This is that order: nine steps, what each one is for, and what I'd skip. Go at your own pace. The order matters more than the speed.",
+      "visuals": "A blank path with nine empty stops. \"AI\" glows at the top stop, then slides down to stop 4, while \"Code\" drops into stop 1. Title: \"AI engineer from zero\". A small tag: \"Your pace\"."
+    },
+    {
+      "n": 2,
+      "narration": "Step one: learn to program. Pick one language. Python is the most common choice for AI work, and TypeScript is great if you want to build web apps. Learn the basics: variables, functions, loops, lists and dictionaries, reading files. Then git and the command line. AI engineering is software engineering with a model inside, so this is the foundation for everything else.",
+      "visuals": "`Step` heading \"1 · Learn to program\". Two language chips, \"Python\" and \"TypeScript\". A checklist fills: \"Variables\", \"Functions\", \"Loops\", \"Lists and dictionaries\", \"Files\", \"Git\", \"Command line\"."
+    },
+    {
+      "n": 3,
+      "narration": "Step two: learn how real apps fit together. How a browser talks to a server. What an API is, and how data moves as JSON. How a database stores things. Then build one small app and put it online, even something simple like a to-do list. Shipping one thing teaches you more than ten tutorials.",
+      "visuals": "`Step` \"2 · How apps fit together\". A `FlowDiagram`: \"Browser\" → \"Server / API\" → \"Database\", with a small JSON chip traveling along the arrows. Then a tiny to-do app card gets a green \"Live\" badge. A stack of ten tutorial cards fades next to it."
+    },
+    {
+      "n": 4,
+      "narration": "Step three happens alongside the first two: use AI to learn, not to skip learning. Ask it to explain an error, quiz you, or review code you wrote. But write the code yourself first. If AI writes everything, you won't be able to tell when it's wrong, and that's exactly the skill an AI engineer gets paid for.",
+      "visuals": "`Step` \"3 · Use AI as a tutor\". Three chat bubbles (mock-ups): \"Explain this error\", \"Quiz me on loops\", \"Review my function\". Then a \"You write it first\" amber banner. A broken-code card that only the trained eye spots, with a magnifier."
+    },
+    {
+      "n": 5,
+      "narration": "Step four: call a model from your own code. Send a prompt through an API, and use the answer in your app. This is where you learn the real basics: tokens, the context window, what each call costs, and what to do when a call fails. Ask for the answer as JSON, so your code always knows where to find each piece.",
+      "visuals": "`Step` \"4 · Call a model\". Code box → blue core → answer card in an app frame. Four chips appear: \"Tokens\", \"Context window\", \"Cost per call\", \"Errors and retries\". The answer card morphs into a JSON object with named keys (callback to Video 5)."
+    },
+    {
+      "n": 6,
+      "narration": "Step five: instructions and context. Learn to write clear instructions, with examples of good answers. Then give the model your own information. That's called RAG: you search your documents for the parts that matter, and put them in the prompt, so the model answers from your data instead of guessing.",
+      "visuals": "`Step` \"5 · Instructions and context\". A prompt card with \"Instructions\" and \"Examples\" sections. Then a document stack; a search icon pulls two highlighted passages into the prompt card (\"RAG\"), and the answer card cites them."
+    },
+    {
+      "n": 7,
+      "narration": "Step six: tools. Let the model call functions you write, like looking up an order or checking the weather. When a model can use tools in a loop to finish a task, that's an agent. Start with one tool and one clear job. Most real problems don't need a big, complicated agent.",
+      "visuals": "`Step` \"6 · Tools\". The blue core calls an amber function box \"lookupOrder()\" and gets data back. Then a loop arrow around core and tools, labelled \"Agent\". A big tangled agent diagram greys out next to a single clean \"One tool, one job\" card."
+    },
+    {
+      "n": 8,
+      "narration": "Step seven: evals and guardrails. This is what separates a demo from a product. Build a set of test examples, grade the answers, and check scores every time you change something. Add checks that catch bad answers before users see them, and log what happened. I covered evals in the last video.",
+      "visuals": "`Step` \"7 · Evals and guardrails\". The eval checklist and \"47 / 50\" score from Video 6. Then a gate that stops a red answer card before it reaches a user icon, and a log card filling in. A small \"Last video\" tag."
+    },
+    {
+      "n": 9,
+      "narration": "Step eight: build three projects that solve real problems. Not another chatbot that just wraps a model. Something like a tool that reads receipts into a spreadsheet, or answers questions from a company's documents. For each one, show the evals, what went wrong, and how you fixed it. Put the code on GitHub with a clear readme and a live demo.",
+      "visuals": "`Step` \"8 · Three real projects\". A plain chat-wrapper card crossed out. Three project cards: \"Receipts → spreadsheet\", \"Ask the docs\", \"Your idea\". Each card flips to show \"Evals\", \"What went wrong\", \"The fix\", then a repo card with \"README\" and \"Live demo\" chips."
+    },
+    {
+      "n": 10,
+      "narration": "Step nine: share your work and start applying. Write short posts about what you built and what you learned. When you read job posts, look at the tasks, not the title, like I showed in the video on AI engineer versus ML engineer. Building with model APIs, retrieval and evals: that's the work you've been practicing.",
+      "visuals": "`Step` \"9 · Share and apply\". A short post card \"What I built this week\". Then a plain job post card (no real company) where \"Model APIs\", \"Retrieval\" and \"Evals\" highlight amber and connect back to stops 4–7 on the path."
+    },
+    {
+      "n": 11,
+      "narration": "And here's what I'd skip, at least at first. Training models from scratch: that's machine learning engineering, a different job. Heavy math before you've built anything: it helps later, but it isn't the starting point. And chasing every new framework: the basics underneath them change much more slowly.",
+      "visuals": "Heading \"What I'd skip (for now)\". Three cards slide in and get a soft \"Later\" stamp, not a red cross: \"Training models from scratch\", \"Heavy math first\", \"Every new framework\"."
+    },
+    {
+      "n": 12,
+      "narration": "Notice the shape. Steps four to seven are the six parts from the first video: instructions, context, tools, evals, guardrails, and the interface your app already has. The roadmap is just learning those parts, one at a time, on top of solid code.",
+      "visuals": "The full path with stops 4–7 bracketed in amber. The six-part car outline from Video 1 appears beside it, each part lighting up as it's named, with lines linking it to its stop. \"Solid code\" glows under stops 1–2."
+    },
+    {
+      "n": 13,
+      "narration": "So, from zero: learn to code, learn how apps fit together, and use AI as a tutor. Then call a model, add instructions and context, add tools, and add evals and guardrails. Build three real projects, and share them. One step at a time.",
+      "visuals": "The complete nine-stop path, each stop checking off in time with the narration."
+    },
+    {
+      "n": 14,
+      "narration": "Next, I'll look at the data: are AI jobs growing while software jobs shrink? Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Are AI Jobs Growing While Software Jobs Shrink?\" (coming soon) and \"Unit Tests vs Evals\" (Video 6's thumbnail, already out)."
+    }
+  ]
+}

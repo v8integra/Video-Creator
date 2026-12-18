@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:03,612
+A baseline that should fail: an agent that
+does nothing at all.
+
+2
+00:00:03,662 --> 00:00:05,832
+It never calls a tool and never replies.
+
+3
+00:00:05,882 --> 00:00:08,452
+With just the code graders, it scores 40%.
+
+4
+00:00:08,502 --> 00:00:11,963
+Four whole cases pass, because doing
+nothing is the right end state for
+
+5
+00:00:12,013 --> 00:00:13,452
+most don't-act cases.
+
+6
+00:00:13,502 --> 00:00:16,042
+That's the reason for the "answers the
+user" check.
+
+7
+00:00:16,092 --> 00:00:20,522
+An empty reply fails it, so doing nothing
+can't look like good judgment.

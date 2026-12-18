@@ -1,0 +1,905 @@
+1
+00:00:00,767 --> 00:00:06,173
+Today I'm building a snake game with three
+power-ups, using Claude Code, from a
+
+2
+00:00:06,223 --> 00:00:08,387
+written plan, in ten slices.
+
+3
+00:00:08,437 --> 00:00:09,865
+Claude writes the code.
+
+4
+00:00:09,915 --> 00:00:14,240
+I make the decisions, test the game, and
+read the code before anything
+
+5
+00:00:14,290 --> 00:00:15,458
+gets committed.
+
+6
+00:00:15,508 --> 00:00:20,944
+And at the end, I add something new to
+this series: a real engineering document.
+
+7
+00:00:20,994 --> 00:00:22,350
+Here's the game.
+
+8
+00:00:22,400 --> 00:00:24,438
+It's classic snake, with a twist.
+
+9
+00:00:24,488 --> 00:00:26,599
+Eat food to grow and score points.
+
+10
+00:00:26,649 --> 00:00:31,788
+Grab a power-up: Boost makes you faster
+and doubles your points, Slow-mo gives you
+
+11
+00:00:31,838 --> 00:00:35,864
+room to breathe, and Shrink cuts three
+pieces off your tail.
+
+12
+00:00:35,914 --> 00:00:38,409
+Reach a hundred points and walls appear.
+
+13
+00:00:38,459 --> 00:00:43,606
+It keeps your top five scores, works with
+a keyboard or a phone, and follows your
+
+14
+00:00:43,656 --> 00:00:45,350
+system's dark mode.
+
+15
+00:00:45,400 --> 00:00:46,882
+It starts with a plan.
+
+16
+00:00:46,932 --> 00:00:52,562
+It says what the game must do, what's left
+out on purpose, and the exact rules, with
+
+17
+00:00:52,612 --> 00:00:57,904
+test cases: how the snake turns, what
+happens when it follows its own tail, and
+
+18
+00:00:57,954 --> 00:01:00,145
+how the power-ups count down.
+
+19
+00:01:00,195 --> 00:01:02,650
+Then ten slices to build in order.
+
+20
+00:01:02,700 --> 00:01:07,358
+Before writing any code, Claude checks the
+setup and finds two problems.
+
+21
+00:01:07,408 --> 00:01:11,994
+The updated checkpoint command is missing
+from this folder, so it writes it.
+
+22
+00:01:12,044 --> 00:01:16,998
+And this session is open in the wrong
+folder, the one I use for other projects,
+
+23
+00:01:17,048 --> 00:01:18,607
+not the build folder.
+
+24
+00:01:18,657 --> 00:01:20,383
+I kept going anyway.
+
+25
+00:01:20,433 --> 00:01:22,045
+That came back right away.
+
+26
+00:01:22,095 --> 00:01:26,116
+Because the session wasn't in the build
+folder, my checkpoint command
+
+27
+00:01:26,166 --> 00:01:27,163
+never loaded.
+
+28
+00:01:27,213 --> 00:01:32,778
+So for every slice, Claude followed the
+checkpoint file by hand: run the tests,
+
+29
+00:01:32,828 --> 00:01:35,688
+write the log entry, commit, and tag.
+
+30
+00:01:35,738 --> 00:01:38,517
+And it refused to commit without my note.
+
+31
+00:01:38,567 --> 00:01:43,927
+Slice one is setup: Vite and TypeScript,
+with no framework, the test runner, and a
+
+32
+00:01:43,977 --> 00:01:46,781
+blank page with a canvas for the board.
+
+33
+00:01:46,831 --> 00:01:48,950
+Just the files the plan names.
+
+34
+00:01:49,000 --> 00:01:54,670
+Claude installs only the three tools the
+plan allows, then proves every script runs
+
+35
+00:01:54,720 --> 00:01:58,083
+before writing a single line of game code.
+
+36
+00:01:58,133 --> 00:01:59,326
+Checkpoint one.
+
+37
+00:01:59,376 --> 00:02:04,689
+And this time, the build log has new
+lines: problems and fixes, a lesson for
+
+38
+00:02:04,739 --> 00:02:08,496
+anyone building along, and a hand-coding
+estimate.
+
+39
+00:02:08,546 --> 00:02:10,517
+Every slice gets them now.
+
+40
+00:02:10,567 --> 00:02:15,409
+Slice two is the core of the game: the
+rules, as pure code with tests, and
+
+41
+00:02:15,459 --> 00:02:16,879
+nothing drawn yet.
+
+42
+00:02:16,929 --> 00:02:20,917
+One function moves the snake a single step
+at a time.
+
+43
+00:02:20,967 --> 00:02:26,108
+Claude writes the rules and twenty-eight
+tests: turning, hitting walls, eating, and
+
+44
+00:02:26,158 --> 00:02:27,890
+winning on a full board.
+
+45
+00:02:27,940 --> 00:02:32,689
+Press two keys faster than the snake
+moves, and both turns are queued, so a
+
+46
+00:02:32,739 --> 00:02:34,817
+quick U-turn still works.
+
+47
+00:02:34,867 --> 00:02:38,293
+Here's the rule almost every snake clone
+gets wrong.
+
+48
+00:02:38,343 --> 00:02:43,128
+When the snake moves, its tail moves out
+of the way, so following your own tail
+
+49
+00:02:43,178 --> 00:02:43,898
+is fine.
+
+50
+00:02:43,948 --> 00:02:48,684
+But on a tick where the snake grows, the
+tail stays put, and running into it
+
+51
+00:02:48,734 --> 00:02:50,083
+ends the game.
+
+52
+00:02:50,133 --> 00:02:55,246
+To prove that test actually guards the
+rule, Claude broke the rule on purpose.
+
+53
+00:02:55,296 --> 00:02:58,616
+Its first try broke too much: six tests
+failed.
+
+54
+00:02:58,666 --> 00:03:03,267
+So it narrowed the break until exactly one
+test failed, the tail test.
+
+55
+00:03:03,317 --> 00:03:06,150
+Now we know that test is doing its job.
+
+56
+00:03:06,200 --> 00:03:08,917
+Checkpoint two, with twenty-eight tests.
+
+57
+00:03:08,967 --> 00:03:13,791
+Slice three makes it playable: a game
+loop, the board drawn on the canvas,
+
+58
+00:03:13,841 --> 00:03:18,517
+keyboard controls, and screens for ready,
+paused, and game over.
+
+59
+00:03:18,567 --> 00:03:20,991
+The loop is the interesting part.
+
+60
+00:03:21,041 --> 00:03:26,337
+Screens refresh at sixty, a hundred and
+forty-four, or anything in between.
+
+61
+00:03:26,387 --> 00:03:31,841
+This clock turns the time that passed into
+whole game ticks and carries the leftover,
+
+62
+00:03:31,891 --> 00:03:35,553
+so the snake moves at the same speed on
+every screen.
+
+63
+00:03:35,603 --> 00:03:41,317
+Claude tested it at thirty, sixty, and a
+hundred and forty-four frames a second.
+
+64
+00:03:41,367 --> 00:03:44,203
+One small catch before the tests even ran.
+
+65
+00:03:44,253 --> 00:03:49,202
+The first loop test measured exactly one
+second, right on a tick boundary, where
+
+66
+00:03:49,252 --> 00:03:51,732
+rounding could give the wrong count.
+
+67
+00:03:51,782 --> 00:03:54,483
+Claude moved it to one point one seconds.
+
+68
+00:03:54,533 --> 00:03:55,566
+My turn.
+
+69
+00:03:55,616 --> 00:04:00,483
+I start a game, steer the snake, crash it,
+and press Enter to play again.
+
+70
+00:04:00,533 --> 00:04:01,784
+Checkpoint three.
+
+71
+00:04:01,834 --> 00:04:04,050
+The game has correct controls.
+
+72
+00:04:04,100 --> 00:04:09,387
+Slice four adds scoring and difficulty:
+the game speeds up every five food, and
+
+73
+00:04:09,437 --> 00:04:13,417
+once you reach a hundred points, inner
+walls appear.
+
+74
+00:04:13,467 --> 00:04:18,774
+Speed starts at seven moves a second, adds
+half a move every five food, and stops
+
+75
+00:04:18,824 --> 00:04:19,848
+at fourteen.
+
+76
+00:04:19,898 --> 00:04:24,017
+Small numbers, but they decide how the
+whole game feels.
+
+77
+00:04:24,067 --> 00:04:28,644
+I play until a hundred points, and the
+four corner walls appear, right where
+
+78
+00:04:28,694 --> 00:04:30,017
+the plan says.
+
+79
+00:04:30,067 --> 00:04:32,279
+Claude also caught its own mistake.
+
+80
+00:04:32,329 --> 00:04:35,320
+Its kickoff said the walls use thirty-six
+cells.
+
+81
+00:04:35,370 --> 00:04:39,817
+They use thirty-two, because each corner
+bracket shares its corner cell.
+
+82
+00:04:39,867 --> 00:04:42,917
+It said so in the log instead of hiding
+it.
+
+83
+00:04:42,967 --> 00:04:46,916
+And I committed the code myself before the
+checkpoint, again.
+
+84
+00:04:46,966 --> 00:04:48,883
+The log notes that too.
+
+85
+00:04:48,933 --> 00:04:54,046
+Slice five is the power-up rules: when
+they appear, when they expire, and what
+
+86
+00:04:54,096 --> 00:04:57,950
+each one does, all tested before anything
+is drawn.
+
+87
+00:04:58,000 --> 00:05:01,998
+Shrink cuts three pieces off the tail, but
+never below three.
+
+88
+00:05:02,048 --> 00:05:07,556
+Boost and Slow-mo are timed effects, and
+only one can run at a time, so a new one
+
+89
+00:05:07,606 --> 00:05:10,483
+replaces the old one and its timer.
+
+90
+00:05:10,533 --> 00:05:13,392
+Testing timers in a moving game is tricky.
+
+91
+00:05:13,442 --> 00:05:18,224
+Claude's first timer tests let the snake
+wander off the board before the time
+
+92
+00:05:18,274 --> 00:05:18,943
+was up.
+
+93
+00:05:18,993 --> 00:05:23,688
+So it wrote a helper that keeps a short
+snake circling a tiny square, long enough
+
+94
+00:05:23,738 --> 00:05:25,483
+to measure every tick.
+
+95
+00:05:25,533 --> 00:05:28,125
+Checkpoint five, with eighty-six tests.
+
+96
+00:05:28,175 --> 00:05:31,783
+And once again, I'd committed the code
+myself first.
+
+97
+00:05:31,833 --> 00:05:37,064
+Slice six puts the power-ups on screen:
+colored tiles with a letter on each, a bar
+
+98
+00:05:37,114 --> 00:05:41,717
+for the effect's time left, and a quick
+flash when you grab one.
+
+99
+00:05:41,767 --> 00:05:47,328
+Each tile gets a color and a symbol: B for
+Boost, S for Slow-mo, and a minus
+
+100
+00:05:47,378 --> 00:05:48,420
+for Shrink.
+
+101
+00:05:48,470 --> 00:05:50,717
+Color is never the only clue.
+
+102
+00:05:50,767 --> 00:05:54,417
+I grab a Boost, and the bar starts
+counting down.
+
+103
+00:05:54,467 --> 00:05:56,658
+Claude checked its own colors, too.
+
+104
+00:05:56,708 --> 00:06:01,531
+The first Boost color was too faint for
+the small label next to the bar, about
+
+105
+00:06:01,581 --> 00:06:02,623
+three to one.
+
+106
+00:06:02,673 --> 00:06:05,817
+It darkened it to pass, before I ever saw
+it.
+
+107
+00:06:05,867 --> 00:06:08,650
+Checkpoint six: boosts are working.
+
+108
+00:06:08,700 --> 00:06:14,226
+Slice seven is high scores: the top five,
+saved in the browser, with a panel to view
+
+109
+00:06:14,276 --> 00:06:15,750
+and clear them.
+
+110
+00:06:15,800 --> 00:06:19,014
+This is the lesson from the habit tracker,
+reused.
+
+111
+00:06:19,064 --> 00:06:24,272
+If the saved scores are broken, the game
+copies them to a backup before starting
+
+112
+00:06:24,322 --> 00:06:26,853
+fresh, so nothing is lost for good.
+
+113
+00:06:26,903 --> 00:06:30,550
+And if the browser blocks storage, the
+game still runs.
+
+114
+00:06:30,600 --> 00:06:35,591
+I play until the game ends, and there's my
+new high score, with the best score kept
+
+115
+00:06:35,641 --> 00:06:37,550
+next to the current one.
+
+116
+00:06:37,600 --> 00:06:38,908
+Checkpoint seven.
+
+117
+00:06:38,958 --> 00:06:41,483
+High scores work, and delete works.
+
+118
+00:06:41,533 --> 00:06:47,183
+One detail I liked: opening the scores in
+the middle of a game pauses it first.
+
+119
+00:06:47,233 --> 00:06:52,798
+Slice eight is phones: swipe on the board
+to turn, or use an on-screen direction
+
+120
+00:06:52,848 --> 00:06:56,250
+pad, in a layout that fits a small screen.
+
+121
+00:06:56,300 --> 00:07:01,178
+A swipe only counts after twenty pixels,
+and the longer direction wins, so a
+
+122
+00:07:01,228 --> 00:07:05,117
+slightly crooked swipe still turns the way
+you meant.
+
+123
+00:07:05,167 --> 00:07:10,619
+Claude tested the small screen with the
+longest real content: a four-digit score
+
+124
+00:07:10,669 --> 00:07:12,275
+with Slow-mo active.
+
+125
+00:07:12,325 --> 00:07:16,480
+The label wrapped onto two lines and
+pushed the board down, so it fixed
+
+126
+00:07:16,530 --> 00:07:17,717
+the spacing.
+
+127
+00:07:17,767 --> 00:07:19,989
+I test it on a phone-sized screen.
+
+128
+00:07:20,039 --> 00:07:25,301
+And Claude's review flagged a gap: a phone
+has no space bar, so there's no way
+
+129
+00:07:25,351 --> 00:07:26,194
+to pause.
+
+130
+00:07:26,244 --> 00:07:29,217
+It suggested a fix, and I said yes.
+
+131
+00:07:29,267 --> 00:07:34,806
+That's a change to the plan, so it becomes
+its own step: eight b, a pause button on
+
+132
+00:07:34,856 --> 00:07:36,029
+the phone pad.
+
+133
+00:07:36,079 --> 00:07:40,783
+It goes into the plan first, and gets
+built only after I approve it.
+
+134
+00:07:40,833 --> 00:07:45,126
+On a phone-sized screen, the new button
+sits in the middle of the pad.
+
+135
+00:07:45,176 --> 00:07:47,483
+Pause, resume, and it works.
+
+136
+00:07:47,533 --> 00:07:50,534
+Claude even walked back one of its own
+ideas.
+
+137
+00:07:50,584 --> 00:07:55,666
+It planned to mark the button as pressed
+for screen readers, then realized a button
+
+138
+00:07:55,716 --> 00:07:59,717
+that also changes its label would be read
+as resume, pressed.
+
+139
+00:07:59,767 --> 00:08:01,917
+The label alone says it better.
+
+140
+00:08:01,967 --> 00:08:04,383
+Eight b gets its own checkpoint.
+
+141
+00:08:04,433 --> 00:08:09,875
+Slice nine is polish: dark mode, pausing
+when you switch tabs, announcements for
+
+142
+00:08:09,925 --> 00:08:12,783
+screen readers, and keyboard focus.
+
+143
+00:08:12,833 --> 00:08:15,195
+Here's the first version of the announcer.
+
+144
+00:08:15,245 --> 00:08:18,581
+It waits for the next animation frame
+before speaking.
+
+145
+00:08:18,631 --> 00:08:20,417
+That turned out to be a bug.
+
+146
+00:08:20,467 --> 00:08:24,736
+When the tab is in the background,
+animation frames slow down, so
+
+147
+00:08:24,786 --> 00:08:26,611
+announcements came late.
+
+148
+00:08:26,661 --> 00:08:28,507
+Claude switched to a short timer.
+
+149
+00:08:28,557 --> 00:08:33,840
+It also stopped a new game from announcing
+score zero, which isn't news to anyone.
+
+150
+00:08:33,890 --> 00:08:38,884
+And after clicking play again, the space
+bar pressed that button again instead of
+
+151
+00:08:38,934 --> 00:08:43,017
+pausing, so now focus moves to the board
+when play starts.
+
+152
+00:08:43,067 --> 00:08:44,602
+Dark mode looks great.
+
+153
+00:08:44,652 --> 00:08:49,117
+And I check that a zero score never lands
+in the high scores.
+
+154
+00:08:49,167 --> 00:08:50,617
+Checkpoint nine.
+
+155
+00:08:50,667 --> 00:08:56,301
+The last slice is ship: a workflow that
+tests, builds, and publishes the game to
+
+156
+00:08:56,351 --> 00:08:59,717
+GitHub Pages on every push, and a readme.
+
+157
+00:08:59,767 --> 00:09:04,461
+This time the deploy is set up from the
+start, after the blank page we hit
+
+158
+00:09:04,511 --> 00:09:05,447
+last build.
+
+159
+00:09:05,497 --> 00:09:09,917
+Every push runs the tests, builds the
+game, and publishes it.
+
+160
+00:09:09,967 --> 00:09:13,762
+Claude tested the built game the way
+GitHub Pages serves it.
+
+161
+00:09:13,812 --> 00:09:18,226
+Its first test server sent the code with
+the wrong file type, so the page
+
+162
+00:09:18,276 --> 00:09:19,179
+didn't run.
+
+163
+00:09:19,229 --> 00:09:23,183
+It switched to Vite's own preview server,
+and the game loaded.
+
+164
+00:09:23,233 --> 00:09:25,253
+Then I asked for a final pass.
+
+165
+00:09:25,303 --> 00:09:30,559
+Claude checked every must-have, every
+rule, and every test case in the plan, and
+
+166
+00:09:30,609 --> 00:09:35,983
+found one gap: on a phone, the pause
+screen still told you to press space.
+
+167
+00:09:36,033 --> 00:09:39,406
+So that becomes change ten b, and then ten
+c.
+
+168
+00:09:39,456 --> 00:09:44,134
+I asked to remove press enter as well, and
+I typed tab when I meant tap.
+
+169
+00:09:44,184 --> 00:09:46,750
+Claude read it as tap, and said so.
+
+170
+00:09:46,800 --> 00:09:51,350
+After ten c, no screen on a phone names a
+key it doesn't have.
+
+171
+00:09:51,400 --> 00:09:54,797
+Then I added one more thing, which wasn't
+in the plan.
+
+172
+00:09:54,847 --> 00:10:00,116
+On real teams, changes get written down,
+so when something breaks months later,
+
+173
+00:10:00,166 --> 00:10:02,147
+someone can trace it back.
+
+174
+00:10:02,197 --> 00:10:05,817
+So change ten d is an engineering
+document.
+
+175
+00:10:05,867 --> 00:10:11,170
+Claude reads every source file first, so
+every function name and signature in the
+
+176
+00:10:11,220 --> 00:10:13,697
+document matches the code exactly.
+
+177
+00:10:13,747 --> 00:10:17,450
+Then it writes the document and checks it
+against the code.
+
+178
+00:10:17,500 --> 00:10:18,743
+Here's what's in it.
+
+179
+00:10:18,793 --> 00:10:24,102
+How the game is put together, every module
+and what each function does, and the exact
+
+180
+00:10:24,152 --> 00:10:25,895
+order of the game rules.
+
+181
+00:10:25,945 --> 00:10:30,605
+A change history that maps every slice tag
+to its commit and files.
+
+182
+00:10:30,655 --> 00:10:35,644
+And a troubleshooting guide: start with a
+symptom, like the snake dying when it
+
+183
+00:10:35,694 --> 00:10:40,301
+follows its tail, and it points to the
+file and the slice that introduced
+
+184
+00:10:40,351 --> 00:10:41,219
+that code.
+
+185
+00:10:41,269 --> 00:10:44,483
+That's the document I'd want on a real
+team.
+
+186
+00:10:44,533 --> 00:10:48,595
+From now on, every build in this series
+ends with one of these.
+
+187
+00:10:48,645 --> 00:10:51,083
+It's already part of my plan template.
+
+188
+00:10:51,133 --> 00:10:53,322
+So, how much time did that save?
+
+189
+00:10:53,372 --> 00:10:58,490
+With Claude, the whole build took about
+ninety minutes, including my testing and
+
+190
+00:10:58,540 --> 00:10:59,933
+every plan change.
+
+191
+00:10:59,983 --> 00:11:05,518
+Writing the same code, tests, and document
+by hand would take someone who knows
+
+192
+00:11:05,568 --> 00:11:08,908
+TypeScript roughly eighteen to thirty
+hours.
+
+193
+00:11:08,958 --> 00:11:13,250
+Those hand-coding times are estimates, but
+the gap is real.
+
+194
+00:11:13,300 --> 00:11:18,711
+That's the whole build: ten slices, four
+plan changes, a hundred and twenty-seven
+
+195
+00:11:18,761 --> 00:11:21,350
+tests, and an engineering document.
+
+196
+00:11:21,400 --> 00:11:22,812
+Claude did the typing.
+
+197
+00:11:22,862 --> 00:11:27,342
+I made the calls: what to build, what
+counts as correct, and when a slice
+
+198
+00:11:27,392 --> 00:11:28,181
+was done.
+
+199
+00:11:28,231 --> 00:11:30,802
+The game and the code are linked below.

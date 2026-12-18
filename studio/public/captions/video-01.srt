@@ -1,0 +1,588 @@
+1
+00:00:00,000 --> 00:00:05,098
+Not long ago, if you wanted an app that
+could read a receipt, answer customer
+
+2
+00:00:05,148 --> 00:00:08,922
+questions, or write code, you needed a
+research team.
+
+3
+00:00:08,972 --> 00:00:12,132
+Today one developer can build that in a
+weekend.
+
+4
+00:00:12,182 --> 00:00:16,455
+The people doing this work have a new job
+title: AI engineer.
+
+5
+00:00:16,505 --> 00:00:19,938
+In this video I'll explain what that
+actually means.
+
+6
+00:00:19,988 --> 00:00:22,050
+No hype, and no math.
+
+7
+00:00:22,100 --> 00:00:23,139
+Quick intro.
+
+8
+00:00:23,189 --> 00:00:27,809
+I'm a software engineer, and I build apps
+with AI tools every day.
+
+9
+00:00:27,859 --> 00:00:32,303
+On this channel I build real apps with
+Claude Code, start to finish.
+
+10
+00:00:32,353 --> 00:00:36,189
+A few of them are live on the Microsoft
+Store right now.
+
+11
+00:00:36,239 --> 00:00:41,248
+But before we build anything, let's get
+the basics straight, because the words
+
+12
+00:00:41,298 --> 00:00:43,650
+around AI get confusing fast.
+
+13
+00:00:43,700 --> 00:00:46,185
+Here's the simplest definition I know.
+
+14
+00:00:46,235 --> 00:00:51,551
+AI engineering is building useful software
+on top of AI models that someone
+
+15
+00:00:51,601 --> 00:00:53,333
+else already trained.
+
+16
+00:00:53,383 --> 00:00:55,649
+Think of the model as an engine.
+
+17
+00:00:55,699 --> 00:00:59,580
+A powerful engine sitting on a table
+doesn't get you anywhere.
+
+18
+00:00:59,630 --> 00:01:04,653
+The AI engineer builds the car around it:
+the steering, the brakes, the seats,
+
+19
+00:01:04,703 --> 00:01:05,843
+the dashboard.
+
+20
+00:01:05,893 --> 00:01:08,712
+That car is the product people actually
+use.
+
+21
+00:01:08,762 --> 00:01:11,927
+Nobody buys an engine to drive to work.
+
+22
+00:01:11,977 --> 00:01:13,383
+They buy a car.
+
+23
+00:01:13,433 --> 00:01:14,874
+So what is the engine?
+
+24
+00:01:14,924 --> 00:01:16,811
+It's called a foundation model.
+
+25
+00:01:16,861 --> 00:01:22,932
+Models like Claude, GPT and Gemini are
+trained by big labs on huge amounts of
+
+26
+00:01:22,982 --> 00:01:24,325
+text and code.
+
+27
+00:01:24,375 --> 00:01:28,856
+Training one takes enormous computers and
+a lot of money, so you don't train
+
+28
+00:01:28,906 --> 00:01:29,970
+them yourself.
+
+29
+00:01:30,020 --> 00:01:32,049
+You reach them through an API.
+
+30
+00:01:32,099 --> 00:01:37,213
+An API is just a doorway one program uses
+to talk to another.
+
+31
+00:01:37,263 --> 00:01:41,109
+Your app sends text in, and the model
+sends text back.
+
+32
+00:01:41,159 --> 00:01:42,132
+That's it.
+
+33
+00:01:42,182 --> 00:01:47,350
+Everything clever happens in what you
+send, and in what you do with the answer.
+
+34
+00:01:47,400 --> 00:01:52,669
+You might be thinking: I already use
+ChatGPT or Claude in a chat window.
+
+35
+00:01:52,719 --> 00:01:54,285
+Isn't that the same thing?
+
+36
+00:01:54,335 --> 00:01:55,375
+Not quite.
+
+37
+00:01:55,425 --> 00:01:57,558
+When you chat, you are the system.
+
+38
+00:01:57,608 --> 00:02:02,407
+You type the question, you paste in the
+right information, you read the answer,
+
+39
+00:02:02,457 --> 00:02:04,467
+and you decide if it's right.
+
+40
+00:02:04,517 --> 00:02:09,291
+When you build a product, your software
+does all of that, for every user, every
+
+41
+00:02:09,341 --> 00:02:11,220
+time, without you watching.
+
+42
+00:02:11,270 --> 00:02:12,446
+That's the shift.
+
+43
+00:02:12,496 --> 00:02:17,968
+AI engineering takes the careful things
+you do by hand in a chat and builds them
+
+44
+00:02:18,018 --> 00:02:19,317
+into an app.
+
+45
+00:02:19,367 --> 00:02:21,809
+Now, why can't you just ship the model?
+
+46
+00:02:21,859 --> 00:02:24,577
+Because on its own, a model has gaps.
+
+47
+00:02:24,627 --> 00:02:28,932
+It doesn't know your data: your products,
+your files, your customers.
+
+48
+00:02:28,982 --> 00:02:33,381
+It can be confidently wrong, and it sounds
+just as sure when it's wrong as when
+
+49
+00:02:33,431 --> 00:02:34,281
+it's right.
+
+50
+00:02:34,331 --> 00:02:39,630
+It can't take actions, like saving a file
+or sending an email, unless you give it
+
+51
+00:02:39,680 --> 00:02:40,505
+a way to.
+
+52
+00:02:40,555 --> 00:02:43,086
+And every call costs money and takes time.
+
+53
+00:02:43,136 --> 00:02:46,950
+An AI engineer's job is to fill those
+gaps.
+
+54
+00:02:47,000 --> 00:02:51,742
+Let's look at the parts an AI engineer
+builds to fill those gaps.
+
+55
+00:02:51,792 --> 00:02:53,158
+I'll go through six.
+
+56
+00:02:53,208 --> 00:02:58,250
+Not every app needs all six, but most real
+products use most of them.
+
+57
+00:02:58,300 --> 00:03:00,008
+One: instructions.
+
+58
+00:03:00,058 --> 00:03:05,204
+These are the prompts and rules that tell
+the model its job, its tone, and what
+
+59
+00:03:05,254 --> 00:03:06,799
+format to answer in.
+
+60
+00:03:06,849 --> 00:03:08,817
+A good instruction is specific.
+
+61
+00:03:08,867 --> 00:03:10,728
+"Help with receipts" is vague.
+
+62
+00:03:10,778 --> 00:03:15,933
+"Read this receipt and reply with the
+store, date, items and total" is clear.
+
+63
+00:03:15,983 --> 00:03:19,483
+Good instructions are a big part of good
+results.
+
+64
+00:03:19,533 --> 00:03:21,555
+Two: context and data.
+
+65
+00:03:21,605 --> 00:03:25,769
+The model doesn't know your business, so
+you feed it the right information at
+
+66
+00:03:25,819 --> 00:03:26,869
+the right time.
+
+67
+00:03:26,919 --> 00:03:32,278
+If a customer asks about returns, your app
+finds your returns policy and hands it to
+
+68
+00:03:32,328 --> 00:03:34,747
+the model along with the question.
+
+69
+00:03:34,797 --> 00:03:38,342
+Now the answer comes from your real
+policy, not a guess.
+
+70
+00:03:38,392 --> 00:03:42,798
+Pulling in relevant documents before the
+model answers has a name:
+
+71
+00:03:42,848 --> 00:03:45,950
+retrieval-augmented generation, or RAG.
+
+72
+00:03:46,000 --> 00:03:47,314
+Three: tools.
+
+73
+00:03:47,364 --> 00:03:52,578
+You give the model safe ways to act, like
+searching the web, reading a file, or
+
+74
+00:03:52,628 --> 00:03:54,191
+calling another app.
+
+75
+00:03:54,241 --> 00:03:59,133
+The model asks to use a tool, your code
+runs it, and the result goes back to
+
+76
+00:03:59,183 --> 00:04:00,063
+the model.
+
+77
+00:04:00,113 --> 00:04:02,889
+You stay in control of what it's allowed
+to touch.
+
+78
+00:04:02,939 --> 00:04:08,417
+When a model can plan steps and use tools
+on its own, people call it an agent.
+
+79
+00:04:08,467 --> 00:04:13,741
+Four: testing, which AI engineers call
+evaluation, or evals.
+
+80
+00:04:13,791 --> 00:04:17,983
+Because the model can be wrong, you
+collect examples where you already know
+
+81
+00:04:18,033 --> 00:04:21,376
+the right answer, and you check the model
+against them.
+
+82
+00:04:21,426 --> 00:04:26,577
+Change a prompt, switch a model, or add a
+feature, then run the evals again.
+
+83
+00:04:26,627 --> 00:04:30,453
+Now you know whether the change made
+things better or worse, instead
+
+84
+00:04:30,503 --> 00:04:31,650
+of guessing.
+
+85
+00:04:31,700 --> 00:04:34,460
+Five: guardrails, cost and speed.
+
+86
+00:04:34,510 --> 00:04:39,709
+Guardrails are the rules for what the
+model must never do, like share private
+
+87
+00:04:39,759 --> 00:04:42,102
+data or answer outside its job.
+
+88
+00:04:42,152 --> 00:04:43,475
+Then there's cost.
+
+89
+00:04:43,525 --> 00:04:48,435
+Bigger models are often smarter but cost
+more, so you pick the smallest one that
+
+90
+00:04:48,485 --> 00:04:49,831
+does the job well.
+
+91
+00:04:49,881 --> 00:04:55,283
+And speed: nobody wants to stare at a
+spinner, so you keep users from waiting.
+
+92
+00:04:55,333 --> 00:04:57,240
+And six: the interface.
+
+93
+00:04:57,290 --> 00:05:01,163
+The screen, button or chat window that
+real people use.
+
+94
+00:05:01,213 --> 00:05:06,428
+It also has to handle the messy moments,
+like a slow answer or a wrong one, in a
+
+95
+00:05:06,478 --> 00:05:08,880
+way that makes sense to the user.
+
+96
+00:05:08,930 --> 00:05:11,850
+If it's confusing, nothing else matters.
+
+97
+00:05:11,900 --> 00:05:13,439
+Here's a real example.
+
+98
+00:05:13,489 --> 00:05:17,404
+Say you want an app that turns photos of
+receipts into a spreadsheet.
+
+99
+00:05:17,454 --> 00:05:19,446
+The user uploads a photo.
+
+100
+00:05:19,496 --> 00:05:20,844
+The model reads it.
+
+101
+00:05:20,894 --> 00:05:24,045
+Your instructions make it reply in a
+strict format.
+
+102
+00:05:24,095 --> 00:05:27,332
+Your code checks that the items add up to
+the total.
+
+103
+00:05:27,382 --> 00:05:31,090
+Anything that doesn't add up gets flagged
+for a person to check.
+
+104
+00:05:31,140 --> 00:05:32,845
+Then it lands in the spreadsheet.
+
+105
+00:05:32,895 --> 00:05:35,365
+Notice how small the model's part is.
+
+106
+00:05:35,415 --> 00:05:36,964
+The model is one step.
+
+107
+00:05:37,014 --> 00:05:39,817
+The engineering is everything around it.
+
+108
+00:05:39,867 --> 00:05:44,526
+There's a second meaning of AI
+engineering, and it's the one this channel
+
+109
+00:05:44,576 --> 00:05:47,516
+is about: building software with AI tools.
+
+110
+00:05:47,566 --> 00:05:51,829
+Coding agents like Claude Code can write
+and edit whole apps.
+
+111
+00:05:51,879 --> 00:05:56,963
+The engineer's job shifts from typing
+every line to directing the work:
+
+112
+00:05:57,013 --> 00:06:01,149
+planning, reviewing, testing, and deciding
+what ships.
+
+113
+00:06:01,199 --> 00:06:02,792
+The AI writes fast.
+
+114
+00:06:02,842 --> 00:06:05,083
+You make sure it writes the right thing.
+
+115
+00:06:05,133 --> 00:06:07,136
+Do you need a PhD for this?
+
+116
+00:06:07,186 --> 00:06:07,940
+No.
+
+117
+00:06:07,990 --> 00:06:11,793
+You don't train models, so you don't need
+the math behind training.
+
+118
+00:06:11,843 --> 00:06:16,877
+What helps most: basic programming,
+understanding APIs, writing clear
+
+119
+00:06:16,927 --> 00:06:22,182
+instructions, a testing mindset, and
+knowing what problem you're solving
+
+120
+00:06:22,232 --> 00:06:23,567
+for real users.
+
+121
+00:06:23,617 --> 00:06:28,087
+If you've ever explained a task clearly to
+a coworker, you already have one of
+
+122
+00:06:28,137 --> 00:06:29,350
+these skills.
+
+123
+00:06:29,400 --> 00:06:30,710
+So, let's recap.
+
+124
+00:06:30,760 --> 00:06:32,532
+The model is the engine.
+
+125
+00:06:32,582 --> 00:06:38,482
+The six parts are the car: instructions,
+context, tools, evals, guardrails, and
+
+126
+00:06:38,532 --> 00:06:39,816
+the interface.
+
+127
+00:06:39,866 --> 00:06:45,943
+And in one sentence: AI engineering is
+building reliable, useful products around
+
+128
+00:06:45,993 --> 00:06:50,350
+AI models, and using AI tools to build
+them faster.
+
+129
+00:06:50,400 --> 00:06:56,112
+In the next video, I'll walk through the
+actual step-by-step process I use to build
+
+130
+00:06:56,162 --> 00:06:57,850
+an app with AI tools.
+
+131
+00:06:57,900 --> 00:06:59,187
+See you there.

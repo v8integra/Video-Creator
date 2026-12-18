@@ -1,0 +1,15 @@
+{
+  "id": "lesson-01-short-01",
+  "title": "Why learn to code",
+  "day": "Tue Jan 5",
+  "hook": "Why learn to code if AI writes it?",
+  "pointsTo": "lesson-01",
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "AI can write code now. So why would anyone learn to code in 2027? Because writing code was never the whole job. Someone has to decide what to build, check whether the code is right, and fix it when it isn't. Think of a calculator. It's faster than you at arithmetic, but if you don't understand the math, you can't tell when you typed the wrong number. AI is the same, only bigger: fast, confident, and sometimes wrong. So learn it in this order: you first, then AI. Learn the skill yourself, then use AI with it, and check what it gives you. That's the plan in Lesson 1 of Learn to Code on The Night Classroom. Full lesson linked on this Short.",
+      "visuals": "A chat bubble turns into code; chips \"Decide\", \"Check\", \"Fix\". The calculator with a confidently wrong answer. A big \"You first, then AI\" card. Word-by-word captions. End card points to Lesson 1."
+    }
+  ]
+}

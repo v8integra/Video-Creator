@@ -1,0 +1,62 @@
+{
+  "2": {
+    "file": "src/lib/streaks.ts",
+    "at": 553.5,
+    "startLine": 19,
+    "code": "/**\n * Days in a row completed, counting back from today. If today isn't done yet\n * but yesterday is, the streak counts from yesterday. Otherwise it's 0.\n */\nexport function currentStreak(\n  completions: readonly string[],\n  createdAt: DateKey,\n  today: DateKey,\n): number {\n  const done = new Set(countableDates(completions, createdAt, today))\n  let day = done.has(today) ? today : addDaysToKey(today, -1)\n  let streak = 0\n  while (done.has(day)) {\n    streak += 1\n    day = addDaysToKey(day, -1)\n  }\n  return streak\n}"
+  },
+  "3": {
+    "file": "src/lib/storage.ts",
+    "at": 922.6,
+    "startLine": 80,
+    "code": "/** Loads saved data. Never throws: on any problem it starts fresh and says why. */\nexport function loadData(store: KeyValueStore | null = browserStorage()): LoadResult {\n  if (store === null) return { data: emptyData(), status: 'unavailable' }\n\n  let raw: string | null\n  try {\n    raw = store.getItem(STORAGE_KEY)\n  } catch {\n    return { data: emptyData(), status: 'unavailable' }\n  }\n  if (raw === null) return { data: emptyData(), status: 'empty' }\n\n  let parsed: unknown\n  try {\n    parsed = JSON.parse(raw)\n  } catch {\n    return { data: emptyData(), status: 'corrupt' }\n  }\n\n  const data = parseAppData(parsed)\n  return data === null ? { data: emptyData(), status: 'corrupt' } : { data, status: 'ok' }\n}"
+  },
+  "4": {
+    "file": "src/lib/ids.ts",
+    "at": 1317.9,
+    "startLine": 1,
+    "code": "/**\n * A random UUID for a new habit. Uses crypto.randomUUID() where available.\n * Browsers only provide it on HTTPS or localhost, so opening the dev server\n * from a phone over the local network (http://192.168…) needs the fallback,\n * which builds a version 4 UUID from crypto.getRandomValues().\n */\nexport function newId(): string {\n  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()\n\n  const bytes = crypto.getRandomValues(new Uint8Array(16))\n  bytes[6] = (bytes[6]! & 0x0f) | 0x40 // version 4\n  bytes[8] = (bytes[8]! & 0x3f) | 0x80 // variant 10\n  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')\n  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`\n}"
+  },
+  "5": {
+    "file": "src/components/StreakBadge.tsx",
+    "at": 1918.5,
+    "startLine": 1,
+    "code": "type Props = { days: number }\n\n/** \"🔥 12\" on screen, read as \"12-day streak\". Hidden when there's no streak. */\nexport default function StreakBadge({ days }: Props) {\n  if (days <= 0) return null\n\n  return (\n    <span className=\"streak\">\n      <span aria-hidden=\"true\">🔥 {days}</span>\n      <span className=\"sr-only\">{days}-day streak</span>\n    </span>\n  )\n}"
+  },
+  "6": {
+    "file": "src/lib/heatmap.ts",
+    "at": 2361.2,
+    "startLine": 42,
+    "code": "/** Whether a day can be checked or unchecked: within the last 7 days, and not before the habit existed. */\nexport function canToggleDay(date: DateKey, today: DateKey, createdAt: DateKey): boolean {\n  const oldestEditable = addDaysToKey(today, -(EDITABLE_DAYS - 1))\n  return date <= today && date >= oldestEditable && date >= createdAt\n}"
+  },
+  "7": {
+    "file": "src/components/DeleteConfirm.tsx",
+    "at": 2956.3,
+    "startLine": 5,
+    "code": "/** The confirm step before deleting. Focus starts on Cancel, the safe choice. */\nexport default function DeleteConfirm({ habitName, onConfirm, onCancel }: Props) {\n  const cancelRef = useRef<HTMLButtonElement>(null)\n  const titleId = useId()\n  const textId = useId()\n\n  useEffect(() => {\n    cancelRef.current?.focus()\n  }, [])\n\n  return (\n    <section\n      className=\"delete-confirm\"\n      role=\"alertdialog\"\n      aria-labelledby={titleId}\n      aria-describedby={textId}\n      onKeyDown={(event) => {\n        if (event.key === 'Escape') onCancel()\n      }}\n    >\n      <h2 id={titleId}>Delete “{habitName}”?</h2>\n      <p id={textId}>This removes the habit and all of its history. This can’t be undone.</p>\n      <div className=\"form-actions\">\n        <button type=\"button\" className=\"button button-danger\" onClick={onConfirm}>\n          Delete\n        </button>\n        <button ref={cancelRef} type=\"button\" className=\"button\" onClick={onCancel}>\n          Cancel\n        </button>\n      </div>\n    </section>"
+  },
+  "8": {
+    "file": "src/lib/backup.ts",
+    "at": 3324.1,
+    "startLine": 19,
+    "code": "/** Reads a backup file's text. Never throws. */\nexport function parseBackup(text: string): BackupResult {\n  let parsed: unknown\n  try {\n    parsed = JSON.parse(text)\n  } catch {\n    return { ok: false, error: \"This file isn't valid JSON, so nothing was imported.\" }\n  }\n\n  const isObject = typeof parsed === 'object' && parsed !== null && !Array.isArray(parsed)\n  if (isObject && 'version' in parsed && parsed.version !== 1) {\n    return {\n      ok: false,\n      error: \"This backup is from a different version of the app, so nothing was imported.\",\n    }\n  }\n\n  const data = parseAppData(parsed)\n  if (data === null) {\n    return {\n      ok: false,\n      error: \"This file doesn't look like a Habit Tracker backup, so nothing was imported.\",\n    }\n  }\n  return { ok: true, data }\n}"
+  },
+  "9": {
+    "file": "src/styles.css",
+    "at": 3990.6,
+    "startLine": 18,
+    "code": "/* Check-off: a quick pop on the checkbox and the streak, only when you check it. */\n@keyframes check-pop {\n  0% {\n    transform: scale(1);\n  }\n  40% {\n    transform: scale(1.3);\n  }\n  100% {\n    transform: scale(1);\n  }\n}\n\n.habit-card.just-done .habit-check,\n.habit-card.just-done .streak {\n  animation: check-pop 280ms ease-out;\n}"
+  },
+  "10": {
+    "file": "vite.config.ts",
+    "at": 4416.4,
+    "startLine": 3,
+    "code": "export default defineConfig({\n  plugins: [react()],\n  // Relative asset paths, so the built app works at a domain root\n  // (Netlify, Vercel, Cloudflare Pages) and under a sub-path\n  // (GitHub Pages: /<repo>/) without changes. Screens use the URL hash,\n  // so no server rewrite rules are needed either.\n  base: './',"
+  },
+  "3b": {
+    "file": "src/lib/storage.ts",
+    "at": 1137.8,
+    "startLine": 92,
+    "code": "/**\n * Copies broken saved data to BACKUP_KEY, so the next save can't destroy it,\n * then starts fresh. If the copy fails, it starts fresh anyway.\n */\nfunction startFreshFromCorrupt(store: KeyValueStore, raw: string): LoadResult {\n  try {\n    store.setItem(BACKUP_KEY, raw)\n  } catch {\n    // Storage is full or blocked; there's nothing more we can do here.\n  }\n  return { data: emptyData(), status: 'corrupt' }\n}"
+  }
+}

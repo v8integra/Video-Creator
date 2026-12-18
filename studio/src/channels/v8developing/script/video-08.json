@@ -1,0 +1,71 @@
+{
+  "id": "video-08",
+  "title": "Are AI Jobs Growing While Software Jobs Shrink?",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "You've probably heard two stories at the same time. AI jobs are booming. And software jobs are disappearing. They can't both be fully true, so let's look at this month's data. The short answer: AI is growing fast, software is growing too, and they're turning into the same job.",
+      "visuals": "Two headline cards collide in the middle: amber \"AI jobs are booming\" and red \"Software jobs are disappearing\". A question mark between them. Title: \"AI jobs vs software jobs\"."
+    },
+    {
+      "n": 2,
+      "narration": "Start with software. On Indeed, software development job postings are up about twenty-three percent from a year ago. That sounds like a boom, but it's a rebound from a deep dip. The postings index is still around eighty-two, where a hundred is February twenty twenty. So software hiring is recovering, but it's still about eighteen percent below where it was before the pandemic.",
+      "visuals": "`StatCard` \"+23%\" \"Software dev postings, year over year\". Then a `LineChart` of the Indeed software index from 100 (Feb 2020) dipping and recovering to 82 (simplified shape, dashed), a baseline at 100, and a gap label \"−18%\". Source tags: Indeed Hiring Lab, Nov 24, 2026; FRED, Nov 13, 2026."
+    },
+    {
+      "n": 3,
+      "narration": "Now AI. Indeed also tracks how many of all job postings mention AI. In November, it reached seven point eight percent. The last peak, back in twenty twenty-two, was three point three. So the share of postings that mention AI is now more than double its old record.",
+      "visuals": "A `BarChart` with two bars: \"2022 peak 3.3%\" and \"Nov 2026 7.8%\" (the second highlighted). A \"2.4×\" tag between them. Source tag: Indeed Hiring Lab, Nov 24, 2026."
+    },
+    {
+      "n": 4,
+      "narration": "A second source agrees. CompTIA counted about six hundred thirty thousand active tech job postings in October, up eighteen and a half percent from a year earlier. And about three hundred sixty-six thousand postings asked for AI skills, up six percent in a single month.",
+      "visuals": "Two `StatCard`s side by side: \"629,876 tech postings · +18.5% YoY\" and \"366,322 asking for AI skills · +6.2% in a month\". Source tag: CompTIA, Nov 6, 2026."
+    },
+    {
+      "n": 5,
+      "narration": "Here's the part the headlines miss. Indeed looked at where the software job growth came from, between May twenty twenty-five and May twenty twenty-six. Thirty-seven percent of the increase came from jobs with AI in the title. So a big piece of the software rebound is AI work. It's not AI jobs versus software jobs. More and more, the AI jobs are software jobs.",
+      "visuals": "A bar \"Growth in software postings\" splits: 37% amber \"AI in the title\", the rest blue. Then two circles labelled \"AI jobs\" and \"Software jobs\" slide together until they overlap heavily. Source tag: Indeed Hiring Lab, Jul 8, 2026."
+    },
+    {
+      "n": 6,
+      "narration": "And many of those aren't research jobs training new models. They're engineers building products with models: calling a model's API, adding search over a company's documents, writing evals, and shipping it all inside a normal app. That's AI engineering, the work this whole series is about.",
+      "visuals": "The six-part car from Video 1 with \"API\", \"Search over documents\", \"Evals\" and \"Normal app\" lighting up. A small crossed-out card \"Training new models (research)\" beside it, labelled \"a different job\"."
+    },
+    {
+      "n": 7,
+      "narration": "But the rebound isn't even. In that same Indeed analysis, seventy-one percent of the growth in software postings came from senior roles. And Stanford's AI Index found that employment for developers aged twenty-two to twenty-five fell nearly twenty percent since twenty twenty-four. Entry level is still the hardest door to get through.",
+      "visuals": "A stacked bar: 71% \"Senior roles\" (blue), 29% \"Everyone else\". Then a down arrow card \"Developers aged 22–25: about −20% since 2024\". Source tags: Indeed Hiring Lab, Jul 8, 2026; Stanford HAI AI Index 2026."
+    },
+    {
+      "n": 8,
+      "narration": "Looking further out, the government's ten-year forecast still has software developers growing ten percent, while computer programmers, who mostly turn other people's designs into code, shrink seven percent. The pattern is the same: the work that's growing is deciding what to build and checking that it works.",
+      "visuals": "Two bars from Video 4's style: \"Software developers +10%\" (green, up) and \"Computer programmers −7%\" (red, down). Source tag: BLS Employment Projections 2025–35."
+    },
+    {
+      "n": 9,
+      "narration": "So, are AI jobs growing while software jobs shrink? Not quite. AI postings are growing faster, and software postings are growing too, from a low starting point. What's shrinking is the plain coding job: the role that only writes code someone else designed.",
+      "visuals": "Three rows appear: \"AI postings ↑ fast\" (amber), \"Software postings ↑ from a low base\" (blue), \"Code-only roles ↓\" (red)."
+    },
+    {
+      "n": 10,
+      "narration": "If you're getting in now, that points one way. Learn software well, then add the AI layer on top: model APIs, retrieval, and evals. Build real projects that show both. And read job posts by their tasks, not their titles, because an AI engineer posting and a software engineer posting can describe nearly the same work.",
+      "visuals": "The nine-stop roadmap from Video 7, with stops 1–2 labelled \"Software\" and stops 4–7 labelled \"AI layer\". Then two job post cards with different titles whose task lists highlight the same lines."
+    },
+    {
+      "n": 11,
+      "narration": "One honest caveat. Job postings aren't hires, and these numbers move from month to month. A posting that mentions AI might mention it only once. So treat this as direction, not destiny, and check the sources in the description, because they update often.",
+      "visuals": "A `Callout`: \"Postings ≠ hires · numbers move monthly · direction, not destiny\". A small \"Sources in the description\" tag."
+    },
+    {
+      "n": 12,
+      "narration": "So here's the recap. Software postings are recovering but still below twenty twenty. AI's share of postings is more than double its old record. A big piece of the software rebound is AI work. Senior roles are getting most of it. And the job that's shrinking is the one that only writes code.",
+      "visuals": "A recap `Callout` with five numbered lines appearing one by one."
+    },
+    {
+      "n": 13,
+      "narration": "Next, bugs versus hallucinations: two very different kinds of wrong. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Bugs vs Hallucinations\" (coming soon) and \"How I'd Become an AI Engineer From Zero\" (Video 7's thumbnail, already out)."
+    }
+  ]
+}

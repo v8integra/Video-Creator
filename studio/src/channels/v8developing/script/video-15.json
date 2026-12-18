@@ -1,0 +1,71 @@
+{
+  "id": "video-15",
+  "title": "Adding an AI Feature to an App You Already Have",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Most AI features don't live in brand new apps. They get added to apps that already exist, with real users and real data. That's a different job from starting fresh, because you can't break what already works. So today we'll take a small app and add one AI feature to it, step by step, without changing the rest.",
+      "visuals": "Title: \"Adding an AI Feature to an App You Already Have\". A row of four generic app frames (\"Inbox\", \"Orders\", \"Notes\", \"Bookings\", as in Short 35's thumbnail). One frame gets a small rose \"+ AI\" chip. A small card: \"Live AI engineer post · Dec 2026: '…including one shipped LLM feature'\" (paraphrase chip, Video 14 tag). Then a \"Don't break it\" amber shield over the app frame."
+    },
+    {
+      "n": 2,
+      "narration": "Here's our app. It's a booking app for a small restaurant, written in Python with Flask. There's a booking list, a form, and a database that's been running for a year. Booking requests arrive by email. A staff member reads each one, and types the name, date, time, and party size into a form. It works. It's just slow, and typos slip in.",
+      "visuals": "Browser mock-up \"Example Bistro · Bookings\" at `127.0.0.1:5000`. The app map draws in grey: \"Booking list\", \"Booking form\", \"Database\". An inbox card (\"Table for 4 this Saturday at 7:30pm… Sam Lee\") beside the form. An amber hand icon \"types\" each field in turn. One field shows a typo (`Sma Lee`) that gets corrected. A \"⏱ by hand\" chip."
+    },
+    {
+      "n": 3,
+      "narration": "Step one: pick one small job. A good first AI feature is something people already do by hand, again and again. It's easy to check, a person still looks at the result, and a wrong answer is cheap to fix. Copying details from an email into a form ticks every box. Leave anything that sends, pays, or deletes on its own for later.",
+      "visuals": "Step rail lights \"1 Pick\". A checklist card ticks four boxes as named: \"Done by hand, often\" · \"Easy to check\" · \"A person still looks\" · \"Cheap to be wrong\". Beside it, \"Email → form\" gets four rose ticks. Then three grey chips get a \"later\" stamp: \"Sends on its own\", \"Pays on its own\", \"Deletes on its own\"."
+    },
+    {
+      "n": 4,
+      "narration": "Step two: the AI suggests, and people decide. We'll add one button: Fill from email. Staff paste the email, the model fills in the form, and nothing is saved until a person checks it and clicks Save, exactly like today.",
+      "visuals": "Step rail \"2 Suggest\". The form mock-up gains a rose \"Fill from email\" button above it. Fields fill in rose italics with a \"suggested\" tag. An amber cursor hovers, then clicks the existing \"Save\" button (amber). A split chip: \"AI suggests\" (rose) · \"Person decides\" (amber). On the app map, a rose \"Fill from email\" box joins the grey form."
+    },
+    {
+      "n": 5,
+      "narration": "Step three: call the model from your server, never from the browser. Your API key lives in an environment variable on the server. The page sends the email to your own route, your server calls the model, and only the answer comes back. All of the AI code goes in one new file.",
+      "visuals": "Step rail \"3 Server\". Flow diagram: Browser → `/bookings/prefill` (your server) → blue core → back. A key icon `ANTHROPIC_API_KEY = sk-ant-…` sits inside the server box, with a lock. A red ✕ on a dashed \"Browser → model\" path. On the app map, a rose `ai.py` box appears beside the server."
+    },
+    {
+      "n": 6,
+      "narration": "Here's the call. We use Claude Haiku 5.5, the small, cheap model from Video 12. The instructions include today's date, so the model can work out what this Saturday means. And this time, we don't read loose text like we did in Video 13. We ask for structured output: JSON that matches a schema with a name, a date, a time, and a party size. That's exactly the shape our form needs. Paste in an email asking for a table for four this Saturday at seven thirty, under Sam Lee, and you get back the name, the date, 19:30, and four.",
+      "visuals": "Code panel: `ai.py`, the `messages.create` call. Callouts land on `model=\"claude-haiku-5-5\"` (Video 12 tag), `Today is {today}` and `output_config` → `SCHEMA`. A side-by-side: Video 13's loose text `billing - The customer…` (Video 13 tag, greyed) vs a JSON card with four keys. The four keys connect by lines to the four form fields. Then the Sam Lee email goes in and the JSON comes out (Example output)."
+    },
+    {
+      "n": 7,
+      "narration": "Step four: plan for failure. Models can be slow, the network can drop, and an answer can get cut off. So we set a ten second timeout and one retry. We check that the answer actually finished. And if anything goes wrong, the function returns nothing, and the form stays empty, just like before. The app is never worse than it was yesterday.",
+      "visuals": "Step rail \"4 Failure\". Three failure icons (slow clock, broken cable, torn card) light as named. Code highlights in turn: `timeout=10, max_retries=1`, `stop_reason != \"end_turn\"`, and `except … return None`. The form shows empty fields with the note \"No suggestion · type as usual\". Ends on \"Never worse than yesterday\"."
+    },
+    {
+      "n": 8,
+      "narration": "Step five: wire it in. One new route, one button, and a setting that turns the feature on or off. That's the whole change. The booking list, the form, and the database all stay exactly as they were.",
+      "visuals": "Step rail \"5 Wire\". The `app.py` diff (green `+` only, the rest collapsed) and the template block. A switch `AI_PREFILL = on` toggles. On the app map, the rose pieces are lit and the grey boxes pulse once: \"Changed: 0 existing parts\"."
+    },
+    {
+      "n": 9,
+      "narration": "Step six: check the answers before you trust them. And here, an existing app has a big advantage. You already have the right answers. Every past booking email, plus what your staff typed from it, is a test case. A small script runs the old emails through the model, and compares each answer with what staff typed. It prints pass or fail for each one, and a score at the end. Start with twenty. It's the eval idea from Video 6, with your own real data.",
+      "visuals": "Step rail \"6 Check\". The database box opens into a stack of past bookings, each pairing an email card with its typed booking. They flow into `past_bookings.json` (three cases shown). Code panel: `check.py`. Terminal: three `PASS` lines, \"…\", `20/20 match what staff typed` (Example output). A \"Video 6\" tag: \"Evals with your own data\"."
+    },
+    {
+      "n": 10,
+      "narration": "When a case fails, read it. Sometimes the prompt needs a fix. Sometimes the email is honestly unclear. \"Next Friday,\" sent on a Monday, could mean two different days, and your staff would have to ask too. Those cases show you where a person needs to look, not just what to fix.",
+      "visuals": "A FAIL card (illustrative, grey, no output text): two paths, \"Fix the prompt\" and \"Unclear email\". The Jordan Park email card (\"next Friday\", sent Mon 9 Nov) with two calendar dates, 13 and 20, and a \"?\" between them. An amber person icon: \"Ask the guest\"."
+    },
+    {
+      "n": 11,
+      "narration": "Step seven: ship it small. Turn it on for one staff member first. Log every call, whether it worked, and whether staff changed the fields before saving. If they fix most suggestions by hand, the feature isn't helping yet, and you'll know before everyone sees it. And keep that setting handy. If something looks wrong, switch it off, and everyone is back to typing, with nothing lost.",
+      "visuals": "Step rail \"7 Ship small\". A row of five staff avatars, one lit rose. A log panel (mock-up): `prefill ok=True` lines plus one `ok=False`, and a small meter \"Suggestions saved without edits\". Then the `AI_PREFILL` switch flips to off and the form goes back to plain typing, with a \"nothing lost\" check."
+    },
+    {
+      "n": 12,
+      "narration": "So what does it cost? An email plus our instructions is around 500 tokens in, and the answer is around 50 tokens out. At Haiku's list price, a thousand emails come to under ten cents. That's cheap enough to test as much as you like.",
+      "visuals": "Request card \"≈ 500 tokens in\" → core → \"≈ 50 tokens out\". Price card: \"Claude Haiku 5.5 · $0.10 / 1M in · $0.50 / 1M out\", tag \"List price, checked Dec 2026\". Receipt (mock-up): \"1,000 emails ≈ $0.075\". Video 12 tag. Source tag: Anthropic pricing docs."
+    },
+    {
+      "n": 13,
+      "narration": "So here's the recap. Pick one small job people already do by hand. Let the AI suggest, and people decide. Call the model from your server. Plan for failure, so the app is never worse. Test it with your own history. And ship it small. Next, we'll look at what AI actually changes about a software engineer's job. Subscribe so you don't miss it.",
+      "visuals": "The step rail, every step ticking with the narration. The full app map: grey parts untouched, rose parts lit. Then `Outro` with two cards: \"What AI Actually Changes About a Software Engineer's Job\" (coming soon) and \"What Companies Actually Want From AI Engineers\" (Video 14's thumbnail, already out)."
+    }
+  ]
+}

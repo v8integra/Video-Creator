@@ -1,0 +1,1037 @@
+1
+00:00:00,000 --> 00:00:04,768
+Two people sit down with the same AI
+coding tool and the same idea: a
+
+2
+00:00:04,818 --> 00:00:06,026
+habit tracker.
+
+3
+00:00:06,076 --> 00:00:10,118
+The first person types one line: "Build me
+a habit tracker app."
+
+4
+00:00:10,168 --> 00:00:14,576
+The second person spends fifteen minutes
+writing a one-page plan first.
+
+5
+00:00:14,626 --> 00:00:19,318
+An hour later, the first person has an
+app, but it isn't the app they pictured,
+
+6
+00:00:19,368 --> 00:00:22,239
+and every fix seems to break something
+else.
+
+7
+00:00:22,289 --> 00:00:27,281
+The second person has something very close
+to what they imagined, and they understand
+
+8
+00:00:27,331 --> 00:00:28,629
+every piece of it.
+
+9
+00:00:28,679 --> 00:00:29,759
+Same tool.
+
+10
+00:00:29,809 --> 00:00:30,935
+Same idea.
+
+11
+00:00:30,985 --> 00:00:32,783
+The difference is the plan.
+
+12
+00:00:32,833 --> 00:00:34,962
+Welcome to the build-along series.
+
+13
+00:00:35,012 --> 00:00:39,972
+Every week I build one useful app on
+Tuesday and one game on Saturday, from
+
+14
+00:00:40,022 --> 00:00:41,988
+scratch, with Claude Code.
+
+15
+00:00:42,038 --> 00:00:45,801
+And every one of them starts the same way:
+with a plan file.
+
+16
+00:00:45,851 --> 00:00:51,063
+In this video I'll show you why that plan
+matters so much, what goes into one, how I
+
+17
+00:00:51,113 --> 00:00:54,976
+write one from scratch, and how it guides
+the whole build.
+
+18
+00:00:55,026 --> 00:01:00,250
+Whether you're brand new to coding or you
+already build software for a living, this
+
+19
+00:01:00,300 --> 00:01:04,383
+one habit can change how your AI-built
+projects turn out.
+
+20
+00:01:04,433 --> 00:01:05,950
+Here's the core problem.
+
+21
+00:01:06,000 --> 00:01:10,663
+An AI coding agent builds what you
+describe, not what you meant.
+
+22
+00:01:10,713 --> 00:01:15,299
+When you say "habit tracker", you have a
+picture in your head: the screens, the
+
+23
+00:01:15,349 --> 00:01:17,045
+colors, how streaks work.
+
+24
+00:01:17,095 --> 00:01:19,135
+The AI doesn't have that picture.
+
+25
+00:01:19,185 --> 00:01:21,298
+So it fills every gap with a guess.
+
+26
+00:01:21,348 --> 00:01:23,635
+Does a habit repeat daily or weekly?
+
+27
+00:01:23,685 --> 00:01:25,095
+Does it need an account?
+
+28
+00:01:25,145 --> 00:01:26,748
+Where is the data saved?
+
+29
+00:01:26,798 --> 00:01:28,225
+Some guesses are good.
+
+30
+00:01:28,275 --> 00:01:29,303
+Many aren't.
+
+31
+00:01:29,353 --> 00:01:33,917
+And every wrong guess is something you
+have to find and undo later.
+
+32
+00:01:33,967 --> 00:01:38,318
+A plan closes those gaps before the first
+line of code is written.
+
+33
+00:01:38,368 --> 00:01:40,909
+It's the cheapest place to make decisions.
+
+34
+00:01:40,959 --> 00:01:44,215
+Changing one sentence in a plan takes ten
+seconds.
+
+35
+00:01:44,265 --> 00:01:49,263
+Changing the same decision after it's
+built into twenty files takes an hour, and
+
+36
+00:01:49,313 --> 00:01:51,683
+it might break something else.
+
+37
+00:01:51,733 --> 00:01:54,647
+There's a second reason, and it's less
+obvious.
+
+38
+00:01:54,697 --> 00:02:00,430
+AI coding tools don't remember your last
+conversation the way a teammate would.
+
+39
+00:02:00,480 --> 00:02:04,982
+Start a new session tomorrow, and much of
+what you discussed today is gone.
+
+40
+00:02:05,032 --> 00:02:06,590
+The plan file stays.
+
+41
+00:02:06,640 --> 00:02:11,503
+It's the shared memory between you and the
+AI, and every session can start by
+
+42
+00:02:11,553 --> 00:02:13,117
+reading it again.
+
+43
+00:02:13,167 --> 00:02:16,442
+And the third reason: a plan tells you
+when you're done.
+
+44
+00:02:16,492 --> 00:02:19,246
+Without one, a project just keeps growing.
+
+45
+00:02:19,296 --> 00:02:22,678
+One more feature, one more tweak, and it
+never ships.
+
+46
+00:02:22,728 --> 00:02:27,157
+With a plan, you have a list, and when the
+list is checked off, you ship.
+
+47
+00:02:27,207 --> 00:02:30,647
+For the habit tracker, that list is the
+build slices.
+
+48
+00:02:30,697 --> 00:02:35,433
+When the last slice is done, the app
+ships, even if I've thought of new ideas
+
+49
+00:02:35,483 --> 00:02:36,583
+along the way.
+
+50
+00:02:36,633 --> 00:02:38,650
+Those go on a list for later.
+
+51
+00:02:38,700 --> 00:02:40,755
+None of this is new, by the way.
+
+52
+00:02:40,805 --> 00:02:46,030
+In my years as an engineer on enterprise
+software, nobody started coding without
+
+53
+00:02:46,080 --> 00:02:49,738
+written requirements and a clear
+definition of done.
+
+54
+00:02:49,788 --> 00:02:55,155
+And when I taught Lean Six Sigma, the very
+first phase of every improvement project
+
+55
+00:02:55,205 --> 00:03:00,853
+was Define: what problem are we solving,
+for whom, and what does success look like.
+
+56
+00:03:00,903 --> 00:03:05,417
+A plan file is the same idea, written for
+an AI teammate.
+
+57
+00:03:05,467 --> 00:03:08,638
+One thing a plan is not: a giant document.
+
+58
+00:03:08,688 --> 00:03:11,858
+You don't need a stack of requirements for
+a small app.
+
+59
+00:03:11,908 --> 00:03:16,203
+For most of the builds in this series, the
+plan fits on a page or two.
+
+60
+00:03:16,253 --> 00:03:18,518
+The goal isn't to predict everything.
+
+61
+00:03:18,568 --> 00:03:23,384
+It's to make the important decisions on
+purpose, and write them down where the AI
+
+62
+00:03:23,434 --> 00:03:24,683
+can see them.
+
+63
+00:03:24,733 --> 00:03:29,915
+Let's open the real plan I'm using for the
+first build, the habit tracker, and walk
+
+64
+00:03:29,965 --> 00:03:31,329
+through each part.
+
+65
+00:03:31,379 --> 00:03:34,217
+You'll see this same structure in every
+build.
+
+66
+00:03:34,267 --> 00:03:38,368
+It starts with the goal, plus a
+one-sentence version: who it's for and
+
+67
+00:03:38,418 --> 00:03:39,953
+what it does for them.
+
+68
+00:03:40,003 --> 00:03:44,807
+"For anyone building better habits, it
+shows at a glance what they did today and
+
+69
+00:03:44,857 --> 00:03:46,787
+how long their streaks are."
+
+70
+00:03:46,837 --> 00:03:50,517
+If I can't write that sentence, I'm not
+ready to build.
+
+71
+00:03:50,567 --> 00:03:53,027
+Next, instructions for the AI.
+
+72
+00:03:53,077 --> 00:03:58,330
+This is how I want it to work: read the
+whole plan first, build one slice at a
+
+73
+00:03:58,380 --> 00:04:03,437
+time, stop after each slice for my review,
+and ask instead of guessing.
+
+74
+00:04:03,487 --> 00:04:05,191
+That last one matters most.
+
+75
+00:04:05,241 --> 00:04:10,817
+An AI that asks a question is far cheaper
+than an AI that guesses wrong.
+
+76
+00:04:10,867 --> 00:04:14,831
+Then the must-haves: the features this
+version has to include.
+
+77
+00:04:14,881 --> 00:04:20,347
+And right under it is the section I think
+matters most of all: not in this version.
+
+78
+00:04:20,397 --> 00:04:23,869
+Accounts, cloud sync, reminders, weekly
+habits.
+
+79
+00:04:23,919 --> 00:04:25,239
+All good ideas.
+
+80
+00:04:25,289 --> 00:04:26,845
+None of them in this build.
+
+81
+00:04:26,895 --> 00:04:32,281
+This list protects you from scope creep,
+and it tells the AI exactly where to stop.
+
+82
+00:04:32,331 --> 00:04:34,131
+None of these ideas are bad.
+
+83
+00:04:34,181 --> 00:04:35,869
+They're a great second version.
+
+84
+00:04:35,919 --> 00:04:39,450
+A small app that works beats a big app
+that's half finished.
+
+85
+00:04:39,500 --> 00:04:41,986
+Next, the tech stack and its limits.
+
+86
+00:04:42,036 --> 00:04:47,599
+Which framework, which libraries, and one
+rule I put in almost every plan: no new
+
+87
+00:04:47,649 --> 00:04:50,443
+dependencies without asking me first.
+
+88
+00:04:50,493 --> 00:04:53,104
+AI tools love to add packages.
+
+89
+00:04:53,154 --> 00:04:56,883
+Each one is more code you didn't write and
+have to trust.
+
+90
+00:04:56,933 --> 00:05:01,396
+Then the data model: the main pieces of
+information the app stores.
+
+91
+00:05:01,446 --> 00:05:06,414
+For the habit tracker, that's the habits
+themselves, each with a name and a color,
+
+92
+00:05:06,464 --> 00:05:09,508
+and the list of days each habit was
+completed.
+
+93
+00:05:09,558 --> 00:05:14,946
+There's one rule in here that prevents a
+whole class of bugs: dates are saved as
+
+94
+00:05:14,996 --> 00:05:20,519
+plain calendar days, not exact times, so a
+time zone can never move a check-off to
+
+95
+00:05:20,569 --> 00:05:21,983
+the wrong day.
+
+96
+00:05:22,033 --> 00:05:25,035
+Then the tricky parts, written down as
+rules.
+
+97
+00:05:25,085 --> 00:05:28,006
+For the habit tracker, that's the streak
+logic.
+
+98
+00:05:28,056 --> 00:05:29,522
+What counts as a streak?
+
+99
+00:05:29,572 --> 00:05:31,378
+What if today isn't checked yet?
+
+100
+00:05:31,428 --> 00:05:34,127
+What happens at the end of a month or a
+year?
+
+101
+00:05:34,177 --> 00:05:38,816
+I write the answers in plain words, plus
+the test cases that prove them.
+
+102
+00:05:38,866 --> 00:05:43,485
+For example, if today isn't checked yet
+but yesterday was, the streak still
+
+103
+00:05:43,535 --> 00:05:47,873
+counts, because you still have the rest of
+today to keep it alive.
+
+104
+00:05:47,923 --> 00:05:52,662
+This is where AI-built apps most often go
+wrong, so it's where the plan should
+
+105
+00:05:52,712 --> 00:05:54,150
+be most precise.
+
+106
+00:05:54,200 --> 00:05:58,826
+Next, the screens, described simply:
+what's on each one and what you can
+
+107
+00:05:58,876 --> 00:05:59,691
+do there.
+
+108
+00:05:59,741 --> 00:06:04,501
+For the habit tracker, that's three
+screens: today's list of habits, a detail
+
+109
+00:06:04,551 --> 00:06:09,278
+view with the streaks and a calendar
+heatmap, and a small settings page.
+
+110
+00:06:09,328 --> 00:06:13,792
+Then the build slices: the whole app
+broken into about ten small steps,
+
+111
+00:06:13,842 --> 00:06:14,644
+in order.
+
+112
+00:06:14,694 --> 00:06:19,872
+Setup first, then the core logic with
+tests, then storage, then one screen at a
+
+113
+00:06:19,922 --> 00:06:22,317
+time, then polish, then ship.
+
+114
+00:06:22,367 --> 00:06:27,922
+And finally, the definition of done: tests
+pass, no errors, works on a phone and a
+
+115
+00:06:27,972 --> 00:06:30,527
+desktop, usable with the keyboard.
+
+116
+00:06:30,577 --> 00:06:36,044
+Plus a starting CLAUDE.md file, the rules
+file Claude Code reads at the start
+
+117
+00:06:36,094 --> 00:06:37,783
+of every session.
+
+118
+00:06:37,833 --> 00:06:43,144
+That's the whole plan: goal, instructions,
+must-haves, not in this version, tech
+
+119
+00:06:43,194 --> 00:06:47,780
+stack, data model, tricky rules, screens,
+build slices, and done.
+
+120
+00:06:47,830 --> 00:06:49,962
+Notice what's not in it: code.
+
+121
+00:06:50,012 --> 00:06:51,671
+The plan says what and why.
+
+122
+00:06:51,721 --> 00:06:55,483
+The AI handles most of the how, and you
+review it.
+
+123
+00:06:55,533 --> 00:06:59,628
+Now let's write one from nothing, fast, so
+you can see the thinking.
+
+124
+00:06:59,678 --> 00:07:02,330
+Small example: a tip calculator.
+
+125
+00:07:02,380 --> 00:07:04,251
+Step one: the sentence.
+
+126
+00:07:04,301 --> 00:07:08,844
+"For people splitting a restaurant bill,
+it shows each person's share with tip in
+
+127
+00:07:08,894 --> 00:07:10,050
+a few taps."
+
+128
+00:07:10,100 --> 00:07:13,573
+Step two: brain-dump every feature I can
+think of.
+
+129
+00:07:13,623 --> 00:07:14,652
+Bill amount.
+
+130
+00:07:14,702 --> 00:07:16,006
+Tip percentage.
+
+131
+00:07:16,056 --> 00:07:17,237
+Number of people.
+
+132
+00:07:17,287 --> 00:07:18,327
+Rounding up.
+
+133
+00:07:18,377 --> 00:07:19,464
+Custom tip.
+
+134
+00:07:19,514 --> 00:07:21,369
+Saving favorite tip amounts.
+
+135
+00:07:21,419 --> 00:07:22,897
+Splitting by item.
+
+136
+00:07:22,947 --> 00:07:23,934
+Currency.
+
+137
+00:07:23,984 --> 00:07:25,026
+Dark mode.
+
+138
+00:07:25,076 --> 00:07:26,583
+Sharing the result.
+
+139
+00:07:26,633 --> 00:07:29,539
+Step three, the most important step: cut.
+
+140
+00:07:29,589 --> 00:07:32,651
+Which of these does the one sentence
+actually need?
+
+141
+00:07:32,701 --> 00:07:36,419
+Bill, tip percentage, number of people,
+and a clear result.
+
+142
+00:07:36,469 --> 00:07:39,435
+Rounding up is nice and small, so it
+stays.
+
+143
+00:07:39,485 --> 00:07:42,480
+Everything else moves to "not in this
+version".
+
+144
+00:07:42,530 --> 00:07:46,717
+Writing that list down is what keeps it
+from sneaking back in.
+
+145
+00:07:46,767 --> 00:07:49,282
+Step four: the stack and the rules.
+
+146
+00:07:49,332 --> 00:07:55,074
+A small web app with React and TypeScript,
+no backend, no new dependencies.
+
+147
+00:07:55,124 --> 00:07:56,921
+Then I look for the tricky part.
+
+148
+00:07:56,971 --> 00:07:58,101
+Here it's money.
+
+149
+00:07:58,151 --> 00:08:03,665
+Rounding errors with cents are a classic
+bug, so the plan says: do the math in
+
+150
+00:08:03,715 --> 00:08:09,658
+whole cents, show two decimal places, and
+here are test cases, like a hundred-dollar
+
+151
+00:08:09,708 --> 00:08:11,750
+bill split three ways.
+
+152
+00:08:11,800 --> 00:08:15,414
+Step five: the data and the definition of
+done.
+
+153
+00:08:15,464 --> 00:08:20,502
+This app doesn't save anything, so the
+data is just three numbers: the bill, the
+
+154
+00:08:20,552 --> 00:08:23,389
+tip percentage, and the number of people.
+
+155
+00:08:23,439 --> 00:08:27,998
+And it's done when the tests pass, the
+math is right to the cent, and it works on
+
+156
+00:08:28,048 --> 00:08:32,083
+a phone, because that's where people will
+use it, at the table.
+
+157
+00:08:32,133 --> 00:08:34,019
+Step six: slices.
+
+158
+00:08:34,069 --> 00:08:34,912
+Setup.
+
+159
+00:08:34,962 --> 00:08:36,806
+The math functions with tests.
+
+160
+00:08:36,856 --> 00:08:38,088
+The input form.
+
+161
+00:08:38,138 --> 00:08:39,336
+The results view.
+
+162
+00:08:39,386 --> 00:08:40,426
+Rounding up.
+
+163
+00:08:40,476 --> 00:08:41,703
+Polish and ship.
+
+164
+00:08:41,753 --> 00:08:46,017
+Six slices, each one small enough to
+review in a few minutes.
+
+165
+00:08:46,067 --> 00:08:48,133
+That plan took me about ten minutes.
+
+166
+00:08:48,183 --> 00:08:50,571
+It will save far more than that in fixes.
+
+167
+00:08:50,621 --> 00:08:55,546
+And if you're not sure how to start, you
+can ask the AI to help draft the plan.
+
+168
+00:08:55,596 --> 00:09:00,502
+Just make sure you are the one making the
+decisions, especially what goes in "not
+
+169
+00:09:00,552 --> 00:09:01,822
+in this version".
+
+170
+00:09:01,872 --> 00:09:03,196
+Here's one more tip.
+
+171
+00:09:03,246 --> 00:09:08,217
+When the plan is written, ask the AI to
+read it back to you and list anything it
+
+172
+00:09:08,267 --> 00:09:10,318
+thinks is missing or unclear.
+
+173
+00:09:10,368 --> 00:09:14,687
+Gaps that are easy to miss when you write
+them jump out when someone else asks
+
+174
+00:09:14,737 --> 00:09:15,817
+about them.
+
+175
+00:09:15,867 --> 00:09:18,579
+Here's how the plan works once the build
+starts.
+
+176
+00:09:18,629 --> 00:09:20,155
+I give it to Claude Code.
+
+177
+00:09:20,205 --> 00:09:23,848
+It reads the whole thing, then builds
+slice one and stops.
+
+178
+00:09:23,898 --> 00:09:26,821
+I review the changes, run them, and test.
+
+179
+00:09:26,871 --> 00:09:31,131
+If it's good, I save a checkpoint with git
+and say "next slice".
+
+180
+00:09:31,181 --> 00:09:35,783
+That's the loop from my workflow video,
+and the plan is what drives it.
+
+181
+00:09:35,833 --> 00:09:37,840
+Here's something you notice right away.
+
+182
+00:09:37,890 --> 00:09:40,966
+With a good plan, my prompts get really
+short.
+
+183
+00:09:41,016 --> 00:09:43,302
+"Read the plan and build slice two."
+
+184
+00:09:43,352 --> 00:09:45,122
+That's often the whole message.
+
+185
+00:09:45,172 --> 00:09:50,465
+Everything the AI needs is already written
+down, so I'm not retyping the same details
+
+186
+00:09:50,515 --> 00:09:54,139
+every time, and I'm not forgetting any of
+them either.
+
+187
+00:09:54,189 --> 00:09:58,986
+Compare that to the first person from the
+start of this video, who has to explain
+
+188
+00:09:59,036 --> 00:10:02,617
+the whole app again every time something
+goes wrong.
+
+189
+00:10:02,667 --> 00:10:05,366
+Sometimes the AI pushes back on the plan.
+
+190
+00:10:05,416 --> 00:10:09,616
+It might point out that two rules
+conflict, or that a slice depends on
+
+191
+00:10:09,666 --> 00:10:11,779
+something that isn't built yet.
+
+192
+00:10:11,829 --> 00:10:13,035
+That's a good thing.
+
+193
+00:10:13,085 --> 00:10:18,001
+That's the plan doing its job: catching a
+problem while it's still just words.
+
+194
+00:10:18,051 --> 00:10:22,350
+I decide what's right, update the plan,
+and then we keep going.
+
+195
+00:10:22,400 --> 00:10:24,679
+A plan is a living document.
+
+196
+00:10:24,729 --> 00:10:29,802
+If I change my mind halfway through, I
+update the plan first, then ask for
+
+197
+00:10:29,852 --> 00:10:30,843
+the change.
+
+198
+00:10:30,893 --> 00:10:35,440
+That way the plan always matches the app,
+and the next session doesn't undo
+
+199
+00:10:35,490 --> 00:10:36,683
+my decision.
+
+200
+00:10:36,733 --> 00:10:39,075
+Here are the four mistakes I see most.
+
+201
+00:10:39,125 --> 00:10:40,558
+One: too vague.
+
+202
+00:10:40,608 --> 00:10:42,869
+"Make it look nice" isn't a plan.
+
+203
+00:10:42,919 --> 00:10:44,572
+Two: too detailed.
+
+204
+00:10:44,622 --> 00:10:48,056
+If you're writing the code in the plan,
+you've gone too far.
+
+205
+00:10:48,106 --> 00:10:52,117
+Three: no "not in this version" list, so
+the app keeps growing.
+
+206
+00:10:52,167 --> 00:10:55,263
+And four: slices that are too big to
+review.
+
+207
+00:10:55,313 --> 00:10:58,417
+If you can't check a slice in a few
+minutes, split it.
+
+208
+00:10:58,467 --> 00:11:02,520
+And here's the AI engineering idea
+underneath all of this.
+
+209
+00:11:02,570 --> 00:11:07,939
+A plan file is a form of what's called
+context engineering: giving an AI the
+
+210
+00:11:07,989 --> 00:11:12,213
+right information, in the right form, at
+the right time.
+
+211
+00:11:12,263 --> 00:11:17,036
+It's one of the most important skills in
+building with AI, and we'll go much deeper
+
+212
+00:11:17,086 --> 00:11:19,117
+on it later in the channel.
+
+213
+00:11:19,167 --> 00:11:21,877
+So here's how every build video will go.
+
+214
+00:11:21,927 --> 00:11:26,088
+We open with a quick look at that
+project's plan, so you know exactly what
+
+215
+00:11:26,138 --> 00:11:28,303
+we're building and what we're not.
+
+216
+00:11:28,353 --> 00:11:30,350
+Then we build it slice by slice.
+
+217
+00:11:30,400 --> 00:11:35,438
+You'll see the reviews, the tests, and the
+moments where the AI gets something wrong
+
+218
+00:11:35,488 --> 00:11:36,627
+and I catch it.
+
+219
+00:11:36,677 --> 00:11:40,417
+And we finish with the working app, plus a
+challenge for you.
+
+220
+00:11:40,467 --> 00:11:45,921
+Every build gets its own public GitHub
+repository, linked in the description, and
+
+221
+00:11:45,971 --> 00:11:48,920
+the plan file is right there at the top.
+
+222
+00:11:48,970 --> 00:11:53,350
+Use it to build along with me, or change
+it and build your own version.
+
+223
+00:11:53,400 --> 00:11:57,957
+And because every plan is public, you can
+compare yours to mine and see exactly
+
+224
+00:11:58,007 --> 00:12:00,279
+where our decisions were different.
+
+225
+00:12:00,329 --> 00:12:05,121
+My challenge to you: pick one thing from
+the "not in this version" list and add
+
+226
+00:12:05,171 --> 00:12:06,383
+it yourself.
+
+227
+00:12:06,433 --> 00:12:11,656
+The first build comes out next Tuesday: a
+habit tracker with streaks, built from the
+
+228
+00:12:11,706 --> 00:12:13,065
+plan you just saw.
+
+229
+00:12:13,115 --> 00:12:14,403
+See you there.

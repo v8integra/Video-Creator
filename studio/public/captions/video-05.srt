@@ -1,0 +1,434 @@
+1
+00:00:00,000 --> 00:00:04,955
+Type two plus two into a calculator a
+thousand times, and you'll get four
+
+2
+00:00:05,005 --> 00:00:06,400
+a thousand times.
+
+3
+00:00:06,450 --> 00:00:11,179
+Ask an AI model the same question a
+thousand times, and you might get a
+
+4
+00:00:11,229 --> 00:00:13,882
+thousand slightly different answers.
+
+5
+00:00:13,932 --> 00:00:19,551
+That one difference changes how you build,
+test and trust anything with AI inside.
+
+6
+00:00:19,601 --> 00:00:23,833
+In this video I'll show you why it
+happens, and five habits that keep it
+
+7
+00:00:23,883 --> 00:00:25,317
+from biting you.
+
+8
+00:00:25,367 --> 00:00:27,856
+Normal code is deterministic.
+
+9
+00:00:27,906 --> 00:00:33,922
+That's a fancy word for a simple idea: the
+same input always gives the same output.
+
+10
+00:00:33,972 --> 00:00:39,752
+A function that adds tax to a price will
+add the same tax to the same price every
+
+11
+00:00:39,802 --> 00:00:42,983
+time, today, tomorrow, on every computer.
+
+12
+00:00:43,033 --> 00:00:45,064
+That's why software can run a bank.
+
+13
+00:00:45,114 --> 00:00:50,248
+And it's why, when something breaks, you
+can run it again, watch the same mistake
+
+14
+00:00:50,298 --> 00:00:51,983
+happen, and fix it.
+
+15
+00:00:52,033 --> 00:00:54,044
+An AI model works differently.
+
+16
+00:00:54,094 --> 00:00:57,938
+It writes its answer one small piece at a
+time, called a token.
+
+17
+00:00:57,988 --> 00:01:00,941
+At each step it doesn't have one fixed
+next word.
+
+18
+00:01:00,991 --> 00:01:06,804
+It scores every possible next token, then
+picks one, with a bit of chance mixed in.
+
+19
+00:01:06,854 --> 00:01:09,280
+Most of the time it picks a likely one.
+
+20
+00:01:09,330 --> 00:01:11,966
+Sometimes it picks the second or third
+choice.
+
+21
+00:01:12,016 --> 00:01:16,650
+And once it picks a different word, the
+rest of the answer can go a different way.
+
+22
+00:01:16,700 --> 00:01:18,243
+Here's what that looks like.
+
+23
+00:01:18,293 --> 00:01:23,744
+Say you ask the same model the same thing
+three times: summarize this support ticket
+
+24
+00:01:23,794 --> 00:01:25,072
+in one sentence.
+
+25
+00:01:25,122 --> 00:01:29,785
+Often all three answers are correct, but
+each one is worded a little differently,
+
+26
+00:01:29,835 --> 00:01:32,451
+and one might leave out the order number.
+
+27
+00:01:32,501 --> 00:01:35,099
+Same input, three different outputs.
+
+28
+00:01:35,149 --> 00:01:36,776
+In a chat, that's fine.
+
+29
+00:01:36,826 --> 00:01:39,917
+In an app, it's something you have to plan
+for.
+
+30
+00:01:39,967 --> 00:01:42,528
+You may have heard of a setting called
+temperature.
+
+31
+00:01:42,578 --> 00:01:45,603
+It controls how much chance goes into each
+pick.
+
+32
+00:01:45,653 --> 00:01:50,103
+Low temperature sticks to the most likely
+choices, so answers come out
+
+33
+00:01:50,153 --> 00:01:51,412
+more consistent.
+
+34
+00:01:51,462 --> 00:01:53,767
+High temperature takes more chances.
+
+35
+00:01:53,817 --> 00:01:59,313
+Some APIs still let you set it, but some
+newer ones, including Anthropic's latest,
+
+36
+00:01:59,363 --> 00:02:04,193
+have removed it and suggest steering with
+your instructions instead.
+
+37
+00:02:04,243 --> 00:02:07,629
+And even at zero, answers could still vary
+a little.
+
+38
+00:02:07,679 --> 00:02:10,550
+So you can't simply switch the randomness
+off.
+
+39
+00:02:10,600 --> 00:02:13,871
+And honestly, you wouldn't want to switch
+it off everywhere.
+
+40
+00:02:13,921 --> 00:02:19,335
+That bit of variety is why you can ask for
+five name ideas and get five different
+
+41
+00:02:19,385 --> 00:02:22,853
+ones, or ask for a fresh version of a
+paragraph.
+
+42
+00:02:22,903 --> 00:02:26,716
+The randomness is part of what makes these
+models useful.
+
+43
+00:02:26,766 --> 00:02:31,283
+The job is to use it where it helps, and
+fence it in where it doesn't.
+
+44
+00:02:31,333 --> 00:02:33,414
+This changes testing completely.
+
+45
+00:02:33,464 --> 00:02:38,976
+In normal code, a test says: given this
+input, expect exactly this output.
+
+46
+00:02:39,026 --> 00:02:44,074
+If the answer changes its wording every
+run, that kind of test fails even when the
+
+47
+00:02:44,124 --> 00:02:45,348
+answer is right.
+
+48
+00:02:45,398 --> 00:02:47,723
+So AI engineers test differently.
+
+49
+00:02:47,773 --> 00:02:52,702
+Instead of checking for exact words, you
+check what matters: does the summary
+
+50
+00:02:52,752 --> 00:02:56,796
+include the order number, is it one
+sentence, is it polite.
+
+51
+00:02:56,846 --> 00:03:01,817
+I'll go deep on this in the next video, on
+unit tests versus evals.
+
+52
+00:03:01,867 --> 00:03:05,399
+So here are five habits that keep AI apps
+reliable.
+
+53
+00:03:05,449 --> 00:03:08,388
+Habit one: let code do the exact work.
+
+54
+00:03:08,438 --> 00:03:13,978
+If something must be right every time,
+like math, dates, prices or totals, do it
+
+55
+00:03:14,028 --> 00:03:16,564
+in normal code, not in the model.
+
+56
+00:03:16,614 --> 00:03:19,308
+Remember the receipt app from the first
+video?
+
+57
+00:03:19,358 --> 00:03:24,234
+The AI reads the receipt, but plain code
+checks that the totals add up.
+
+58
+00:03:24,284 --> 00:03:26,594
+The AI handles the messy part.
+
+59
+00:03:26,644 --> 00:03:29,117
+The code handles the exact part.
+
+60
+00:03:29,167 --> 00:03:31,547
+Habit two: ask for a fixed shape.
+
+61
+00:03:31,597 --> 00:03:36,959
+Instead of letting the model answer in
+free-form text, ask it to fill in a fixed
+
+62
+00:03:37,009 --> 00:03:42,245
+format, like JSON with named fields:
+customer name, order number, problem.
+
+63
+00:03:42,295 --> 00:03:46,132
+Many model APIs can enforce that format
+for you.
+
+64
+00:03:46,182 --> 00:03:51,917
+The words inside can still vary, but your
+app always knows where to find each piece.
+
+65
+00:03:51,967 --> 00:03:55,248
+Habit three: check every answer before you
+use it.
+
+66
+00:03:55,298 --> 00:03:56,805
+Is the order number there?
+
+67
+00:03:56,855 --> 00:03:58,128
+Is it a real order?
+
+68
+00:03:58,178 --> 00:04:00,236
+Is the date in the right format?
+
+69
+00:04:00,286 --> 00:04:03,970
+If a check fails, ask again, or send it to
+a person.
+
+70
+00:04:04,020 --> 00:04:09,239
+Because the model can answer differently
+the second time, a retry often fixes it.
+
+71
+00:04:09,289 --> 00:04:13,683
+Treat every answer as a draft until your
+code says it passes.
+
+72
+00:04:13,733 --> 00:04:16,040
+Habit four: save what happened.
+
+73
+00:04:16,090 --> 00:04:20,028
+With normal code, you can recreate a bug
+by running it again.
+
+74
+00:04:20,078 --> 00:04:23,538
+With AI, the weird answer might never
+happen again.
+
+75
+00:04:23,588 --> 00:04:28,423
+So log the exact prompt, the answer, the
+model version, and the settings.
+
+76
+00:04:28,473 --> 00:04:33,081
+Then when a user reports something
+strange, you can see exactly what the
+
+77
+00:04:33,131 --> 00:04:34,590
+model saw and said.
+
+78
+00:04:34,640 --> 00:04:39,064
+And pin your model version, because when a
+provider updates a model, the
+
+79
+00:04:39,114 --> 00:04:40,750
+answers change too.
+
+80
+00:04:40,800 --> 00:04:45,191
+And habit five: sometimes the right answer
+is no AI at all.
+
+81
+00:04:45,241 --> 00:04:51,021
+If a task has one correct answer and a
+clear rule, like sorting a list or adding
+
+82
+00:04:51,071 --> 00:04:55,164
+tax, normal code is faster, cheaper and
+always right.
+
+83
+00:04:55,214 --> 00:05:00,755
+Use AI where the input is messy and human:
+reading, writing, summarizing, and
+
+84
+00:05:00,805 --> 00:05:03,683
+understanding what someone meant.
+
+85
+00:05:03,733 --> 00:05:06,098
+So, same input, same output?
+
+86
+00:05:06,148 --> 00:05:08,790
+For normal code, yes, every time.
+
+87
+00:05:08,840 --> 00:05:11,762
+For AI, not quite, and that's by design.
+
+88
+00:05:11,812 --> 00:05:13,948
+Use code for the exact parts.
+
+89
+00:05:13,998 --> 00:05:15,418
+Ask for a fixed shape.
+
+90
+00:05:15,468 --> 00:05:16,778
+Check every answer.
+
+91
+00:05:16,828 --> 00:05:18,091
+Save what happened.
+
+92
+00:05:18,141 --> 00:05:21,850
+And use AI where its flexibility actually
+helps.
+
+93
+00:05:21,900 --> 00:05:26,874
+Next, I'll show you how to test something
+that changes its answers: unit
+
+94
+00:05:26,924 --> 00:05:28,480
+tests versus evals.
+
+95
+00:05:28,530 --> 00:05:30,758
+Subscribe so you don't miss it.

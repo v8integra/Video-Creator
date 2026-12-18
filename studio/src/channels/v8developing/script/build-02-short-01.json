@@ -1,0 +1,13 @@
+{
+  "id": "build-02-short-01",
+  "title": "The snake bug that's easy to miss",
+  "hook": "The snake bug that's easy to miss",
+  "pointsTo": "build-02",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "In snake, when the snake moves, its tail moves out of the way, so chasing your own tail is safe. But on the move where the snake eats and grows, the tail stays put, and running into it ends the game. It's an easy rule to get wrong, in either direction. In my build, a test checks both cases, and Claude broke the rule on purpose to prove the test catches it. Full build on my channel.",
+      "visuals": "Two small boards: moving (tail moves, check) and growing (tail stays, cross). Then a test card turning red when the rule is broken."
+    }
+  ]
+}

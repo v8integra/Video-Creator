@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:02,671
+Your first AI project should be small.
+
+2
+00:00:02,721 --> 00:00:07,231
+One app that sends a prompt to a model,
+and asks for the answer as JSON.
+
+3
+00:00:07,281 --> 00:00:09,831
+Code that checks the answer before using
+it.
+
+4
+00:00:09,881 --> 00:00:12,221
+A log of every prompt and answer.
+
+5
+00:00:12,271 --> 00:00:16,211
+And twenty test examples you can rerun
+after every change.
+
+6
+00:00:16,261 --> 00:00:19,911
+That's already more real AI engineering
+than most demos.
+
+7
+00:00:19,961 --> 00:00:21,731
+Full roadmap on my channel.

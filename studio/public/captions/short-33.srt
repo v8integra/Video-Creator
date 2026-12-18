@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:04,137
+The number one skill in AI job postings
+isn't AI.
+
+2
+00:00:04,187 --> 00:00:05,707
+It's Python.
+
+3
+00:00:05,757 --> 00:00:12,117
+Stanford's AI Index counted it in about
+259,000 postings last year.
+
+4
+00:00:12,167 --> 00:00:13,677
+And the rest of the top ten?
+
+5
+00:00:13,727 --> 00:00:20,191
+Computer science, scalability, automation,
+SQL, data analysis, project management,
+
+6
+00:00:20,241 --> 00:00:22,677
+and Amazon Web Services.
+
+7
+00:00:22,727 --> 00:00:25,547
+That's a software engineering list.
+
+8
+00:00:25,597 --> 00:00:31,565
+So if you want an AI job, get good at
+software first, then add the AI layer
+
+9
+00:00:31,615 --> 00:00:32,677
+on top.
+
+10
+00:00:32,727 --> 00:00:34,567
+Full video on my channel.

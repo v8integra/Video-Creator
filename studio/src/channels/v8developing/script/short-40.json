@@ -1,0 +1,13 @@
+{
+  "id": "short-40",
+  "title": "Teaser: colleges and degrees that teach AI engineering",
+  "hook": "Need a degree for AI engineering?",
+  "pointsTo": "Video 17",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Thinking about a degree for AI engineering? Here's something to know first. Of the four live AI engineer job posts we read in Video 14, only one listed a degree as required. So if you do go to college, pick a program that teaches the job: building with models, testing them, and shipping them, not just AI research. Which colleges and degrees actually do that? We'll look at real programs in my next video.",
+      "visuals": "Four job post cards (Video 14 style, anonymised): one stamped \"Degree required\", three \"Not required / not stated\". Then a graduation cap; three lime chips \"Build with models · Test them · Ship them\" vs a grey \"Research only\" chip. Ends on \"Next video\" with a cap on a `{ }` bracket."
+    }
+  ]
+}

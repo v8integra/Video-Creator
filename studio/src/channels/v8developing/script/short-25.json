@@ -1,0 +1,13 @@
+{
+  "id": "short-25",
+  "title": "Teaser: software engineer to AI engineer",
+  "hook": "You already know most of AI engineering",
+  "pointsTo": "Video 11",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If you're a software engineer, you already know most of AI engineering. APIs, testing, debugging, system design, shipping. All of that carries straight over. But a few things are genuinely new. Answers that change from run to run. Paying by the token. And testing with evals instead of exact checks. I'll go through what transfers, and what's new, in my next video.",
+      "visuals": "The \"Transfers\" column fills fast with five off-white cards and ticks. Then three blue \"New\" cards land: \"Answers vary\" (three different answer cards), \"Paid by the token\" (a token meter), \"Evals, not exact checks\". Ends on \"What transfers · tomorrow\"."
+    }
+  ]
+}

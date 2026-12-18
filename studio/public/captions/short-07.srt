@@ -1,0 +1,42 @@
+1
+00:00:00,000 --> 00:00:04,131
+Three mistakes people make when they pick
+an AI career path.
+
+2
+00:00:04,181 --> 00:00:07,523
+One: learning all the math before building
+anything.
+
+3
+00:00:07,573 --> 00:00:10,753
+Unless you want to train models, you don't
+need it yet.
+
+4
+00:00:10,803 --> 00:00:11,942
+Build first.
+
+5
+00:00:11,992 --> 00:00:14,418
+Two: only watching tutorials.
+
+6
+00:00:14,468 --> 00:00:18,841
+Making one real thing teaches you more
+than ten more tutorials.
+
+7
+00:00:18,891 --> 00:00:21,756
+Three: chasing the title instead of the
+work.
+
+8
+00:00:21,806 --> 00:00:25,693
+Pick the work you'd enjoy every day, and
+the title follows.
+
+9
+00:00:25,743 --> 00:00:28,831
+I compare the three roles in my full
+video.

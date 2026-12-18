@@ -1,0 +1,13 @@
+{
+  "id": "short-03",
+  "title": "The one-prompt app myth",
+  "hook": "One prompt does not build an app",
+  "pointsTo": "Video 2",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "You've seen it: one prompt, finished app. Here's what actually happens. You plan it. You build one small piece. You review every change. You test it. You save it. Then you do that again, maybe fifty times. AI makes each lap faster, but you still run the laps. And that's good news, because the laps are where you catch the mistakes. Full workflow on my channel.",
+      "visuals": "The sparkle \"finished app\" cracks; a loop of Build → Review → Test → Save spins faster and faster with a lap counter. A red bug icon gets caught on one lap."
+    }
+  ]
+}

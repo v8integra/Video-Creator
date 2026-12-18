@@ -1,0 +1,13 @@
+{
+  "id": "short-evals-1",
+  "title": "An agent that does nothing scored 40%",
+  "hook": "This AI did nothing. It scored 40%.",
+  "pointsTo": "Special-Evals",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "A baseline that should fail: an agent that does nothing at all. It never calls a tool and never replies. With just the code graders, it scores 40%. Four whole cases pass, because doing nothing is the right end state for most don't-act cases. That's the reason for the \"answers the user\" check. An empty reply fails it, so doing nothing can't look like good judgment.",
+      "visuals": "Scene 25 in vertical: the real null-baseline results table (code graders only), 40%, the four do-nothing cases passing, then answers_user turning them red. End card: Full video."
+    }
+  ]
+}

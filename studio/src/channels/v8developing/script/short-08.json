@@ -1,0 +1,13 @@
+{
+  "id": "short-08",
+  "title": "Software jobs are back, for some",
+  "hook": "Software jobs are up 24%. Here's the catch.",
+  "pointsTo": "Video 4",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Software developer job postings are up about twenty-four percent from a year ago, according to Indeed. That's good news. But they're still about nineteen percent below 2020. And seventy-one percent of the growth came from senior roles, with a big share mentioning AI in the title. So the market is recovering, but it's recovering for experienced people and AI skills first. I break down all the numbers in my full video.",
+      "visuals": "`StatCard` \"+23.8%\" in green, then \"−19.2% vs 2020\" below it. A bar fills \"Senior 71%\" in amber. Source tags: \"Indeed Hiring Lab · 2026\"."
+    }
+  ]
+}

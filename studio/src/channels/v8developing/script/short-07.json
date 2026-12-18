@@ -1,0 +1,13 @@
+{
+  "id": "short-07",
+  "title": "Three mistakes picking an AI path",
+  "hook": "3 mistakes picking an AI path",
+  "pointsTo": "Video 3",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Three mistakes people make when they pick an AI career path. One: learning all the math before building anything. Unless you want to train models, you don't need it yet. Build first. Two: only watching tutorials. Making one real thing teaches you more than ten more tutorials. Three: chasing the title instead of the work. Pick the work you'd enjoy every day, and the title follows. I compare the three roles in my full video.",
+      "visuals": "Three numbered red cards stack up: \"Math first\", \"Only tutorials\", \"Chasing titles\". Each flips to an amber fix as it's named: \"Build first\", \"Make one real thing\", \"Pick the work\"."
+    }
+  ]
+}

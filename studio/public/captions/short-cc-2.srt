@@ -1,0 +1,27 @@
+1
+00:00:00,000 --> 00:00:03,638
+When Claude is about to say it's done, run
+the grader unit tests.
+
+2
+00:00:03,688 --> 00:00:07,427
+If they fail, exit with code two, and
+Claude keeps working, with the test output
+
+3
+00:00:07,477 --> 00:00:08,408
+in front of it.
+
+4
+00:00:08,458 --> 00:00:11,676
+One detail: the input says whether Claude
+is already continuing because of
+
+5
+00:00:11,726 --> 00:00:12,568
+this hook.
+
+6
+00:00:12,618 --> 00:00:17,977
+If it is, let it stop, so a test it can't
+fix doesn't become an endless loop.

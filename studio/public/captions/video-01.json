@@ -1,0 +1,919 @@
+[
+ {
+  "text": "Not long ago, if you wanted an app that could read a receipt, answer customer",
+  "startMs": 0,
+  "endMs": 5098,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "questions, or write code, you needed a research team.",
+  "startMs": 5148,
+  "endMs": 8922,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Today one developer can build that in a weekend.",
+  "startMs": 8972,
+  "endMs": 12132,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The people doing this work have a new job title: AI engineer.",
+  "startMs": 12182,
+  "endMs": 16455,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "In this video I'll explain what that actually means.",
+  "startMs": 16505,
+  "endMs": 19938,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "No hype, and no math.",
+  "startMs": 19988,
+  "endMs": 22050,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Quick intro.",
+  "startMs": 22100,
+  "endMs": 23139,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I'm a software engineer, and I build apps with AI tools every day.",
+  "startMs": 23189,
+  "endMs": 27809,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "On this channel I build real apps with Claude Code, start to finish.",
+  "startMs": 27859,
+  "endMs": 32303,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A few of them are live on the Microsoft Store right now.",
+  "startMs": 32353,
+  "endMs": 36189,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "But before we build anything, let's get the basics straight, because the words",
+  "startMs": 36239,
+  "endMs": 41248,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "around AI get confusing fast.",
+  "startMs": 41298,
+  "endMs": 43650,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Here's the simplest definition I know.",
+  "startMs": 43700,
+  "endMs": 46185,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "AI engineering is building useful software on top of AI models that someone",
+  "startMs": 46235,
+  "endMs": 51551,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "else already trained.",
+  "startMs": 51601,
+  "endMs": 53333,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Think of the model as an engine.",
+  "startMs": 53383,
+  "endMs": 55649,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A powerful engine sitting on a table doesn't get you anywhere.",
+  "startMs": 55699,
+  "endMs": 59580,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The AI engineer builds the car around it: the steering, the brakes, the seats,",
+  "startMs": 59630,
+  "endMs": 64653,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "the dashboard.",
+  "startMs": 64703,
+  "endMs": 65843,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That car is the product people actually use.",
+  "startMs": 65893,
+  "endMs": 68712,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Nobody buys an engine to drive to work.",
+  "startMs": 68762,
+  "endMs": 71927,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "They buy a car.",
+  "startMs": 71977,
+  "endMs": 73383,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "So what is the engine?",
+  "startMs": 73433,
+  "endMs": 74874,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It's called a foundation model.",
+  "startMs": 74924,
+  "endMs": 76811,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Models like Claude, GPT and Gemini are trained by big labs on huge amounts of",
+  "startMs": 76861,
+  "endMs": 82932,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "text and code.",
+  "startMs": 82982,
+  "endMs": 84325,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Training one takes enormous computers and a lot of money, so you don't train",
+  "startMs": 84375,
+  "endMs": 88856,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "them yourself.",
+  "startMs": 88906,
+  "endMs": 89970,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You reach them through an API.",
+  "startMs": 90020,
+  "endMs": 92049,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "An API is just a doorway one program uses to talk to another.",
+  "startMs": 92099,
+  "endMs": 97213,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Your app sends text in, and the model sends text back.",
+  "startMs": 97263,
+  "endMs": 101109,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That's it.",
+  "startMs": 101159,
+  "endMs": 102132,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Everything clever happens in what you send, and in what you do with the answer.",
+  "startMs": 102182,
+  "endMs": 107350,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You might be thinking: I already use ChatGPT or Claude in a chat window.",
+  "startMs": 107400,
+  "endMs": 112669,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Isn't that the same thing?",
+  "startMs": 112719,
+  "endMs": 114285,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Not quite.",
+  "startMs": 114335,
+  "endMs": 115375,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "When you chat, you are the system.",
+  "startMs": 115425,
+  "endMs": 117558,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You type the question, you paste in the right information, you read the answer,",
+  "startMs": 117608,
+  "endMs": 122407,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "and you decide if it's right.",
+  "startMs": 122457,
+  "endMs": 124467,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "When you build a product, your software does all of that, for every user, every",
+  "startMs": 124517,
+  "endMs": 129291,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "time, without you watching.",
+  "startMs": 129341,
+  "endMs": 131220,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "That's the shift.",
+  "startMs": 131270,
+  "endMs": 132446,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "AI engineering takes the careful things you do by hand in a chat and builds them",
+  "startMs": 132496,
+  "endMs": 137968,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "into an app.",
+  "startMs": 138018,
+  "endMs": 139317,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Now, why can't you just ship the model?",
+  "startMs": 139367,
+  "endMs": 141809,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Because on its own, a model has gaps.",
+  "startMs": 141859,
+  "endMs": 144577,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It doesn't know your data: your products, your files, your customers.",
+  "startMs": 144627,
+  "endMs": 148932,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It can be confidently wrong, and it sounds just as sure when it's wrong as when",
+  "startMs": 148982,
+  "endMs": 153381,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "it's right.",
+  "startMs": 153431,
+  "endMs": 154281,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It can't take actions, like saving a file or sending an email, unless you give it",
+  "startMs": 154331,
+  "endMs": 159630,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "a way to.",
+  "startMs": 159680,
+  "endMs": 160505,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And every call costs money and takes time.",
+  "startMs": 160555,
+  "endMs": 163086,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "An AI engineer's job is to fill those gaps.",
+  "startMs": 163136,
+  "endMs": 166950,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Let's look at the parts an AI engineer builds to fill those gaps.",
+  "startMs": 167000,
+  "endMs": 171742,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "I'll go through six.",
+  "startMs": 171792,
+  "endMs": 173158,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Not every app needs all six, but most real products use most of them.",
+  "startMs": 173208,
+  "endMs": 178250,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "One: instructions.",
+  "startMs": 178300,
+  "endMs": 180008,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "These are the prompts and rules that tell the model its job, its tone, and what",
+  "startMs": 180058,
+  "endMs": 185204,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "format to answer in.",
+  "startMs": 185254,
+  "endMs": 186799,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "A good instruction is specific.",
+  "startMs": 186849,
+  "endMs": 188817,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "\"Help with receipts\" is vague.",
+  "startMs": 188867,
+  "endMs": 190728,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "\"Read this receipt and reply with the store, date, items and total\" is clear.",
+  "startMs": 190778,
+  "endMs": 195933,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Good instructions are a big part of good results.",
+  "startMs": 195983,
+  "endMs": 199483,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Two: context and data.",
+  "startMs": 199533,
+  "endMs": 201555,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The model doesn't know your business, so you feed it the right information at",
+  "startMs": 201605,
+  "endMs": 205769,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "the right time.",
+  "startMs": 205819,
+  "endMs": 206869,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If a customer asks about returns, your app finds your returns policy and hands it to",
+  "startMs": 206919,
+  "endMs": 212278,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "the model along with the question.",
+  "startMs": 212328,
+  "endMs": 214747,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Now the answer comes from your real policy, not a guess.",
+  "startMs": 214797,
+  "endMs": 218342,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Pulling in relevant documents before the model answers has a name:",
+  "startMs": 218392,
+  "endMs": 222798,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "retrieval-augmented generation, or RAG.",
+  "startMs": 222848,
+  "endMs": 225950,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Three: tools.",
+  "startMs": 226000,
+  "endMs": 227314,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You give the model safe ways to act, like searching the web, reading a file, or",
+  "startMs": 227364,
+  "endMs": 232578,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "calling another app.",
+  "startMs": 232628,
+  "endMs": 234191,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The model asks to use a tool, your code runs it, and the result goes back to",
+  "startMs": 234241,
+  "endMs": 239133,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "the model.",
+  "startMs": 239183,
+  "endMs": 240063,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You stay in control of what it's allowed to touch.",
+  "startMs": 240113,
+  "endMs": 242889,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "When a model can plan steps and use tools on its own, people call it an agent.",
+  "startMs": 242939,
+  "endMs": 248417,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Four: testing, which AI engineers call evaluation, or evals.",
+  "startMs": 248467,
+  "endMs": 253741,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Because the model can be wrong, you collect examples where you already know",
+  "startMs": 253791,
+  "endMs": 257983,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "the right answer, and you check the model against them.",
+  "startMs": 258033,
+  "endMs": 261376,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Change a prompt, switch a model, or add a feature, then run the evals again.",
+  "startMs": 261426,
+  "endMs": 266577,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Now you know whether the change made things better or worse, instead",
+  "startMs": 266627,
+  "endMs": 270453,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "of guessing.",
+  "startMs": 270503,
+  "endMs": 271650,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Five: guardrails, cost and speed.",
+  "startMs": 271700,
+  "endMs": 274460,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Guardrails are the rules for what the model must never do, like share private",
+  "startMs": 274510,
+  "endMs": 279709,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "data or answer outside its job.",
+  "startMs": 279759,
+  "endMs": 282102,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then there's cost.",
+  "startMs": 282152,
+  "endMs": 283475,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Bigger models are often smarter but cost more, so you pick the smallest one that",
+  "startMs": 283525,
+  "endMs": 288435,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "does the job well.",
+  "startMs": 288485,
+  "endMs": 289831,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And speed: nobody wants to stare at a spinner, so you keep users from waiting.",
+  "startMs": 289881,
+  "endMs": 295283,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And six: the interface.",
+  "startMs": 295333,
+  "endMs": 297240,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The screen, button or chat window that real people use.",
+  "startMs": 297290,
+  "endMs": 301163,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "It also has to handle the messy moments, like a slow answer or a wrong one, in a",
+  "startMs": 301213,
+  "endMs": 306428,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "way that makes sense to the user.",
+  "startMs": 306478,
+  "endMs": 308880,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If it's confusing, nothing else matters.",
+  "startMs": 308930,
+  "endMs": 311850,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Here's a real example.",
+  "startMs": 311900,
+  "endMs": 313439,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Say you want an app that turns photos of receipts into a spreadsheet.",
+  "startMs": 313489,
+  "endMs": 317404,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The user uploads a photo.",
+  "startMs": 317454,
+  "endMs": 319446,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The model reads it.",
+  "startMs": 319496,
+  "endMs": 320844,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Your instructions make it reply in a strict format.",
+  "startMs": 320894,
+  "endMs": 324045,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Your code checks that the items add up to the total.",
+  "startMs": 324095,
+  "endMs": 327332,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Anything that doesn't add up gets flagged for a person to check.",
+  "startMs": 327382,
+  "endMs": 331090,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Then it lands in the spreadsheet.",
+  "startMs": 331140,
+  "endMs": 332845,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Notice how small the model's part is.",
+  "startMs": 332895,
+  "endMs": 335365,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The model is one step.",
+  "startMs": 335415,
+  "endMs": 336964,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The engineering is everything around it.",
+  "startMs": 337014,
+  "endMs": 339817,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "There's a second meaning of AI engineering, and it's the one this channel",
+  "startMs": 339867,
+  "endMs": 344526,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "is about: building software with AI tools.",
+  "startMs": 344576,
+  "endMs": 347516,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Coding agents like Claude Code can write and edit whole apps.",
+  "startMs": 347566,
+  "endMs": 351829,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The engineer's job shifts from typing every line to directing the work:",
+  "startMs": 351879,
+  "endMs": 356963,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "planning, reviewing, testing, and deciding what ships.",
+  "startMs": 357013,
+  "endMs": 361149,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The AI writes fast.",
+  "startMs": 361199,
+  "endMs": 362792,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You make sure it writes the right thing.",
+  "startMs": 362842,
+  "endMs": 365083,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "Do you need a PhD for this?",
+  "startMs": 365133,
+  "endMs": 367136,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "No.",
+  "startMs": 367186,
+  "endMs": 367940,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "You don't train models, so you don't need the math behind training.",
+  "startMs": 367990,
+  "endMs": 371793,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "What helps most: basic programming, understanding APIs, writing clear",
+  "startMs": 371843,
+  "endMs": 376877,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "instructions, a testing mindset, and knowing what problem you're solving",
+  "startMs": 376927,
+  "endMs": 382182,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "for real users.",
+  "startMs": 382232,
+  "endMs": 383567,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "If you've ever explained a task clearly to a coworker, you already have one of",
+  "startMs": 383617,
+  "endMs": 388087,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "these skills.",
+  "startMs": 388137,
+  "endMs": 389350,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "So, let's recap.",
+  "startMs": 389400,
+  "endMs": 390710,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The model is the engine.",
+  "startMs": 390760,
+  "endMs": 392532,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "The six parts are the car: instructions, context, tools, evals, guardrails, and",
+  "startMs": 392582,
+  "endMs": 398482,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "the interface.",
+  "startMs": 398532,
+  "endMs": 399816,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "And in one sentence: AI engineering is building reliable, useful products around",
+  "startMs": 399866,
+  "endMs": 405943,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "AI models, and using AI tools to build them faster.",
+  "startMs": 405993,
+  "endMs": 410350,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "In the next video, I'll walk through the actual step-by-step process I use to build",
+  "startMs": 410400,
+  "endMs": 416112,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "an app with AI tools.",
+  "startMs": 416162,
+  "endMs": 417850,
+  "timestampMs": null,
+  "confidence": 1
+ },
+ {
+  "text": "See you there.",
+  "startMs": 417900,
+  "endMs": 419187,
+  "timestampMs": null,
+  "confidence": 1
+ }
+]

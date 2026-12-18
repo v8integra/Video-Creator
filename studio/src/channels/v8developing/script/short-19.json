@@ -1,0 +1,13 @@
+{
+  "id": "short-19",
+  "title": "Wrong question",
+  "hook": "AI jobs vs software jobs is the wrong question",
+  "pointsTo": "Video 8",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "People ask whether to chase AI jobs or software jobs. The data says they're merging. Software postings are up twenty-three percent this year, and a big piece of that growth is AI work. What's shrinking is the job that only writes code someone else designed. So learn software, add the AI layer, and read job posts by their tasks, not their titles. Full video on my channel.",
+      "visuals": "Two circles, \"AI jobs\" and \"Software jobs\", sliding together into one. Then a red \"Code-only roles ↓\" card, and a short line: \"Software → AI layer → real projects\"."
+    }
+  ]
+}

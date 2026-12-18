@@ -1,0 +1,71 @@
+{
+  "id": "video-09",
+  "title": "Bugs vs Hallucinations: Two Kinds of \"Wrong\"",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Software can be wrong in two very different ways. One is a bug: the code does the wrong thing, the same way, every time. The other is a hallucination: an AI model tells you something false, and sounds completely sure about it. From the outside they look alike. But you find them, prevent them and handle them in different ways. Let's go through both.",
+      "visuals": "Two cards slide in side by side: amber \"Bug · wrong code\" with a small bug icon, and blue \"Hallucination · confident, false\" with a chat bubble. Both get the same red \"Wrong\" stamp, then pull apart. Title: \"Two kinds of wrong\"."
+    },
+    {
+      "n": 2,
+      "narration": "A bug is a mistake in the code. Say a shopping cart adds the tax twice. Put in a ten dollar item, and you get the wrong total. Put it in again, and you get the same wrong total, every time. That's actually the good news about bugs. Normal code gives the same output for the same input, so a bug is repeatable. You can make it happen on purpose, and that's half of fixing it.",
+      "visuals": "`TermCard` \"Bug · a mistake in the code\". A cart box: \"$10.00\" goes in, \"$11.60\" comes out (expected \"$10.80\"), three times in a row, identical, each with a red underline. Tag: \"Same input → same wrong output\"."
+    },
+    {
+      "n": 3,
+      "narration": "Finding a bug follows a clear path. You reproduce it. Then you narrow it down, with a debugger or a few log messages, until you find the line that's wrong. You fix that line. Then you write a test that feeds in the same ten dollar item and checks the total. If the bug ever comes back, the test fails before your users see it. The fix lives in the code, and it stays fixed.",
+      "visuals": "A four-step path lights up in amber: \"Reproduce\" → \"Narrow down\" → \"Fix the line\" → \"Add a test\". A code card shows `total = price + tax + tax` with the second `+ tax` struck out. Then a test card `expect(total(10)).toBe(10.80)` turns green, labelled \"Stays fixed\"."
+    },
+    {
+      "n": 4,
+      "narration": "A hallucination is different. It's when an AI model states something that isn't true, in the same confident tone it uses for things that are true. Ask a shop's assistant about returns, and it might invent a thirty-day window that doesn't exist. OpenAI describes hallucinations as plausible but false statements. The key word is plausible. It sounds right, and that's exactly why it's easy to miss.",
+      "visuals": "`TermCard` \"Hallucination · a confident answer that isn't true\". A chat mock-up: user \"Can I return this?\" → assistant \"Yes! You have 30 days for a full refund.\" Beside it, the real policy card: \"Returns: 14 days, store credit only\". A red line links the two. \"Mock-up\" tag. Source tag: OpenAI, Sep 5, 2025."
+    },
+    {
+      "n": 5,
+      "narration": "So why does it happen? A model writes its answer one token at a time, picking likely next words. It's built to produce fluent text, not to check facts. OpenAI's research also points to how models are trained and scored. Like a student on a multiple-choice test, a guess can earn points, and a blank never does. So models learn to guess instead of saying they don't know.",
+      "visuals": "A sentence builds token by token: \"You have ___ days\". Likely words appear as bars (\"30\", \"14\", \"60\"; tag \"illustrative\"), and \"30\" gets picked. Then a multiple-choice test card: \"Guess → maybe a point\", \"Leave blank → zero for sure\", with the guess circled. Source tag: OpenAI, Sep 5, 2025."
+    },
+    {
+      "n": 6,
+      "narration": "And remember Video 5: AI answers vary. Ask the same question three times, and the answer might be right twice and made up once. So a hallucination isn't always repeatable. You can't count on reproducing it the way you would a bug. That's why saving the prompt, the answer and the model version matters so much.",
+      "visuals": "Three answer cards (mock-ups) from one question: \"14 days\" ✓, \"14 days\" ✓, \"30 days\" ✗. A \"Video 5\" tag. Then a log card fills in: \"prompt\", \"answer\", \"model version\", with an amber check."
+    },
+    {
+      "n": 7,
+      "narration": "Here's the biggest difference. With a bug, you open the file and fix the line. With a hallucination, there's no line to fix. You don't have the model's insides. And even the companies that make these models can't just delete one wrong fact, the way you'd edit a database. So you don't fix hallucinations in the model. You manage them in the system around it.",
+      "visuals": "Left: the code file with the fixed line glowing green (\"Fix the line\"). Right: the blue model core with a padlock and \"No line to fix\". Then an amber ring draws around the core, labelled \"The system around it\"."
+    },
+    {
+      "n": 8,
+      "narration": "The first tool is grounding. Instead of asking the model what it remembers, you give it the facts. Search your own documents for the real return policy, put it in the prompt, and tell the model to answer only from that. That's retrieval augmented generation, or RAG. Anthropic's guide to reducing hallucinations recommends exactly this: limit the model to the documents you provide.",
+      "visuals": "Numbered chip \"1 · Ground it\". A search box pulls \"Returns: 14 days, store credit only\" from a stack of documents into a prompt card, with the line \"Answer only from the documents below\". The model now answers \"14 days, store credit\" (mock-up). `TermCard` \"RAG · retrieval augmented generation\". Source tag: Anthropic docs."
+    },
+    {
+      "n": 9,
+      "narration": "Second, ask for proof. Have the model quote the passage each claim comes from, and drop any claim it can't back up. Some APIs, including Anthropic's, have a citations feature that returns the exact text the answer is based on. Third, give it a way out. Tell it plainly: if the answer isn't in the documents, say you don't know. Anthropic and OpenAI both point to this. A model that's allowed to admit it's unsure has less reason to guess.",
+      "visuals": "Chip \"2 · Ask for proof\": the answer with a small quote card hanging under it (\"Returns: 14 days…\"), and a second claim with no quote fading out with a strike. Chip \"3 · Allow 'I don't know'\": an instruction card \"If it's not in the documents, say you don't know\" and an answer bubble \"I don't know. That isn't in our policy.\" Source tags: Anthropic docs; OpenAI, Sep 5, 2025."
+    },
+    {
+      "n": 10,
+      "narration": "Fourth, check the answer with code wherever you can. If the model mentions an order number, look it up. If it quotes a price, compare it to your database. And fifth, measure it. That's evals, from Video 6. Build a set of questions with known answers, including some it shouldn't be able to answer, and score how often it makes things up. Run them every time you change the prompt or the model.",
+      "visuals": "Chip \"4 · Check with code\": an answer mentions \"#48213\", an amber code box looks it up and stamps \"Not found\" in red. Chip \"5 · Measure it\": an eval sheet with rows \"Known answer ✓\", \"Known answer ✓\", \"Should say I don't know ✗\", and a score bar. A \"Video 6\" tag."
+    },
+    {
+      "n": 11,
+      "narration": "One honest note. Anthropic's own guide says these techniques reduce hallucinations, but they don't get rid of them completely. So for anything high-stakes, like health, legal or money questions, keep a person in the loop. And show users where each answer came from, so they can check it themselves.",
+      "visuals": "A `Callout`: \"Reduces, doesn't eliminate\". Then a small amber person icon joins the loop between the model and the user, and a \"Source: return policy, section 2\" link appears under an answer. Source tag: Anthropic docs."
+    },
+    {
+      "n": 12,
+      "narration": "So here are the two kinds of wrong, side by side. A bug is wrong code. It fails the same way every time. You find it with a debugger, prevent it with tests, and fix it in the code. A hallucination is a confident, false answer. It can change from run to run, and you can't patch the model. You manage it with grounding, proof, permission to say I don't know, code checks and evals.",
+      "visuals": "A two-column recap table builds row by row. Rows: \"What it is\", \"Repeats?\", \"Find it\", \"Prevent it\", \"Fix it\". Bug column (amber): \"Wrong code\", \"Every time\", \"Debugger, logs\", \"Tests\", \"Fix the line\". Hallucination column (blue): \"Confident false answer\", \"Sometimes\", \"Evals, logs, users\", \"Ground, cite, allow 'I don't know'\", \"Manage the system\"."
+    },
+    {
+      "n": 13,
+      "narration": "Next, the five words every AI beginner needs to know. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"The 5 Words Every AI Beginner Needs\" (coming soon) and \"Are AI Jobs Growing While Software Jobs Shrink?\" (Video 8's thumbnail, already out)."
+    }
+  ]
+}

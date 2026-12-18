@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:03,084
+There are two ways to read three runs of
+the same case.
+
+2
+00:00:03,134 --> 00:00:04,854
+Did it pass at least once?
+
+3
+00:00:04,904 --> 00:00:06,474
+That's called pass at k.
+
+4
+00:00:06,524 --> 00:00:08,154
+Or did it pass every time?
+
+5
+00:00:08,204 --> 00:00:09,854
+That's pass to the power k.
+
+6
+00:00:09,904 --> 00:00:13,708
+For an agent that logs billable time with
+nobody checking, every time is
+
+7
+00:00:13,758 --> 00:00:14,834
+what matters.
+
+8
+00:00:14,884 --> 00:00:20,008
+An agent that gets it right 75% of the
+time passes all three runs only about 42%
+
+9
+00:00:20,058 --> 00:00:20,984
+of the time.
+
+10
+00:00:21,034 --> 00:00:24,594
+So the runner also prints how many cases
+passed every run.

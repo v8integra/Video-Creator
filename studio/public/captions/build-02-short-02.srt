@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:05,130
+Screens refresh at different speeds: sixty
+times a second, a hundred and
+
+2
+00:00:05,180 --> 00:00:07,497
+forty-four, sometimes uneven.
+
+3
+00:00:07,547 --> 00:00:12,695
+If the snake moved once per frame, a
+faster screen would play a faster game.
+
+4
+00:00:12,745 --> 00:00:18,486
+So a clock turns real time into whole game
+ticks, and the snake moves once per tick.
+
+5
+00:00:18,536 --> 00:00:22,565
+And when you pause, the ticks stop, so
+your Boost doesn't run out while
+
+6
+00:00:22,615 --> 00:00:23,534
+you're away.
+
+7
+00:00:23,584 --> 00:00:25,479
+Full build on my channel.

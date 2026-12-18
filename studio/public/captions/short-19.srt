@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,955
+People ask whether to chase AI jobs or
+software jobs.
+
+2
+00:00:04,005 --> 00:00:06,515
+The data says they're merging.
+
+3
+00:00:06,565 --> 00:00:11,160
+Software postings are up twenty-three
+percent this year, and a big piece of that
+
+4
+00:00:11,210 --> 00:00:12,825
+growth is AI work.
+
+5
+00:00:12,875 --> 00:00:17,195
+What's shrinking is the job that only
+writes code someone else designed.
+
+6
+00:00:17,245 --> 00:00:22,965
+So learn software, add the AI layer, and
+read job posts by their tasks, not
+
+7
+00:00:23,015 --> 00:00:24,485
+their titles.
+
+8
+00:00:24,535 --> 00:00:26,529
+Full video on my channel.

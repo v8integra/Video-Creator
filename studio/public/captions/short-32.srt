@@ -1,0 +1,37 @@
+1
+00:00:00,000 --> 00:00:03,747
+Before you trust an AI app, give it three
+tests.
+
+2
+00:00:03,797 --> 00:00:07,337
+Write three inputs where you already know
+the right answer.
+
+3
+00:00:07,397 --> 00:00:13,017
+For a ticket sorter: a double charge is
+billing, a crash is a bug, and a password
+
+4
+00:00:13,067 --> 00:00:14,837
+reset is account.
+
+5
+00:00:14,887 --> 00:00:18,797
+A tiny script runs all three and prints
+pass or fail.
+
+6
+00:00:18,847 --> 00:00:21,897
+Run it every time you change the prompt or
+the model.
+
+7
+00:00:21,947 --> 00:00:25,147
+And run it a few times, because answers
+vary.
+
+8
+00:00:25,197 --> 00:00:26,987
+Full video on my channel.

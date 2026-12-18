@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,788
+How do you grade an AI's answer when it's
+different every time?
+
+2
+00:00:03,838 --> 00:00:04,871
+Three ways.
+
+3
+00:00:04,921 --> 00:00:06,525
+One: code checks.
+
+4
+00:00:06,575 --> 00:00:11,012
+Is the order number there, is it valid
+JSON, is it short enough.
+
+5
+00:00:11,062 --> 00:00:13,886
+Fast and reliable, but blind to tone.
+
+6
+00:00:13,936 --> 00:00:17,573
+Two: another model, grading against a
+clear rubric.
+
+7
+00:00:17,623 --> 00:00:19,439
+Flexible, and it scales.
+
+8
+00:00:19,489 --> 00:00:21,047
+Three: a person.
+
+9
+00:00:21,097 --> 00:00:24,171
+The best judgment, but slow and expensive.
+
+10
+00:00:24,221 --> 00:00:27,900
+Start with code checks, then add the
+others where you need them.
+
+11
+00:00:27,950 --> 00:00:29,916
+Full video on my channel.

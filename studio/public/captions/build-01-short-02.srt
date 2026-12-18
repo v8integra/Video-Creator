@@ -1,0 +1,72 @@
+1
+00:00:00,000 --> 00:00:04,725
+Building my habit tracker with Claude,
+mistakes happened, from the AI and
+
+2
+00:00:04,775 --> 00:00:05,528
+from me.
+
+3
+00:00:05,578 --> 00:00:07,042
+Here is what caught them.
+
+4
+00:00:07,092 --> 00:00:08,640
+One: a linter.
+
+5
+00:00:08,690 --> 00:00:14,025
+Claude saved data from inside a React
+effect, a pattern that causes subtle bugs,
+
+6
+00:00:14,075 --> 00:00:16,055
+and the linter flagged it.
+
+7
+00:00:16,105 --> 00:00:17,902
+Two: testing the tests.
+
+8
+00:00:17,952 --> 00:00:22,246
+The type-check command in my setup was
+checking nothing, and Claude proved it
+
+9
+00:00:22,296 --> 00:00:23,880
+with a deliberate error.
+
+10
+00:00:23,930 --> 00:00:25,965
+Three: a real browser.
+
+11
+00:00:26,015 --> 00:00:31,581
+After deleting a habit, keyboard focus got
+lost, and the tests never noticed.
+
+12
+00:00:31,631 --> 00:00:33,619
+Claude's own browser check did.
+
+13
+00:00:33,669 --> 00:00:34,966
+Four: me.
+
+14
+00:00:35,016 --> 00:00:38,870
+I read the code and tested every slice
+before saving it.
+
+15
+00:00:38,920 --> 00:00:40,513
+The AI writes fast.
+
+16
+00:00:40,563 --> 00:00:42,157
+Checks are what make it right.
+
+17
+00:00:42,207 --> 00:00:44,102
+Full build on my channel.

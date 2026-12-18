@@ -1,0 +1,320 @@
+{
+  "id": "special-claude-code",
+  "title": "Claude Code From Zero: The Full Setup (CLAUDE.md, Skills, Hooks, Subagents)",
+  "parts": [
+    {
+      "n": 0,
+      "title": "Intro"
+    },
+    {
+      "n": 1,
+      "title": "Why it's different, and getting started"
+    },
+    {
+      "n": 2,
+      "title": "CLAUDE.md and permissions"
+    },
+    {
+      "n": 3,
+      "title": "Plan mode: fixing a real bug"
+    },
+    {
+      "n": 4,
+      "title": "Skills"
+    },
+    {
+      "n": 5,
+      "title": "Hooks"
+    },
+    {
+      "n": 6,
+      "title": "Subagents"
+    },
+    {
+      "n": 7,
+      "title": "MCP servers and plugins"
+    },
+    {
+      "n": 8,
+      "title": "Recap"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Claude Code can read your whole project, run your tests, and change twenty files while you watch. Out of the box, it's impressive. Set up properly, it's a different tool. It knows your project's rules. It can't touch the files that matter. It checks its own work before it says it's done. And it hands side jobs to helpers, so it doesn't lose focus. In this video, we'll set all of that up from zero, on a real project, and use it to fix a real bug.",
+      "visuals": "Title: \"Claude Code From Zero\". The series' terminal mock-up (orange accent) types a request; file cards fan out as it reads them. Then four chips pop in, one per sentence: \"Knows your rules\" (CLAUDE.md card), \"Can't touch what matters\" (padlock on `matters.json`), \"Checks its own work\" (green test tick), \"Hands off side jobs\" (a small helper core splitting off).",
+      "part": 0
+    },
+    {
+      "n": 2,
+      "narration": "Here's the plan. What makes an agentic coding tool different. Installing it, and your first session. CLAUDE.md, the file that teaches it your project. Permissions. Plan mode, where we fix that bug. Then the ways to extend it: skills, hooks, subagents and MCP servers, plus plugins to package it all. The chapters are in the description.",
+      "visuals": "Seven-step roadmap strip (orange): \"Why + install\" · \"CLAUDE.md + permissions\" · \"Plan mode\" · \"Skills\" · \"Hooks\" · \"Subagents\" · \"MCP + plugins\". Each lights as named. The strip returns as each chapter's card.",
+      "part": 0
+    },
+    {
+      "n": 3,
+      "narration": "A chat assistant answers questions. You paste code in, it writes code back, and you copy it into your project. Claude Code works the other way around. It runs inside your project, in your terminal or your editor, and it can read files, search the code, run commands and make edits itself.",
+      "visuals": "Chapter card 1. Split screen. Left, \"Chat\": a chat bubble, then a copy-paste arrow carrying code to a file. Right, \"Claude Code\": the terminal mock-up inside a project folder, with four tool chips lighting up: Read, Search, Run, Edit.",
+      "part": 1
+    },
+    {
+      "n": 4,
+      "narration": "Under the hood, it's the same loop from the MCP special. The model gets tools: read a file, edit a file, run a command. It decides which to call, sees the results, and keeps going until the job is done. That's what makes it an agent. It doesn't just suggest the next step. It takes it.",
+      "visuals": "The loop diagram from the MCP special (blue core in the middle): model → tool call → result → model, cycling. Tool cards on the ring: `Read`, `Edit`, `Bash`. A \"Done\" exit arrow lights when the loop ends. Small tag: \"Same loop as MCP From Zero\".",
+      "part": 1
+    },
+    {
+      "n": 5,
+      "narration": "Which changes your job. You're not typing the code anymore. You're deciding what should be built, setting the rules, and reviewing what comes back. Everything in this video is about doing those three things well.",
+      "visuals": "Amber human icon with three labelled cards: \"Decide what to build\", \"Set the rules\", \"Review what comes back\". The rest of the video's chapters map onto them (small arrows to CLAUDE.md, hooks, plan mode).",
+      "part": 1
+    },
+    {
+      "n": 6,
+      "narration": "Installing it takes one command. On Windows, in PowerShell, it's i r m, then the install script's address, piped to i e x. On Mac and Linux, it's curl piped to bash. Check it worked with claude dash dash version. You'll need a paid Claude plan or an Anthropic Console account. The free plan doesn't include Claude Code.",
+      "visuals": "Terminal: `irm https://claude.ai/install.ps1",
+      "part": 1
+    },
+    {
+      "n": 7,
+      "narration": "Our test project is the Matter Tracker from the last two specials: the MCP server that logs lawyers' time, the app that uses it, and the eval suite that tests it. Open a terminal in the project folder and type claude. The first time, it opens your browser so you can sign in.",
+      "visuals": "The project's file tree (`matters_server.py`, `app.py`, `evals/`), each with a tag: \"MCP special\", \"MCP special\", \"Evals special\". Terminal: `cd matter-tracker`, then `claude`. A browser card: \"Sign in\".",
+      "part": 1
+    },
+    {
+      "n": 8,
+      "narration": "Start by asking questions. Explain this project in five bullet points. Claude reads the files it needs and answers. Ours did more than that. It noticed that the search tool's description says it finds open matters, but the code doesn't filter by status. That's the bug the evals special found, and we'll fix it in plan mode. Asking questions is the fastest way to learn a codebase, and it's safe, because reading doesn't change anything.",
+      "visuals": "Terminal prompt: \"Explain this project in five bullet points.\" `Read` cards fly in, then the real five-bullet answer (trimmed). Its closing note highlights in amber: \"the `search_matters` description says it finds \\\"open matters\\\", but the code doesn't filter by status…\" (real). Tag: \"Found it on its own\".",
+      "part": 1
+    },
+    {
+      "n": 9,
+      "narration": "When Claude wants to change something, by default it asks first. It shows you the edit or the command, and you choose: yes, no, or yes and don't ask again for this kind of action. That's your safety net while you build trust.",
+      "visuals": "A permission prompt mock-up: the proposed diff, then three options: \"Yes\" · \"Yes, and don't ask again for …\" · \"No\". A small shield icon.",
+      "part": 1
+    },
+    {
+      "n": 10,
+      "narration": "Press Shift Tab to cycle through the permission modes. Manual asks before every edit and command. Accept edits lets it change files without asking, but it still asks before most commands. Plan mode lets it research and propose, but not change anything. And auto mode has a safety classifier review each action instead of you, blocking anything risky. The status bar always shows which mode you're in.",
+      "visuals": "Keycap `Shift` + `Tab`. The status bar cycles through the real labels: `⏸ manual mode on` → `⏵⏵ accept edits on` → `⏸ plan mode on` → `⏵⏵ auto mode on`. A one-line description card under each.",
+      "part": 1
+    },
+    {
+      "n": 11,
+      "narration": "Every session starts fresh. Claude doesn't remember yesterday's conversation, so it doesn't know your test command, or that one file is off-limits. You'd have to tell it every time. Or you write it down once, in CLAUDE.md.",
+      "visuals": "Chapter card 2. Three sessions side by side, each starting with an empty context box. A sticky note \"Test command?\" repeats in each. Then one `CLAUDE.md` file card slides under all three.",
+      "part": 2
+    },
+    {
+      "n": 12,
+      "narration": "CLAUDE.md is a markdown file in your project's root folder. Claude Code loads it at the start of every session, as part of the context. Type slash init, and Claude reads the project and writes a first draft for you.",
+      "visuals": "The file tree with `CLAUDE.md` at the root, glowing. An arrow into the context box: \"Loaded every session\". Terminal: `/init` → the real 46-line draft scrolls in (sections: What this is, Commands, Architecture, Guardrails).",
+      "part": 2
+    },
+    {
+      "n": 13,
+      "narration": "Then cut it down. Our draft was forty-six lines, and most of it described the architecture, which Claude can read from the code anyway. What it can't guess is what's in your head: the exact commands, and the rules. Ours is fifteen lines. The test command, and a warning that the full eval costs money. Never edit matters dot json, because it's live data. Keep tool descriptions true. And every tool change needs an eval case.",
+      "visuals": "Left: the real `/init` draft (46 lines); its Architecture section gets a strike-through. Right: the final `CLAUDE.md` (15 lines, real), keeping \"Commands\" and \"Rules\". Chip: \"46 → 15 lines\". Each rule highlights as it's read.",
+      "part": 2
+    },
+    {
+      "n": 14,
+      "narration": "Keep it short. Anthropic's guidance is under two hundred lines, because every line is loaded into every request. A good rule: when Claude gets something wrong twice, add a line. When a section gets long, move it to its own file, in a rules folder, or into a skill, which we'll get to.",
+      "visuals": "A context bar filling as CLAUDE.md grows. Chip: \"Under 200 lines\" (source tag: Claude Code docs, Memory). A \"Wrong twice? Add a line\" sticky note. An arrow from a long section to `.claude/rules/` and to a skill icon.",
+      "part": 2
+    },
+    {
+      "n": 15,
+      "narration": "There are a few more places for instructions. A CLAUDE.md in your home folder applies to all your projects. A CLAUDE dot local dot md is for notes you don't commit. And Claude Code keeps an auto memory: notes it writes for itself about your preferences, loaded at the start of each session.",
+      "visuals": "Three file cards: `~/.claude/CLAUDE.md` (\"All projects\"), `CLAUDE.local.md` (\"Just you, not committed\"), `MEMORY.md` (\"Claude's own notes\"). Small tag: \"Also reads AGENTS.md if there's no CLAUDE.md\".",
+      "part": 2
+    },
+    {
+      "n": 16,
+      "narration": "One important limit. CLAUDE.md is a request, not a rule. The model reads it, and usually follows it. But usually isn't always. For anything that must never happen, you need enforcement. That's permissions, and later, hooks.",
+      "visuals": "The CLAUDE.md rule \"Never edit matters.json\" with a speech-bubble tag \"Request\". Beside it a padlock with \"Rule\". Caption: \"CLAUDE.md asks. Permissions and hooks enforce.\"",
+      "part": 2
+    },
+    {
+      "n": 17,
+      "narration": "Permissions live in dot claude slash settings dot json, which you commit, so the whole team shares them. There are three lists. Allow runs without asking. Here, that's the free unit tests and the formatter. Ask always asks: the full eval, because it costs money. And deny is never allowed: reading the secrets file, and git push. If a rule is on the deny list, deny wins.",
+      "visuals": "`CodePanel`: the real `permissions` block of `.claude/settings.json`. `allow` (green): `Bash(python -m pytest *)`, `Bash(ruff *)`. `ask` (amber): `Bash(python evals/run_evals.py *)`, `mcp__matters__log_time`. `deny` (red): `Read(./.env)`, `Bash(git push *)`. Chip: \"Order: deny → ask → allow\".",
+      "part": 2
+    },
+    {
+      "n": 18,
+      "narration": "Your personal approvals, the yes and don't ask again clicks, are saved in settings dot local dot json, which stays on your machine. There's also a settings file in your home folder, for rules that apply everywhere. Type slash permissions to see them all in one place.",
+      "visuals": "Three stacked file cards: `~/.claude/settings.json` (\"You, everywhere\"), `.claude/settings.json` (\"Team, committed\"), `.claude/settings.local.json` (\"You, this project\"). Terminal: `/permissions`.",
+      "part": 2
+    },
+    {
+      "n": 19,
+      "narration": "Now let's use it on a real bug. In the evals special, we found that the search tool's description says it finds open matters. But the code returns every matter, open or closed. The data doesn't even have a status. The agent trusts the description, so the description had better be true.",
+      "visuals": "Chapter card 3. `CodePanel`: `search_matters` from `matters_server.py`, with the docstring `\"\"\"Find open matters whose client or title contains the text.\"\"\"` highlighted, and the list comprehension below it with no status check (red underline). A small card of the Evals special's judge reason: \"…no information on open status…\".",
+      "part": 3
+    },
+    {
+      "n": 20,
+      "narration": "This change touches the data, the server, the tests and the evals. That's when you plan first. Press Shift Tab until you see plan mode, and describe the goal: make search matters return only open matters, and add an eval case for a closed one. In plan mode, Claude can read and research, but it can't edit anything.",
+      "visuals": "Status bar: `⏸ plan mode on`. Prompt typed in the terminal (exact text in \"Before scripting is final\"). `Read` and `Grep` cards fly in; an `Edit` card appears greyed out with a lock: \"Not in plan mode\".",
+      "part": 3
+    },
+    {
+      "n": 21,
+      "narration": "Here's the plan it came back with. Three changes. In the server, return a matter only if its status is open, or it has no status, so the live data, which has no status yet, behaves exactly as before. In the test fixture, add one closed matter: a property purchase for Sam Okafor. And a new eval case: log forty minutes on Sam Okafor's matter. It only passes if the closed matter is hidden, because otherwise the request matches two matters. It even split the checks into free ones, and a paid eval it would ask about first.",
+      "visuals": "The real plan in a plan card (trimmed, not reworded): 1 `matters_server.py` · \"open, or no status\"; 2 `evals/fixture.json` · \"M-1046, Sam Okafor, Residential property purchase, closed\"; 3 `evals/cases.jsonl` · \"closed-hidden\". Below: \"Free checks\" and \"Paid: ask first\". Each step tags its file.",
+      "part": 3
+    },
+    {
+      "n": 22,
+      "narration": "Read the plan like a code review, before any code exists. It's the cheapest moment to change your mind. It's the idea from Plan Before You Prompt: one sentence of correction now saves an hour of undoing later. If something's off, say so, and Claude revises the plan.",
+      "visuals": "The plan card with a reviewer's pen: one step gets a margin note. A cost curve: \"Fix in the plan: 10 seconds\" vs \"Fix after 20 files: an hour\". Tag: \"See: Plan Before You Prompt\".",
+      "part": 3
+    },
+    {
+      "n": 23,
+      "narration": "Approve it, and Claude goes to work: three edits, the formatter, and the grader tests. Four passed. Then it tried to check the search directly, with a few lines of Python. Those commands weren't on the allow list, so they didn't run without a yes, and it told us so, instead of claiming they'd passed. That's permissions doing their job. And it never touched matters dot json. CLAUDE.md asked it not to, and if it had tried, the protect hook would have stopped it.",
+      "visuals": "Status bar leaves plan mode. Real sequence as cards: `Edit matters_server.py` ✓ · `Edit evals/fixture.json` ✓ · `Edit evals/cases.jsonl` ✓ · `ruff format matters_server.py` → `1 file left unchanged` · `python -m pytest -q evals/test_graders.py` → `4 passed in 1.61s`. Then three `python -c …` cards stamped \"Not on the allow list\", and Claude's real line: \"I couldn't run the direct check of the search results, because this session didn't allow those Python commands.\" A padlock on `matters.json`: \"untouched\".",
+      "part": 3
+    },
+    {
+      "n": 24,
+      "narration": "Then review the diff, the same as a teammate's pull request. Two lines changed in the server, one closed matter in the fixture, and one new case. We ran the checks it couldn't: searching for Okafor now returns only the will, not the closed purchase. Claude did the typing. You still own the change.",
+      "visuals": "The real diff (below, in \"Real outputs\"): `matters_server.py` −1 +2 lines (`if m.get(\"status\", \"open\") == \"open\"`), `fixture.json` + M-1046, `cases.jsonl` + `closed-hidden`. Terminal: our check → `[{'id': 'M-1043', 'client': 'Sam Okafor', 'title': 'Will and power of attorney'}]` (real). Caption: \"You still own the change\".",
+      "part": 3
+    },
+    {
+      "n": 25,
+      "narration": "Some instructions you need only sometimes, like how to run the evals and read the results. Put that in CLAUDE.md, and it costs context on every request. Put it in a skill, and it costs almost nothing until it's used.",
+      "visuals": "Chapter card 4. Two context bars: \"In CLAUDE.md\" (always full) vs \"In a skill\" (one thin line until used, then expands).",
+      "part": 4
+    },
+    {
+      "n": 26,
+      "narration": "A skill is a folder in dot claude slash skills, with a file called SKILL dot md. The top has a short description. The body has the instructions. Claude sees every skill's description, and when a request matches, it loads the full instructions. You can also run a skill yourself, by typing a slash and its name.",
+      "visuals": "File tree: `.claude/skills/run-evals/SKILL.md`. The file splits into two parts: frontmatter (\"Always visible: the description\") and body (\"Loaded when used\"). Terminal: `/run-evals`.",
+      "part": 4
+    },
+    {
+      "n": 27,
+      "narration": "Here's ours: run evals. Step one: run the eval script, with the number of runs per case from the arguments, or one by default. If everything passed, report the score and stop. If not, hand the results folder to a reviewer, which we'll build in a minute, and report what it found. And don't change any code unless asked.",
+      "visuals": "`CodePanel`: the real `SKILL.md` (12 lines), steps 1–4 highlighting in turn. `$ARGUMENTS` gets a callout: \"/run-evals 3 → 3 runs per case\".",
+      "part": 4
+    },
+    {
+      "n": 28,
+      "narration": "One line at the top matters: disable model invocation, true. The eval costs money, so Claude should never decide to run it on its own. Only you can start it, by typing slash run evals. Skills can do more, like pulling in live data or running in their own context. But a few clear steps is the place to start.",
+      "visuals": "Callout on `disable-model-invocation: true` with a coin icon: \"Costs money → only you can start it\". Two greyed chips for later: \"Live data\" · \"Own context\".",
+      "part": 4
+    },
+    {
+      "n": 29,
+      "narration": "Now, enforcement. A hook is a command that Claude Code runs automatically at a set moment: when a session starts, before or after a tool runs, when Claude needs your attention, or when it's about to finish. It's not the model deciding. It's the tool itself, every time.",
+      "visuals": "Chapter card 5. A session timeline with event markers: `SessionStart` → `PreToolUse` → (tool runs) → `PostToolUse` → `Notification` → `Stop`. A gear icon on each: \"Runs every time\".",
+      "part": 5
+    },
+    {
+      "n": 30,
+      "narration": "Hooks go in settings dot json, next to the permissions. Each one names an event, a matcher for which tools it applies to, and the command to run. The command gets the details as JSON on its input: which tool, which file, which command. We wrote ours in Python, so they work the same on Windows, Mac and Linux. Here are five worth setting up on day one.",
+      "visuals": "`CodePanel`: the `PreToolUse` entry from the real `.claude/settings.json` (`\"matcher\": \"Edit",
+      "part": 5
+    },
+    {
+      "n": 31,
+      "narration": "One: protect files. Before any edit or write, a script checks the path. If it's matters dot json, the secrets file or an eval result, it prints a reason and exits with code two. Exit code two blocks the action, and the reason goes back to Claude, so it knows why and can do something else. That's the enforcement CLAUDE.md can't give you.",
+      "visuals": "Slot 1 fills: \"Protect files\". `CodePanel`: `protect_files.py` (21 lines, real), with `sys.exit(2)` highlighted. The real test output: `Blocked: matters.json is the firm's live data. Change evals/fixture.json instead.` A red stop sign on the edit card.",
+      "part": 5
+    },
+    {
+      "n": 32,
+      "narration": "Two: format after every edit. Run the formatter on each file Claude changes, so its code always matches your style, and you never spend a review comment on spacing. We use ruff for Python. For JavaScript, you'd use prettier.",
+      "visuals": "Slot 2: \"Format after edits\". `format_python.py` (11 lines). Real before/after from the test: `x=( 1,2 )` / `def f( a ):  return a` → `x = (1, 2)` / `def f(a):` + `return a`.",
+      "part": 5
+    },
+    {
+      "n": 33,
+      "narration": "Three: check before stopping. When Claude is about to say it's done, run the grader unit tests. If they fail, exit with code two, and Claude keeps working, with the test output in front of it. One detail: the input says whether Claude is already continuing because of this hook. If it is, let it stop, so a test it can't fix doesn't become an endless loop.",
+      "visuals": "Slot 3: \"Check before stopping\". `check_tests.py` (17 lines), highlight `stop_hook_active` and `sys.exit(2)`. Real test: with a deliberately broken test, the hook printed `The grader tests fail. Fix them before finishing:` … `1 failed, 4 passed in 2.17s` and exited 2; with `stop_hook_active` true it exited 0. A loop arrow with a \"stop after one retry\" gate.",
+      "part": 5
+    },
+    {
+      "n": 34,
+      "narration": "Four: notify me. When Claude needs a permission, or it's been waiting for you, pop up a desktop notification. Then you can work on something else, and come back when it calls. Five: start with context. When a session starts, a hook can print text, and Claude reads it. Ours reports the last eval run: thirty of thirty runs passed, no failing cases.",
+      "visuals": "Slot 4: \"Notify me\": a Windows toast mock-up \"Claude Code · Claude needs your permission\" (`notify.py`, matcher `permission_prompt",
+      "part": 5
+    },
+    {
+      "n": 35,
+      "narration": "We tested every hook by feeding it the JSON Claude Code would send. The protect hook blocked matters dot json, the secrets file and the results folder, and let normal files through. The formatter fixed messy code. And the stop hook blocked when we broke a test on purpose. To see which hooks are active, type slash hooks.",
+      "visuals": "A test checklist with real results ticking: \"matters.json → blocked\", \".env → blocked\", \"eval results → blocked\", \"matters_server.py → allowed\", \"messy code → formatted\", \"broken test → Claude keeps working\". Terminal: `/hooks`.",
+      "part": 5
+    },
+    {
+      "n": 36,
+      "narration": "Long sessions have a cost. Every file Claude reads stays in its context. Read a thousand lines of eval results to find two failures, and the main conversation fills up with noise, and the model gets less sharp.",
+      "visuals": "Chapter card 6. The context bar filling with grey \"results.jsonl\" blocks until the useful parts (the task, the plan) are squeezed to a sliver. A dimming effect on the core.",
+      "part": 6
+    },
+    {
+      "n": 37,
+      "narration": "A subagent fixes that. It's a separate helper with its own context window. Claude hands it a job, it does the reading, and only its short report comes back. Claude Code has a few built in. Explore searches the codebase without editing anything. Plan does the research in plan mode.",
+      "visuals": "The main core hands a job card to a smaller core with its own context bar. The small bar fills; only a short report card returns. Built-in chips: \"Explore: search, no edits\", \"Plan: research in plan mode\".",
+      "part": 6
+    },
+    {
+      "n": 38,
+      "narration": "You can define your own, as a markdown file in dot claude slash agents. Ours is the eval reviewer. The top limits it to three tools, read, grep and glob, so it can't edit anything, and it runs on Sonnet, a faster, cheaper model. The body is its instructions: for each failing case, decide whether it's the agent's fault or the grader's, quote the evidence, and end with a table.",
+      "visuals": "`CodePanel`: the real `eval-reviewer.md` (first version, without the two docstring lines; the final file is 23 lines). Callouts: `tools: Read, Grep, Glob` (\"read-only\"), `model: sonnet` (\"faster, cheaper\"), and the Agent / Grader / Unclear list.",
+      "part": 6
+    },
+    {
+      "n": 39,
+      "narration": "That's the check we did by hand in the evals special, now automated. To try it, we pointed it at the very first eval run from that video, the one where all six failures turned out to be the judge's mistake. The first answer was only half right. It spotted that the judge was inconsistent, but it blamed the agent for one case, because it never looked at the tool descriptions. Nothing in its instructions told it to.",
+      "visuals": "Terminal: \"Use the eval-reviewer subagent on evals/results/20261205-124627.\" The small core reads one file (`results.jsonl`); the main context bar stays nearly empty. Its real first report: \"log-decimal … the agent made a small unsupported claim\" (red) and \"unknown-client … fault unclear, possibly the judge's\" (amber), plus \"The judge is also inconsistent\" (green tick).",
+      "part": 6
+    },
+    {
+      "n": 40,
+      "narration": "So we added two lines to its instructions: the model also saw the tool descriptions, so check them before calling a claim unsupported. Second run: every failure was the grader's fault. It quoted the docstring as evidence, and it suggested exactly the fix we made in the evals special. One slip: it said nine failures, where its own table shows six. A helper's report is like any other. It's worth reading, not worth trusting blindly.",
+      "visuals": "`CodePanel`: the two added lines in `eval-reviewer.md` highlight. The small core now reads `results.jsonl` and `matters_server.py`. Its real table: `log-decimal` 3 of 3 · grader; `unknown-client` 3 of 3 · grader, evidence `matters_server.py:24` \"Find open matters…\". Its real suggested fix: \"give the judge the tool descriptions\". Then a red circle on \"9 failed\" next to the table's 3 + 3: \"Check the numbers\".",
+      "part": 6
+    },
+    {
+      "n": 41,
+      "narration": "Last, connecting Claude Code to other systems with MCP servers. The MCP special covered the basics: claude mcp add, a name, and the command that starts the server. Now let's share one with the team. Put it in a file called dot mcp dot json in the project root, and everyone who opens the project gets it.",
+      "visuals": "Chapter card 7. Teal MCP plug icon (the MCP special's color). A small card recalling `claude mcp add matters -- …` (\"See: MCP From Zero\"). `CodePanel`: the real `.mcp.json` (8 lines).",
+      "part": 7
+    },
+    {
+      "n": 42,
+      "narration": "Claude Code won't start a server from a shared file until you approve it. Running claude mcp list shows ours as pending approval. And because the matters server can write real time entries, our settings put its log time tool on the ask list. Claude can search freely, but logging time always needs a yes.",
+      "visuals": "Terminal (real): `claude mcp list` → `matters: python matters_server.py - ⏸ Pending approval (run claude to approve)`, and `claude mcp get matters` → `Scope: Project config (shared via .mcp.json)`. Then the `ask` list again with `mcp__matters__log_time` highlighted.",
+      "part": 7
+    },
+    {
+      "n": 43,
+      "narration": "And when a second project needs the same setup, package it as a plugin. A plugin bundles skills, subagents, hooks and MCP servers into one install. Type slash plugin to browse the official marketplace, where you'll find ready-made ones too. Just check what a plugin's hooks do before you install it, because they run commands on your machine.",
+      "visuals": "A box labelled \"Plugin\" collecting four icons (skill, subagent, hook, MCP plug), then copied to a second project folder. Terminal: `/plugin`. A warning chip: \"Hooks run on your machine: read them first\".",
+      "part": 7
+    },
+    {
+      "n": 44,
+      "narration": "So here's the full setup, in one minute. Install it, and start by asking questions. Write a short CLAUDE.md with your commands and rules. Use permissions to allow the safe things, ask for the costly ones, and deny the dangerous ones. Plan before big changes, and review the plan like code. Put occasional workflows in skills. Enforce what must always, or never, happen with hooks. Hand side jobs to subagents, to keep the main context clean. And connect your systems with MCP.",
+      "visuals": "The roadmap strip returns, each step ticking with the narration. In the middle, the project's `.claude/` folder tree builds up: `CLAUDE.md`, `settings.json`, `hooks/` (5), `skills/run-evals/`, `agents/eval-reviewer.md`, `.mcp.json`.",
+      "part": 8
+    },
+    {
+      "n": 45,
+      "narration": "Everything we set up is linked in the description: the CLAUDE.md, the settings file, all five hooks, the skill and the subagent. Copy them, and change the rules to fit your own project.",
+      "visuals": "The `.claude/` tree with a \"Copy this\" ribbon and a link icon.",
+      "part": 8
+    },
+    {
+      "n": 46,
+      "narration": "Next in this series of specials: AI agents from zero, where we build one in about a hundred lines of code. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Evals From Zero\" (the previous special) and \"AI Agents From Zero\" (coming next Friday). Pass a `subscribeLine`.",
+      "part": 8
+    }
+  ]
+}

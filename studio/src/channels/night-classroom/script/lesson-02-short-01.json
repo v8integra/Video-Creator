@@ -1,0 +1,15 @@
+{
+  "id": "lesson-02-short-01",
+  "title": "Count to 31 on one hand",
+  "day": "Thu Jan 7",
+  "hook": "You can count to 31 on one hand.",
+  "pointsTo": "lesson-02",
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "You can count to 31 on one hand. Here's how. Give each finger a value. Your thumb is 1. Your index finger is 2. Your middle finger is 4. Your ring finger is 8. And your pinky is 16. Each one is double the one before it. A finger up counts. A finger down doesn't. So thumb up is 1. Index finger up is 2. Both together is 3. Now put all five fingers up: 16 plus 8 plus 4 plus 2 plus 1. That's 31. Every number from zero to 31 gets its own pattern. Use both hands, and you can count to 1,023. This is binary, the way computers count: each finger is one bit, up for 1 and down for 0. Learn the rest in Lesson 2 of Learn to Code on The Night Classroom. Full lesson linked on this Short.",
+      "visuals": "Vertical frame. The same original hand from scene 12, large; value tags pop onto fingers on their words. Fingers raise for 1, 2, 3; then all five with \"16 + 8 + 4 + 2 + 1 = 31\" building. On \"both hands\", the second hand and \"1,023\". Then a byte strip \"up = 1 · down = 0\". Word-by-word captions. End card points to Lesson 2. Never the middle finger alone."
+    }
+  ]
+}

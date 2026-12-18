@@ -1,0 +1,13 @@
+{
+  "id": "short-37",
+  "title": "Add AI without making your app worse",
+  "hook": "AI can't break this app",
+  "pointsTo": "Video 15",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Adding AI to an app people already use? Make sure it can never make the app worse. Let the AI suggest, and keep a person clicking Save. Give the model call a timeout. If it fails, show nothing, and the app works exactly like it did before. Put the feature behind a setting you can switch off. And turn it on for one person first, so you learn before everyone sees it. Full video on my channel.",
+      "visuals": "Four rose chips stack as named: \"AI suggests · person saves\", \"timeout=10\", \"fails → form stays empty\", \"AI_PREFILL on/off\" (the switch flips). Then five staff avatars with one lit. Ends on \"Never worse than yesterday\"."
+    }
+  ]
+}

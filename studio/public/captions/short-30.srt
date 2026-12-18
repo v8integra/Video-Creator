@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:03,481
+Your first AI app doesn't need to be a big
+project.
+
+2
+00:00:03,531 --> 00:00:05,141
+One afternoon is enough.
+
+3
+00:00:05,191 --> 00:00:06,731
+Get an API key.
+
+4
+00:00:06,781 --> 00:00:09,851
+Send one request to a model from your own
+code.
+
+5
+00:00:09,901 --> 00:00:12,251
+Read the answer, and show it on a page.
+
+6
+00:00:12,301 --> 00:00:14,581
+That's a real AI app.
+
+7
+00:00:14,631 --> 00:00:19,426
+Then make it useful: a clear prompt, a
+short answer, and a few test examples
+
+8
+00:00:19,476 --> 00:00:20,761
+to check it.
+
+9
+00:00:20,811 --> 00:00:24,031
+We'll build one, step by step, in my next
+video.

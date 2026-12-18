@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:02,995
+CLAUDE.md is a request, not a rule.
+
+2
+00:00:03,045 --> 00:00:05,475
+The model reads it, and usually follows
+it.
+
+3
+00:00:05,525 --> 00:00:07,255
+But usually isn't always.
+
+4
+00:00:07,305 --> 00:00:10,375
+For anything that must never happen, you
+need enforcement.
+
+5
+00:00:10,425 --> 00:00:13,855
+Before any edit or write, a script checks
+the path.
+
+6
+00:00:13,905 --> 00:00:18,822
+If it's matters dot json, the secrets file
+or an eval result, it prints a reason and
+
+7
+00:00:18,872 --> 00:00:20,445
+exits with code two.
+
+8
+00:00:20,495 --> 00:00:24,852
+Exit code two blocks the action, and the
+reason goes back to Claude, so it knows
+
+9
+00:00:24,902 --> 00:00:26,835
+why and can do something else.
+
+10
+00:00:26,885 --> 00:00:30,346
+That's the enforcement CLAUDE.md can't
+give you.

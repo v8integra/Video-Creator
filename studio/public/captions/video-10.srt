@@ -1,0 +1,438 @@
+1
+00:00:00,767 --> 00:00:05,709
+If you're new to AI, you'll hear the same
+five words again and again.
+
+2
+00:00:05,759 --> 00:00:06,619
+Tokens.
+
+3
+00:00:06,669 --> 00:00:08,799
+Context window.
+
+4
+00:00:08,849 --> 00:00:09,809
+Prompt.
+
+5
+00:00:09,859 --> 00:00:10,959
+RAG.
+
+6
+00:00:11,049 --> 00:00:11,219
+Agent.
+
+7
+00:00:11,269 --> 00:00:14,759
+People use them as if everyone already
+knows what they mean.
+
+8
+00:00:14,809 --> 00:00:18,439
+Most beginners don't, and that's
+completely fine.
+
+9
+00:00:18,489 --> 00:00:23,031
+In the next few minutes, I'll explain each
+one in plain language, and show you how
+
+10
+00:00:23,081 --> 00:00:24,689
+they fit together.
+
+11
+00:00:24,744 --> 00:00:27,034
+Word one: tokens.
+
+12
+00:00:27,174 --> 00:00:29,894
+A model doesn't read text the way you do.
+
+13
+00:00:29,944 --> 00:00:33,974
+It breaks the text into small pieces
+called tokens.
+
+14
+00:00:34,024 --> 00:00:39,464
+A token can be a whole word, part of a
+word, or a bit of punctuation.
+
+15
+00:00:39,554 --> 00:00:43,324
+A short, common word is often a single
+token.
+
+16
+00:00:43,374 --> 00:00:47,624
+A long or unusual word might be split into
+several.
+
+17
+00:00:47,674 --> 00:00:53,882
+And as we saw in Video 9, a model writes
+its answer the same way, one token at
+
+18
+00:00:53,932 --> 00:00:55,064
+a time.
+
+19
+00:00:55,114 --> 00:00:57,824
+So how big is a token?
+
+20
+00:00:57,964 --> 00:01:03,242
+OpenAI gives a rule of thumb for English:
+about four characters, or about three
+
+21
+00:01:03,292 --> 00:01:05,124
+quarters of a word.
+
+22
+00:01:05,174 --> 00:01:09,834
+So a hundred tokens is roughly
+seventy-five words.
+
+23
+00:01:09,884 --> 00:01:14,364
+Anthropic's docs add that it depends on
+the model and the language.
+
+24
+00:01:14,444 --> 00:01:18,354
+Tokens matter because they're how models
+measure text.
+
+25
+00:01:18,404 --> 00:01:23,086
+The limits you'll run into are counted in
+tokens, not words.
+
+26
+00:01:23,136 --> 00:01:25,826
+Word two: context window.
+
+27
+00:01:25,926 --> 00:01:29,926
+This is how much text a model can work
+with at once.
+
+28
+00:01:29,976 --> 00:01:33,286
+Anthropic's docs call it the model's
+working memory.
+
+29
+00:01:33,336 --> 00:01:36,036
+And it isn't only what you send.
+
+30
+00:01:36,086 --> 00:01:41,066
+Everything in the request counts, and so
+does the answer the model writes back.
+
+31
+00:01:41,116 --> 00:01:46,656
+Your question, any documents you paste in,
+the earlier messages in the chat, and the
+
+32
+00:01:46,706 --> 00:01:49,436
+reply all have to fit inside it.
+
+33
+00:01:49,511 --> 00:01:51,001
+How big is the window?
+
+34
+00:01:51,051 --> 00:01:55,151
+It depends on the model, and it's measured
+in tokens.
+
+35
+00:01:55,201 --> 00:02:00,211
+Anthropic lists one million tokens for its
+current models, and two hundred thousand
+
+36
+00:02:00,261 --> 00:02:02,041
+for some older ones.
+
+37
+00:02:02,091 --> 00:02:06,021
+That sounds huge, but it isn't unlimited.
+
+38
+00:02:06,071 --> 00:02:11,531
+If a request is too big, it gets rejected,
+or the answer stops early.
+
+39
+00:02:11,581 --> 00:02:15,721
+So what you choose to put in the window
+really matters.
+
+40
+00:02:15,771 --> 00:02:18,256
+Which brings us to word three.
+
+41
+00:02:18,306 --> 00:02:20,526
+Word three: prompt.
+
+42
+00:02:20,576 --> 00:02:25,789
+The prompt is what you send to the model:
+your instructions, your question, and any
+
+43
+00:02:25,839 --> 00:02:28,596
+examples or documents you include.
+
+44
+00:02:28,656 --> 00:02:32,516
+In an app, there's often a part the user
+never sees.
+
+45
+00:02:32,566 --> 00:02:37,281
+The developer writes it to set the rules,
+like: you're the support assistant for
+
+46
+00:02:37,331 --> 00:02:41,462
+this shop, and you only answer questions
+about our products.
+
+47
+00:02:41,512 --> 00:02:45,522
+A clear prompt usually gets better results
+than a vague one.
+
+48
+00:02:45,572 --> 00:02:50,234
+Say what you want, give the model the
+facts it needs, and say what shape the
+
+49
+00:02:50,284 --> 00:02:51,822
+answer should take.
+
+50
+00:02:51,872 --> 00:02:55,892
+But remember Video 5: answers vary.
+
+51
+00:02:55,942 --> 00:03:00,052
+The same prompt can give a different
+answer each time you run it.
+
+52
+00:03:00,102 --> 00:03:04,152
+So a good prompt makes good answers more
+likely.
+
+53
+00:03:04,202 --> 00:03:06,222
+It doesn't guarantee them.
+
+54
+00:03:06,272 --> 00:03:08,072
+Word four: RAG.
+
+55
+00:03:08,122 --> 00:03:11,562
+It stands for retrieval augmented
+generation.
+
+56
+00:03:11,612 --> 00:03:14,392
+A model only knows what it learned in
+training.
+
+57
+00:03:14,442 --> 00:03:19,132
+It doesn't know your shop's return policy,
+or the notes from yesterday's meeting.
+
+58
+00:03:19,192 --> 00:03:24,204
+With RAG, before the model answers, your
+app searches your own documents, finds the
+
+59
+00:03:24,254 --> 00:03:27,572
+parts that matter, and puts them into the
+prompt.
+
+60
+00:03:27,622 --> 00:03:30,392
+Then the model answers from those.
+
+61
+00:03:30,629 --> 00:03:33,689
+Notice how this ties the first three words
+together.
+
+62
+00:03:33,739 --> 00:03:38,089
+The documents you find go into the prompt,
+so they use up tokens in the
+
+63
+00:03:38,139 --> 00:03:39,659
+context window.
+
+64
+00:03:39,709 --> 00:03:44,045
+You can't paste in everything, so
+retrieval picks the few parts that
+
+65
+00:03:44,095 --> 00:03:45,429
+matter most.
+
+66
+00:03:45,479 --> 00:03:50,507
+Anthropic's glossary describes it the same
+way: the retrieved data is passed into
+
+67
+00:03:50,557 --> 00:03:52,319
+the context window.
+
+68
+00:03:52,369 --> 00:03:57,337
+And in Video 9, we saw that grounding
+answers in real documents is one of the
+
+69
+00:03:57,387 --> 00:04:00,219
+best ways to reduce hallucinations.
+
+70
+00:04:00,269 --> 00:04:02,469
+Word five: agent.
+
+71
+00:04:02,569 --> 00:04:05,289
+So far, the model just answers.
+
+72
+00:04:05,339 --> 00:04:07,889
+An agent can also act.
+
+73
+00:04:07,939 --> 00:04:13,319
+It can use tools, like searching the web,
+running code, or looking up an order.
+
+74
+00:04:13,379 --> 00:04:18,714
+Anthropic describes agents as models that
+direct their own process and their own
+
+75
+00:04:18,764 --> 00:04:20,159
+use of tools.
+
+76
+00:04:20,209 --> 00:04:22,269
+Usually that happens in a loop.
+
+77
+00:04:22,319 --> 00:04:27,339
+Take a step, look at the result, decide
+the next step, and keep going until the
+
+78
+00:04:27,389 --> 00:04:28,723
+job is done.
+
+79
+00:04:28,773 --> 00:04:33,468
+Anthropic also separates agents from
+workflows, where your code decides the
+
+80
+00:04:33,518 --> 00:04:35,553
+steps in a fixed order.
+
+81
+00:04:35,603 --> 00:04:40,297
+Their advice is to find the simplest
+solution that works, and to add an agent
+
+82
+00:04:40,347 --> 00:04:42,343
+only when you need one.
+
+83
+00:04:42,393 --> 00:04:45,613
+More freedom means more ways to go wrong.
+
+84
+00:04:45,663 --> 00:04:51,131
+So agents need clear limits, logs of what
+they did, and evals, like we covered in
+
+85
+00:04:51,181 --> 00:04:55,294
+Video 6, to check that they really get the
+job done.
+
+86
+00:04:55,344 --> 00:04:58,404
+So here's how the five words fit together.
+
+87
+00:04:58,454 --> 00:05:00,854
+Text is measured in tokens.
+
+88
+00:05:00,904 --> 00:05:03,224
+Tokens fill the context window.
+
+89
+00:05:03,274 --> 00:05:06,224
+What you put in that window is the prompt.
+
+90
+00:05:06,274 --> 00:05:09,454
+RAG fills the prompt with the right facts.
+
+91
+00:05:09,504 --> 00:05:14,124
+And an agent runs the model in a loop,
+with tools.
+
+92
+00:05:14,234 --> 00:05:19,796
+If you watched the roadmap in Video 7,
+these are the words behind steps four,
+
+93
+00:05:19,846 --> 00:05:20,904
+five and six.
+
+94
+00:05:20,954 --> 00:05:24,356
+Almost everything else in AI engineering
+builds on them.
+
+95
+00:05:24,406 --> 00:05:30,082
+Next, I'll look at moving from software
+engineer to AI engineer: what transfers,
+
+96
+00:05:30,132 --> 00:05:31,696
+and what's new.
+
+97
+00:05:31,746 --> 00:05:34,106
+Subscribe so you don't miss it.

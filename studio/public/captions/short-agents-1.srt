@@ -1,0 +1,53 @@
+1
+00:00:00,000 --> 00:00:02,550
+Do that once, and you have a single tool
+call.
+
+2
+00:00:02,600 --> 00:00:06,981
+Do it in a loop, where the model looks at
+each result and decides what to do next,
+
+3
+00:00:07,031 --> 00:00:08,170
+and you have an agent.
+
+4
+00:00:08,220 --> 00:00:12,407
+Read a file, notice something, read
+another, make a change, run the tests,
+
+5
+00:00:12,457 --> 00:00:14,360
+look at what failed, fix it.
+
+6
+00:00:14,410 --> 00:00:18,810
+The model, not your code, decides the
+steps, and decides when it's finished.
+
+7
+00:00:18,860 --> 00:00:20,423
+That's the whole difference.
+
+8
+00:00:20,473 --> 00:00:21,573
+Notice what's not here.
+
+9
+00:00:21,623 --> 00:00:24,723
+No memory system, no planner, no task
+list, no framework.
+
+10
+00:00:24,773 --> 00:00:25,933
+The model does the planning.
+
+11
+00:00:25,983 --> 00:00:27,773
+The loop just keeps feeding it results.
+
+12
+00:00:27,823 --> 00:00:33,435
+Everything that makes this an agent is in
+about twenty lines.

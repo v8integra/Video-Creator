@@ -1,0 +1,454 @@
+1
+00:00:00,000 --> 00:00:04,057
+AI engineer, machine learning engineer,
+software engineer.
+
+2
+00:00:04,107 --> 00:00:08,407
+The titles sound alike, and job posts mix
+them up all the time.
+
+3
+00:00:08,457 --> 00:00:14,245
+Some "AI engineer" jobs are really machine
+learning jobs, and some are really
+
+4
+00:00:14,295 --> 00:00:17,103
+software jobs with one AI feature.
+
+5
+00:00:17,153 --> 00:00:22,019
+In the next few minutes I'll show you what
+each one actually does, and which one you
+
+6
+00:00:22,069 --> 00:00:23,883
+can start on right now.
+
+7
+00:00:23,933 --> 00:00:25,487
+Let's use a restaurant.
+
+8
+00:00:25,537 --> 00:00:30,004
+The machine learning engineer, and the
+research scientists they work with,
+
+9
+00:00:30,054 --> 00:00:31,565
+grow the ingredients.
+
+10
+00:00:31,615 --> 00:00:35,076
+They train and improve the AI models
+themselves.
+
+11
+00:00:35,126 --> 00:00:37,164
+The AI engineer is the chef.
+
+12
+00:00:37,214 --> 00:00:41,321
+They take those ingredients and turn them
+into dishes people want.
+
+13
+00:00:41,371 --> 00:00:45,933
+And the software engineer builds the
+restaurant: the kitchen, the ordering
+
+14
+00:00:45,983 --> 00:00:49,641
+system, the payments, everything that
+keeps it running.
+
+15
+00:00:49,691 --> 00:00:52,970
+A great chef with no kitchen can't serve
+anyone.
+
+16
+00:00:53,020 --> 00:00:56,628
+A great kitchen with no ingredients has
+nothing to cook.
+
+17
+00:00:56,678 --> 00:00:58,183
+They need each other.
+
+18
+00:00:58,233 --> 00:01:01,391
+The ML engineer works on the model itself.
+
+19
+00:01:01,441 --> 00:01:06,374
+Collecting and cleaning training data,
+which is a much bigger job than it sounds.
+
+20
+00:01:06,424 --> 00:01:08,985
+Training, tuning and measuring models.
+
+21
+00:01:09,035 --> 00:01:11,909
+Running them on big computers efficiently.
+
+22
+00:01:11,959 --> 00:01:16,815
+Some ML engineers work at the big labs on
+the largest models.
+
+23
+00:01:16,865 --> 00:01:22,049
+Many more work at regular companies, on
+smaller models for things like spotting
+
+24
+00:01:22,099 --> 00:01:25,773
+fraud, recommending products, or
+forecasting demand.
+
+25
+00:01:25,823 --> 00:01:30,911
+This path leans on math, statistics and
+Python, and often a degree in a
+
+26
+00:01:30,961 --> 00:01:32,450
+related field.
+
+27
+00:01:32,500 --> 00:01:37,288
+The AI engineer starts with a model that
+already exists and builds a product
+
+28
+00:01:37,338 --> 00:01:38,205
+around it.
+
+29
+00:01:38,255 --> 00:01:43,481
+Writing instructions, connecting the right
+data, giving the model tools, testing
+
+30
+00:01:43,531 --> 00:01:47,718
+answers, keeping costs down, and building
+the app around it.
+
+31
+00:01:47,768 --> 00:01:52,865
+A typical problem sounds like this: our
+support bot gives wrong answers about
+
+32
+00:01:52,915 --> 00:01:54,415
+refunds, so fix it.
+
+33
+00:01:54,465 --> 00:01:59,707
+The fix is usually better context, better
+instructions and better tests, not a
+
+34
+00:01:59,757 --> 00:02:00,665
+new model.
+
+35
+00:02:00,715 --> 00:02:06,126
+The skills here are mostly software
+skills: APIs, backend code, frontend
+
+36
+00:02:06,176 --> 00:02:08,017
+code, and testing.
+
+37
+00:02:08,067 --> 00:02:13,847
+The software engineer builds and maintains
+software in general: websites, apps,
+
+38
+00:02:13,897 --> 00:02:18,112
+databases, the systems behind your bank or
+your phone.
+
+39
+00:02:18,162 --> 00:02:23,626
+They care about things that have to work
+every single time: logins, payments,
+
+40
+00:02:23,676 --> 00:02:25,911
+saving data, staying online.
+
+41
+00:02:25,961 --> 00:02:31,502
+Many software engineers are becoming part
+AI engineer, because AI features are
+
+42
+00:02:31,552 --> 00:02:34,291
+showing up in almost every product.
+
+43
+00:02:34,341 --> 00:02:39,350
+If you're already a developer, you're
+closer to AI engineering than you think.
+
+44
+00:02:39,400 --> 00:02:42,004
+Here's how the three roles show up in one
+app.
+
+45
+00:02:42,054 --> 00:02:44,508
+Take the receipt app from the first video.
+
+46
+00:02:44,558 --> 00:02:49,558
+Machine learning engineers at a lab
+trained the model that reads the photo.
+
+47
+00:02:49,608 --> 00:02:54,934
+An AI engineer wrote the instructions,
+built the check that the totals add up,
+
+48
+00:02:54,984 --> 00:02:56,662
+and set up the evals.
+
+49
+00:02:56,712 --> 00:03:01,969
+A software engineer built the login, the
+database that stores the receipts, and the
+
+50
+00:03:02,019 --> 00:03:03,783
+export to a spreadsheet.
+
+51
+00:03:03,833 --> 00:03:07,350
+On a small team, all of that might be one
+person.
+
+52
+00:03:07,400 --> 00:03:11,284
+Since the titles get mixed up, here's how
+to read a job post.
+
+53
+00:03:11,334 --> 00:03:14,101
+Look at the actual tasks, not the title.
+
+54
+00:03:14,151 --> 00:03:18,576
+If it talks about training models,
+research, or deep learning frameworks,
+
+55
+00:03:18,626 --> 00:03:20,634
+it's a machine learning role.
+
+56
+00:03:20,684 --> 00:03:26,711
+If it talks about building with model
+APIs, prompts, retrieval, or evals, it's
+
+57
+00:03:26,761 --> 00:03:28,783
+an AI engineering role.
+
+58
+00:03:28,833 --> 00:03:34,705
+If it's mostly features, APIs and
+databases, with AI listed as a nice extra,
+
+59
+00:03:34,755 --> 00:03:38,350
+it's a software role with some AI in it.
+
+60
+00:03:38,400 --> 00:03:40,048
+Here's the side by side.
+
+61
+00:03:40,098 --> 00:03:42,255
+ML engineers make models.
+
+62
+00:03:42,305 --> 00:03:45,475
+AI engineers build products with models.
+
+63
+00:03:45,525 --> 00:03:50,392
+Software engineers build software, and
+more and more of that software has
+
+64
+00:03:50,442 --> 00:03:51,345
+AI inside.
+
+65
+00:03:51,395 --> 00:03:56,845
+The lines are blurry, especially at small
+companies, and the same person can do all
+
+66
+00:03:56,895 --> 00:03:58,550
+three in one week.
+
+67
+00:03:58,600 --> 00:04:02,212
+Here's something people miss: the three
+paths share a lot.
+
+68
+00:04:02,262 --> 00:04:03,628
+All three write code.
+
+69
+00:04:03,678 --> 00:04:05,258
+All three test their work.
+
+70
+00:04:05,308 --> 00:04:08,681
+All three have to explain what they built
+to other people.
+
+71
+00:04:08,731 --> 00:04:12,078
+So whichever way you start, the basics
+carry over.
+
+72
+00:04:12,128 --> 00:04:16,750
+Learning to program well is never wasted,
+on any of these paths.
+
+73
+00:04:16,800 --> 00:04:18,206
+So where should you start?
+
+74
+00:04:18,256 --> 00:04:23,299
+If you love math and research, ML
+engineering is a great path, but it's
+
+75
+00:04:23,349 --> 00:04:24,583
+a longer road.
+
+76
+00:04:24,633 --> 00:04:29,949
+If you want to build things people use,
+soon, start with software basics and move
+
+77
+00:04:29,999 --> 00:04:31,554
+into AI engineering.
+
+78
+00:04:31,604 --> 00:04:36,191
+You can build a useful AI-powered app
+without ever training a model.
+
+79
+00:04:36,241 --> 00:04:38,573
+And nothing stops you from switching
+later.
+
+80
+00:04:38,623 --> 00:04:43,251
+Plenty of people start by building, get
+curious about how models work, and go
+
+81
+00:04:43,301 --> 00:04:44,850
+deeper from there.
+
+82
+00:04:44,900 --> 00:04:48,358
+A few mistakes I see people make when they
+pick a path.
+
+83
+00:04:48,408 --> 00:04:52,748
+One: thinking you have to learn all the
+math before you build anything.
+
+84
+00:04:52,798 --> 00:04:55,929
+You don't, unless you want the machine
+learning path.
+
+85
+00:04:55,979 --> 00:04:58,404
+Two: only watching tutorials.
+
+86
+00:04:58,454 --> 00:05:01,256
+Building one real thing teaches you more.
+
+87
+00:05:01,306 --> 00:05:04,171
+Three: chasing the title instead of the
+work.
+
+88
+00:05:04,221 --> 00:05:08,650
+Pick the work you'd enjoy doing every day,
+and the title follows.
+
+89
+00:05:08,700 --> 00:05:12,152
+If you pick the building path, here's a
+simple first step.
+
+90
+00:05:12,202 --> 00:05:17,001
+Learn enough programming to read code,
+even if an AI writes most of it.
+
+91
+00:05:17,051 --> 00:05:21,108
+Then make one small app that calls a model
+through an API.
+
+92
+00:05:21,158 --> 00:05:26,225
+Then add one of the six parts from the
+first video, like an eval or a tool.
+
+93
+00:05:26,275 --> 00:05:29,917
+Each small project teaches you more than
+another tutorial.
+
+94
+00:05:29,967 --> 00:05:32,221
+That's exactly what this channel is for.
+
+95
+00:05:32,271 --> 00:05:34,716
+The build-along series is coming next.
+
+96
+00:05:34,766 --> 00:05:40,573
+Each one is a small AI engineering
+project: a real app, built with AI tools,
+
+97
+00:05:40,623 --> 00:05:43,417
+from plan to finished product.
+
+98
+00:05:43,467 --> 00:05:48,885
+If this helped, check out the first video,
+"What Is AI Engineering", and subscribe so
+
+99
+00:05:48,935 --> 00:05:51,544
+you catch the first build-along.

@@ -1,0 +1,13 @@
+{
+  "id": "short-36",
+  "title": "Your app already has a test set",
+  "hook": "Your app already has the answers",
+  "pointsTo": "Video 15",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Adding AI to an app that already exists? Then you have something a brand new app doesn't: the right answers. Say your staff copy booking emails into a form by hand. Every past email, plus what they typed, is a test case. Run twenty old emails through the model, and compare its answers with theirs. When one fails, read it. Sometimes the prompt needs a fix. And sometimes the email is just unclear, and a person would have to ask too. Full video on my channel.",
+      "visuals": "A database icon opens into a tall stack of email ↔ booking pairs. They flow into a terminal: PASS lines and `20/20 match what staff typed` (Example output). Then the \"next Friday\" card with 13 / 20 and a \"?\", and an amber \"Ask the guest\" chip."
+    }
+  ]
+}

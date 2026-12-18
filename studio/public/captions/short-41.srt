@@ -1,0 +1,41 @@
+1
+00:00:00,000 --> 00:00:04,140
+Fifteen minutes of planning will save you
+hours of fixing AI code.
+
+2
+00:00:04,430 --> 00:00:05,420
+Here's why.
+
+3
+00:00:05,470 --> 00:00:08,830
+Changing one sentence in a plan takes ten
+seconds.
+
+4
+00:00:08,880 --> 00:00:12,837
+Changing that same decision after the AI
+has built it into twenty files takes an
+
+5
+00:00:12,887 --> 00:00:15,490
+hour, and it might break something else.
+
+6
+00:00:15,810 --> 00:00:18,160
+A plan is the cheapest place to make
+decisions.
+
+7
+00:00:18,210 --> 00:00:20,870
+It's where the AI stops guessing what you
+meant.
+
+8
+00:00:21,200 --> 00:00:23,270
+I'll show you exactly how I write one.
+
+9
+00:00:23,320 --> 00:00:26,095
+Watch the full video: Plan Before You
+Prompt.

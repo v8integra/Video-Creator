@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:02,669
+Starting AI engineering from zero?
+
+2
+00:00:02,719 --> 00:00:05,219
+Here are three things I'd skip at first.
+
+3
+00:00:05,269 --> 00:00:07,999
+One: training models from scratch.
+
+4
+00:00:08,049 --> 00:00:11,119
+That's machine learning engineering, a
+different job.
+
+5
+00:00:11,169 --> 00:00:14,519
+Two: heavy math before you've built
+anything.
+
+6
+00:00:14,569 --> 00:00:17,519
+It helps later, but it isn't the starting
+point.
+
+7
+00:00:17,569 --> 00:00:20,359
+Three: chasing every new framework.
+
+8
+00:00:20,409 --> 00:00:23,399
+The basics underneath change much more
+slowly.
+
+9
+00:00:23,449 --> 00:00:26,739
+Learn code, call a model, and test what it
+does.
+
+10
+00:00:26,789 --> 00:00:28,559
+Full roadmap on my channel.

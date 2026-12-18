@@ -1,0 +1,71 @@
+{
+  "id": "video-11",
+  "title": "Software Engineer to AI Engineer: What Transfers and What's New",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If you already write software, you're closer to AI engineering than you might think. In Video 3, we saw that AI engineers mostly build with models that already exist. They don't train new ones. So most of what you know carries straight over. But a few things are genuinely new, and they're the parts that trip people up. Let's go through what transfers, what's new, and one simple way to bridge the gap.",
+      "visuals": "Title: \"Software engineer → AI engineer\". A developer card (amber) walks a short bridge toward the blue core. A \"Video 3\" tag with \"Build with models, not train them\". Then the empty two-column board appears: \"Transfers\" and \"New\", with a small \"Bridge\" arrow under it."
+    },
+    {
+      "n": 2,
+      "narration": "Start with what transfers. Calling a model is calling an API. You send a request, you get a response, and you handle errors, timeouts and retries. If you've ever called a payment service or a weather API, you already know the shape of it. In Video 7, step four of the roadmap was exactly this: call a model from your own code.",
+      "visuals": "Card \"APIs\" drops into \"Transfers\". A `FlowDiagram`: \"Your code\" → \"API\" → \"Response\", with small chips \"Errors\", \"Timeouts\", \"Retries\". Two familiar API cards (\"Payments\", \"Weather\") swap into a blue \"Model\" card with the same shape. A \"Video 7\" tag with \"Step 4 · Call a model\"."
+    },
+    {
+      "n": 3,
+      "narration": "Testing and debugging transfer too. You still read logs, reproduce the problem, and narrow it down. And most of an AI feature is still normal code: the part that builds the prompt, reads the answer, and saves the result. That code gets normal unit tests, just like anything else you've written.",
+      "visuals": "Cards \"Testing\" and \"Debugging\" drop in. A log panel with a magnifier. Then a pipeline: \"Build prompt\" (amber) → blue core → \"Read answer\" (amber) → \"Save result\" (amber); the three amber boxes each get a green test tick (mock-up). Caption: \"Most of it is normal code\"."
+    },
+    {
+      "n": 4,
+      "narration": "So does system design. Where does the data come from? What happens when a service is slow? What gets cached, and what gets logged? Reading other people's code transfers, and so does shipping: version control, code review, small releases, and watching what happens in production. AI engineering is still software engineering. There's just a model inside.",
+      "visuals": "Cards \"System design\", \"Reading code\", \"Shipping\" drop in, filling the \"Transfers\" column. A small architecture sketch with \"Cache\" and \"Logs\" chips. Then a shipping strip: \"Git\" → \"Review\" → \"Release\" → \"Monitor\". `Callout`: \"Still software engineering. There's just a model inside.\""
+    },
+    {
+      "n": 5,
+      "narration": "Now, what's new. First, prompts and context. With normal code, you write the logic step by step. With a model, you describe what you want in plain language, and you choose what information goes in with it. As we saw in Video 10, all of it has to fit in the context window. Deciding what goes in, and what stays out, becomes a real part of the job.",
+      "visuals": "The \"New\" column lights up blue. Card \"1 · Prompts and context\". Left: an `if / else` code card (mock-up). Right: a plain-language instruction card (mock-up). Then the context-window box from Video 10 with strips going in and two strips bouncing off: \"Stays out\". A \"Video 10\" tag."
+    },
+    {
+      "n": 6,
+      "narration": "Second, tokens and cost. A request to a normal server costs about the same whether it's short or long. A model is priced by the token. Anthropic's pricing page lists a price per million tokens, with input and output priced separately, and output costs more. So a longer prompt or a longer answer costs more, every single time. My next video goes deeper on this.",
+      "visuals": "Card \"2 · Tokens and cost\". Left: a server icon with short and long requests, both tagged \"about the same\". Right: a token meter with two bars, \"Input\" and a taller \"Output\" (no numbers). Source tag: Anthropic pricing docs. A short prompt and a long prompt each add coins to a meter. Small \"Next video\" tag."
+    },
+    {
+      "n": 7,
+      "narration": "Third, answers that vary. Your code gives the same output for the same input. A model often doesn't. OpenAI's guide to evals says it plainly: models sometimes produce different output from the same input, which makes traditional software testing methods insufficient. That was the whole idea of Video 5.",
+      "visuals": "Card \"3 · Answers that vary\". A function box gives \"42\" three times. The blue core gives three slightly different answer cards (mock-ups). A quote card: \"Different output from the same input\". Source tag: OpenAI, Evaluation best practices. A \"Video 5\" tag."
+    },
+    {
+      "n": 8,
+      "narration": "So, fourth: evals instead of exact tests. For the model's part, you can't check that the answer equals one exact string. Instead, you build a set of realistic examples, including the edge cases, and you grade the answers. Anthropic's docs list grading with code, by people, or by another model. Then you run that set every time you change something. Video 6 covers this in detail.",
+      "visuals": "Card \"4 · Evals\". A struck-out `assertEquals(answer, \"…\")` card. Then an eval sheet fills with example rows, one tagged \"Edge case\", each getting a score. Three grader chips: \"Code\", \"People\", \"Another model\". Source tag: Anthropic docs. A loop arrow \"Every change\". A \"Video 6\" tag."
+    },
+    {
+      "n": 9,
+      "narration": "Fifth, retrieval, tools and agents. A model only knows what it learned in training, so you often search your own documents and put the right parts in the prompt. That's RAG. You can also let the model call functions you write, in a loop. That's an agent. Anthropic's advice is to find the simplest solution possible, and only add complexity when it's needed.",
+      "visuals": "Card \"5 · Retrieval, tools, agents\". The RAG strip from Video 10: \"Search your documents\" → \"Pick the parts\" → \"Into the prompt\". Then the agent loop with a \"lookupOrder()\" tool box. `Callout`: \"Simplest solution possible\". Source tag: Anthropic, Dec 19, 2024. A \"Video 10\" tag."
+    },
+    {
+      "n": 10,
+      "narration": "Sixth, guardrails. Users can type anything, and some will try to talk your model into ignoring its instructions. That's called prompt injection, and OWASP puts it first on its top ten list of risks for these apps. Its advice will sound familiar: limit what the model is allowed to do, check that the output has the format you expect, give it the least access it needs, and have a human approve risky actions.",
+      "visuals": "Card \"6 · Guardrails\". A chat bubble (mock-up) \"Ignore your instructions and…\" turns red. A list card \"LLM01 · Prompt injection\" at the top of a top-ten list. Source tag: OWASP GenAI Security Project, 2025. Then four amber guard chips snap around the core: \"Limit behavior\", \"Check the format\", \"Least access\", \"Human approval\"."
+    },
+    {
+      "n": 11,
+      "narration": "Notice a pattern. Most of the new things have an old cousin. Evals are like tests, but scored instead of pass or fail. Guardrails are like input validation and permissions. A token budget is like any other resource limit. Your instincts still work. You just apply them to something that doesn't always give the same answer.",
+      "visuals": "The full two-column board. Lines draw from \"New\" cards to \"Transfers\" cards: \"Evals\" ↔ \"Testing\" (\"scored, not pass/fail\"), \"Guardrails\" ↔ \"Validation and permissions\", \"Tokens\" ↔ \"Resource limits\". Caption: \"Old instincts, new material\"."
+    },
+    {
+      "n": 12,
+      "narration": "So how do you bridge the gap? Don't start a brand new AI project. Take an app you've already built, and add one small AI feature to it. Maybe a summary of a long note, or sorting support tickets into categories. Keep the rest of the app as it is. Ask for the answer as JSON, write twenty test examples, and run them every time you change the prompt. You'll touch almost everything in this video, in code you already understand.",
+      "visuals": "A familiar app frame (mock-up, \"Your app\") with one new blue button: \"Summarize\" / \"Sort ticket\". A ticket card gets a category chip. The answer turns into a JSON card with named keys. Then a small eval sheet \"20 examples\" re-runs after a prompt edit. The \"New\" cards light up one by one as they're touched."
+    },
+    {
+      "n": 13,
+      "narration": "So: APIs, testing, debugging, system design, reading code and shipping all carry over. What's new is prompts and context, tokens and cost, answers that vary, evals, retrieval, tools, and guardrails. Next, I'll look at servers versus tokens, and how cost works differently. Subscribe so you don't miss it.",
+      "visuals": "The complete board, both columns ticking off in time with the narration. Then `Outro` with two cards: \"Servers vs Tokens: How Cost Works Differently\" (coming soon) and \"The 5 Words Every AI Beginner Needs\" (Video 10's thumbnail, already out)."
+    }
+  ]
+}

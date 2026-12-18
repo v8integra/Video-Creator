@@ -1,0 +1,32 @@
+{
+  "2": {
+    "file": "src/lib/money.ts",
+    "at": 399.6,
+    "startLine": 62,
+    "code": "// Splits a total into `people` shares that add up exactly to the total.\n// When it doesn't divide evenly, the first few people pay one cent more.\nexport function splitCents(total: number, people: number): number[] {\n  assertWholeCents(total);\n  assertPeople(people);\n  const base = Math.floor(total / people);\n  const remainder = total - base * people;\n  return Array.from({ length: people }, (_, i) => (i < remainder ? base + 1 : base));\n}\n\n// Rounds each share up to the next whole dollar. Whole-dollar shares stay the same.\nexport function roundUpShares(shares: number[]): RoundedUp {\n  shares.forEach(assertWholeCents);\n  const rounded = shares.map((share) => Math.ceil(share / 100) * 100);\n  const before = shares.reduce((sum, s) => sum + s, 0);\n  const after = rounded.reduce((sum, s) => sum + s, 0);\n  return { shares: rounded, extraTipCents: after - before };\n}"
+  },
+  "3": {
+    "file": "src/components/TipButtons.tsx",
+    "at": 535.6,
+    "startLine": 1,
+    "code": "import { TIP_PERCENTS, type TipPercent } from '../lib/money';\n\ntype Props = {\n  value: TipPercent;\n  onChange: (value: TipPercent) => void;\n};\n\nexport default function TipButtons({ value, onChange }: Props) {\n  return (\n    <div className=\"field\">\n      <span className=\"field-label\" id=\"tip-label\">\n        Tip\n      </span>\n      <div className=\"tip-buttons\" role=\"group\" aria-labelledby=\"tip-label\">\n        {TIP_PERCENTS.map((percent) => (\n          <button\n            key={percent}\n            type=\"button\"\n            className=\"tip-button\"\n            aria-pressed={percent === value}\n            onClick={() => onChange(percent)}\n          >\n            {percent}%\n          </button>\n        ))}\n      </div>\n    </div>\n  );\n}"
+  },
+  "4": {
+    "file": "src/lib/result.ts",
+    "at": 774.6,
+    "startLine": 1,
+    "code": "import { formatCents } from './money';\n\n// Describes the shares for the result card.\n// Even split → { even: true, shareCents }.\n// Uneven split → a line like \"2 people pay $33.34, 1 pays $33.33\".\nexport type ShareSummary = { even: true; shareCents: number } | { even: false; line: string };\n\nexport function summarizeShares(shares: number[]): ShareSummary {\n  if (shares.length === 0) throw new RangeError('Expected at least one share');\n  const high = Math.max(...shares);\n  const low = Math.min(...shares);\n  if (high === low) return { even: true, shareCents: high };\n\n  const highCount = shares.filter((s) => s === high).length;\n  const lowCount = shares.length - highCount;\n  const first = `${highCount} ${highCount === 1 ? 'person pays' : 'people pay'} ${formatCents(high)}`;\n  const second = `${lowCount} ${lowCount === 1 ? 'pays' : 'pay'} ${formatCents(low)}`;\n  return { even: false, line: `${first}, ${second}` };\n}"
+  },
+  "5": {
+    "file": "src/components/RoundUpToggle.tsx",
+    "at": 978.2,
+    "startLine": 1,
+    "code": "type Props = {\n  checked: boolean;\n  onChange: (checked: boolean) => void;\n};\n\nexport default function RoundUpToggle({ checked, onChange }: Props) {\n  return (\n    <label className=\"toggle\">\n      <input type=\"checkbox\" checked={checked} onChange={(event) => onChange(event.target.checked)} />\n      Round up each share\n    </label>\n  );\n}"
+  },
+  "6": {
+    "file": "src/styles.css",
+    "at": 1176.4,
+    "startLine": 22,
+    "code": "/* Keyboard focus: a clear ring on every control */\nbutton:focus-visible,\ninput[type='checkbox']:focus-visible {\n  outline: 3px solid var(--color-focus);\n  outline-offset: 2px;\n}\n\n.bill-input:focus-within {\n  border-color: var(--color-focus);\n  box-shadow: 0 0 0 2px var(--color-focus);\n}"
+  }
+}

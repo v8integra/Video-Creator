@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:03,696
+Here's how to make an AI feature twenty
+times cheaper.
+
+2
+00:00:03,746 --> 00:00:09,316
+A ticket summary on Claude Sonnet 5.5
+costs about seven tenths of a cent.
+
+3
+00:00:09,366 --> 00:00:13,716
+At a thousand tickets a day, that's around
+two hundred and ten dollars a month.
+
+4
+00:00:13,766 --> 00:00:17,866
+The same job on Haiku 5.5 is around ten
+dollars.
+
+5
+00:00:17,916 --> 00:00:20,996
+The catch: a smaller model might do worse.
+
+6
+00:00:21,046 --> 00:00:23,126
+So run your evals on it first.
+
+7
+00:00:23,176 --> 00:00:25,366
+If the scores hold up, switch.
+
+8
+00:00:25,416 --> 00:00:27,226
+Full video on my channel.

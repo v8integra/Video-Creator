@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:04,621
+Two people, same AI coding tool, same
+idea: a habit tracker.
+
+2
+00:00:04,671 --> 00:00:07,459
+One types a single sentence and hits
+enter.
+
+3
+00:00:07,509 --> 00:00:12,891
+The other spends fifteen minutes writing a
+one-page plan first: what it does, what it
+
+4
+00:00:12,941 --> 00:00:15,408
+won't do yet, and the tricky rules.
+
+5
+00:00:15,458 --> 00:00:19,158
+One gets an app that isn't what they
+pictured, and every fix breaks
+
+6
+00:00:19,208 --> 00:00:20,278
+something else.
+
+7
+00:00:20,328 --> 00:00:23,244
+The other gets something close to what
+they imagined.
+
+8
+00:00:23,294 --> 00:00:28,840
+AI builds what you describe, not what you
+meant, and a plan closes that gap before
+
+9
+00:00:28,890 --> 00:00:30,690
+the first line of code.
+
+10
+00:00:30,740 --> 00:00:32,898
+Full breakdown on my channel.

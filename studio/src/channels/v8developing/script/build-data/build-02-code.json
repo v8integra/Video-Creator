@@ -1,0 +1,56 @@
+{
+  "2": {
+    "file": "src/game/step.ts",
+    "at": 480,
+    "startLine": 13,
+    "code": "  const [nextTurn, ...restTurns] = state.queuedTurns\n  const direction = nextTurn ?? state.direction\n  const newHead = movePoint(head, direction)\n\n  const eats = samePoint(newHead, state.food)\n  // Growing this tick means the tail stays where it is.\n  const growing = state.growPending > 0 || eats\n  const body = growing ? state.snake : state.snake.slice(0, -1)\n\n  const tick = state.tick + 1\n\n  if (!isInside(newHead) || containsPoint(state.walls, newHead) || containsPoint(body, newHead)) {\n    return { ...state, direction, queuedTurns: restTurns, status: 'over', tick }\n  }"
+  },
+  "3": {
+    "file": "src/loop.ts",
+    "at": 738.6,
+    "startLine": 1,
+    "code": "/**\n * Fixed-timestep clock. Frames can arrive at any rate (60 Hz, 144 Hz, uneven);\n * this turns elapsed time into a whole number of game ticks and carries the leftover.\n */\n\n/** A long gap (a hitch, or a tab coming back) counts as at most this much time, so the snake never jumps. */\nexport const MAX_FRAME_MS = 250\n\nexport type ClockResult = { ticks: number; accMs: number }\n\nexport function consumeTime(accMs: number, elapsedMs: number, tickMs: number): ClockResult {\n  const acc = accMs + Math.min(Math.max(elapsedMs, 0), MAX_FRAME_MS)\n  const ticks = Math.floor(acc / tickMs)\n  return { ticks, accMs: acc - ticks * tickMs }\n}"
+  },
+  "4": {
+    "file": "src/game/speed.ts",
+    "at": 1071.9,
+    "startLine": 3,
+    "code": "export const BASE_SPEED = 7 // moves per second\nexport const SPEED_STEP = 0.5\nexport const FOOD_PER_SPEED_STEP = 5\nexport const MAX_SPEED = 14\n\n/** Moves per second: +0.5 every 5 food, capped at 14. Effects (slice 5) will multiply this. */\nexport function movesPerSecond(state: Pick<GameState, 'foodEaten'>): number {\n  const steps = Math.floor(state.foodEaten / FOOD_PER_SPEED_STEP)\n  return Math.min(MAX_SPEED, BASE_SPEED + steps * SPEED_STEP)\n}"
+  },
+  "5": {
+    "file": "src/game/powerups.ts",
+    "at": 1406.3,
+    "startLine": 30,
+    "code": "/** Applies a power-up the snake just took. */\nexport function takePowerUp(state: GameState, kind: PowerUpKind): GameState {\n  if (kind === 'shrink') {\n    const length = Math.max(MIN_LENGTH, state.snake.length - SHRINK_BY)\n    return length < state.snake.length ? { ...state, snake: state.snake.slice(0, length) } : state\n  }\n  // Only one timed effect at a time: a new one replaces the old one and its timer.\n  return { ...state, effect: { kind, ticksLeft: EFFECT_TICKS } }\n}"
+  },
+  "6": {
+    "file": "src/render.ts",
+    "at": 1780.1,
+    "startLine": 96,
+    "code": "function drawPowerUp(ctx: CanvasRenderingContext2D, kind: PowerUpKind, at: Point, cell: number, palette: Palette): void {\n  const inset = cell * 0.06\n  ctx.fillStyle = palette.powerUp[kind]\n  ctx.beginPath()\n  ctx.roundRect(at.x * cell + inset, at.y * cell + inset, cell - inset * 2, cell - inset * 2, cell * 0.22)\n  ctx.fill()\n\n  ctx.fillStyle = palette.powerUpText\n  ctx.font = `700 ${Math.round(cell * 0.62)}px system-ui, sans-serif`\n  ctx.textAlign = 'center'\n  ctx.textBaseline = 'middle'\n  ctx.fillText(POWERUP_SYMBOL[kind], (at.x + 0.5) * cell, (at.y + 0.53) * cell)\n}"
+  },
+  "7": {
+    "file": "src/storage.ts",
+    "at": 2109.4,
+    "startLine": 39,
+    "code": "/**\n * Reads the high scores. Missing data gives an empty table.\n * Broken data also gives an empty table, after copying the broken text to the backup key.\n * If storage can't be used at all (blocked, private mode), the game still runs with an empty table.\n */\nexport function loadHighScores(store: KeyValueStore): HighScore[] {\n  let raw: string | null\n  try {\n    raw = store.getItem(STORAGE_KEY)\n  } catch {\n    return []\n  }\n  if (raw === null) return []\n\n  const parsed = parseSaved(raw)\n  if (parsed) return parsed\n\n  try {\n    store.setItem(BACKUP_KEY, raw)\n  } catch {\n    // Nothing more we can do; the table still starts empty.\n  }\n  return []\n}"
+  },
+  "8": {
+    "file": "src/swipe.ts",
+    "at": 2666.6,
+    "startLine": 1,
+    "code": "import type { Direction } from './game'\n\n/** How far (in CSS pixels) a finger must move before it counts as a swipe. */\nexport const SWIPE_THRESHOLD_PX = 20\n\n/**\n * The direction of a drag, or null if it's too short to count.\n * The longer axis wins; screen y grows downward, like the grid.\n */\nexport function swipeDirection(dx: number, dy: number, threshold = SWIPE_THRESHOLD_PX): Direction | null {\n  if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return null\n  if (Math.abs(dx) >= Math.abs(dy)) return dx > 0 ? 'right' : 'left'\n  return dy > 0 ? 'down' : 'up'\n}"
+  },
+  "9": {
+    "file": "src/announce.ts",
+    "at": 3492.6,
+    "startLine": 17,
+    "code": "/**\n * Speaks messages through a visually hidden live region.\n * The region is cleared first, so the same message twice in a row is still read out.\n */\nexport function createAnnouncer(region: HTMLElement) {\n  let pending = 0\n  return function announce(message: string): void {\n    region.textContent = ''\n    cancelAnimationFrame(pending)\n    pending = requestAnimationFrame(() => {\n      region.textContent = message\n    })\n  }\n}"
+  },
+  "10": {
+    "file": ".github/workflows/deploy.yml",
+    "at": 3931.5,
+    "startLine": 20,
+    "code": "jobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 24\n          cache: npm\n      - run: npm ci\n      - run: npm test -- --run\n      - run: npm run build # runs the type check first\n      - uses: actions/configure-pages@v5\n      - uses: actions/upload-pages-artifact@v3\n        with:\n          path: dist"
+  }
+}

@@ -1,0 +1,30 @@
+1
+00:00:00,000 --> 00:00:04,246
+When normal code is wrong, it's wrong the
+same way every time.
+
+2
+00:00:04,296 --> 00:00:08,936
+You find the line, fix it, and write a
+test so it never comes back.
+
+3
+00:00:09,036 --> 00:00:14,172
+When an AI model is wrong, it can invent a
+fact, sound completely sure, and then get
+
+4
+00:00:14,222 --> 00:00:16,496
+it right the next time you ask.
+
+5
+00:00:16,546 --> 00:00:18,696
+There's no line to fix.
+
+6
+00:00:18,746 --> 00:00:21,436
+So how do you catch something like that?
+
+7
+00:00:21,516 --> 00:00:24,327
+I'll show you five ways in my next video.

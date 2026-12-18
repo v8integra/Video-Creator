@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:05,046
+The government's ten-year job forecast has
+two lines that tell the whole story.
+
+2
+00:00:05,096 --> 00:00:10,407
+Computer programmers, who turn someone
+else's design into code, are projected to
+
+3
+00:00:10,457 --> 00:00:12,094
+shrink seven percent.
+
+4
+00:00:12,144 --> 00:00:16,826
+Software developers, who decide what to
+build and check that it works, are
+
+5
+00:00:16,876 --> 00:00:19,024
+projected to grow ten percent.
+
+6
+00:00:19,074 --> 00:00:21,235
+The typing is getting automated.
+
+7
+00:00:21,285 --> 00:00:22,565
+The thinking isn't.
+
+8
+00:00:22,615 --> 00:00:26,456
+So learn to plan, review and test, not
+just write code.
+
+9
+00:00:26,506 --> 00:00:29,935
+Full breakdown of the job market on my
+channel.

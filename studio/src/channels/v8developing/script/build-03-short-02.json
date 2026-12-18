@@ -1,0 +1,13 @@
+{
+  "id": "build-03-short-02",
+  "title": "Who pays the extra cent?",
+  "hook": "$10, 3 people. Who pays the extra cent?",
+  "pointsTo": "build-03",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Split ten dollars three ways, and you get three dollars and thirty-three and a third cents each. But money only comes in whole cents. So one person pays three thirty-four, and two pay three thirty-three. Which one? In my expense app, the extra cent goes to the first person in the group, every time, so the shares always add up to exactly ten dollars. And it never uses decimal dollars at all: everything is whole cents. Full build on my channel.",
+      "visuals": "$10.00 split three ways: 333.33 cents each, then 334 / 333 / 333 with the extra cent on the first person, summing to 1000."
+    }
+  ]
+}

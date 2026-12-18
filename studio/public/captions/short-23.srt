@@ -1,0 +1,43 @@
+1
+00:00:00,000 --> 00:00:02,344
+AI models don't read words.
+
+2
+00:00:02,394 --> 00:00:03,944
+They read tokens.
+
+3
+00:00:03,994 --> 00:00:08,876
+A token is a small piece of text: a whole
+word, part of a word, or a bit
+
+4
+00:00:08,926 --> 00:00:10,554
+of punctuation.
+
+5
+00:00:10,654 --> 00:00:15,496
+OpenAI's rule of thumb for English is
+about four characters per token, or about
+
+6
+00:00:15,546 --> 00:00:17,634
+three quarters of a word.
+
+7
+00:00:17,684 --> 00:00:21,934
+So a hundred tokens is roughly
+seventy-five words.
+
+8
+00:00:21,984 --> 00:00:23,474
+Why should you care?
+
+9
+00:00:23,524 --> 00:00:28,194
+Because a model's limits are counted in
+tokens, not words.
+
+10
+00:00:28,244 --> 00:00:30,054
+Full video on my channel.

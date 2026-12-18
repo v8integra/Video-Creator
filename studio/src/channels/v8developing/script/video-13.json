@@ -1,0 +1,71 @@
+{
+  "id": "video-13",
+  "title": "Your First AI App in an Afternoon",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "In one afternoon, you can build a real AI app. Not a chat window. Your own code, sending a request to a model, and showing the answer on a page. We'll build a small support ticket sorter, from an API key to a working page, and then make it good enough to trust. It's the feature from my last two videos, finally running.",
+      "visuals": "Title: \"Your First AI App in an Afternoon\". A chat-window card fades and is crossed out, then a pipeline: \"Your code\" (amber) → blue core → \"Your page\" (amber). The finished Ticket Sorter page (mock-up) flashes in with an answer. \"Video 11\" and \"Video 12\" tags on the ticket card."
+    },
+    {
+      "n": 2,
+      "narration": "Here's the afternoon. Hour one: get a key and set up the project. Hour two: send one request from your code. Hour three: put it on a page. Hour four: make it useful, with a clear prompt, a short answer, and a few test examples. We'll use Python, Anthropic's Python library, and Flask for the page. The same steps work in any language.",
+      "visuals": "The afternoon clock strip draws 1 PM → 5 PM with four slots: \"Key\", \"Request\", \"Page\", \"Make it useful\". The fourth slot shows three small chips: \"Clear prompt\", \"Short answer\", \"Test examples\". Three stack chips: \"Python\", \"anthropic\", \"Flask\". Caption: \"Any language works\"."
+    },
+    {
+      "n": 3,
+      "narration": "Start in the Claude Console, on the API keys page. Click Create key, and copy it right away, because it's only shown once. One thing to know: the API has no free tier. You buy credits first, and the minimum is five dollars. For an app like this, five dollars goes a very long way.",
+      "visuals": "Slot 1 \"Key\" highlights. A console mock-up (no logo): \"API keys\" page, a \"Create key\" button, then a key field `sk-ant-…` with a \"Shown once · copy now\" chip. A billing chip: \"No free tier · $5 minimum\". Source tag: Anthropic docs."
+    },
+    {
+      "n": 4,
+      "narration": "Treat the key like a password. Don't paste it into your code. Put it in an environment variable called ANTHROPIC_API_KEY, and the library finds it on its own. Then make a project folder, create a virtual environment, and install two packages: anthropic and flask. The library needs Python 3.10 or newer.",
+      "visuals": "A key card with a padlock. A code line with a pasted key is struck through in red. The PowerShell mock-up types the venv, activate, `pip install anthropic flask` and `$env:ANTHROPIC_API_KEY` lines. \"Mac/Linux\" chip. A \"Python 3.10+\" chip. Slot 1 fills violet."
+    },
+    {
+      "n": 5,
+      "narration": "Now the first request. Create a client, and call messages.create. Give it three things: the model, a max tokens limit, and your message. We'll use Claude Haiku 5.5, the small, cheap model from my last video. The answer comes back as a list of content blocks, and you read the text out of them. Run it, and you've just called a model from your own code. That's the core of every AI app.",
+      "visuals": "Slot 2 \"Request\" highlights. Code panel: the scene 5 interim code. Three callouts land on `model`, `max_tokens` and `messages`. The request card flies to the blue core, and a response card returns with stacked \"content blocks\"; the text block lights up. The terminal prints a five-word hello (Example output). A \"Video 12\" tag on the Haiku 5.5 chip. Slot 2 fills."
+    },
+    {
+      "n": 6,
+      "narration": "Let's turn that into a function. It takes a support ticket and returns a short answer. The instructions go in the system prompt, separate from the ticket. They say: you sort customer support tickets. Reply with one category, billing, bug, or account. Then a dash, and one sentence that sums up the ticket.",
+      "visuals": "Code panel morphs into `def summarize(ticket):` (scene 6 interim). Two cards split: \"System prompt · your instructions\" (amber) and \"User message · the ticket\". Three category chips: \"billing\", \"bug\", \"account\". A format chip: \"category - one sentence\"."
+    },
+    {
+      "n": 7,
+      "narration": "Hour three: the page. Flask needs one route that answers both GET and POST. On GET, it shows a form with a text box and a Summarize button. On POST, it reads the ticket from the form, calls our function, and shows the answer under the form. Use a template, because Flask's templates escape HTML for you. Start it with flask run, open localhost port 5000, paste a ticket, and click.",
+      "visuals": "Slot 3 \"Page\" highlights. Code panel: the `@app.route` block with `methods=[\"GET\", \"POST\"]` highlighted, then `index.html`. A small `FlowDiagram`: \"GET → form\" and \"POST → summarize → answer\". An \"Escapes HTML\" chip on `{{ answer }}`. Terminal: `flask --app app run` → `Running on http://127.0.0.1:5000`. Source tag: Flask docs."
+    },
+    {
+      "n": 8,
+      "narration": "And there it is. \"I was charged twice this month\" comes back as billing, with one short sentence. That's a real AI app. But working once isn't the same as working. Hour four is about making it something you can trust.",
+      "visuals": "Browser mock-up at `127.0.0.1:5000`: the ticket is typed, Summarize clicked, and the answer appears: `billing - The customer was charged twice this month.` (Example output). Slot 3 fills. A \"Works once\" chip turns into \"Works every time?\" with a question mark."
+    },
+    {
+      "n": 9,
+      "narration": "First, a clear prompt. Name the exact categories, and show one example of the exact format you want. Vague instructions give you vague answers, and answers that change shape from one ticket to the next. Second, a short answer. Set max tokens low, around a hundred, as a hard limit. A short answer is cheaper, faster, and easier for your code to read.",
+      "visuals": "Slot 4 \"Make it useful\" highlights; chip \"Clear prompt\" lights. Left: three answers from a vague prompt in three shapes (mock-ups). Right: the final `PROMPT` with the format and example lines highlighted, and three answers in one shape. Chip \"Short answer\" lights: `max_tokens=100` with a ruler line (reused from Video 12 scene 10). Three small chips: \"Cheaper\", \"Faster\", \"Easier to read\"."
+    },
+    {
+      "n": 10,
+      "narration": "Third, a few test examples. Write three tickets where you already know the right category. One about a double charge, one about a crash, and one about a password reset. A small script runs each one and prints pass or fail. That's your first eval, the idea from Video 6. Run it every time you change the prompt or the model. And because answers vary, run it a few times, not just once.",
+      "visuals": "Chip \"Test examples\" lights. Code panel: `check.py`. Terminal runs it: three `PASS` lines tick green (Example output). A \"Video 6\" tag: \"Your first eval\". A loop arrow: \"Prompt change → run check.py\". A \"× 3 runs\" chip. Slot 4 fills."
+    },
+    {
+      "n": 11,
+      "narration": "So what does this cost? Our prompt plus a ticket is around 150 tokens, and the answer is around 40. At Haiku's list price, 10 cents per million tokens in and 50 cents per million out, a thousand tickets come to under four cents. Your first five dollars covers a lot of testing.",
+      "visuals": "Request card \"≈ 150 tokens in\" → core → \"≈ 40 tokens out\". Price card: \"Claude Haiku 5.5 · $0.10 / 1M in · $0.50 / 1M out\" with the tag \"List price, checked Dec 2026\". Receipt (mock-up): \"1,000 tickets ≈ $0.035\". A $5 credit bar barely dents. A \"Video 12\" tag. Source tag: Anthropic pricing docs."
+    },
+    {
+      "n": 12,
+      "narration": "Before you show it to anyone, three quick checks. The key stays on the server, never in the page's code, because anyone can read what runs in a browser. Catch errors, so a timeout shows a friendly message instead of a crash. And Flask's built-in server is for development only. Flask's own docs say not to use it in production.",
+      "visuals": "Three check cards tick one by one: (1) a split \"Server 🔒 key\" vs \"Browser · anyone can read\"; (2) the `except anthropic.APIError:` lines highlighted, and the page shows \"Sorry, the model didn't answer. Try again.\"; (3) \"Dev server ≠ production\". Source tag: Flask docs."
+    },
+    {
+      "n": 13,
+      "narration": "So that's one afternoon. Get a key, and keep it secret. Send one request from your code. Put it on a page. Then make it useful: a clear prompt, a short answer, and a few test examples you run after every change. Next, we'll look at what companies actually want from AI engineers, using real job posts. Subscribe so you don't miss it.",
+      "visuals": "The clock strip returns at 5 PM with all four slots filled violet and ticking off with the narration. Then `Outro` with two cards: \"What Companies Actually Want From AI Engineers\" (coming soon) and \"Servers vs Tokens\" (Video 12's thumbnail, already out)."
+    }
+  ]
+}

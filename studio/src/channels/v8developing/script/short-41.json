@@ -1,0 +1,13 @@
+{
+  "id": "short-41",
+  "title": "Teaser: the cheapest place to change your mind",
+  "hook": "15 minutes of planning saves hours of fixing",
+  "pointsTo": "build-00",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Fifteen minutes of planning will save you hours of fixing AI code. Here's why. Changing one sentence in a plan takes ten seconds. Changing that same decision after the AI has built it into twenty files takes an hour, and it might break something else. A plan is the cheapest place to make decisions. It's where the AI stops guessing what you meant. I'll show you exactly how I write one. Watch the full video: Plan Before You Prompt.",
+      "visuals": "Two cost bars: \"Change in the plan: 10 sec\" (short, green) vs \"Change after building: 1 hour\" (grows long, coral). A grid of twenty file icons lights up coral one by one, a few get warning marks. Then a plan doc with \"The cheapest place to decide\"; question marks around it turn into check marks."
+    }
+  ]
+}

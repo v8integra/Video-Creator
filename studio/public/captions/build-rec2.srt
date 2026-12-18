@@ -1,0 +1,609 @@
+1
+00:00:00,000 --> 00:00:05,239
+Today I'm building a tip calculator with
+Claude Code, from a written plan, in
+
+2
+00:00:05,289 --> 00:00:06,275
+six slices.
+
+3
+00:00:06,325 --> 00:00:07,753
+Claude writes the code.
+
+4
+00:00:07,803 --> 00:00:12,938
+I make the decisions, test every slice,
+and read the code before it goes in.
+
+5
+00:00:12,988 --> 00:00:15,250
+First, here's what we're building.
+
+6
+00:00:15,300 --> 00:00:19,371
+Type in the bill, pick a tip, and set how
+many people are paying.
+
+7
+00:00:19,421 --> 00:00:23,228
+You get the tip, the total, and each
+person's share, to the cent.
+
+8
+00:00:23,278 --> 00:00:27,848
+When the bill doesn't split evenly, it
+tells you who pays the extra cent.
+
+9
+00:00:27,898 --> 00:00:31,417
+And one switch rounds every share up to
+the next dollar.
+
+10
+00:00:31,467 --> 00:00:33,142
+It all starts with this plan.
+
+11
+00:00:33,192 --> 00:00:38,328
+It lists the features, what's left out on
+purpose, the money rules, and six slices
+
+12
+00:00:38,378 --> 00:00:39,747
+to build in order.
+
+13
+00:00:39,797 --> 00:00:44,117
+Claude builds one slice, stops, and waits
+for my OK.
+
+14
+00:00:44,167 --> 00:00:49,950
+So my first message is short: read the
+plan, build slice one only, then stop.
+
+15
+00:00:50,000 --> 00:00:51,637
+Slice one: setup.
+
+16
+00:00:51,687 --> 00:00:56,713
+The plan asks for the project, the test
+runner, and a blank page, with both the
+
+17
+00:00:56,763 --> 00:00:58,663
+app and the tests running.
+
+18
+00:00:58,713 --> 00:01:00,917
+Here are the files it will create.
+
+19
+00:01:00,967 --> 00:01:02,335
+Slice one is setup.
+
+20
+00:01:02,385 --> 00:01:07,838
+Claude creates the project, installs only
+the tools the plan allows, and opens the
+
+21
+00:01:07,888 --> 00:01:11,783
+app in a browser to make sure the blank
+page loads.
+
+22
+00:01:11,833 --> 00:01:14,101
+The first problem shows up right away.
+
+23
+00:01:14,151 --> 00:01:17,760
+The security scan flags warnings in the
+build tools.
+
+24
+00:01:17,810 --> 00:01:22,893
+Claude checks them, explains they only
+affect development, and that the suggested
+
+25
+00:01:22,943 --> 00:01:24,757
+fix would downgrade Vite.
+
+26
+00:01:24,807 --> 00:01:27,817
+So it leaves them alone, and tells me why.
+
+27
+00:01:27,867 --> 00:01:31,373
+I check the blank page myself and save a
+checkpoint.
+
+28
+00:01:31,423 --> 00:01:36,804
+The command runs the tests, writes my note
+into the build log, commits, and tags
+
+29
+00:01:36,854 --> 00:01:37,983
+the slice.
+
+30
+00:01:38,033 --> 00:01:39,724
+Here's the entry it writes.
+
+31
+00:01:39,774 --> 00:01:44,194
+Under problems and fixes, the security
+warnings and why they stayed.
+
+32
+00:01:44,244 --> 00:01:49,917
+And the lesson: ask the AI to explain a
+warning before you let it change anything.
+
+33
+00:01:49,967 --> 00:01:52,926
+Slice two is the math, and no screens yet.
+
+34
+00:01:52,976 --> 00:01:58,109
+Every amount is stored in whole cents, so
+there are no floating-point surprises.
+
+35
+00:01:58,159 --> 00:02:02,717
+The work goes into two files: the money
+functions, and their tests.
+
+36
+00:02:02,767 --> 00:02:07,250
+Claude writes the tests right alongside
+the functions, then runs them.
+
+37
+00:02:07,300 --> 00:02:09,969
+Here's the split function as Claude wrote
+it.
+
+38
+00:02:10,019 --> 00:02:15,085
+It divides the total in whole cents, works
+out how many cents are left over, and
+
+39
+00:02:15,135 --> 00:02:18,755
+gives one extra cent to each of the first
+few people.
+
+40
+00:02:18,805 --> 00:02:23,344
+Below it, rounding up: each share goes up
+to the next whole dollar, and the
+
+41
+00:02:23,394 --> 00:02:25,650
+difference becomes extra tip.
+
+42
+00:02:25,700 --> 00:02:28,220
+Then a mistake, and this one is mine.
+
+43
+00:02:28,270 --> 00:02:30,899
+One example in my plan doesn't add up.
+
+44
+00:02:30,949 --> 00:02:36,114
+Claude flags it before it can turn into a
+bad test, and hands me two decisions:
+
+45
+00:02:36,164 --> 00:02:40,717
+should the bill accept commas, and who
+pays the leftover cent?
+
+46
+00:02:40,767 --> 00:02:43,819
+I run the tests myself, and nineteen pass.
+
+47
+00:02:43,869 --> 00:02:48,050
+For the leftover cent, I decide it goes to
+the first person.
+
+48
+00:02:48,100 --> 00:02:53,058
+That decision goes straight into the log,
+next to the plan mistake Claude caught.
+
+49
+00:02:53,108 --> 00:02:58,650
+The lesson: write your examples carefully,
+because the AI builds tests from them.
+
+50
+00:02:58,700 --> 00:03:03,986
+Slice three is the input form: the bill
+field, five tip buttons, and a people
+
+51
+00:03:04,036 --> 00:03:06,207
+counter, all wired to state.
+
+52
+00:03:06,257 --> 00:03:10,083
+Claude splits it into small components,
+one per file.
+
+53
+00:03:10,133 --> 00:03:13,583
+Claude builds the three components and
+wires them up.
+
+54
+00:03:13,633 --> 00:03:17,472
+This is the tip buttons component, written
+line by line.
+
+55
+00:03:17,522 --> 00:03:22,615
+Each button marks itself as pressed when
+it's the one selected, so a screen reader
+
+56
+00:03:22,665 --> 00:03:26,717
+announces which tip is chosen, not just a
+row of numbers.
+
+57
+00:03:26,767 --> 00:03:32,174
+A smaller problem: a dev server from slice
+one is still running in the background.
+
+58
+00:03:32,224 --> 00:03:37,417
+Claude notices its own leftover and shuts
+it down before starting a new one.
+
+59
+00:03:37,467 --> 00:03:39,003
+Now I can click things.
+
+60
+00:03:39,053 --> 00:03:43,776
+I type a hundred dollars, switch the tip
+to twenty-five percent, and push the
+
+61
+00:03:43,826 --> 00:03:45,916
+people count up and back down.
+
+62
+00:03:45,966 --> 00:03:47,258
+No results yet.
+
+63
+00:03:47,308 --> 00:03:49,183
+Those come in the next slice.
+
+64
+00:03:49,233 --> 00:03:53,962
+Checkpoint three, with twenty-two tests
+passing, and the log records the
+
+65
+00:03:54,012 --> 00:03:55,303
+leftover server.
+
+66
+00:03:55,353 --> 00:04:00,683
+The lesson: AI tools leave things running
+too, so check what's still open.
+
+67
+00:04:00,733 --> 00:04:06,033
+Slice four adds the results: the tip, the
+total, and each share, plus the line
+
+68
+00:04:06,083 --> 00:04:07,547
+for uneven splits.
+
+69
+00:04:07,597 --> 00:04:10,959
+When there's no valid bill, it shows a
+hint instead.
+
+70
+00:04:11,009 --> 00:04:14,817
+That means a result card, and one more
+logic file.
+
+71
+00:04:14,867 --> 00:04:19,635
+Claude writes the card and the split
+logic, then checks its own work in the
+
+72
+00:04:19,685 --> 00:04:22,450
+browser, at desktop and phone width.
+
+73
+00:04:22,500 --> 00:04:24,855
+This is how it writes the uneven split.
+
+74
+00:04:24,905 --> 00:04:29,734
+It finds the highest and lowest share,
+counts how many people pay each, and
+
+75
+00:04:29,784 --> 00:04:35,068
+writes it the way a person would say it:
+one person pays thirty-eight thirty-four,
+
+76
+00:04:35,118 --> 00:04:37,783
+two pay thirty-eight thirty-three.
+
+77
+00:04:37,833 --> 00:04:40,437
+This time Claude catches its own mistake.
+
+78
+00:04:40,487 --> 00:04:44,588
+On a phone-sized screen, one label wraps
+onto two lines.
+
+79
+00:04:44,638 --> 00:04:49,717
+It spots that in its own browser check and
+fixes it before handing over.
+
+80
+00:04:49,767 --> 00:04:51,136
+Now it's my turn.
+
+81
+00:04:51,186 --> 00:04:56,833
+A hundred dollars at fifteen percent: for
+two people, that's fifty-seven fifty each.
+
+82
+00:04:56,883 --> 00:05:01,551
+With three people the split is uneven, so
+one person pays a cent more.
+
+83
+00:05:01,601 --> 00:05:05,815
+Then ten percent, and an odd bill of
+twenty dollars and one cent.
+
+84
+00:05:05,865 --> 00:05:09,550
+Every time, the shares add up to the
+total, to the cent.
+
+85
+00:05:09,600 --> 00:05:12,151
+Checkpoint four, twenty-nine tests.
+
+86
+00:05:12,201 --> 00:05:17,090
+The lesson here: ask the AI to check its
+work at phone size, not just on
+
+87
+00:05:17,140 --> 00:05:18,417
+the desktop.
+
+88
+00:05:18,467 --> 00:05:23,549
+Slice five is rounding up: a toggle that
+rounds each share up to the next whole
+
+89
+00:05:23,599 --> 00:05:26,753
+dollar, and shows the extra tip that
+creates.
+
+90
+00:05:26,803 --> 00:05:31,783
+It's one new component, plus changes to
+the result card and the tests.
+
+91
+00:05:31,833 --> 00:05:35,183
+Claude writes the new tests first, then
+the toggle.
+
+92
+00:05:35,233 --> 00:05:40,377
+The toggle itself is small: one checkbox
+inside a label, so clicking the words
+
+93
+00:05:40,427 --> 00:05:44,283
+works too, and a screen reader knows what
+it's for.
+
+94
+00:05:44,333 --> 00:05:45,825
+Then a gap in my plan.
+
+95
+00:05:45,875 --> 00:05:51,042
+With rounding on, two people can still pay
+different amounts, because one extra cent
+
+96
+00:05:51,092 --> 00:05:53,558
+pushes a share into the next dollar.
+
+97
+00:05:53,608 --> 00:05:57,611
+Claude keeps the math exact and asks me,
+instead of guessing.
+
+98
+00:05:57,661 --> 00:06:00,050
+I decide to keep the exact split.
+
+99
+00:06:00,100 --> 00:06:01,083
+I try it.
+
+100
+00:06:01,133 --> 00:06:06,524
+A hundred dollars at fifteen percent for
+three people, with rounding on: everyone
+
+101
+00:06:06,574 --> 00:06:10,767
+pays thirty-nine dollars, and the extra
+tip is two dollars.
+
+102
+00:06:10,817 --> 00:06:14,017
+Turn it off, and the exact split comes
+back.
+
+103
+00:06:14,067 --> 00:06:18,619
+Checkpoint five, thirty-four tests, with
+my decision in the log.
+
+104
+00:06:18,669 --> 00:06:24,517
+The lesson: when the AI asks instead of
+guessing, that's the plan doing its job.
+
+105
+00:06:24,567 --> 00:06:30,300
+The last slice is polish and ship: a phone
+layout, keyboard focus, labels on every
+
+106
+00:06:30,350 --> 00:06:33,543
+control, a production build, and a readme.
+
+107
+00:06:33,593 --> 00:06:37,417
+Mostly styles, plus the page itself and
+the readme.
+
+108
+00:06:37,467 --> 00:06:40,583
+Claude tests the whole app with the
+keyboard only.
+
+109
+00:06:40,633 --> 00:06:46,294
+One piece of that: a clear focus ring on
+every button and checkbox, so anyone using
+
+110
+00:06:46,344 --> 00:06:49,617
+a keyboard can always see where they are.
+
+111
+00:06:49,667 --> 00:06:53,359
+I shrink the browser to phone width and
+run my own checks.
+
+112
+00:06:53,409 --> 00:06:59,251
+Fifty dollars at twenty percent for three
+people rounds to exactly twenty each, with
+
+113
+00:06:59,301 --> 00:07:00,443
+no extra tip.
+
+114
+00:07:00,493 --> 00:07:04,783
+Then other tips, and an odd bill of twenty
+dollars and one cent.
+
+115
+00:07:04,833 --> 00:07:06,891
+The last mistake is mine again.
+
+116
+00:07:06,941 --> 00:07:11,147
+I type the checkpoint with a capital C, so
+the command doesn't run.
+
+117
+00:07:11,197 --> 00:07:16,464
+Claude notices and asks, cleans up the
+leftover dev servers, and then saves
+
+118
+00:07:16,514 --> 00:07:18,483
+the final checkpoint.
+
+119
+00:07:18,533 --> 00:07:19,820
+Checkpoint six.
+
+120
+00:07:19,870 --> 00:07:24,899
+The lesson: commands are picky about
+spelling, and it helps when the AI asks
+
+121
+00:07:24,949 --> 00:07:26,617
+before it assumes.
+
+122
+00:07:26,667 --> 00:07:28,856
+So, how much time did that save?
+
+123
+00:07:28,906 --> 00:07:33,549
+With Claude, each slice took a few
+minutes, about twenty minutes in all, and
+
+124
+00:07:33,599 --> 00:07:35,620
+that includes my own testing.
+
+125
+00:07:35,670 --> 00:07:41,003
+Writing the same code by hand would take
+someone who knows React and TypeScript
+
+126
+00:07:41,053 --> 00:07:43,191
+roughly five to eight hours.
+
+127
+00:07:43,241 --> 00:07:47,550
+Those hand-coding times are estimates, but
+the gap is real.
+
+128
+00:07:47,600 --> 00:07:52,550
+That's the whole build: six slices,
+thirty-four tests, and six problems caught
+
+129
+00:07:52,600 --> 00:07:54,368
+and fixed along the way.
+
+130
+00:07:54,418 --> 00:07:55,830
+Claude did the typing.
+
+131
+00:07:55,880 --> 00:08:00,360
+I made the calls: what to build, what
+counts as correct, and when a slice
+
+132
+00:08:00,410 --> 00:08:01,519
+was done.

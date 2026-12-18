@@ -1,0 +1,45 @@
+1
+00:00:00,000 --> 00:00:01,403
+Every test passed.
+
+2
+00:00:01,453 --> 00:00:06,284
+Then I added a twenty-five dollar expense,
+and the total said a hundred fifty
+
+3
+00:00:06,334 --> 00:00:08,656
+thousand and twenty-five dollars.
+
+4
+00:00:08,706 --> 00:00:11,922
+I told Claude the numbers were being
+joined together.
+
+5
+00:00:11,972 --> 00:00:14,983
+It couldn't reproduce it, so I sent
+screenshots.
+
+6
+00:00:15,033 --> 00:00:16,627
+The math was never wrong.
+
+7
+00:00:16,677 --> 00:00:20,880
+I'd typed fifteen hundred into the
+currency symbol field, and the app
+
+8
+00:00:20,930 --> 00:00:24,242
+accepted it, so every amount was printed
+after it.
+
+9
+00:00:24,292 --> 00:00:27,941
+One line fixed it: no digits in a currency
+symbol.
+
+10
+00:00:27,991 --> 00:00:29,886
+Full build on my channel.

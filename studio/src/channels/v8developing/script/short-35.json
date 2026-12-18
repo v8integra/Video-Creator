@@ -1,0 +1,13 @@
+{
+  "id": "short-35",
+  "title": "Teaser: add AI to an app you already have",
+  "hook": "Add AI to the app you already have",
+  "pointsTo": "Video 15",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "You don't need a brand new app to start with AI. A lot of real AI work happens inside apps that already exist. Pick one small job your users do by hand. Send that one piece to a model, from your server. Keep the rest of your app exactly as it is. Then check the answers before you trust them. We'll walk through it, step by step, in my next video.",
+      "visuals": "An existing app frame (mock-up, generic panels). One panel glows amber: \"One manual job\". An arrow from \"Your server\" to the blue core and back fills that one panel teal; the rest stays untouched. A green \"Check the answers\" chip. Ends on \"Adding an AI Feature · tomorrow\"."
+    }
+  ]
+}

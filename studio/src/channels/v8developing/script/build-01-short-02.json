@@ -1,0 +1,13 @@
+{
+  "id": "build-01-short-02",
+  "title": "What caught the mistakes in my AI build",
+  "hook": "4 things that caught the mistakes in my AI build",
+  "pointsTo": "build-01",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Building my habit tracker with Claude, mistakes happened, from the AI and from me. Here is what caught them. One: a linter. Claude saved data from inside a React effect, a pattern that causes subtle bugs, and the linter flagged it. Two: testing the tests. The type-check command in my setup was checking nothing, and Claude proved it with a deliberate error. Three: a real browser. After deleting a habit, keyboard focus got lost, and the tests never noticed. Claude's own browser check did. Four: me. I read the code and tested every slice before saving it. The AI writes fast. Checks are what make it right. Full build on my channel.",
+      "visuals": "Four numbered catches appear one by one: linter, testing the tests, a real browser, me. Ends on: Checks make it right."
+    }
+  ]
+}

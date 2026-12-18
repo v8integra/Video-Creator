@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:01,939
+Want to learn AI engineering?
+
+2
+00:00:01,989 --> 00:00:04,869
+Don't start a brand new AI project.
+
+3
+00:00:04,919 --> 00:00:09,659
+Take an app you've already built, and add
+one small AI feature.
+
+4
+00:00:09,709 --> 00:00:14,149
+A summary of a long note, or sorting
+support tickets into categories.
+
+5
+00:00:14,199 --> 00:00:16,559
+Ask for the answer as JSON.
+
+6
+00:00:16,609 --> 00:00:21,279
+Write twenty test examples, and run them
+every time you change the prompt.
+
+7
+00:00:21,329 --> 00:00:25,953
+You'll learn prompts, tokens, evals and
+error handling, in code you
+
+8
+00:00:26,003 --> 00:00:27,809
+already understand.
+
+9
+00:00:27,859 --> 00:00:29,929
+Full video on my channel.

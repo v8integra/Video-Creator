@@ -1,0 +1,13 @@
+{
+  "id": "short-24",
+  "title": "Five AI words in 30 seconds",
+  "hook": "5 AI words in 30 seconds",
+  "pointsTo": "Video 10",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Five AI words, in thirty seconds. Tokens: the small pieces a model reads and writes. Context window: how much the model can work with at once, counted in tokens. Prompt: everything you send it. RAG: searching your own documents and putting the right facts in the prompt. Agent: a model that uses tools in a loop, until the job is done. Full video on my channel.",
+      "visuals": "The five chips from scene 1 flip one by one, each showing its one-line meaning, building the nested recap from scene 12. A small timer counts down in the corner."
+    }
+  ]
+}

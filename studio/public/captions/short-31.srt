@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,167
+Your API key is a password, and the bill
+goes to you.
+
+2
+00:00:04,217 --> 00:00:06,677
+Anyone who has it can spend your credits.
+
+3
+00:00:06,727 --> 00:00:09,467
+So never paste it into your code.
+
+4
+00:00:09,517 --> 00:00:13,501
+Put it in an environment variable, or in a
+.env file that's listed in
+
+5
+00:00:13,551 --> 00:00:14,967
+your .gitignore.
+
+6
+00:00:15,017 --> 00:00:19,261
+And never put it in front-end code,
+because anyone can read what runs in
+
+7
+00:00:19,311 --> 00:00:20,467
+a browser.
+
+8
+00:00:20,517 --> 00:00:25,227
+Your page calls your server, and only your
+server calls the model.
+
+9
+00:00:25,277 --> 00:00:27,027
+Full video on my channel.

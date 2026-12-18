@@ -1,0 +1,13 @@
+{
+  "id": "short-23",
+  "title": "What is a token?",
+  "hook": "AI doesn't read words",
+  "pointsTo": "Video 10",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "AI models don't read words. They read tokens. A token is a small piece of text: a whole word, part of a word, or a bit of punctuation. OpenAI's rule of thumb for English is about four characters per token, or about three quarters of a word. So a hundred tokens is roughly seventy-five words. Why should you care? Because a model's limits are counted in tokens, not words. Full video on my channel.",
+      "visuals": "A sentence splits into coloured token blocks (tag \"illustrative\"). Then the rule-of-thumb card: \"1 token ≈ 4 characters ≈ ¾ of a word\", \"100 tokens ≈ 75 words\". Source tag: OpenAI Help Center. Ends on a context-window box labelled \"Limits are in tokens\"."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "short-31",
+  "title": "Your API key is a password",
+  "hook": "Your AI key is a password",
+  "pointsTo": "Video 13",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Your API key is a password, and the bill goes to you. Anyone who has it can spend your credits. So never paste it into your code. Put it in an environment variable, or in a .env file that's listed in your .gitignore. And never put it in front-end code, because anyone can read what runs in a browser. Your page calls your server, and only your server calls the model. Full video on my channel.",
+      "visuals": "A key card with a padlock; a credit bar drains when a hooded \"anyone\" card grabs a copy. A code line with a pasted key is struck through. A `.env` file with `ANTHROPIC_API_KEY=sk-ant-…` and a `.gitignore` showing `.env`. A browser \"View source\" panel shows a key, with a red cross. Then a flow: \"Page\" → \"Your server 🔒\" → blue core."
+    }
+  ]
+}

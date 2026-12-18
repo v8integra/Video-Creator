@@ -1,0 +1,241 @@
+{
+  "id": "lesson-03",
+  "number": 3,
+  "title": "How Programs Run",
+  "parts": [
+    {
+      "n": 1,
+      "title": "Your first program"
+    },
+    {
+      "n": 2,
+      "title": "From source code to machine code"
+    },
+    {
+      "n": 3,
+      "title": "Hello, world in the browser"
+    },
+    {
+      "n": 4,
+      "title": "Install VS Code and Node"
+    },
+    {
+      "n": 5,
+      "title": "Your first program file"
+    },
+    {
+      "n": 6,
+      "title": "Reading error messages, with AI as a tutor"
+    },
+    {
+      "n": 7,
+      "title": "Puzzle, practice and recap"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "Last lesson ended with machine code: instructions written as bits, the language a CPU runs directly. Nobody wants to write programs that way. So today, you'll type one line of ordinary text, press Enter, and watch the computer do what it says. By the end of this lesson, you'll have written and run your first program twice: once in your web browser, and once as a file on your own computer. And you'll learn to read the error messages that show up when something goes wrong.",
+      "visuals": "The grouped-binary wall from Lesson 2 scene 27 (\"illustration\") scrolls past, then fades. A dark editor; on \"one line of ordinary text\", `console.log(\"Hello, world\");` types in and `Hello, world` appears beneath. On \"error messages\", a coral `ReferenceError` line flashes briefly."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "narration": "Welcome back to The Night Classroom. This is Lesson 3 of 78, still early in Year 1, foundations. Last lesson, you saw that everything in a computer is stored as numbers, met the CPU, memory and storage in the kitchen, and learned why programming languages exist. Today we finally use one. Have your computer ready, and pause whenever you need to.",
+      "visuals": "`LessonTitleCard`: \"Learn to Code · Lesson 3 · How Programs Run\". Then `progress` with Lesson 3 marked; Lesson 2 shows a small \"the kitchen\" tick on \"Last lesson\"."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "narration": "Here are today's four goals. One: understand the difference between source code and machine code, and how JavaScript actually runs. Two: install two free tools: a code editor called VS Code, and Node, which runs JavaScript on your computer. Three: write and run your first program, in the browser and from a file. And four: read an error message, calmly, from top to bottom.",
+      "visuals": "`goals` with four items, each appearing on its number. Teal tag \"Free\" beside goal two."
+    },
+    {
+      "n": 4,
+      "part": 2,
+      "narration": "Two words first. Source code is the text you write: instructions in a programming language, saved in an ordinary text file. Machine code is what the CPU actually runs: those patterns of bits from last lesson. In the kitchen, the chef only follows machine code, and your source code is a recipe written for people. Something has to translate it.",
+      "visuals": "`compare`: left \"Source code · text people write\" (a short readable line of JavaScript); right \"Machine code · bits the CPU runs\" (made-up bytes, labelled \"illustration\"). On \"the kitchen\", `Kitchen` with focus on cpu; a recipe card in English slides toward the chef and stops at a \"translate\" gate."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "narration": "So what is a programming language? It's a set of words, symbols and rules for writing instructions, strict enough that a program can translate them without guessing. The rules about where every bracket, quote and comma goes are called syntax. A person can fill in the gaps when your English is sloppy. A translating program can't. Leave out one quote mark, and the translation stops. That's not the computer being difficult. It's being precise.",
+      "visuals": "`concept`: \"Programming language · words, symbols and rules a program can translate\". Then `concept`: \"Syntax · the rules for how code is written\". A line of code with one quote mark missing; a coral gap pulses on \"Leave out one quote mark\"."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "narration": "There are many programming languages, and this course starts with JavaScript. It runs in every major web browser, and with Node it runs on your computer and on servers too, so one language takes you from your first program to web pages and back ends. In Year 3 we'll add Python, C and Java, and you'll find they share most of the same ideas.",
+      "visuals": "`chips`: \"Browsers\", \"Your computer (Node)\", \"Servers\". Then `progress` with Year 3 lit and chips \"Python · C · Java\"."
+    },
+    {
+      "n": 7,
+      "part": 2,
+      "narration": "How does the translation happen? There are two classic approaches. A compiler translates the whole program ahead of time into machine code, and saves it as a file you can run later. An interpreter reads your program and carries out each instruction as it goes. Think of translating a whole book before it's published, versus an interpreter at a meeting, translating live. C is a classic compiled language. JavaScript has long been described as interpreted.",
+      "visuals": "`compare`: left \"Compiler · whole program, ahead of time → a machine-code file\" with a closed book icon; right \"Interpreter · line by line, as it runs\" with two speech bubbles. On \"C\", a chip \"C · compiled\"; on \"JavaScript\", a chip \"JavaScript · interpreted (mostly)\"."
+    },
+    {
+      "n": 8,
+      "part": 2,
+      "narration": "In practice, modern JavaScript is a bit of both. The program that runs JavaScript is called a JavaScript engine. Chrome's engine is called V8. The engine starts running your code right away, and while it runs, it compiles the busy parts into machine code so they run fast. That's called just-in-time compiling. For you, there's no separate build step. You write it, you run it, you see the result.",
+      "visuals": "`concept`: \"JavaScript engine · the program that runs JavaScript\". Chip \"V8 · the engine in Chrome\". Then a custom strip: code lines run one by one; one line that repeats glows amber and turns into a small block of bits, labelled \"just-in-time compiling\". Then three chips: \"Write\" → \"Run\" → \"See the result\"."
+    },
+    {
+      "n": 9,
+      "part": 2,
+      "narration": "So where does Node fit in? V8 lives inside the browser. Node takes that same V8 engine and runs it outside the browser, on your own computer. Officially it's called Node.js, but most people just say Node. So the path from last lesson now has names. Your source code, in a text file, goes to Node. V8 inside Node turns it into machine code, and the CPU runs it.",
+      "visuals": "A browser frame holding a \"V8\" box; the box lifts out of the browser into a plain box labelled \"Node\". Chip \"Node.js · usually just 'Node'\". Then the Lesson 2 scene 28 `diagram`, now filled in: \"hello.js (source code)\" → \"Node (V8 inside)\" → \"Machine code\" → \"CPU\", each on its phrase."
+    },
+    {
+      "n": 10,
+      "part": 3,
+      "narration": "You already have a JavaScript engine: it's in your web browser. So let's write the first program there. In Chrome or Edge on Windows, press Ctrl+Shift+J. On a Mac, press Command+Option+J. That opens a panel called the Console, where you can type JavaScript and run it, one line at a time.",
+      "visuals": "Mock browser on `example.com` with a blank page. `chips`: \"Windows · Ctrl+Shift+J\", \"Mac · Command+Option+J\", each on its phrase. A plain mock DevTools panel slides up with the \"Console\" tab selected and a `>` prompt."
+    },
+    {
+      "n": 11,
+      "part": 3,
+      "narration": "Click in the Console and type this, character for character: console.log, then an opening parenthesis, a double quote, the words Hello, world, another double quote, and a closing parenthesis. Then press Enter. And there it is: Hello, world. You just ran a program.",
+      "visuals": "The mock Console: `console.log(\"Hello, world\")` types in piece by piece on its phrases; on \"press Enter\", the output line `Hello, world` appears, then a grey `undefined` line under it (real Console behaviour; explained in scene 12). Amber burst on \"You just ran a program.\""
+    },
+    {
+      "n": 12,
+      "part": 3,
+      "narration": "Let's read it piece by piece. console is a built-in tool for messages, and log is the part of it that writes one line. The parentheses hold what you want to log. And the quotes mark a piece of text. In JavaScript, text in quotes is called a string. You may also see the word undefined underneath. That's the Console showing what the line gave back, and console.log gives back nothing, which JavaScript calls undefined. It's not an error.",
+      "visuals": "The line `console.log(\"Hello, world\")` large, with each part underlined and labelled on its phrase: `console` \"a built-in tool for messages\", `.` \"inside it\", `log` \"write one line\", `( )` \"what to log\", `\" \"` \"text: a string\". Then `callout` (tip) pointing at the grey `undefined`: \"Not an error: what the line gave back.\""
+    },
+    {
+      "n": 13,
+      "part": 3,
+      "narration": "Now try one more: console.log, and inside the parentheses, 2 + 3, with no quotes. You get 5. Then put quotes around it, so it's a string, and you get the text 2 + 3, just as you typed it. Without quotes, JavaScript works it out. With quotes, it's just text. Hold on to that: it comes back at the end of this lesson. The Console forgets everything when you close the tab, though. Real programs live in files, and for that we need two tools.",
+      "visuals": "The mock Console: `console.log(2 + 3)` → `5`; then `console.log(\"2 + 3\")` → `2 + 3`. Chips \"No quotes · worked out\" (teal) and \"Quotes · just text\" (amber). On \"close the tab\", the tab closes and the Console empties."
+    },
+    {
+      "n": 14,
+      "part": 4,
+      "narration": "The first tool is a code editor. Code has to be saved as plain text, so a word processor that adds fonts and formatting won't work. We'll use Visual Studio Code, usually called VS Code. It's free, it's made by Microsoft, and it runs on Windows, Mac and Linux. It colors your code, points out some mistakes as you type, and has a terminal built in. In Stack Overflow's 2025 survey, about three out of four developers who answered said they use it.",
+      "visuals": "`concept`: \"Code editor · writes plain text, made for code\". A document with bold fonts gets a coral ✕; plain text gets a teal ✓. Then a simple mock editor (no real VS Code UI): colored code, a red squiggle under a typo, a terminal panel at the bottom, each on its phrase. Teal tag \"Free\". Counter \"75.9%\" with source tag \"Stack Overflow Developer Survey 2025\"."
+    },
+    {
+      "n": 15,
+      "part": 4,
+      "narration": "Go to code.visualstudio.com and download the version for your system. The screens in this course are from Windows. On Windows, choose the User Installer, which Microsoft recommends for most people. Run it and accept the license agreement. On the Select Additional Tasks step, make sure Add to PATH is checked. That lets you open VS Code by typing code in a terminal. Then finish the install.",
+      "visuals": "Mock browser at `code.visualstudio.com/download` (plain mock, no logo): button \"Windows · User Installer\" highlights. Then a mock installer: \"License Agreement\" with \"I accept the agreement\"; \"Select Additional Tasks\" with checkboxes (only \"Add to PATH\" called out, ticked, teal ring); \"Finish\". Each on its phrase. Chip \"Windows screens\"."
+    },
+    {
+      "n": 16,
+      "part": 4,
+      "narration": "On a Mac, open the downloaded disk image and drag Visual Studio Code into your Applications folder. Then open VS Code, press Command+Shift+P to open the Command Palette, type shell command, and choose the option that installs the code command in PATH. And Mac shortcuts use Command where Windows uses Ctrl, so Ctrl+S becomes Command+S.",
+      "visuals": "`realWorld`-style \"On a Mac\" panel (Mac window chrome, no in-window menu bar): an app icon drags into an \"Applications\" folder. Then a Command Palette box with `shell command` typed and the result \"Shell Command: Install 'code' … in PATH\" highlighted. Then `chips`: \"Ctrl+S → Command+S\", \"Ctrl+Shift+P → Command+Shift+P\"."
+    },
+    {
+      "n": 17,
+      "part": 4,
+      "narration": "The second tool is Node. Go to nodejs.org and download the LTS version. LTS stands for long-term support: it gets important fixes for about two and a half years, and it's what the Node project says real applications should use. In January 2027, that's version 26. Node is free and open source. On Windows, run the .msi installer. On a Mac, run the .pkg installer. In both, the default choices are fine. The installer also adds npm, a tool for installing code other people have shared. Many developers later switch to a version manager instead, but the installer is a fine place to start.",
+      "visuals": "Mock browser at `nodejs.org` (plain mock): a card \"LTS · v26.x.x\" highlights. `concept`: \"LTS · long-term support · fixes for about 30 months\". Teal tags \"Free\", \"Open source\". Then two installer cards side by side: \"Windows · .msi\" and \"Mac · .pkg\", each with \"Next → Next → Install\". Chip \"npm · comes with Node\"."
+    },
+    {
+      "n": 18,
+      "part": 4,
+      "narration": "Now let's check that it worked. Open VS Code, then open the Terminal menu and choose New Terminal. A terminal is where you type commands instead of clicking. On Windows, it's PowerShell. On a Mac, it's zsh. Type node -v and press Enter. You should see a v and a version number starting with 26. If Windows says the term node is not recognized, close VS Code completely and open it again. On a Mac, open a new terminal. If that still doesn't work, restart your computer.",
+      "visuals": "Mock editor: menu \"Terminal › New Terminal\" highlights (Windows). Terminal panel with `PS C:\\Users\\sam>` prompt; chip \"Mac · zsh\". `node -v` types in → `v26.x.x` (from the real capture; see instruction 5). Then a coral panel with the real PowerShell message (first line only): `node : The term 'node' is not recognized as the name of a cmdlet, function, script file, or operable program.` On \"close VS Code completely\", the window closes and reopens; `node -v` now works."
+    },
+    {
+      "n": 19,
+      "part": 5,
+      "narration": "Time for a real program file. Make a folder called learn-to-code, somewhere easy to find. In VS Code, choose File, then Open Folder, and pick it. VS Code may ask whether you trust the files in this folder, or show a banner about Restricted Mode. It's your own folder, so trust it. In Restricted Mode, VS Code won't open a terminal.",
+      "visuals": "Mock file explorer: a new folder `learn-to-code` appears in `C:\\Users\\sam`. Mock editor: \"File › Open Folder…\", then the Explorer shows `LEARN-TO-CODE`. A plain mock trust prompt (\"Do you trust the authors of the files in this folder?\" with \"Trust\" / \"Don't Trust\", drawn from the real dialog at build time) and \"Trust\" highlights."
+    },
+    {
+      "n": 20,
+      "part": 5,
+      "narration": "Now create a new file in that folder, and name it hello.js. The .js tells VS Code and Node it holds JavaScript. Type the same line as before, and this time end it with a semicolon. A semicolon marks the end of a statement, one complete instruction. JavaScript can often add a missing one for you, but we'll write them ourselves. Then save with Ctrl+S.",
+      "visuals": "Mock Explorer: new file `hello.js` with a small \"JS\" badge. `code` titled \"hello.js\": `console.log(\"Hello, world\");` types in; the `;` glows on \"semicolon\". `concept`: \"Statement · one complete instruction\". Chip \"Ctrl+S · Mac: Command+S\"."
+    },
+    {
+      "n": 21,
+      "part": 5,
+      "narration": "In the terminal, type node hello.js and press Enter. Hello, world. This time, Node read your text file, V8 turned it into machine code, and your CPU ran it. That's the whole path from last lesson, and you just walked it.",
+      "visuals": "Terminal: `PS C:\\Users\\sam\\learn-to-code> node hello.js` → `Hello, world` (real capture). Then the scene 9 `diagram` lights box by box on \"Node read your text file\", \"V8\", \"your CPU ran it\"."
+    },
+    {
+      "n": 22,
+      "part": 5,
+      "narration": "Programs run from top to bottom, one line at a time. Add two more lines under the first one: console.log, My name is Sam, and console.log, I'm learning to code. Use your own name. Save, and run it again. The three lines print in order. Swap two of the lines, save, and run it again, and the output swaps too. Later, decisions, loops and functions will let a program choose its own path, but the starting rule is one line, then the next.",
+      "visuals": "`code` \"hello.js\" with three lines (see mock data spec, file B). A teal arrow walks down the lines as each output line appears (real capture). On \"Swap two of the lines\", lines 2 and 3 trade places and the output reorders. `progress` chips \"Lesson 7 · decisions\", \"Lesson 8 · loops\", \"Lesson 9 · functions\"."
+    },
+    {
+      "n": 23,
+      "part": 6,
+      "narration": "Now let's break it on purpose, just like Lesson 1 said. Error messages look scary, but they tell you what went wrong, and where. Change console on line 2 to consol, without the e. Save, and run it.",
+      "visuals": "`rule` callback: \"Break it on purpose\". The `e` in `console` on line 2 deletes; the line reads `consol.log(\"My name is Sam\");`."
+    },
+    {
+      "n": 24,
+      "part": 6,
+      "narration": "Here's what Node prints. First, Hello, world. Line 1 ran fine. Then the file name, a colon, and the number 2. That's the line where it went wrong. Under that, Node shows the line itself, with a caret, a little up arrow, pointing at the spot. Then the most important line: ReferenceError: consol is not defined. ReferenceError is the type of error. It means you used a name JavaScript doesn't know. And notice what didn't happen. Line 3 never ran. When a program hits an error like this, it stops right there.",
+      "visuals": "Terminal with the real capture (error A). Each piece highlights on its phrase: `Hello, world`, `hello.js:2`, the code line and `^`, then `ReferenceError: consol is not defined` (coral, larger). On \"Line 3 never ran\", line 3 of the code dims with a \"never ran\" tag."
+    },
+    {
+      "n": 25,
+      "part": 6,
+      "narration": "The lines that start with \"at\" are a stack trace: what was running when the error happened. The first one points to your file, line 2, column 1. The rest come from inside Node, and you can skip them for now. We'll dig into debugging in Lesson 15. The last line is just your Node version.",
+      "visuals": "The same capture: the `at` block highlights; `hello.js:2:1` glows on \"line 2, column 1\"; the `node:internal` lines fade to grey on \"skip them\". Chip \"Lesson 15 · debugging\". The last line `Node.js v26.x.x` highlights on \"Node version\"."
+    },
+    {
+      "n": 26,
+      "part": 6,
+      "narration": "Fix the typo, and break it a different way: delete the closing quote mark after Sam. Run it again. This time it's a SyntaxError: Invalid or unexpected token. A token is one piece of the code, like a word or a symbol. And look: nothing printed. Not even Hello, world, from line 1. Node reads the whole file before it runs any of it, and a syntax error means it can't understand the file, so it stops before it starts.",
+      "visuals": "Code: `consol` back to `console`; then the `\"` after `Sam` deletes (file D). Terminal with the real capture (error B), the `^^^^^^^^^^^^^^^^^` run under the unclosed string. `SyntaxError: Invalid or unexpected token` highlights. On \"nothing printed\", an empty \"output\" box with a coral outline. Then `compare`: \"ReferenceError · stops partway (line 1 ran)\" vs \"SyntaxError · stops before line 1\"."
+    },
+    {
+      "n": 27,
+      "part": 6,
+      "narration": "So here's how to read any error message. One: find the type and the message, the line with the word Error in it. Two: find the file name and line number. Three: look where the caret points. Sometimes the real mistake is a little earlier, so check the line above too. Then write down what you think it means before you change anything.",
+      "visuals": "`chips` in a column, each on its number: \"1 · Type and message\", \"2 · File and line\", \"3 · The caret\", grey \"Skip Node's own 'at' lines\". `callout` (tip): \"The real mistake can be a line earlier.\" Then a journal page with one handwritten-style line."
+    },
+    {
+      "n": 28,
+      "part": 6,
+      "narration": "And that's where AI comes in today, as a tutor. This is your first time asking AI to explain an error, and the rule is still you first, then AI. Read the error yourself and write down your guess. Then open any AI chat assistant and ask: \"I'm learning JavaScript. I ran my program with Node and got the error below. Explain what each part of the error message means. Don't fix my code or show me the corrected line. I want to find the fix myself.\" Then paste the whole error underneath.",
+      "visuals": "`aiTieIn` card. `rule` chip \"You first, then AI\". A journal line \"My guess: …\" fills first. Then a mock chat: the prompt types in, with the full error A pasted under it. `good` chip \"Ask it to explain\"; `bad` chip \"Ask it to fix it for you\"."
+    },
+    {
+      "n": 29,
+      "part": 6,
+      "narration": "Here's what came back when we asked. It walked through each part, just as we did, and explained that a ReferenceError means a name JavaScript couldn't find. Instead of fixing the code, it gave a hint: compare the name on line 2 with the name on line 1, which worked. That's what a good tutor does. Check its answer against your notes, and make the fix yourself. If an AI ever hands you fixed code anyway, don't copy it.",
+      "visuals": "`aiTieIn` card. The mock chat shows the real answer, trimmed: the headings for each part, the `ReferenceError` paragraph and the closing hint, each highlighting on its phrase. Year 1 tag \"AI as tutor\"."
+    },
+    {
+      "n": 30,
+      "part": 7,
+      "narration": "What you did today is what working developers do all day: write, run, read the error, fix, and run again. And the tools are built from what you just learned. VS Code runs on Electron, which combines the core of the Chrome browser with Node. So the editor you just installed runs on the same kind of JavaScript engine you used today.",
+      "visuals": "`realWorld`: \"Where you'll see this\". A loop of four chips: \"Write\" → \"Run\" → \"Read the error\" → \"Fix\", spinning once. Then a mock editor window with a cut-away showing \"Electron\" inside, holding \"Chromium\" and \"Node\" boxes with a small \"V8\" in each."
+    },
+    {
+      "n": 31,
+      "part": 7,
+      "narration": "Before the practice, a puzzle. What do you think console.log of \"5\" + 3 prints? The 5 is in quotes, so it's a string, and the 3 is a number. Is it 8? Is it an error? Something else? Write your guess in your journal, then run it and write down what you see. In Lesson 5, we'll see why JavaScript does what it does.",
+      "visuals": "`callout` (pause): `console.log(\"5\" + 3)` large, with chips \"8?\", \"Error?\", \"Something else?\" popping on their words. No answer on screen. `progress` chip \"Lesson 5 · the answer\"."
+    },
+    {
+      "n": 32,
+      "part": 7,
+      "narration": "Here's your practice before the next lesson. It should take about twenty to thirty minutes. One: install VS Code and Node, and check node -v. Two: in hello.js, write at least three lines that print your name, why you're learning to code, and one thing you learned today, then run it. Three: break it twice on purpose, once with a misspelled name and once with a missing quote. Write both error messages in your learning journal: the type, the line number, and what each one means in your own words. Four: put hello.js in your learning-journal repository. On GitHub, choose Add file, then Upload files, drag hello.js in, and commit with a message like \"add my first program\". In Lesson 13, you'll do this with Git. Stretch goal: ask an AI to explain one of your errors, without fixing it, and compare.",
+      "visuals": "`practice` with the four tasks plus the stretch goal; time \"20–30 min\"; note \"Examples are in the course repo\". Task 4 shows a small mock GitHub repo page for `sam-learns/learning-journal` with \"Add file › Upload files\" and a commit message `add my first program`. Chip \"Lesson 13 · Git in the terminal\"."
+    },
+    {
+      "n": 33,
+      "part": 7,
+      "narration": "Let's recap. One: source code is text for people, machine code is bits for the CPU, and a programming language is the set of rules that lets one become the other. Two: JavaScript runs in an engine, like V8, that compiles it just in time, and Node runs that engine outside the browser. Three: console.log prints a line, and programs run from top to bottom. And four: read an error message by its type, its line number and its caret, before you ask anyone else, even an AI.",
+      "visuals": "`recap` with the four points, each on its number; the `goals` items from scene 3 tick off."
+    },
+    {
+      "n": 34,
+      "part": 7,
+      "narration": "On Monday, in Lesson 4, your programs start to remember things. We'll cover variables and the different types of data, and that gets you halfway to solving today's puzzle. See you then. And keep that hello.js. It's the first program in your portfolio.",
+      "visuals": "`next`: \"Lesson 4 · Variables and Data Types\" with \"New lessons Mon · Wed · Fri · Subscribe\"."
+    }
+  ]
+}

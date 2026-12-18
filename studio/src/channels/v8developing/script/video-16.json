@@ -1,0 +1,61 @@
+{
+  "id": "video-16",
+  "title": "What AI Actually Changes About a Software Engineer's Job",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "You've heard the headline: AI writes the code now. So what's left for a software engineer to do? Plenty, but the job is shifting. In Stack Overflow's 2026 developer survey, 83% of developers said they use AI tools at work. And more than half of those who answered use them for two hours or more a day. So let's look at what actually changes, what doesn't, and what to do about it.",
+      "visuals": "Title: \"What AI Actually Changes About a Software Engineer's Job\". A generic headline card (no publication name): \"AI writes the code now\". A question mark over an amber engineer icon. Stat tiles: \"83% use AI tools at work\" and \"55% use them 2+ hours a day (of those who answered)\", source tag. Then the workday bar draws in, \"Write\" fat and amber, tag \"Illustration, not measured data\"."
+    },
+    {
+      "n": 2,
+      "narration": "Start with where AI shows up. In the same survey, about seven in ten use it to write code in an area they know. Around six in ten use it for debugging, and for tests. But only four in ten use it to review code. And just one in five use it to deploy or run production systems, while over a third say they don't plan to. So AI has moved fast into writing code, and much more slowly into the parts with real consequences.",
+      "visuals": "Horizontal bar chart, \"Currently use AI for…\", bars growing as named: Write code (familiar area) 69.3% · Debug/refactor 63.8% · Tests 58.1% · Review code 40.5% · Deploy/run production 19.9%. A separate grey bar \"Don't plan to (production)\" 36.0%. A lime arrow sweeps down the bars: \"fast here → slow here\". Source tag."
+    },
+    {
+      "n": 3,
+      "narration": "Change one: typing gets cheap, so describing gets valuable. When a model can write a function in seconds, the slow part is saying exactly what you want. What goes in? What counts as done? Which files should it leave alone? A vague request gets you plausible code for the wrong problem. A clear one gets you something worth reviewing.",
+      "visuals": "Change rail \"1 Describe\". The workday bar: \"Write\" shrinks, \"Understand\" grows lime. A task card fills three lines as asked: \"Input: …\", \"Done when: …\", \"Don't touch: …\". Split: a vague prompt \"make checkout better\" → code card with a grey \"wrong problem\" stamp; the clear card → code card with a lime \"worth reviewing\" tag."
+    },
+    {
+      "n": 4,
+      "narration": "Change two: you read more code than you write. Someone still has to check what the model wrote, and that someone is you. In the survey, the most common answer about trust was: I trust it when I can easily verify the output. That's 48%. Only about 7% trust it for important decisions. So reviewing isn't a side task anymore. It's a big part of the job.",
+      "visuals": "Change rail \"2 Review\". Workday bar: \"Review\" grows lime. A trust chart: \"I trust it when I can easily verify the output\" 48.0% (lime, largest) vs \"…including important work decisions\" 6.6%. Source tag. A pull request mock-up from \"sam\" (`example/shop`) with review comments appearing."
+    },
+    {
+      "n": 5,
+      "narration": "Change three: checking becomes a habit, not a phase. After getting an AI answer, about three in four developers in the survey run it locally first. About half look at the tests and the security side. That's the right instinct, because AI code can be almost right. It runs, it looks clean, and it's wrong on the one edge case nobody mentioned. Tests catch that cheaply, so the plain unit tests from Video 6 matter more than ever.",
+      "visuals": "Change rail \"3 Check\". Bars: \"Run it locally\" 76.5%, \"Inspect tests/security\" 53.0%, source tag. Then a code mock-up labelled \"Example\": the small `average_order(orders)` function from \"Mock-ups\", clean and green-ticked, with one edge case (no orders) lighting red. A unit test card catches it: `FAIL test_no_orders: ZeroDivisionError` (\"Example output\"). A \"Video 6\" tag: \"Unit tests vs evals\". Workday bar: \"Test\" grows lime."
+    },
+    {
+      "n": 6,
+      "narration": "Change four: feeling fast isn't the same as being fast. In 2025, the research group METR ran a careful study. Sixteen experienced open source developers worked on real issues in their own projects. Each issue was randomly assigned: AI allowed, or not. With AI, the tasks took 19% longer. But afterwards, the developers believed AI had made them 20% faster. A follow-up in early 2026, with newer tools, points to a speedup. But METR calls that data unreliable, partly because many developers refused to work without AI, even for a study. The lesson isn't that AI is slow. It's that you should measure, not guess.",
+      "visuals": "Change rail \"4 Measure\". Sixteen developer dots; issue cards split by a coin-flip icon into \"AI allowed\" / \"No AI\". Two gauges side by side: \"Felt: 20% faster\" (amber) vs \"Measured: 19% longer\" (lime). Source tag \"METR, July 2025\". Then a second card \"METR update, Feb 2026: points to a speedup · data unreliable\", with a small \"Many wouldn't work without AI\" chip. Ends on \"Measure, don't guess\" with a stopwatch."
+    },
+    {
+      "n": 7,
+      "narration": "Change five: the bottleneck moves. If code gets written faster, the slow parts are everything around it: reviews, tests, builds, and deploys. A team that writes twice as many changes, but reviews at the same speed, just builds a longer queue. So smaller changes win. One clear change is quicker to review, quicker to test, and easier to roll back than a giant one the AI wrote in one go.",
+      "visuals": "Change rail \"5 Small changes\". A pipeline: Write → Review → Test → Build → Deploy. \"Write\" speeds up; PR cards pile up in front of \"Review\", labelled \"If: 2× changes, same review speed\" (hypothetical tag). Then one giant PR card (\"+2,400 lines\") vs three small ones (\"+80\", \"+60\", \"+40\"); the small ones flow through, with \"review · test · roll back\" ticks."
+    },
+    {
+      "n": 8,
+      "narration": "Now, what doesn't change. You still have to understand the problem, often by talking to the people who have it. You still decide how the system fits together: where the data lives, what happens when a service is slow, and what you'll regret in a year. And you still own what ships. When something breaks in production at night, the model doesn't get the call. You do. The closer you get to real consequences, the more the human part matters. Like we said in the last video: the AI suggests, and people decide.",
+      "visuals": "Three amber cards stack as named: \"Understand the problem\" (two people talking), \"Design the system\" (boxes: data, slow service, a \"1 year later\" calendar), \"Own what ships\" (a phone ringing at 3:00 AM, amber engineer answers; the blue core sits idle). Workday bar: \"Understand\", \"Design\" and \"Ship\" stay amber, outlined \"still yours\". A \"Video 15\" chip: \"AI suggests · people decide\"."
+    },
+    {
+      "n": 9,
+      "narration": "If you're early in your career, this matters even more. AI can write code you couldn't write yet, and that's a trap if you ship it without understanding it. So use it like a patient tutor: ask it to explain, and write some things yourself first. And never merge a line you couldn't explain to a teammate.",
+      "visuals": "A junior engineer icon. A code card arrives \"faster than you could write it\"; a trapdoor chip \"shipped, not understood\". Then the assistant panel in \"explain\" mode, a notebook \"write it first\", and a merge button that only lights once a speech bubble \"here's why\" appears."
+    },
+    {
+      "n": 10,
+      "narration": "So what do you do this week? Three things. Before you ask an AI for code, write down what done looks like. When the code comes back, review it like a pull request from a new teammate. And time one real task with AI, and a similar one without, so you know your own number instead of guessing it.",
+      "visuals": "A \"This week\" checklist, three lime ticks: \"Write 'done looks like…' first\", \"Review like a new teammate's PR\", \"Time one task with AI, one without\". A stopwatch pair with \"?\" readouts (no numbers)."
+    },
+    {
+      "n": 11,
+      "narration": "So here's the recap. AI makes typing cheap, so describing the work clearly matters more. You'll read more code than you write. Checking becomes a habit, with tests doing the heavy lifting. Feeling fast isn't proof, so measure. The bottleneck moves to review and delivery, so keep changes small. And the core of the job stays yours: understanding the problem, designing the system, and owning what ships. Next, we'll look at the colleges and degrees that teach AI engineering. Subscribe so you don't miss it.",
+      "visuals": "The change rail, each step ticking with the narration. The final workday bar: \"Write\" thin, Review/Test lime, Understand/Design/Ship amber \"still yours\", tag still on. Then `Outro` with two cards: \"Colleges and Degrees That Teach AI Engineering\" (coming soon) and \"Adding an AI Feature to an App You Already Have\" (Video 15's thumbnail, already out)."
+    }
+  ]
+}

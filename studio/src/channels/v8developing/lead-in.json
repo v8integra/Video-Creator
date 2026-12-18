@@ -1,0 +1,6 @@
+{
+  "_comment": "Quiet beat (music only) before the first word of a long video, so it doesn't start abruptly. Every long video gets it except the ones listed in 'finished' (already rendered before this was added). Shorts never get it. Read by src/script/load.ts, SceneTimeline and scripts/lead-in.mjs.",
+  "frames": 23,
+  "fps": 30,
+  "finished": ["video-01", "video-02", "video-03", "video-04", "video-05", "build-00", "build-test", "build-sample", "build-rec", "build-rec2"]
+}

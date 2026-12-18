@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:08,090
+In one year, job postings that mention
+agentic AI went from 151 to over 16,000.
+
+2
+00:00:08,140 --> 00:00:10,390
+That's from Stanford's AI Index.
+
+3
+00:00:10,440 --> 00:00:15,436
+At the same time, the share of AI postings
+that mention ChatGPT fell by about
+
+4
+00:00:15,486 --> 00:00:16,560
+a third.
+
+5
+00:00:16,610 --> 00:00:20,718
+So companies care less about whether you
+can use a chat tool, and more about
+
+6
+00:00:20,768 --> 00:00:25,430
+whether you can build a system that
+finishes a task, and prove that it works.
+
+7
+00:00:25,480 --> 00:00:27,250
+Full video on my channel.

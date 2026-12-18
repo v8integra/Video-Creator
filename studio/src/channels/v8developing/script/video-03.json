@@ -1,0 +1,76 @@
+{
+  "id": "video-03",
+  "title": "AI Engineer vs ML Engineer vs Software Engineer",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "AI engineer, machine learning engineer, software engineer. The titles sound alike, and job posts mix them up all the time. Some \"AI engineer\" jobs are really machine learning jobs, and some are really software jobs with one AI feature. In the next few minutes I'll show you what each one actually does, and which one you can start on right now.",
+      "visuals": "Three name tags drop in and shuffle around each other. Title: \"Which one is which?\""
+    },
+    {
+      "n": 2,
+      "narration": "Let's use a restaurant. The machine learning engineer, and the research scientists they work with, grow the ingredients. They train and improve the AI models themselves. The AI engineer is the chef. They take those ingredients and turn them into dishes people want. And the software engineer builds the restaurant: the kitchen, the ordering system, the payments, everything that keeps it running. A great chef with no kitchen can't serve anyone. A great kitchen with no ingredients has nothing to cook. They need each other.",
+      "visuals": "A farm (blue, \"ML engineer · makes the model\"), a chef (amber, \"AI engineer · builds with the model\"), and a building (off-white outline, \"Software engineer · builds the whole system\") appear left to right, linked by arrows."
+    },
+    {
+      "n": 3,
+      "narration": "The ML engineer works on the model itself. Collecting and cleaning training data, which is a much bigger job than it sounds. Training, tuning and measuring models. Running them on big computers efficiently. Some ML engineers work at the big labs on the largest models. Many more work at regular companies, on smaller models for things like spotting fraud, recommending products, or forecasting demand. This path leans on math, statistics and Python, and often a degree in a related field.",
+      "visuals": "Column card \"ML engineer\" with four bullet icons: data, training, measuring, compute. Three small example cards slide by: \"Fraud check\", \"Recommendations\", \"Forecasts\". A small chart and formula symbols in the background."
+    },
+    {
+      "n": 4,
+      "narration": "The AI engineer starts with a model that already exists and builds a product around it. Writing instructions, connecting the right data, giving the model tools, testing answers, keeping costs down, and building the app around it. A typical problem sounds like this: our support bot gives wrong answers about refunds, so fix it. The fix is usually better context, better instructions and better tests, not a new model. The skills here are mostly software skills: APIs, backend code, frontend code, and testing.",
+      "visuals": "Column card \"AI engineer\" reusing the six amber parts from Video 1 around the blue core. A `ChatBubble` with a wrong refund answer turns green as the \"Context\", \"Instructions\" and \"Evals\" parts light up."
+    },
+    {
+      "n": 5,
+      "narration": "The software engineer builds and maintains software in general: websites, apps, databases, the systems behind your bank or your phone. They care about things that have to work every single time: logins, payments, saving data, staying online. Many software engineers are becoming part AI engineer, because AI features are showing up in almost every product. If you're already a developer, you're closer to AI engineering than you think.",
+      "visuals": "Column card \"Software engineer\". A grid of familiar app shapes; a few gain a small blue AI spark."
+    },
+    {
+      "n": 6,
+      "narration": "Here's how the three roles show up in one app. Take the receipt app from the first video. Machine learning engineers at a lab trained the model that reads the photo. An AI engineer wrote the instructions, built the check that the totals add up, and set up the evals. A software engineer built the login, the database that stores the receipts, and the export to a spreadsheet. On a small team, all of that might be one person.",
+      "visuals": "The receipt app `FlowDiagram` from Video 1, with each box tagged by role color: the model box blue (\"ML\"), instructions, totals check and evals amber (\"AI engineering\"), login, database and export off-white (\"Software\"). Then the three tags merge into one figure."
+    },
+    {
+      "n": 7,
+      "narration": "Since the titles get mixed up, here's how to read a job post. Look at the actual tasks, not the title. If it talks about training models, research, or deep learning frameworks, it's a machine learning role. If it talks about building with model APIs, prompts, retrieval, or evals, it's an AI engineering role. If it's mostly features, APIs and databases, with AI listed as a nice extra, it's a software role with some AI in it.",
+      "visuals": "A plain job post card (no real company). Keywords highlight one by one and fly into three buckets: blue \"ML\", amber \"AI engineering\", off-white \"Software\"."
+    },
+    {
+      "n": 8,
+      "narration": "Here's the side by side. ML engineers make models. AI engineers build products with models. Software engineers build software, and more and more of that software has AI inside. The lines are blurry, especially at small companies, and the same person can do all three in one week.",
+      "visuals": "Comparison table animates in row by row: columns ML / AI / Software; rows \"Main job\", \"Starts from\", \"Core skills\", \"Typical output\"."
+    },
+    {
+      "n": 9,
+      "narration": "Here's something people miss: the three paths share a lot. All three write code. All three test their work. All three have to explain what they built to other people. So whichever way you start, the basics carry over. Learning to program well is never wasted, on any of these paths.",
+      "visuals": "Three overlapping circles (blue, amber, off-white). The overlap in the middle fills with chips: \"Code\", \"Testing\", \"Explaining your work\"."
+    },
+    {
+      "n": 10,
+      "narration": "So where should you start? If you love math and research, ML engineering is a great path, but it's a longer road. If you want to build things people use, soon, start with software basics and move into AI engineering. You can build a useful AI-powered app without ever training a model. And nothing stops you from switching later. Plenty of people start by building, get curious about how models work, and go deeper from there.",
+      "visuals": "A fork in a road: left path labelled \"ML · math and research, longer road\", right path \"Software → AI engineering · build now\". The right path lights amber. A small dotted bridge later connects the right path back to the left."
+    },
+    {
+      "n": 11,
+      "narration": "A few mistakes I see people make when they pick a path. One: thinking you have to learn all the math before you build anything. You don't, unless you want the machine learning path. Two: only watching tutorials. Building one real thing teaches you more. Three: chasing the title instead of the work. Pick the work you'd enjoy doing every day, and the title follows.",
+      "visuals": "Three red cards appear: \"Math first\", \"Only tutorials\", \"Chasing titles\". Each flips to an amber fix: \"Build first\", \"Make one real thing\", \"Pick the work\"."
+    },
+    {
+      "n": 12,
+      "narration": "If you pick the building path, here's a simple first step. Learn enough programming to read code, even if an AI writes most of it. Then make one small app that calls a model through an API. Then add one of the six parts from the first video, like an eval or a tool. Each small project teaches you more than another tutorial.",
+      "visuals": "Three stepping stones light amber one by one: \"Read code\", \"Call a model API\", \"Add one part (eval, tool…)\"."
+    },
+    {
+      "n": 13,
+      "narration": "That's exactly what this channel is for. The build-along series is coming next. Each one is a small AI engineering project: a real app, built with AI tools, from plan to finished product.",
+      "visuals": "Placeholder app cards (game, tracker, tool) slide past, each with a small \"Coming soon\" tag."
+    },
+    {
+      "n": 14,
+      "narration": "If this helped, check out the first video, \"What Is AI Engineering\", and subscribe so you catch the first build-along.",
+      "visuals": "`Outro` with two cards: \"What Is AI Engineering?\" and \"Build-along #1 · coming soon\"."
+    }
+  ]
+}

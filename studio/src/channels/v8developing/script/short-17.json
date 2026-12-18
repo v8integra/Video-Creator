@@ -1,0 +1,13 @@
+{
+  "id": "short-17",
+  "title": "Your first AI project",
+  "hook": "Your first AI project should be this small",
+  "pointsTo": "Video 7",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Your first AI project should be small. One app that sends a prompt to a model, and asks for the answer as JSON. Code that checks the answer before using it. A log of every prompt and answer. And twenty test examples you can rerun after every change. That's already more real AI engineering than most demos. Full roadmap on my channel.",
+      "visuals": "A checklist builds one line at a time: \"One prompt → JSON\", \"Check the answer\", \"Log everything\", \"20 test examples\". Ends on \"Small. Real.\""
+    }
+  ]
+}

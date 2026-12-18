@@ -1,0 +1,44 @@
+1
+00:00:00,000 --> 00:00:04,841
+Job titles in AI are a mess, so here's how
+to read a job post.
+
+2
+00:00:04,891 --> 00:00:07,194
+Skip the title and read the tasks.
+
+3
+00:00:07,244 --> 00:00:10,744
+Training models, research, deep learning
+frameworks?
+
+4
+00:00:10,794 --> 00:00:12,559
+That's a machine learning job.
+
+5
+00:00:12,609 --> 00:00:17,150
+Building with model APIs, prompts,
+retrieval and evals?
+
+6
+00:00:17,200 --> 00:00:18,808
+That's AI engineering.
+
+7
+00:00:18,858 --> 00:00:24,186
+Mostly features, APIs and databases, with
+AI as a nice extra?
+
+8
+00:00:24,236 --> 00:00:27,042
+That's a software job with some AI in it.
+
+9
+00:00:27,092 --> 00:00:29,580
+Same title, three different jobs.
+
+10
+00:00:29,630 --> 00:00:32,814
+I compare all three roles in my full
+video.

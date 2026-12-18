@@ -1,0 +1,13 @@
+{
+  "id": "short-30",
+  "title": "Teaser: your first AI app in an afternoon",
+  "hook": "Your first AI app takes one afternoon",
+  "pointsTo": "Video 13",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Your first AI app doesn't need to be a big project. One afternoon is enough. Get an API key. Send one request to a model from your own code. Read the answer, and show it on a page. That's a real AI app. Then make it useful: a clear prompt, a short answer, and a few test examples to check it. We'll build one, step by step, in my next video.",
+      "visuals": "A clock face moves from \"1 PM\" to \"5 PM\" across the top. Four amber step cards land one by one: \"API key\" → \"One request\" → blue core → \"Show the answer\". A small app frame (mock-up) shows the answer. Three green chips: \"Clear prompt\", \"Short answer\", \"Test examples\". Ends on \"Your First AI App · tomorrow\"."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "short-11",
+  "title": "Don't let AI do your math",
+  "hook": "Don't let AI do your math",
+  "pointsTo": "Video 5",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "If something has to be right every time, don't ask the AI to do it. Prices, totals, dates, math. Do those in normal code. Use the AI for the messy part, like reading a receipt photo, then let plain code check that the numbers add up. The AI proposes, the code checks. That one habit prevents a lot of AI bugs. More habits like this in my full video.",
+      "visuals": "Chips \"Prices\", \"Totals\", \"Dates\", \"Math\" drop into an amber \"Code\" box. Then a receipt goes into a blue \"AI reads\" box, out comes \"$42.17\", and an amber \"Code checks\" box stamps a green check."
+    }
+  ]
+}

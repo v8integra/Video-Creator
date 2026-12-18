@@ -1,0 +1,13 @@
+{
+  "id": "short-22",
+  "title": "You can't patch a hallucination",
+  "hook": "You can't patch a hallucination",
+  "pointsTo": "Video 9",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "When code has a bug, you open the file and fix the line. When an AI model makes something up, there's no line to fix. So you build around it. Give it the real facts from your own documents. Make it quote where each claim came from. Check numbers and order IDs with plain code. And run evals, so you know how often it still gets things wrong. You don't fix the model. You manage it. Full video on my channel.",
+      "visuals": "Left: a code line fixed in green. Right: the blue core with a padlock, \"No line to fix\". Then an amber ring builds around the core from four chips: \"Real facts\", \"Quotes\", \"Code checks\", \"Evals\"."
+    }
+  ]
+}

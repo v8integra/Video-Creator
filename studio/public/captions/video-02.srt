@@ -1,0 +1,588 @@
+1
+00:00:00,000 --> 00:00:04,711
+You've probably seen videos where someone
+types one prompt and a finished app
+
+2
+00:00:04,761 --> 00:00:05,547
+pops out.
+
+3
+00:00:05,597 --> 00:00:07,058
+It looks like magic.
+
+4
+00:00:07,108 --> 00:00:10,887
+But that's not how real apps get built,
+even with AI.
+
+5
+00:00:10,937 --> 00:00:16,120
+That kind of demo app usually falls apart
+the moment a real person uses it.
+
+6
+00:00:16,170 --> 00:00:21,454
+In this video I'll show you the actual
+process I use to build and ship apps with
+
+7
+00:00:21,504 --> 00:00:23,717
+Claude Code, step by step.
+
+8
+00:00:23,767 --> 00:00:29,096
+I've used this process to build several
+apps, and three of them are live on the
+
+9
+00:00:29,146 --> 00:00:33,794
+Microsoft Store right now: a job search
+app, a document studio, and a
+
+10
+00:00:33,844 --> 00:00:35,301
+family binder app.
+
+11
+00:00:35,351 --> 00:00:39,520
+The process has eight steps, and the
+middle of it is a loop you'll repeat
+
+12
+00:00:39,570 --> 00:00:40,436
+many times.
+
+13
+00:00:40,486 --> 00:00:41,750
+Let's go.
+
+14
+00:00:41,800 --> 00:00:44,248
+Step one: pick a real problem.
+
+15
+00:00:44,298 --> 00:00:49,727
+Not "build an AI app", but something
+specific, like "turn my receipts into a
+
+16
+00:00:49,777 --> 00:00:54,116
+spreadsheet" or "track my job applications
+in one place".
+
+17
+00:00:54,166 --> 00:00:58,349
+The best problems are ones you've had
+yourself, because you already know what a
+
+18
+00:00:58,399 --> 00:00:59,861
+good answer looks like.
+
+19
+00:00:59,911 --> 00:01:03,836
+Write one sentence: who is this for, and
+what does it do for them?
+
+20
+00:01:03,886 --> 00:01:08,017
+If you can't write that sentence, the AI
+can't build it either.
+
+21
+00:01:08,067 --> 00:01:09,952
+Step two: write a plan.
+
+22
+00:01:10,002 --> 00:01:13,162
+Before any code, I write a short plan
+document.
+
+23
+00:01:13,212 --> 00:01:14,613
+What the app must do.
+
+24
+00:01:14,663 --> 00:01:16,085
+What it will not do yet.
+
+25
+00:01:16,135 --> 00:01:17,523
+What tech it uses.
+
+26
+00:01:17,573 --> 00:01:18,815
+What the screens are.
+
+27
+00:01:18,865 --> 00:01:22,156
+The "not yet" list matters more than
+people think.
+
+28
+00:01:22,206 --> 00:01:25,744
+It stops the app from growing forever and
+never shipping.
+
+29
+00:01:25,794 --> 00:01:30,700
+This plan is the most valuable thing you
+can give an AI coding agent.
+
+30
+00:01:30,750 --> 00:01:32,943
+A vague request gets a vague app.
+
+31
+00:01:32,993 --> 00:01:36,215
+A clear plan gets something close to what
+you pictured.
+
+32
+00:01:36,265 --> 00:01:38,185
+And you don't have to write it alone.
+
+33
+00:01:38,235 --> 00:01:44,250
+I often ask the AI to question my plan and
+point out what's missing before we start.
+
+34
+00:01:44,300 --> 00:01:47,217
+Step three: set up the project context.
+
+35
+00:01:47,267 --> 00:01:53,008
+Claude Code reads a file called CLAUDE.md
+at the root of your project at the start
+
+36
+00:01:53,058 --> 00:01:54,489
+of every session.
+
+37
+00:01:54,539 --> 00:01:59,975
+I put the rules in there: how to run the
+app, how to run tests, which libraries to
+
+38
+00:02:00,025 --> 00:02:02,463
+use, and how I like code written.
+
+39
+00:02:02,513 --> 00:02:04,162
+Keep it short and specific.
+
+40
+00:02:04,212 --> 00:02:08,286
+It's like onboarding a new teammate once,
+instead of repeating yourself
+
+41
+00:02:08,336 --> 00:02:09,617
+every session.
+
+42
+00:02:09,667 --> 00:02:13,646
+Step four is where the loop starts: build
+in small slices.
+
+43
+00:02:13,696 --> 00:02:15,967
+I never ask for the whole app at once.
+
+44
+00:02:16,017 --> 00:02:20,704
+I ask for one feature: "Add a screen where
+I can upload a receipt photo."
+
+45
+00:02:20,754 --> 00:02:25,557
+Small requests are easier for the AI to
+get right, and much easier for me
+
+46
+00:02:25,607 --> 00:02:26,436
+to check.
+
+47
+00:02:26,486 --> 00:02:30,278
+If a big request goes wrong, you don't
+know which part broke.
+
+48
+00:02:30,328 --> 00:02:33,953
+If a small one goes wrong, you know
+exactly where to look.
+
+49
+00:02:34,003 --> 00:02:39,108
+For bigger features, I ask the agent to
+plan first and show me the steps before it
+
+50
+00:02:39,158 --> 00:02:40,617
+writes any code.
+
+51
+00:02:40,667 --> 00:02:43,018
+What does a good slice request look like?
+
+52
+00:02:43,068 --> 00:02:46,818
+Say what to build, where it goes, and how
+you'll know it's done.
+
+53
+00:02:46,868 --> 00:02:50,442
+For example: "Add an upload button to the
+home screen.
+
+54
+00:02:50,492 --> 00:02:52,101
+Accept photos only.
+
+55
+00:02:52,151 --> 00:02:55,687
+Show the photo once it's uploaded, and add
+a test for it."
+
+56
+00:02:55,737 --> 00:02:58,701
+That's one clear slice with a clear finish
+line.
+
+57
+00:02:58,751 --> 00:03:01,041
+Compare that to "make the upload better".
+
+58
+00:03:01,091 --> 00:03:05,036
+The agent has to guess what "better"
+means, and it won't guess the way
+
+59
+00:03:05,086 --> 00:03:06,117
+you would.
+
+60
+00:03:06,167 --> 00:03:08,565
+Step five: review the changes.
+
+61
+00:03:08,615 --> 00:03:12,108
+The agent shows me what it changed, file
+by file.
+
+62
+00:03:12,158 --> 00:03:13,151
+I read it.
+
+63
+00:03:13,201 --> 00:03:14,604
+Does it do what I asked?
+
+64
+00:03:14,654 --> 00:03:16,514
+Did it touch things it shouldn't have?
+
+65
+00:03:16,564 --> 00:03:18,995
+Did it invent something that doesn't
+exist?
+
+66
+00:03:19,045 --> 00:03:22,211
+You don't have to understand every line on
+day one.
+
+67
+00:03:22,261 --> 00:03:26,605
+Start by checking which files changed, and
+whether that makes sense for what
+
+68
+00:03:26,655 --> 00:03:27,463
+you asked.
+
+69
+00:03:27,513 --> 00:03:31,588
+This is the step people skip, and it's the
+one that matters most.
+
+70
+00:03:31,638 --> 00:03:33,429
+You're the senior engineer now.
+
+71
+00:03:33,479 --> 00:03:36,117
+The AI is a fast junior teammate.
+
+72
+00:03:36,167 --> 00:03:37,747
+Step six: test it.
+
+73
+00:03:37,797 --> 00:03:41,605
+I run the app and try the feature like a
+real user would.
+
+74
+00:03:41,655 --> 00:03:43,852
+I click the wrong buttons on purpose.
+
+75
+00:03:43,902 --> 00:03:45,619
+I upload a blurry photo.
+
+76
+00:03:45,669 --> 00:03:50,668
+I also have the agent write automated
+tests, so later changes don't quietly
+
+77
+00:03:50,718 --> 00:03:52,227
+break earlier work.
+
+78
+00:03:52,277 --> 00:03:55,936
+If something fails, I paste the exact
+error back in.
+
+79
+00:03:55,986 --> 00:03:58,563
+Specific errors get specific fixes.
+
+80
+00:03:58,613 --> 00:04:00,650
+"It doesn't work" gets a guess.
+
+81
+00:04:00,700 --> 00:04:02,802
+Then I save a checkpoint with git.
+
+82
+00:04:02,852 --> 00:04:08,090
+Git saves snapshots of your project, so if
+the next change goes badly, you can roll
+
+83
+00:04:08,140 --> 00:04:10,281
+back to a version that worked.
+
+84
+00:04:10,331 --> 00:04:12,935
+Then I go back to step four for the next
+slice.
+
+85
+00:04:12,985 --> 00:04:14,980
+Build, review, test, save.
+
+86
+00:04:15,030 --> 00:04:16,130
+Over and over.
+
+87
+00:04:16,180 --> 00:04:20,717
+That loop is most of the work, and it's
+where the real progress happens.
+
+88
+00:04:20,767 --> 00:04:23,891
+Let me show you one real lap with the
+receipt app.
+
+89
+00:04:23,941 --> 00:04:27,988
+The slice: let users fix a total the AI
+read wrong.
+
+90
+00:04:28,038 --> 00:04:30,070
+I ask the agent for just that.
+
+91
+00:04:30,120 --> 00:04:33,623
+It edits a couple of files and adds an
+edit button.
+
+92
+00:04:33,673 --> 00:04:38,456
+I review the change and notice it also
+renamed a function I didn't ask it to
+
+93
+00:04:38,506 --> 00:04:41,090
+touch, so I tell it to put that back.
+
+94
+00:04:41,140 --> 00:04:46,530
+Then I test it: I change a total, refresh
+the page, and the fix is still there.
+
+95
+00:04:46,580 --> 00:04:47,815
+The tests pass.
+
+96
+00:04:47,865 --> 00:04:49,276
+I save a checkpoint.
+
+97
+00:04:49,326 --> 00:04:50,487
+That's one lap.
+
+98
+00:04:50,537 --> 00:04:52,150
+Then the next slice.
+
+99
+00:04:52,200 --> 00:04:53,915
+Step seven: ship it.
+
+100
+00:04:53,965 --> 00:04:59,362
+Package the app, put it online or in a
+store, and get it in front of real people.
+
+101
+00:04:59,412 --> 00:05:05,115
+Shipping has its own small jobs: an app
+icon, a description, a privacy policy,
+
+102
+00:05:05,165 --> 00:05:06,648
+and store images.
+
+103
+00:05:06,698 --> 00:05:08,611
+The AI can help with those too.
+
+104
+00:05:08,661 --> 00:05:13,517
+A finished small app teaches you more than
+a perfect big one that never ships.
+
+105
+00:05:13,567 --> 00:05:15,718
+Step eight: learn and update.
+
+106
+00:05:15,768 --> 00:05:17,573
+What did users struggle with?
+
+107
+00:05:17,623 --> 00:05:19,721
+What did the AI keep getting wrong?
+
+108
+00:05:19,771 --> 00:05:26,011
+I add those lessons to the plan and to
+CLAUDE.md, so the next round goes faster.
+
+109
+00:05:26,061 --> 00:05:31,283
+Over time, that file becomes a record of
+everything the project has taught you.
+
+110
+00:05:31,333 --> 00:05:32,858
+A few honest warnings.
+
+111
+00:05:32,908 --> 00:05:36,519
+AI coding agents can sound sure and still
+be wrong.
+
+112
+00:05:36,569 --> 00:05:40,676
+They sometimes make up functions or
+settings that don't exist.
+
+113
+00:05:40,726 --> 00:05:44,067
+They can fix one bug and quietly create
+another.
+
+114
+00:05:44,117 --> 00:05:47,796
+And they'll happily build the wrong thing
+if your plan is unclear.
+
+115
+00:05:47,846 --> 00:05:50,747
+None of that is a reason not to use them.
+
+116
+00:05:50,797 --> 00:05:54,117
+It's the reason the review and test steps
+exist.
+
+117
+00:05:54,167 --> 00:05:57,056
+One more habit that saves me a lot of
+time.
+
+118
+00:05:57,106 --> 00:06:01,765
+Sometimes the agent gets stuck going in
+circles, trying the same fix again
+
+119
+00:06:01,815 --> 00:06:02,682
+and again.
+
+120
+00:06:02,732 --> 00:06:04,410
+When that happens, stop.
+
+121
+00:06:04,460 --> 00:06:06,562
+Don't keep saying "try again".
+
+122
+00:06:06,612 --> 00:06:11,112
+Step back and explain the problem a
+different way, or undo to your last
+
+123
+00:06:11,162 --> 00:06:13,827
+checkpoint and start that slice fresh.
+
+124
+00:06:13,877 --> 00:06:17,950
+A clean restart is often faster than a
+long argument.
+
+125
+00:06:18,000 --> 00:06:23,382
+So here's the whole process: pick a real
+problem, write a plan, set up context,
+
+126
+00:06:23,432 --> 00:06:26,894
+then loop through build, review, test and
+save.
+
+127
+00:06:26,944 --> 00:06:29,150
+Then ship it, and learn from it.
+
+128
+00:06:29,200 --> 00:06:31,697
+Next up, we put this into practice.
+
+129
+00:06:31,747 --> 00:06:33,954
+The build-along series starts next.
+
+130
+00:06:34,004 --> 00:06:39,282
+I'll build a real app from scratch with
+Claude Code, using exactly this process.
+
+131
+00:06:39,332 --> 00:06:42,239
+Subscribe so you don't miss the first one.

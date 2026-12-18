@@ -1,0 +1,36 @@
+1
+00:00:00,000 --> 00:00:04,216
+AI models often guess instead of admitting
+they don't know.
+
+2
+00:00:04,266 --> 00:00:08,986
+OpenAI's research points to one reason:
+how models are scored.
+
+3
+00:00:09,036 --> 00:00:14,326
+Like a multiple-choice test, a guess can
+earn points, and a blank never does.
+
+4
+00:00:14,376 --> 00:00:16,236
+So give your model a way out.
+
+5
+00:00:16,286 --> 00:00:20,322
+In your instructions, say: if the answer
+isn't in the documents, say you
+
+6
+00:00:20,372 --> 00:00:21,516
+don't know.
+
+7
+00:00:21,566 --> 00:00:26,026
+Anthropic's guide to reducing
+hallucinations recommends exactly this.
+
+8
+00:00:26,076 --> 00:00:27,756
+Full video on my channel.

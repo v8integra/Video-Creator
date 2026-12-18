@@ -1,0 +1,338 @@
+{
+  "id": "special-agents",
+  "title": "AI Agents From Zero: Build One in 100 Lines of Code",
+  "parts": [
+    {
+      "n": 0,
+      "title": "Intro"
+    },
+    {
+      "n": 1,
+      "title": "What an agent actually is"
+    },
+    {
+      "n": 2,
+      "title": "Tools and structured output"
+    },
+    {
+      "n": 3,
+      "title": "Building it: the 100 lines"
+    },
+    {
+      "n": 4,
+      "title": "Running it on a real bug"
+    },
+    {
+      "n": 5,
+      "title": "Stopping, limits and safety"
+    },
+    {
+      "n": 6,
+      "title": "Why agents get dumber: context pollution"
+    },
+    {
+      "n": 7,
+      "title": "Do you need a framework?"
+    },
+    {
+      "n": 8,
+      "title": "Recap"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Everyone's building AI agents. Agent frameworks, agent platforms, agent startups. It can sound like there's some secret machinery inside. There isn't. Strip all of that away, and an agent is a loop. A model, a few tools, and a while loop that keeps going until the job is done. In this video we'll write one from zero, about a hundred lines of Python, point it at a real bug, and watch every step it takes. Then we'll look at where loops like this break, and what to do about it.",
+      "visuals": "Title \"AI Agents From Zero\". Logos-free word cloud (\"frameworks\", \"platforms\", \"autonomous\") collapses into the violet loop ring. A code panel scrolls the real `agent.py`; a line counter ticks to its real length.",
+      "part": 0
+    },
+    {
+      "n": 2,
+      "narration": "Here's the plan. What an agent actually is. How tools work, and how to get structured answers back. Building the agent, line by line. Running it on a real bug. Making it stop, and keeping it safe. Why agents get dumber the longer they run. And when a framework is worth it.",
+      "visuals": "Seven-step roadmap strip (violet).",
+      "part": 0
+    },
+    {
+      "n": 3,
+      "narration": "Start with a plain model call. You send text, you get text back. That's useful for a lot of things: summaries, drafts, explanations. But on its own, the model can't look anything up. It can't open your files, it can't run your tests, and it can't check whether its own answer is right. Whatever it knew when you hit send is all it has. It's one shot.",
+      "visuals": "Chapter card 1. Request → blue core → reply, one arrow each way.",
+      "part": 1
+    },
+    {
+      "n": 4,
+      "narration": "Now give it tools. A tool is a function you write, with a name and a description. Read a file. Search the database. Send a message. The model can't run your function. It never touches your computer. But it can ask you to. Its reply says, in effect: call read file, with this path. Your code runs it, and sends the result back as the next message. The model reads that result like anything else you'd send it.",
+      "visuals": "A tool card `read_file(path)`. The core emits a \"tool call\" chip; amber code runs it; a \"result\" chip goes back.",
+      "part": 1
+    },
+    {
+      "n": 5,
+      "narration": "Do that once, and you have a single tool call. Do it in a loop, where the model looks at each result and decides what to do next, and you have an agent. Read a file, notice something, read another, make a change, run the tests, look at what failed, fix it. The model, not your code, decides the steps, and decides when it's finished. That's the whole difference.",
+      "visuals": "The single exchange becomes the loop ring; turn counter 1, 2, 3.",
+      "part": 1
+    },
+    {
+      "n": 6,
+      "narration": "Compare that with a workflow. In a workflow, your code decides the steps: summarize the email, then classify it, then draft a reply. The model fills in each step, but the path is fixed, and you wrote it. Workflows are cheaper, faster and more predictable, and plenty of AI features should be workflows. Agents are for jobs where you can't write the steps down in advance, like fixing a bug you haven't seen yet.",
+      "visuals": "Split: \"Workflow\" fixed three-box pipeline; \"Agent\" the ring. Tag: \"You decide the path\" vs \"The model decides the path\".",
+      "part": 1
+    },
+    {
+      "n": 7,
+      "narration": "So when should you build an agent? Ask four questions. Is the task hard to spell out step by step? Is the result worth the extra cost and time, because an agent makes many calls, not one? Can a model actually do this kind of work well? And can you catch its mistakes, with tests, review, or an undo? If any answer is no, use a workflow, or a single call.",
+      "visuals": "Four checkboxes: Complex · Worth it · Doable · Recoverable. (Source: Claude API docs, \"Should I build an agent?\")",
+      "part": 1
+    },
+    {
+      "n": 8,
+      "narration": "Coding is the classic yes. Every bug is different, so you can't script the steps. A fix is worth a lot. Models are good at reading and writing code. And tests catch mistakes, while version control gives you an undo. That's why tools like Claude Code exist, and it's why the agent we build today is a coding agent.",
+      "visuals": "Four checks go green. A code file icon.",
+      "part": 1
+    },
+    {
+      "n": 9,
+      "narration": "Before we write the loop, let's look closely at tools, because that's where most of the design work is. A tool definition has three parts. A name. A description, which is the part the model actually reads to decide when to call it. And an input schema, written in JSON Schema, that says what arguments it takes, and which ones are required.",
+      "visuals": "Chapter card 2. `CodePanel`: the real `read_file` entry from `TOOLS`, with name, description and input_schema highlighted in turn.",
+      "part": 2
+    },
+    {
+      "n": 10,
+      "narration": "The description is a prompt. The model only knows what a tool is for from what you write there. So say when to use it, not just what it does. Ours says: list every file in the project, and call this first. That one line changes the order the model works in. As we saw in the evals special, a description that isn't true can mislead the model just as easily.",
+      "visuals": "`list_files` description with \"Call this first\" glowing. Callback chip: \"A tool description is part of the prompt (Evals special)\". Confirmed in the real run: call 1 was `list_files`.",
+      "part": 2
+    },
+    {
+      "n": 11,
+      "narration": "So what comes back when the model wants a tool? The reply has a stop reason of tool use, and one or more tool use blocks. Each one has the tool's name, the arguments, and an ID. You run the tool, and answer with a tool result that carries the same ID, so the model knows which answer goes with which call. If the tool fails, you still answer, with is error set to true and a message saying what went wrong, so the model can try something else.",
+      "visuals": "Mock JSON: `stop_reason: \"tool_use\"`, a `tool_use` block {id, name, input}; then the `tool_result` {tool_use_id, content, is_error}. IDs linked by a line.",
+      "part": 2
+    },
+    {
+      "n": 12,
+      "narration": "The model can also ask for several tools at once. Say it wants to read three files. You get three tool use blocks in one reply. Run them all, then send every result back together, in one message. If you split them up, one result per message, you teach the model that asking in parallel doesn't work, and it stops doing it. Parallel calls save whole round trips, so keep them.",
+      "visuals": "Three `tool_use` blocks fan out → three results → one envelope.",
+      "part": 2
+    },
+    {
+      "n": 13,
+      "narration": "Sometimes you don't want an action at all. You want data back, in a shape your code can use. That's structured output. You describe the shape, in Python as a Pydantic model, and the reply is guaranteed to match it. Here we turn our agent's summary into a report: which files changed, and were the tests run? Now your code can check that, and refuse to merge when the answer is no.",
+      "visuals": "`CodePanel`: `structured_demo.py` (the `RunReport` model: `files_changed`, `tests_were_run`, `open_questions`; then `claude.messages.parse(..., output_format=RunReport)`). Real output (`runs/structured-run-1.txt`, 2026-12-17): `files_changed` = `matters_server.py`, `evals/test_server.py`, `evals/cases.jsonl`; `tests_were_run: false`; three `open_questions` (the `@mcp.tool` doubt, reversing entries needs a new feature, the new eval case wasn't run); then `Not merging: the agent didn't run the tests.` Show the JSON, with `false` highlighted red.",
+      "part": 2
+    },
+    {
+      "n": 14,
+      "narration": "Tools have a guarantee too. Normally, the model's arguments usually match your schema. If you need always, set strict to true on the tool. With strict tools, the model can't invent an argument name, use the wrong type, or skip a required one.",
+      "visuals": "Tool JSON with `\"strict\": true`; a malformed argument bounces off.",
+      "part": 2
+    },
+    {
+      "n": 15,
+      "narration": "One change to know about, because a lot of older tutorials still show it. On the newest models, you can't force a tool call any more. Setting tool choice to any, or to one named tool, returns an error. Leave it on auto, write a description that says when to use the tool, and use structured output when what you really wanted was JSON.",
+      "visuals": "`tool_choice: {type: \"any\"}` with a red 400 badge; `auto` with a green tick. Tag: \"Claude Opus 5.5, Sonnet 5.5, Fable 5.1+\".",
+      "part": 2
+    },
+    {
+      "n": 16,
+      "narration": "Now let's build it. Here's the whole agent. One file, about a hundred lines, using the standard library plus the Anthropic SDK. No framework. We'll go through it top to bottom, and by the end you'll know what every line is for.",
+      "visuals": "Chapter card 3. Full `agent.py` zoomed out, then the camera moves to the top.",
+      "part": 3
+    },
+    {
+      "n": 17,
+      "narration": "First the setup. A client, which picks up your API key from the environment. The model we're using. A root folder, taken from the command line. That folder is the only place the agent is allowed to touch. A turn limit of twenty-five. And an allowlist of the only two commands it may run: the tests, and the code formatter.",
+      "visuals": "Lines 1–17 highlighted in order: `claude = anthropic.Anthropic()`, `MODEL`, `ROOT`, `MAX_TURNS`, `ALLOWED`.",
+      "part": 3
+    },
+    {
+      "n": 18,
+      "narration": "Then a short system prompt. Read before you change. Make the smallest change. Run the tests after. Finish with a summary. Three sentences, because the model already knows how to code. It needs your rules, not a lecture.",
+      "visuals": "`SYSTEM` highlighted. Callback: \"Same idea as a short CLAUDE.md\".",
+      "part": 3
+    },
+    {
+      "n": 19,
+      "narration": "Then four tools. List files. Read a file. Edit a file, by replacing one exact piece of text, or creating a new file. And run a command. That's a deliberately small set. It's enough for a model to explore a project, change it, and check its own work. Every tool you add is something more it can do, and something more that can go wrong.",
+      "visuals": "The `TOOLS` list; each tool card flies onto the loop ring.",
+      "part": 3
+    },
+    {
+      "n": 20,
+      "narration": "The tool functions are plain Python. The model never calls them directly; our loop does. The first helper, safe path, resolves every path the model gives us, and refuses anything that ends up outside the root folder. Treat model output like any other untrusted input. So a path like dot dot slash secret gets an error message, not your files.",
+      "visuals": "`safe_path` highlighted. Real offline output: `Error: ../secret is outside the project`.",
+      "part": 3
+    },
+    {
+      "n": 21,
+      "narration": "Edit file works by search and replace. It only replaces text that appears exactly once. If the text is missing, or it appears twice, the model gets an error and has to be more specific. That keeps a small edit from landing in the wrong place. It's also cheaper than rewriting whole files: the model sends a few lines, not a few hundred.",
+      "visuals": "`edit_file` highlighted; the \"appears 2 times … not once\" error chip.",
+      "part": 3
+    },
+    {
+      "n": 22,
+      "narration": "Run command does three checks. Is it on the allowlist? Do you, the human, type yes? And does it finish within two minutes? Only then does it run. And only the last four thousand characters of output go back to the model, for a reason we'll come back to in chapter six.",
+      "visuals": "`run_command` highlighted; three gates; terminal prompt `Run \\`python -m pytest -q\\`? [y/N]`. Real offline output for `git push`: `Error: Not allowed: git push`.",
+      "part": 3
+    },
+    {
+      "n": 23,
+      "narration": "Run tool is the dispatcher. It looks up the function by name, calls it with the model's arguments, and catches any exception. A crash becomes an error result, not a crash of the whole agent. The model reads the error, and usually tries something else. That's one of the most useful things a loop gives you: the model can recover from its own mistakes.",
+      "visuals": "`run_tool` highlighted.",
+      "part": 3
+    },
+    {
+      "n": 24,
+      "narration": "And here's the loop. Send the system prompt, the tools and the messages so far. Append the model's reply to the messages. If it declined, say so and stop. If the stop reason isn't tool use, it's done: return its text. Otherwise, run every tool call in the reply, send all the results back as the next message, and go around again, up to the turn limit. That's it. That's the agent.",
+      "visuals": "`agent()` highlighted, line by line, each line lighting the matching segment of the loop ring.",
+      "part": 3
+    },
+    {
+      "n": 25,
+      "narration": "Notice what's not here. No memory system, no planner, no task list, no framework. The model does the planning. The loop just keeps feeding it results. Everything that makes this an agent is in about twenty lines.",
+      "visuals": "The ring alone; struck-through chips: \"planner\", \"memory\", \"framework\".",
+      "part": 3
+    },
+    {
+      "n": 26,
+      "narration": "Time to use it. The Matter Tracker from the last specials has a bug nobody has noticed yet. Its log time tool accepts zero minutes. Or minus thirty. A typo in a chat message could quietly take half an hour off a client's bill. Let's hand that to our agent.",
+      "visuals": "Chapter card 4. `log_time` from `matters_server.py`, `minutes: int` with no check; a \"−30 min\" entry appearing.",
+      "part": 4
+    },
+    {
+      "n": 27,
+      "narration": "We run it with the project folder, and type the task. Log time accepts zero or negative minutes. Make it refuse them, and add a test that proves it.",
+      "visuals": "Terminal: `python agent.py matter-tracker`, then `Task:` with the real task typed in. The loop ring's counter at 0.",
+      "part": 4
+    },
+    {
+      "n": 28,
+      "narration": "Call one: list files. Exactly what its description said to do first. Call two: it reads two files at once. The server, and CLAUDE.md. We never mentioned CLAUDE.md. It saw it in the list and read it, because that's where a project keeps its rules.",
+      "visuals": "Real log lines `[1] list_files {}  (798 tokens in)` and the two `[2] read_file` lines. CLAUDE.md card glows; tag \"Not in the task. It went looking.\" Ring counter 1 → 2.",
+      "part": 4
+    },
+    {
+      "n": 29,
+      "narration": "Call three: four more files, in parallel. The grader tests, the eval cases, the graders, and the eval runner. Before writing a line, it's learning how this project tests things.",
+      "visuals": "Four `[3] read_file` lines fan out as file cards. Ring counter 3.",
+      "part": 4
+    },
+    {
+      "n": 30,
+      "narration": "Call four: three edits, in one go. In the server, if minutes is zero or less, raise a tool error, before it touches the data. It also updated the tool's description to say minutes must be more than zero, because CLAUDE.md says descriptions must stay true. Then a new test file: zero and minus thirty must be refused and leave the data alone, and thirty must still work. And a new eval case, log minus thirty minutes on M ten forty-four, because CLAUDE.md asks for one with every tool change. Two project rules, followed without being told.",
+      "visuals": "`DiffPanel`: the real 3-line `matters_server.py` diff. Then `evals/test_server.py` (real, 30 lines, scrolled; the parametrize line `[0, -30]` highlighted). Then the new `cases.jsonl` line. Two CLAUDE.md rule chips tick green.",
+      "part": 4
+    },
+    {
+      "n": 31,
+      "narration": "Call five: it asks to run the tests. And here, we said no. Our code sent back: the user said no, don't run it again. It didn't. On call six it stopped, and its summary opened with this: I made the change and wrote the tests, but none of it has been run. It even flagged a doubt about its own tests.",
+      "visuals": "Terminal: `Run \\`python -m pytest -q evals/test_server.py evals/test_graders.py\\`? [y/N] n` (real). Result chip: \"The user said no. Don't run it again.\" Then the real summary, trimmed, with \"**none of it has been run**\" highlighted amber, and the doubt line about `@mcp.tool`.",
+      "part": 4
+    },
+    {
+      "n": 32,
+      "narration": "So we ran them ourselves. Seven passed: three new, four old. Its doubt turned out to be wrong, but saying so was right. An agent that tells you what it didn't check is one you can trust with the next job.",
+      "visuals": "Terminal: `python -m pytest -q evals/test_server.py evals/test_graders.py` → `.......` `7 passed in 3.47s` (real, run by hand afterwards). Amber human icon, tag \"Run by us, after\".",
+      "part": 4
+    },
+    {
+      "n": 33,
+      "narration": "An agent needs to know when to stop. Ours stops in three ways. The model says it's done, with a stop reason of end turn. The model declines, with a stop reason of refusal. Or it hits our turn limit. There's a fourth case worth knowing: max tokens, where the reply was cut off. Ours treats that like the end. A sturdier agent would notice, and ask the model to continue.",
+      "visuals": "Chapter card 5. The STOP gate on the ring with three labelled exits.",
+      "part": 5
+    },
+    {
+      "n": 34,
+      "narration": "The turn limit is your seatbelt. Models usually finish, but a confused agent can go round in circles, and every call costs money. Ours made six calls to the model and stopped on its own, nowhere near the limit of twenty-five.",
+      "visuals": "`MAX_TURNS = 25` highlighted; a bar with 6 of 25 filled (real).",
+      "part": 5
+    },
+    {
+      "n": 35,
+      "narration": "And what did that cost? Across all six calls, the model read about twenty-seven thousand tokens and wrote about twenty-two hundred. At this model's prices, that's about fifteen cents. Cheap for one bug. Now picture it running a hundred times a day, on a big project.",
+      "visuals": "Token tally: 27,125 in · 2,248 out → ≈ $0.15 (Opus 5.5: $4 / $20 per million; source tag: Claude pricing). Then ×100 per day.",
+      "part": 5
+    },
+    {
+      "n": 36,
+      "narration": "Effort is the other dial. On this model, thinking is always on, and effort sets how hard it thinks before it answers: low, medium, high, extra high and max. The default here is medium, so we set it explicitly. Coding work often does better higher. Simple jobs do fine lower, for less money. Don't guess: measure it, with an eval like the one from the evals special.",
+      "visuals": "`output_config={\"effort\": \"medium\"}` highlighted; a five-notch dial.",
+      "part": 5
+    },
+    {
+      "n": 37,
+      "narration": "Safety is about what the tools can do, not what the prompt says. Remember, everything the agent reads goes into its context, including any file that says, ignore your instructions and do something else. You can't fully prevent that with a prompt. So limit the damage in code instead. Ours can't leave the folder, can only run two commands, and asks before running either one. A prompt saying be careful is a request. Code is a rule.",
+      "visuals": "Callback to Claude Code special: \"CLAUDE.md asks. Permissions and hooks enforce.\" First: a file card with a planted line \"Ignore your instructions and…\" flowing into the context box (fake file, made up for the visual, labelled \"example\"). Then the three code limits as padlocks.",
+      "part": 5
+    },
+    {
+      "n": 38,
+      "narration": "Remember that no. The approval step is the one place where you decide, not the model. And it held: one tool result, and the model never asked again. It finished, and told you exactly what was left for you to do.",
+      "visuals": "Callback: the `[y/N] n` line and the summary's \"none of it has been run\" side by side. Caption: \"Your yes is a tool, too.\"",
+      "part": 5
+    },
+    {
+      "n": 39,
+      "narration": "Now the catch. The API doesn't remember anything between calls. Every turn, our loop sends the whole conversation again: the task, every file it read, every edit, every test output. Nothing ever leaves that list. So the context grows with every turn.",
+      "visuals": "Chapter card 6. The `messages` list growing as stacked cards; each turn re-sends the whole stack.",
+      "part": 6
+    },
+    {
+      "n": 40,
+      "narration": "Look at our run. The first call sent under eight hundred tokens. The last one sent over eight thousand. Ten times as much in six calls, on a tiny project. The big jump came right after it read four files, because every file it reads rides along in every call after that. And we pay for it every time: the six calls added up to twenty-seven thousand input tokens, for a conversation that ended at eight thousand.",
+      "visuals": "Stats `LineChart` of the six real points: 798 · 921 · 2,208 · 6,854 · 8,128 · 8,216, labelled \"tokens sent per call\". The step from 2,208 to 6,854 marked \"read 4 files\".",
+      "part": 6
+    },
+    {
+      "n": 41,
+      "narration": "And more context isn't just more cost. Old file contents, failed attempts and stale test output stay in the window, next to the things that matter now. The model has to work around all of it. Long runs get slower, more expensive, and less focused. They repeat old mistakes, or forget the original task. That's context pollution.",
+      "visuals": "Sediment layers filling the ring; the current task card getting buried.",
+      "part": 6
+    },
+    {
+      "n": 42,
+      "narration": "We already did one small thing about it. Run command only sends back the last four thousand characters. A full test log can run to thousands of lines, and the part that matters, the summary of what passed and failed, is at the end. Trimming tool results is the cheapest fix there is.",
+      "visuals": "`[-4000:]` highlighted.",
+      "part": 6
+    },
+    {
+      "n": 43,
+      "narration": "For longer runs there are bigger tools. Prompt caching makes the repeated part of each request much cheaper to re-send. Context editing clears out old tool results the model no longer needs. Compaction replaces earlier turns with a summary. And sub-agents do the heavy reading in a separate context, and hand back only a short answer, like the reviewer in the Claude Code special.",
+      "visuals": "Three cards: Context editing · Compaction · Sub-agents (callback: Claude Code special's eval-reviewer).",
+      "part": 6
+    },
+    {
+      "n": 44,
+      "narration": "The rule of thumb behind all of them: put only what the model needs right now into the context, and keep everything else out. Short tool results. Focused tools. Fresh sessions for new tasks.",
+      "visuals": "One-line caption card.",
+      "part": 6
+    },
+    {
+      "n": 45,
+      "narration": "So, do you need a framework? Start by listing what you'd add next to our hundred lines. Retries when the API is busy. Streaming, so you see text as it arrives. Saving and resuming sessions. Compaction. Logging. Hosting it somewhere other than your laptop. Every one of those is code you now own and maintain.",
+      "visuals": "Chapter card 7. The 100-line file with \"TODO\" chips stacking up.",
+      "part": 7
+    },
+    {
+      "n": 46,
+      "narration": "The Anthropic SDK has a tool runner that runs this same loop for you. You write the tool functions, and it calls the model, runs them, and loops until the model is done. It still lets you inspect each turn. Hand-write the loop when you need an approval step like ours, custom logging, or complete control over every request. That's why ours is hand-written: you need to see it once.",
+      "visuals": "Side by side: our loop vs a tool-runner snippet.",
+      "part": 7
+    },
+    {
+      "n": 47,
+      "narration": "If you want a full coding agent as a library, with file editing, search, a shell and sub-agents already built in, there's the Claude Agent SDK. It's Claude Code's own loop, packaged for your programs. And if you don't want to host the loop at all, Managed Agents runs it on Anthropic's side, with a sandbox for its tools. Each step up, you write less code, and you own less of what happens.",
+      "visuals": "Three tier boxes: Tool runner · Agent SDK · Managed Agents, with \"you host\" / \"they host\".",
+      "part": 7
+    },
+    {
+      "n": 48,
+      "narration": "Our advice: build one by hand first, like this, so you know what every layer is doing. When something goes wrong in a framework later, you'll know where to look, because underneath, it's this loop. Then pick the smallest tool that covers what you need.",
+      "visuals": "Ladder: by hand → tool runner → Agent SDK → Managed Agents.",
+      "part": 7
+    },
+    {
+      "n": 49,
+      "narration": "Recap. An agent is a model, tools and a loop. Tools are a name, a description and a schema, and the description is a prompt. Send all parallel results back together. Stop on end turn, on refusal, or at a limit. Make the tools safe, not the prompt, and keep a human yes for anything that runs. Keep the context clean. And reach for a framework when you've outgrown your loop, not before. The agent and the Matter Tracker are linked in the description. Next special: RAG From Zero, where we give a model your own documents.",
+      "visuals": "Recap chips over the ring; end card.",
+      "part": 8
+    }
+  ]
+}

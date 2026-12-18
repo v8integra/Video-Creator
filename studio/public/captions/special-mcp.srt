@@ -1,0 +1,1932 @@
+1
+00:00:00,767 --> 00:00:06,847
+An AI model on its own can only do one
+thing: read text and write text.
+
+2
+00:00:06,897 --> 00:00:11,777
+It can't check your calendar, look up a
+customer, or update a record in your app.
+
+3
+00:00:11,827 --> 00:00:17,657
+MCP, the Model Context Protocol, is how AI
+gets connected to all of that.
+
+4
+00:00:17,707 --> 00:00:22,828
+In this video, we'll go from zero to
+building one: what MCP is, how it works
+
+5
+00:00:22,878 --> 00:00:27,930
+under the hood, how to use MCP servers
+today, and how to build your own for
+
+6
+00:00:27,980 --> 00:00:29,027
+an app.
+
+7
+00:00:29,077 --> 00:00:31,967
+You don't need to know anything about MCP.
+
+8
+00:00:32,017 --> 00:00:35,517
+If you know a little Python, you'll be
+able to follow every line.
+
+9
+00:00:35,593 --> 00:00:37,943
+Here's the plan, in seven parts.
+
+10
+00:00:37,993 --> 00:00:39,993
+Why MCP exists.
+
+11
+00:00:40,043 --> 00:00:41,233
+How it works.
+
+12
+00:00:41,283 --> 00:00:44,293
+The three building blocks every server
+offers.
+
+13
+00:00:44,343 --> 00:00:47,753
+Using MCP servers in tools you already
+have.
+
+14
+00:00:47,813 --> 00:00:51,083
+Building a server for a real app, step by
+step.
+
+15
+00:00:51,133 --> 00:00:53,653
+Building your own AI app that uses it.
+
+16
+00:00:53,703 --> 00:00:57,233
+And how to design a server well and keep
+it safe.
+
+17
+00:00:57,283 --> 00:01:00,653
+The chapters are in the description, so
+jump to whatever you need.
+
+18
+00:01:00,713 --> 00:01:02,393
+Start with the problem.
+
+19
+00:01:02,443 --> 00:01:06,973
+A model only sees the text you send it,
+and only answers with text.
+
+20
+00:01:07,023 --> 00:01:10,553
+To let it act, apps use something called
+tool use.
+
+21
+00:01:10,603 --> 00:01:15,111
+You describe a tool to the model: its
+name, what it does, and what inputs
+
+22
+00:01:15,161 --> 00:01:16,133
+it takes.
+
+23
+00:01:16,183 --> 00:01:20,373
+When the model decides it needs that tool,
+it doesn't run anything itself.
+
+24
+00:01:20,423 --> 00:01:24,813
+It replies with a request: call this tool,
+with these inputs.
+
+25
+00:01:24,863 --> 00:01:28,920
+Your code runs it, sends back the result,
+and the model carries on.
+
+26
+00:01:28,970 --> 00:01:30,000
+That works.
+
+27
+00:01:30,050 --> 00:01:34,280
+But every AI app wrote its own tool code
+for every service.
+
+28
+00:01:34,330 --> 00:01:37,350
+One chat app connects to a code host its
+own way.
+
+29
+00:01:37,400 --> 00:01:39,540
+Another does it again, differently.
+
+30
+00:01:39,590 --> 00:01:44,080
+Every new app times every new service is
+another custom integration.
+
+31
+00:01:44,130 --> 00:01:48,565
+Ten apps and ten services can mean a
+hundred pieces of glue code, each written
+
+32
+00:01:48,615 --> 00:01:50,710
+and maintained separately.
+
+33
+00:01:50,775 --> 00:01:54,095
+MCP fixes that with one shared standard.
+
+34
+00:01:54,145 --> 00:01:56,805
+A service writes one MCP server.
+
+35
+00:01:56,855 --> 00:01:59,505
+Any app that speaks MCP can use it.
+
+36
+00:01:59,555 --> 00:02:04,093
+Ten apps and ten services now need ten
+servers and ten clients, not a
+
+37
+00:02:04,143 --> 00:02:06,455
+hundred custom integrations.
+
+38
+00:02:06,505 --> 00:02:11,936
+The official MCP site compares it to a
+USB-C port for AI: one plug shape, and
+
+39
+00:02:11,986 --> 00:02:14,332
+anything that fits works.
+
+40
+00:02:14,382 --> 00:02:17,392
+So when do you actually need MCP?
+
+41
+00:02:17,472 --> 00:02:21,515
+If you're writing one app that calls a
+model with a few tools of your own, plain
+
+42
+00:02:21,565 --> 00:02:23,662
+tool use is enough, and simpler.
+
+43
+00:02:23,712 --> 00:02:28,113
+MCP earns its place when you want your
+tools to work in many AI apps at once,
+
+44
+00:02:28,163 --> 00:02:31,872
+like a chat app, your editor and your
+team's assistant.
+
+45
+00:02:31,922 --> 00:02:36,052
+Or when you want your own app to use tools
+other people have already built.
+
+46
+00:02:36,102 --> 00:02:38,624
+Build once, plug in anywhere.
+
+47
+00:02:38,674 --> 00:02:43,414
+Anthropic released MCP as an open standard
+in November 2024.
+
+48
+00:02:43,464 --> 00:02:48,707
+In December 2025, it was donated to the
+Agentic AI Foundation, part of the Linux
+
+49
+00:02:48,757 --> 00:02:52,134
+Foundation, so no single company controls
+it.
+
+50
+00:02:52,184 --> 00:02:57,465
+Today, many AI apps and coding tools
+support it, and there are thousands of MCP
+
+51
+00:02:57,515 --> 00:03:01,764
+servers, for code hosts, databases, chat
+tools and more.
+
+52
+00:03:01,814 --> 00:03:03,904
+The spec is versioned by date.
+
+53
+00:03:03,954 --> 00:03:08,419
+The current version is dated July 28th,
+2026, and that's the version this
+
+54
+00:03:08,469 --> 00:03:09,932
+video teaches.
+
+55
+00:03:09,982 --> 00:03:12,112
+MCP has three roles.
+
+56
+00:03:12,162 --> 00:03:16,697
+The host is the AI app you use, like a
+chat app, a coding assistant, or
+
+57
+00:03:16,747 --> 00:03:17,872
+an editor.
+
+58
+00:03:17,922 --> 00:03:23,562
+The server is a small program that offers
+capabilities: tools, data and prompts.
+
+59
+00:03:23,612 --> 00:03:26,162
+And the client lives inside the host.
+
+60
+00:03:26,212 --> 00:03:30,517
+The host creates one client for each
+server it connects to, and each client
+
+61
+00:03:30,567 --> 00:03:32,602
+talks to exactly one server.
+
+62
+00:03:32,652 --> 00:03:36,750
+So a host connected to three servers runs
+three clients.
+
+63
+00:03:36,800 --> 00:03:39,050
+Here's the part that confuses most people.
+
+64
+00:03:39,100 --> 00:03:42,560
+The model never talks to an MCP server
+directly.
+
+65
+00:03:42,610 --> 00:03:43,840
+The host does.
+
+66
+00:03:43,890 --> 00:03:47,986
+The host asks each server what it offers,
+and passes those tool descriptions to
+
+67
+00:03:48,036 --> 00:03:48,980
+the model.
+
+68
+00:03:49,030 --> 00:03:53,005
+When the model asks for a tool, the host
+makes the call through the right client,
+
+69
+00:03:53,055 --> 00:03:55,860
+gets the result, and hands it back to the
+model.
+
+70
+00:03:55,910 --> 00:04:00,055
+Because the host stays in the middle, it
+can ask you for permission first.
+
+71
+00:04:00,105 --> 00:04:01,955
+Let's trace one request.
+
+72
+00:04:02,005 --> 00:04:04,885
+You type: find the Rivera Bakery matter.
+
+73
+00:04:04,935 --> 00:04:09,100
+The host already has the list of tools
+from its servers, so it sends your message
+
+74
+00:04:09,150 --> 00:04:10,965
+and that list to the model.
+
+75
+00:04:11,015 --> 00:04:15,395
+The model replies: call search matters,
+with the text Rivera.
+
+76
+00:04:15,445 --> 00:04:17,755
+The host sends that call to the server.
+
+77
+00:04:17,805 --> 00:04:20,555
+The server runs its code and returns the
+matter.
+
+78
+00:04:20,605 --> 00:04:23,719
+The host adds the result to the
+conversation, and the model writes
+
+79
+00:04:23,769 --> 00:04:24,815
+your answer.
+
+80
+00:04:24,865 --> 00:04:29,263
+That's one question, two trips to the
+model, and one trip to the server.
+
+81
+00:04:29,313 --> 00:04:31,023
+How do the messages travel?
+
+82
+00:04:31,073 --> 00:04:34,023
+MCP defines two standard transports.
+
+83
+00:04:34,073 --> 00:04:38,864
+Standard I/O, or stdio, is for local
+servers.
+
+84
+00:04:38,914 --> 00:04:43,007
+The host starts the server as a program on
+your computer, and they talk through that
+
+85
+00:04:43,057 --> 00:04:45,163
+program's input and output streams.
+
+86
+00:04:45,213 --> 00:04:48,513
+Streamable HTTP is for remote servers.
+
+87
+00:04:48,563 --> 00:04:53,234
+The server lives at a web address, and
+each message is an HTTP POST.
+
+88
+00:04:53,284 --> 00:04:55,343
+Local is the easiest to build.
+
+89
+00:04:55,393 --> 00:04:59,318
+Remote is how you share a server with a
+team or with customers.
+
+90
+00:04:59,368 --> 00:05:05,213
+Whichever transport you use, the messages
+are the same: JSON, in a format
+
+91
+00:05:05,263 --> 00:05:07,478
+called JSON-RPC 2.0.
+
+92
+00:05:07,538 --> 00:05:11,548
+A request has an id, a method name and
+parameters.
+
+93
+00:05:11,598 --> 00:05:16,779
+Here's a real one: the method is tools
+slash call, the tool name is search
+
+94
+00:05:16,829 --> 00:05:20,338
+matters, and the argument is text, Rivera.
+
+95
+00:05:20,388 --> 00:05:25,252
+And here's the real reply from our server:
+the content, a flag saying it isn't an
+
+96
+00:05:25,302 --> 00:05:29,938
+error, and the same id, so the client
+knows which request it answers.
+
+97
+00:05:29,988 --> 00:05:33,848
+You'll almost never write these by hand,
+because the SDK does it.
+
+98
+00:05:33,898 --> 00:05:37,138
+But knowing they're there makes debugging
+much easier.
+
+99
+00:05:37,243 --> 00:05:41,550
+One change in the July 2026 spec is worth
+knowing, because older tutorials
+
+100
+00:05:41,600 --> 00:05:43,032
+look different.
+
+101
+00:05:43,082 --> 00:05:47,275
+Earlier versions started every connection
+with a handshake called initialize, and
+
+102
+00:05:47,325 --> 00:05:48,842
+kept a session open.
+
+103
+00:05:48,892 --> 00:05:50,933
+The new version is stateless.
+
+104
+00:05:50,983 --> 00:05:55,082
+Every request carries its own protocol
+version and client capabilities, and
+
+105
+00:05:55,132 --> 00:05:59,883
+servers answer a new method, server
+discover, that describes what they offer.
+
+106
+00:05:59,933 --> 00:06:03,402
+That makes remote servers much simpler to
+run and scale.
+
+107
+00:06:03,452 --> 00:06:07,019
+If a tutorial starts with an initialize
+handshake, it was written for an
+
+108
+00:06:07,069 --> 00:06:08,372
+older version.
+
+109
+00:06:08,447 --> 00:06:11,577
+Servers can also tell the host when
+something changes.
+
+110
+00:06:11,627 --> 00:06:16,080
+A client can open a listening stream with
+a method called subscriptions listen, and
+
+111
+00:06:16,130 --> 00:06:20,094
+choose what it wants to hear about: the
+tool list changed, the prompt list
+
+112
+00:06:20,144 --> 00:06:23,347
+changed, or a resource it cares about was
+updated.
+
+113
+00:06:23,397 --> 00:06:27,326
+So if your server adds a tool while it's
+running, the host can pick it up without
+
+114
+00:06:27,376 --> 00:06:28,464
+a restart.
+
+115
+00:06:28,514 --> 00:06:34,574
+Every MCP server can offer three kinds of
+things: tools, resources and prompts.
+
+116
+00:06:34,624 --> 00:06:38,025
+The difference is who decides when each
+one gets used.
+
+117
+00:06:38,075 --> 00:06:39,985
+Tools are model-controlled.
+
+118
+00:06:40,035 --> 00:06:44,405
+They're actions the model can choose to
+call: search records, create an issue,
+
+119
+00:06:44,455 --> 00:06:45,725
+send a message.
+
+120
+00:06:45,775 --> 00:06:50,513
+Each tool has a name, a description, and
+an input schema, which is a piece of JSON
+
+121
+00:06:50,563 --> 00:06:53,455
+that describes the inputs and their types.
+
+122
+00:06:53,505 --> 00:06:57,489
+The model reads the description to decide
+when to use the tool, so the description
+
+123
+00:06:57,539 --> 00:06:59,575
+matters more than you'd think.
+
+124
+00:06:59,625 --> 00:07:04,591
+Tools are the most used part of MCP, and
+many servers offer nothing else.
+
+125
+00:07:04,641 --> 00:07:08,321
+When a tool runs, it sends back a result
+with a few parts.
+
+126
+00:07:08,371 --> 00:07:11,861
+The content is a list of blocks written
+for the model to read.
+
+127
+00:07:11,911 --> 00:07:15,951
+Text is the most common, and images and
+other types are possible.
+
+128
+00:07:16,001 --> 00:07:20,780
+There can also be structured content: the
+same data as clean JSON that matches the
+
+129
+00:07:20,830 --> 00:07:24,901
+tool's output schema, so code can use it
+without parsing text.
+
+130
+00:07:24,951 --> 00:07:27,161
+And there's the is error flag.
+
+131
+00:07:27,211 --> 00:07:31,951
+A tool that fails still sends back a
+normal result with that flag set, so the
+
+132
+00:07:32,001 --> 00:07:35,122
+model can read what went wrong and react.
+
+133
+00:07:35,172 --> 00:07:37,742
+Resources are application-controlled.
+
+134
+00:07:37,792 --> 00:07:42,558
+They're data the host can read and put in
+front of the model: a file, a database
+
+135
+00:07:42,608 --> 00:07:44,352
+record, a document.
+
+136
+00:07:44,502 --> 00:07:52,022
+Each one has an address called a URI, like
+matter colon slash slash M-1042.
+
+137
+00:07:52,132 --> 00:07:56,792
+A server can list fixed resources, or
+offer a template with a placeholder, so
+
+138
+00:07:56,842 --> 00:07:59,552
+one definition covers every record.
+
+139
+00:07:59,602 --> 00:08:01,532
+The host decides how to use them.
+
+140
+00:08:01,582 --> 00:08:06,158
+Some hosts let you attach a resource to
+your message, the way you'd attach a file.
+
+141
+00:08:06,208 --> 00:08:08,248
+Prompts are user-controlled.
+
+142
+00:08:08,298 --> 00:08:12,673
+They're ready-made instructions the server
+offers, usually shown as a menu or a
+
+143
+00:08:12,723 --> 00:08:14,098
+slash command.
+
+144
+00:08:14,148 --> 00:08:17,894
+You pick one, fill in its arguments, and
+the host puts the finished message
+
+145
+00:08:17,944 --> 00:08:19,628
+into the conversation.
+
+146
+00:08:19,678 --> 00:08:23,782
+It's how a server shares the best way to
+ask for something, so every user doesn't
+
+147
+00:08:23,832 --> 00:08:25,817
+have to write it themselves.
+
+148
+00:08:25,867 --> 00:08:28,807
+There's one more feature, and it goes the
+other way.
+
+149
+00:08:28,857 --> 00:08:33,381
+With elicitation, a server can ask the
+user for more information in the middle
+
+150
+00:08:33,431 --> 00:08:34,557
+of a call.
+
+151
+00:08:34,607 --> 00:08:37,317
+For example: which matter did you mean?
+
+152
+00:08:37,367 --> 00:08:40,637
+The host shows the question and passes
+your answer back.
+
+153
+00:08:40,687 --> 00:08:44,507
+You may also read about sampling and roots
+in older material.
+
+154
+00:08:44,557 --> 00:08:47,797
+The July 2026 spec deprecates both.
+
+155
+00:08:47,847 --> 00:08:51,517
+They still work for now, but don't build
+new servers around them.
+
+156
+00:08:51,568 --> 00:08:53,978
+Before building one, let's use one.
+
+157
+00:08:54,028 --> 00:08:57,678
+Most AI apps have a place to add MCP
+servers.
+
+158
+00:08:57,728 --> 00:09:02,332
+A remote server usually just needs its
+URL, and then you sign in with OAuth, the
+
+159
+00:09:02,382 --> 00:09:06,888
+same "allow access" screen you see when
+one app connects to another.
+
+160
+00:09:06,938 --> 00:09:10,439
+A local server needs the command that
+starts it, because the host runs it
+
+161
+00:09:10,489 --> 00:09:11,456
+for you.
+
+162
+00:09:11,506 --> 00:09:14,806
+In Claude Code, adding a server is one
+command.
+
+163
+00:09:14,856 --> 00:09:20,213
+Type claude mcp add, then a name, then two
+dashes and the command that starts
+
+164
+00:09:20,263 --> 00:09:21,556
+the server.
+
+165
+00:09:21,606 --> 00:09:27,006
+For a remote server, add transport http
+and the URL instead.
+
+166
+00:09:27,056 --> 00:09:32,327
+Inside a session, type slash mcp to see
+your servers, check their status, and sign
+
+167
+00:09:32,377 --> 00:09:33,946
+in where needed.
+
+168
+00:09:33,996 --> 00:09:38,116
+By default, a server is added just for
+you, in this project.
+
+169
+00:09:38,166 --> 00:09:42,108
+The scope option adds it to all your
+projects, or shares it with your team in
+
+170
+00:09:42,158 --> 00:09:43,536
+a project file.
+
+171
+00:09:43,606 --> 00:09:47,406
+Desktop apps often use a JSON config file
+instead.
+
+172
+00:09:47,456 --> 00:09:53,386
+In Claude Desktop, it's called
+claude_desktop_config.json.
+
+173
+00:09:53,436 --> 00:09:58,448
+Inside an object called mcpServers, each
+server gets a name, a command and
+
+174
+00:09:58,498 --> 00:09:59,896
+its arguments.
+
+175
+00:09:59,946 --> 00:10:03,466
+Save the file, fully quit the app, and
+open it again.
+
+176
+00:10:03,516 --> 00:10:08,086
+Other tools, like Cursor and VS Code, use
+almost the same shape in their own
+
+177
+00:10:08,136 --> 00:10:09,466
+config file.
+
+178
+00:10:09,543 --> 00:10:13,063
+Once a server is connected, its tools just
+show up.
+
+179
+00:10:13,113 --> 00:10:16,143
+Ask for something, and the model picks the
+right tool.
+
+180
+00:10:16,193 --> 00:10:19,929
+Most hosts ask your permission before a
+tool runs, especially one that
+
+181
+00:10:19,979 --> 00:10:21,373
+changes something.
+
+182
+00:10:21,423 --> 00:10:22,843
+Read that prompt.
+
+183
+00:10:22,893 --> 00:10:27,404
+It shows exactly which tool is about to
+run, and with which inputs.
+
+184
+00:10:27,454 --> 00:10:28,954
+A word of caution.
+
+185
+00:10:29,004 --> 00:10:34,394
+A local MCP server is a program running on
+your computer, with your permissions.
+
+186
+00:10:34,444 --> 00:10:37,204
+A remote one sees whatever you send it.
+
+187
+00:10:37,254 --> 00:10:41,378
+So only add servers from sources you
+trust, the same as any software
+
+188
+00:10:41,428 --> 00:10:42,734
+you install.
+
+189
+00:10:42,784 --> 00:10:46,444
+And remember that tool results are text
+the model reads.
+
+190
+00:10:46,494 --> 00:10:50,787
+A web page or an email returned by a tool
+can hide instructions meant to trick
+
+191
+00:10:50,837 --> 00:10:51,844
+the model.
+
+192
+00:10:51,894 --> 00:10:55,244
+That's called prompt injection, and it's
+one reason those permission
+
+193
+00:10:55,294 --> 00:10:56,599
+prompts matter.
+
+194
+00:10:56,649 --> 00:10:58,269
+Now let's build one.
+
+195
+00:10:58,319 --> 00:11:01,449
+Our app is a small matter tracker for a
+law firm.
+
+196
+00:11:01,499 --> 00:11:06,684
+Each matter has a client, a title, a task
+list and time entries, all stored in
+
+197
+00:11:06,734 --> 00:11:08,049
+a JSON file.
+
+198
+00:11:08,099 --> 00:11:12,699
+The goal is to let an AI assistant find
+matters, log time, read a matter's
+
+199
+00:11:12,749 --> 00:11:15,519
+details, and draft a client update.
+
+200
+00:11:15,569 --> 00:11:17,299
+All the data here is made up.
+
+201
+00:11:17,349 --> 00:11:20,579
+We'll walk through the finished code and
+why each line is there.
+
+202
+00:11:20,629 --> 00:11:25,531
+A full build, from an empty folder, in
+real time, is coming later in this series.
+
+203
+00:11:25,581 --> 00:11:28,231
+Start with a plan, not code.
+
+204
+00:11:28,281 --> 00:11:32,261
+Ask: what would someone want an assistant
+to do with this app?
+
+205
+00:11:32,311 --> 00:11:35,371
+Then sort each answer into a building
+block.
+
+206
+00:11:35,421 --> 00:11:39,631
+Finding matters and logging time are
+actions, so they're tools.
+
+207
+00:11:39,681 --> 00:11:43,341
+A matter's full details are data, so
+that's a resource.
+
+208
+00:11:43,391 --> 00:11:47,631
+And a client update is a reusable
+instruction, so that's a prompt.
+
+209
+00:11:47,681 --> 00:11:51,029
+Two tools, one resource and one prompt.
+
+210
+00:11:51,079 --> 00:11:52,639
+Setup takes a minute.
+
+211
+00:11:52,689 --> 00:11:55,419
+You need Python 3.11 or newer.
+
+212
+00:11:55,469 --> 00:12:00,838
+Make a folder, create a virtual
+environment, and install the official SDK:
+
+213
+00:12:00,888 --> 00:12:04,729
+pip install mcp, with "cli" in square
+brackets.
+
+214
+00:12:04,779 --> 00:12:08,519
+That extra adds the mcp command, which
+we'll use for testing.
+
+215
+00:12:08,569 --> 00:12:12,189
+If you use uv, uv add does the same job.
+
+216
+00:12:12,239 --> 00:12:15,279
+This video uses version 2 of the SDK.
+
+217
+00:12:15,374 --> 00:12:16,944
+Here's the top of the file.
+
+218
+00:12:16,994 --> 00:12:20,694
+Import MCPServer, create one, and give it
+a name.
+
+219
+00:12:20,744 --> 00:12:22,074
+That's your server.
+
+220
+00:12:22,124 --> 00:12:26,694
+A heads-up if you've seen older examples:
+they import FastMCP.
+
+221
+00:12:26,744 --> 00:12:32,124
+In version 2 of the Python SDK, FastMCP
+was renamed to MCPServer, and the old
+
+222
+00:12:32,174 --> 00:12:36,884
+import now fails with an error that tells
+you exactly that.
+
+223
+00:12:36,934 --> 00:12:41,020
+Below it, two small helpers load and save
+the JSON file.
+
+224
+00:12:41,070 --> 00:12:42,570
+Now the first tool.
+
+225
+00:12:42,620 --> 00:12:47,400
+It's a normal Python function with a
+decorator: at mcp dot tool.
+
+226
+00:12:47,450 --> 00:12:50,850
+The SDK turns it into an MCP tool for you.
+
+227
+00:12:50,900 --> 00:12:53,000
+The function name becomes the tool name.
+
+228
+00:12:53,050 --> 00:12:56,000
+The docstring becomes the description the
+model reads.
+
+229
+00:12:56,050 --> 00:13:00,230
+And the type hints become the input
+schema: text is a string.
+
+230
+00:13:00,280 --> 00:13:04,198
+Search matters takes some text, and
+returns every matter whose client or
+
+231
+00:13:04,248 --> 00:13:05,826
+title contains it.
+
+232
+00:13:05,876 --> 00:13:09,916
+Here's what a client actually receives
+when it asks for the list of tools.
+
+233
+00:13:09,966 --> 00:13:10,906
+The name.
+
+234
+00:13:10,956 --> 00:13:12,716
+The description from our docstring.
+
+235
+00:13:12,766 --> 00:13:16,706
+And an input schema with one required
+string called text.
+
+236
+00:13:16,756 --> 00:13:20,356
+The SDK even builds an output schema from
+the return type.
+
+237
+00:13:20,406 --> 00:13:22,456
+We didn't write any of this JSON.
+
+238
+00:13:22,506 --> 00:13:25,276
+It all came from one decorated function.
+
+239
+00:13:25,326 --> 00:13:30,989
+That's why clear names, docstrings and
+types matter: they're what the model sees.
+
+240
+00:13:31,039 --> 00:13:33,209
+The second tool logs time.
+
+241
+00:13:33,259 --> 00:13:37,829
+It takes a matter id, a number of minutes
+as an integer, and a short note.
+
+242
+00:13:37,879 --> 00:13:42,192
+It finds the matter, adds a time entry
+with today's date, saves the file, and
+
+243
+00:13:42,242 --> 00:13:43,929
+returns the new total.
+
+244
+00:13:43,979 --> 00:13:48,989
+If the id doesn't exist, it raises
+ToolError, and that detail matters.
+
+245
+00:13:49,039 --> 00:13:53,276
+When we first wrote this with a plain
+ValueError, the model only saw "Error
+
+246
+00:13:53,326 --> 00:13:56,119
+executing tool log_time", with no reason.
+
+247
+00:13:56,169 --> 00:14:01,309
+ToolError sends your message through: no
+matter with id M-9999.
+
+248
+00:14:01,359 --> 00:14:04,519
+Now the model can fix its mistake and try
+again.
+
+249
+00:14:04,577 --> 00:14:08,222
+And because minutes is typed as an
+integer, the SDK checks it before
+
+250
+00:14:08,272 --> 00:14:09,487
+your code runs.
+
+251
+00:14:09,537 --> 00:14:13,567
+If the model sends "half an hour", the
+call is rejected with a clear validation
+
+252
+00:14:13,617 --> 00:14:16,747
+error, and your function never sees the
+bad data.
+
+253
+00:14:16,803 --> 00:14:20,163
+There's one more thing on those
+decorators: annotations.
+
+254
+00:14:20,213 --> 00:14:22,563
+They're hints about how a tool behaves.
+
+255
+00:14:22,613 --> 00:14:26,733
+Search matters is marked read only,
+because it never changes anything.
+
+256
+00:14:26,783 --> 00:14:30,869
+Log time is marked not destructive,
+because it adds a time entry but never
+
+257
+00:14:30,919 --> 00:14:32,803
+deletes or overwrites one.
+
+258
+00:14:32,853 --> 00:14:36,556
+A host can use these hints to decide what
+to run straight away and what to
+
+259
+00:14:36,606 --> 00:14:37,573
+ask about.
+
+260
+00:14:37,623 --> 00:14:42,040
+They're hints, not guarantees, so a host
+should only rely on them from servers
+
+261
+00:14:42,090 --> 00:14:43,221
+it trusts.
+
+262
+00:14:43,271 --> 00:14:45,011
+Next, the resource.
+
+263
+00:14:45,061 --> 00:14:50,636
+Its decorator takes a URI template: matter
+colon slash slash, then matter id in
+
+264
+00:14:50,686 --> 00:14:51,991
+curly braces.
+
+265
+00:14:52,041 --> 00:14:54,421
+The placeholder becomes the function's
+argument.
+
+266
+00:14:54,471 --> 00:14:59,329
+Read matter colon slash slash M-1042, and
+you get that matter's full record,
+
+267
+00:14:59,379 --> 00:15:02,561
+including the time entry we just logged.
+
+268
+00:15:02,640 --> 00:15:04,030
+Then the prompt.
+
+269
+00:15:04,080 --> 00:15:08,300
+At mcp dot prompt, on a function that
+takes a matter id.
+
+270
+00:15:08,350 --> 00:15:12,749
+It returns the instructions as a string:
+write a five-sentence status update for
+
+271
+00:15:12,799 --> 00:15:17,030
+the client, saying what we did, what's
+next, and what we need from them, with
+
+272
+00:15:17,080 --> 00:15:18,420
+no legal jargon.
+
+273
+00:15:18,470 --> 00:15:22,320
+It adds the matter's record underneath, so
+the model has the facts.
+
+274
+00:15:22,370 --> 00:15:25,023
+The returned string becomes a user
+message.
+
+275
+00:15:25,073 --> 00:15:30,863
+Last, the bottom of the file: if this file
+is run directly, call mcp dot run.
+
+276
+00:15:30,913 --> 00:15:34,183
+With no arguments, that's the stdio
+transport.
+
+277
+00:15:34,233 --> 00:15:38,966
+And one rule for stdio servers: never
+print to standard output, because that
+
+278
+00:15:39,016 --> 00:15:40,903
+stream is the protocol.
+
+279
+00:15:40,953 --> 00:15:45,799
+When we added a single print to a tool,
+the client logged "Failed to parse JSONRPC
+
+280
+00:15:45,849 --> 00:15:47,463
+message from server".
+
+281
+00:15:47,513 --> 00:15:52,243
+Our test client skipped the bad line, but
+the docs warn it can break the connection.
+
+282
+00:15:52,293 --> 00:15:54,833
+Send logs to standard error instead.
+
+283
+00:15:54,883 --> 00:15:57,719
+Python's logging module does that by
+default.
+
+284
+00:15:57,769 --> 00:16:01,009
+Before connecting it to an AI, test it on
+its own.
+
+285
+00:16:01,059 --> 00:16:06,309
+Run mcp dev with the file name, and the
+MCP Inspector opens in your browser.
+
+286
+00:16:06,359 --> 00:16:10,359
+It uses Node.js behind the scenes, so
+install that first.
+
+287
+00:16:10,409 --> 00:16:15,004
+You can list the tools, call them with
+your own inputs, read resources and try
+
+288
+00:16:15,054 --> 00:16:17,359
+prompts, with no model involved.
+
+289
+00:16:17,409 --> 00:16:21,220
+If something's wrong, you see the exact
+request and response.
+
+290
+00:16:21,270 --> 00:16:23,020
+You can also test from code.
+
+291
+00:16:23,070 --> 00:16:27,812
+The same SDK includes a client, and you
+can hand it the server object directly, in
+
+292
+00:16:27,862 --> 00:16:30,250
+memory, with no process to start.
+
+293
+00:16:30,300 --> 00:16:32,820
+That makes ordinary Python tests easy.
+
+294
+00:16:32,870 --> 00:16:37,839
+Our test file checks two things: searching
+for Rivera finds matter M-1042, and
+
+295
+00:16:37,889 --> 00:16:42,640
+logging time on a matter that doesn't
+exist returns a useful error.
+
+296
+00:16:42,690 --> 00:16:46,080
+Run pytest, and both pass in about half a
+second.
+
+297
+00:16:46,130 --> 00:16:50,480
+Run them after every change, before any AI
+touches your server.
+
+298
+00:16:50,537 --> 00:16:51,777
+Now connect it.
+
+299
+00:16:51,827 --> 00:16:56,638
+In Claude Code, type claude mcp add
+matters, two dashes, then the Python
+
+300
+00:16:56,688 --> 00:17:01,807
+inside your virtual environment and the
+full path to the server file.
+
+301
+00:17:01,857 --> 00:17:06,057
+Use full paths, because the host may start
+the server from a different folder.
+
+302
+00:17:06,107 --> 00:17:11,142
+Open a session, type slash mcp, and
+matters shows as connected, with our two
+
+303
+00:17:11,192 --> 00:17:13,156
+tools and our prompt.
+
+304
+00:17:13,206 --> 00:17:18,132
+Let's ask: log 30 minutes on the Rivera
+Bakery lease, I called the landlord about
+
+305
+00:17:18,182 --> 00:17:20,106
+the rent review clause.
+
+306
+00:17:20,156 --> 00:17:24,460
+The model doesn't know the matter id yet,
+so it calls search matters with
+
+307
+00:17:24,510 --> 00:17:25,786
+Rivera first.
+
+308
+00:17:25,836 --> 00:17:31,174
+It gets back M-1042, then asks permission
+to call log time with 30 minutes and
+
+309
+00:17:31,224 --> 00:17:32,436
+the note.
+
+310
+00:17:32,486 --> 00:17:39,796
+Approve it, and the server replies: logged
+30 minutes on M-1042, total 75 minutes.
+
+311
+00:17:39,856 --> 00:17:44,291
+That's two tool calls from one sentence,
+and the model chose both.
+
+312
+00:17:44,341 --> 00:17:45,971
+The prompt shows up too.
+
+313
+00:17:46,031 --> 00:17:51,231
+Type a slash, pick client update from the
+matters server, and give it the matter id.
+
+314
+00:17:51,291 --> 00:17:55,345
+The host fetches the prompt, which already
+contains the matter's details, and the
+
+315
+00:17:55,395 --> 00:17:57,161
+model writes the update.
+
+316
+00:17:57,211 --> 00:18:01,721
+You get the same well-written request
+every time, without retyping it.
+
+317
+00:18:01,803 --> 00:18:03,253
+Want to share it with others?
+
+318
+00:18:03,303 --> 00:18:10,003
+Change one line: call mcp dot run with
+transport set to streamable http.
+
+319
+00:18:10,183 --> 00:18:15,268
+Now the server listens on your own
+machine, on port 8000, at slash mcp, and
+
+320
+00:18:15,318 --> 00:18:18,823
+any MCP client can connect to that
+address.
+
+321
+00:18:18,873 --> 00:18:23,783
+In Claude Code, you'd add it with
+transport http and that URL.
+
+322
+00:18:23,833 --> 00:18:28,246
+And because the 2026 spec is stateless,
+you can run several copies of the same
+
+323
+00:18:28,296 --> 00:18:30,603
+server behind a load balancer.
+
+324
+00:18:30,653 --> 00:18:35,011
+As long as your data lives somewhere
+shared, like a database, any copy can
+
+325
+00:18:35,061 --> 00:18:36,752
+answer any request.
+
+326
+00:18:36,802 --> 00:18:41,460
+Before a server goes on the internet, it
+needs authentication, and MCP uses
+
+327
+00:18:41,510 --> 00:18:43,052
+OAuth for that.
+
+328
+00:18:43,192 --> 00:18:44,272
+Here's the idea.
+
+329
+00:18:44,322 --> 00:18:48,617
+The host connects without a token, and
+your server answers: unauthorized, and
+
+330
+00:18:48,667 --> 00:18:50,622
+here's where to sign in.
+
+331
+00:18:50,782 --> 00:18:54,837
+The host opens that sign-in page, you
+approve access, and the host gets
+
+332
+00:18:54,887 --> 00:18:56,412
+an access token.
+
+333
+00:18:56,482 --> 00:19:00,471
+From then on, the token goes with every
+request, and your server checks it
+
+334
+00:19:00,521 --> 00:19:01,722
+every time.
+
+335
+00:19:01,882 --> 00:19:05,749
+Local stdio servers skip all of this, and
+get any keys they need from
+
+336
+00:19:05,799 --> 00:19:08,100
+environment variables instead.
+
+337
+00:19:08,150 --> 00:19:10,240
+Here's where it gets really useful.
+
+338
+00:19:10,290 --> 00:19:11,970
+A host isn't magic.
+
+339
+00:19:12,020 --> 00:19:16,941
+It's a program that does three things: it
+connects to MCP servers, shows their tools
+
+340
+00:19:16,991 --> 00:19:20,490
+to a model, and runs the tools the model
+asks for.
+
+341
+00:19:20,540 --> 00:19:22,370
+So you can write your own.
+
+342
+00:19:22,420 --> 00:19:27,183
+Let's build a tiny AI app, about 50 lines
+of Python, that manages our matters
+
+343
+00:19:27,233 --> 00:19:29,270
+through our MCP server.
+
+344
+00:19:29,330 --> 00:19:32,990
+It's the same idea as Claude Code, just
+much smaller.
+
+345
+00:19:33,078 --> 00:19:38,001
+It uses two libraries: the MCP client
+we've already met, and Anthropic's Python
+
+346
+00:19:38,051 --> 00:19:40,098
+library to call Claude.
+
+347
+00:19:40,228 --> 00:19:44,978
+Calling the API costs money, so you'll
+need an Anthropic account with credits.
+
+348
+00:19:45,028 --> 00:19:50,279
+First, connect to the server over stdio,
+exactly the way Claude Code did, and ask
+
+349
+00:19:50,329 --> 00:19:51,718
+for its list of tools.
+
+350
+00:19:51,768 --> 00:19:57,295
+Then convert each tool into the shape the
+Claude API expects: a name, a description
+
+351
+00:19:57,345 --> 00:19:59,108
+and an input schema.
+
+352
+00:19:59,158 --> 00:20:05,398
+MCP and the API describe tools almost the
+same way, so it's one line per field.
+
+353
+00:20:05,475 --> 00:20:06,545
+Now the loop.
+
+354
+00:20:06,595 --> 00:20:09,085
+Send the question and the tools to the
+model.
+
+355
+00:20:09,135 --> 00:20:14,086
+If it answers with a tool request, take
+each tool use block, call that tool on the
+
+356
+00:20:14,136 --> 00:20:18,355
+MCP server, and send the results back,
+each one matched to the request
+
+357
+00:20:18,405 --> 00:20:19,455
+it answers.
+
+358
+00:20:19,505 --> 00:20:21,415
+Then ask the model again.
+
+359
+00:20:21,465 --> 00:20:26,165
+Keep going until it stops asking for
+tools, then print its final answer.
+
+360
+00:20:26,215 --> 00:20:32,288
+That loop is the heart of every AI agent,
+and MCP is what plugs real tools into it.
+
+361
+00:20:32,338 --> 00:20:36,681
+Run it with the request: log 30 minutes on
+the Rivera Bakery lease, I called the
+
+362
+00:20:36,731 --> 00:20:39,368
+landlord about the rent review clause.
+
+363
+00:20:39,418 --> 00:20:42,298
+The app prints each tool call as it
+happens.
+
+364
+00:20:42,348 --> 00:20:44,638
+First search matters, with Rivera.
+
+365
+00:20:44,688 --> 00:20:49,658
+Then log time, on M-1042, with 30 minutes
+and the note.
+
+366
+00:20:49,708 --> 00:20:54,608
+And the model replies that the time is
+logged, with the new total of 75 minutes.
+
+367
+00:20:54,658 --> 00:20:58,488
+Our own AI app, using our own MCP server.
+
+368
+00:20:58,571 --> 00:21:00,411
+Two shortcuts are worth knowing.
+
+369
+00:21:00,461 --> 00:21:05,090
+Anthropic's Python library has helpers,
+currently in beta, that convert MCP tools
+
+370
+00:21:05,140 --> 00:21:08,791
+for you, so you don't write that
+conversion yourself.
+
+371
+00:21:08,841 --> 00:21:13,464
+And if your server is remote, the Claude
+API can connect to it for you: you give
+
+372
+00:21:13,514 --> 00:21:18,581
+the server's URL in the request, and
+Anthropic's side acts as the MCP client.
+
+373
+00:21:18,631 --> 00:21:22,821
+That connector is also in beta, and it
+only works with remote servers.
+
+374
+00:21:22,871 --> 00:21:27,321
+So for a local server like ours, the loop
+we just wrote is the way to go.
+
+375
+00:21:27,371 --> 00:21:32,211
+Last part: what makes a good server, not
+just one that technically works.
+
+376
+00:21:32,261 --> 00:21:36,911
+First, design tools around tasks, not
+around your API.
+
+377
+00:21:36,961 --> 00:21:41,313
+Turning every endpoint into a tool gives
+the model fifty choices and plenty of ways
+
+378
+00:21:41,363 --> 00:21:42,741
+to get it wrong.
+
+379
+00:21:42,791 --> 00:21:47,161
+A few tools that match what people
+actually do, like search matters and log
+
+380
+00:21:47,211 --> 00:21:48,862
+time, work better.
+
+381
+00:21:48,912 --> 00:21:54,341
+Second, write for the model: clear names,
+a one-line description of when to use each
+
+382
+00:21:54,391 --> 00:21:56,562
+tool, and specific types.
+
+383
+00:21:56,612 --> 00:21:59,422
+Third, return only what's needed.
+
+384
+00:21:59,472 --> 00:22:03,980
+Our search returns the id, client and
+title, not every time entry, because
+
+385
+00:22:04,030 --> 00:22:08,422
+everything a tool returns takes up room in
+the model's context.
+
+386
+00:22:08,472 --> 00:22:11,002
+Fourth, make errors useful.
+
+387
+00:22:11,052 --> 00:22:13,512
+Say what went wrong and how to fix it.
+
+388
+00:22:13,570 --> 00:22:16,230
+Fifth, be careful with actions.
+
+389
+00:22:16,280 --> 00:22:20,520
+Keep reading and writing in separate
+tools, and mark them with annotations, so
+
+390
+00:22:20,570 --> 00:22:24,040
+a host can allow the safe ones and ask
+about the rest.
+
+391
+00:22:24,090 --> 00:22:27,810
+Check every input on the server, even
+though the model sent it.
+
+392
+00:22:27,860 --> 00:22:30,440
+And give the server only the access it
+needs.
+
+393
+00:22:30,490 --> 00:22:35,346
+Keys and passwords go in environment
+variables, never in the code, and never in
+
+394
+00:22:35,396 --> 00:22:36,975
+a tool's result.
+
+395
+00:22:37,025 --> 00:22:39,485
+Finally, a look past the basics.
+
+396
+00:22:39,535 --> 00:22:43,818
+MCP has an extension system for optional
+features that hosts and servers can
+
+397
+00:22:43,868 --> 00:22:45,445
+choose to support.
+
+398
+00:22:45,495 --> 00:22:46,825
+Three to know about.
+
+399
+00:22:46,875 --> 00:22:51,709
+MCP Apps let a tool show an interactive
+interface, like a chart or a form, right
+
+400
+00:22:51,759 --> 00:22:53,725
+inside the conversation.
+
+401
+00:22:53,775 --> 00:22:57,535
+Tasks are for long-running work that the
+host can check on later.
+
+402
+00:22:57,585 --> 00:23:02,305
+And Skills over MCP share step-by-step
+instructions with agents.
+
+403
+00:23:02,355 --> 00:23:06,615
+You don't need any of them to start, but
+they show where MCP is heading.
+
+404
+00:23:06,704 --> 00:23:09,174
+So here's everything in one minute.
+
+405
+00:23:09,224 --> 00:23:13,914
+MCP is an open standard that connects AI
+apps to tools and data.
+
+406
+00:23:13,964 --> 00:23:16,674
+A host runs one client for each server.
+
+407
+00:23:16,724 --> 00:23:22,791
+The messages are JSON-RPC, sent over stdio
+for local servers, or Streamable HTTP for
+
+408
+00:23:22,841 --> 00:23:26,144
+remote ones, with OAuth to protect them.
+
+409
+00:23:26,194 --> 00:23:30,997
+Servers offer tools the model calls,
+resources the app reads, and prompts
+
+410
+00:23:31,047 --> 00:23:32,424
+the user picks.
+
+411
+00:23:32,474 --> 00:23:36,980
+To build a server, plan your building
+blocks, write plain Python functions with
+
+412
+00:23:37,030 --> 00:23:40,284
+decorators, test them, and connect them to
+a host.
+
+413
+00:23:40,334 --> 00:23:44,723
+To build your own AI app, connect to the
+server, hand its tools to a model, and
+
+414
+00:23:44,773 --> 00:23:45,944
+run the loop.
+
+415
+00:23:45,994 --> 00:23:49,252
+Then keep it small, clear and safe.
+
+416
+00:23:49,302 --> 00:23:53,816
+The server is under 70 lines, the app is
+about 50, and all the code is linked
+
+417
+00:23:53,866 --> 00:23:55,462
+in the description.
+
+418
+00:23:55,512 --> 00:24:00,298
+Coming up in this series, we'll build an
+MCP server for an app from scratch, in
+
+419
+00:24:00,348 --> 00:24:01,362
+20 minutes.
+
+420
+00:24:01,412 --> 00:24:03,152
+Subscribe so you don't miss it.

@@ -1,0 +1,13 @@
+{
+  "id": "short-02",
+  "title": "Why you can't just ship the model",
+  "hook": "The model alone is not a product",
+  "pointsTo": "Video 1",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Why can't you just give people an AI model and call it an app? Four reasons. One: it doesn't know your data. Two: it can be confidently wrong, and it sounds just as sure either way. Three: it can't take actions on its own. Four: every answer costs money and time. Fixing those four problems is basically the whole job of an AI engineer. I break it all down in my full video.",
+      "visuals": "Four red gap cards stack up; each flips to an amber fix: \"Context\", \"Evals\", \"Tools\", \"Cost control\"."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+1
+00:00:00,000 --> 00:00:05,854
+Every AI request has two prices: what you
+send in, and what the model writes back.
+
+2
+00:00:05,904 --> 00:00:07,934
+The second one costs more.
+
+3
+00:00:07,984 --> 00:00:14,328
+On Anthropic's pricing page, Claude Sonnet
+5.5 is two dollars per million tokens in,
+
+4
+00:00:14,378 --> 00:00:17,194
+and ten dollars per million out.
+
+5
+00:00:17,244 --> 00:00:19,464
+That's five times more.
+
+6
+00:00:19,514 --> 00:00:25,252
+So ask for short answers, or JSON with
+only the fields you need, and set max
+
+7
+00:00:25,302 --> 00:00:27,404
+tokens as a hard limit.
+
+8
+00:00:27,454 --> 00:00:29,324
+Full video on my channel.

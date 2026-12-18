@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:03,105
+Adding AI to an app that already exists?
+
+2
+00:00:03,155 --> 00:00:08,185
+Then you have something a brand new app
+doesn't: the right answers.
+
+3
+00:00:08,235 --> 00:00:12,085
+Say your staff copy booking emails into a
+form by hand.
+
+4
+00:00:12,135 --> 00:00:16,075
+Every past email, plus what they typed, is
+a test case.
+
+5
+00:00:16,125 --> 00:00:21,125
+Run twenty old emails through the model,
+and compare its answers with theirs.
+
+6
+00:00:21,175 --> 00:00:23,275
+When one fails, read it.
+
+7
+00:00:23,325 --> 00:00:25,445
+Sometimes the prompt needs a fix.
+
+8
+00:00:25,495 --> 00:00:30,945
+And sometimes the email is just unclear,
+and a person would have to ask too.
+
+9
+00:00:31,045 --> 00:00:33,025
+Full video on my channel.

@@ -1,0 +1,13 @@
+{
+  "id": "short-16",
+  "title": "3 things I'd skip",
+  "hook": "3 things I'd skip learning AI engineering",
+  "pointsTo": "Video 7",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Starting AI engineering from zero? Here are three things I'd skip at first. One: training models from scratch. That's machine learning engineering, a different job. Two: heavy math before you've built anything. It helps later, but it isn't the starting point. Three: chasing every new framework. The basics underneath change much more slowly. Learn code, call a model, and test what it does. Full roadmap on my channel.",
+      "visuals": "Three numbered cards stack up, each stamped \"Later\". Then a short three-step line: \"Code\" → \"Call a model\" → \"Test it\"."
+    }
+  ]
+}

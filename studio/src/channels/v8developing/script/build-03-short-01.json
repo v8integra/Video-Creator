@@ -1,0 +1,13 @@
+{
+  "id": "build-03-short-01",
+  "title": "The bug my AI's tests missed",
+  "hook": "The bug my AI's tests missed",
+  "pointsTo": "build-03",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Every test passed. Then I added a twenty-five dollar expense, and the total said a hundred fifty thousand and twenty-five dollars. I told Claude the numbers were being joined together. It couldn't reproduce it, so I sent screenshots. The math was never wrong. I'd typed fifteen hundred into the currency symbol field, and the app accepted it, so every amount was printed after it. One line fixed it: no digits in a currency symbol. Full build on my channel.",
+      "visuals": "The real bug screenshot ($150025.00), then the currency field showing $1500, then the fix: a currency symbol can't contain numbers."
+    }
+  ]
+}

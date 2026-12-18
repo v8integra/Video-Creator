@@ -1,0 +1,13 @@
+{
+  "id": "short-mcp-1",
+  "title": "The model never touches your server",
+  "hook": "AI never talks to your server",
+  "pointsTo": "Special-MCP",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Here's the part that confuses most people. The model never talks to an MCP server directly. The host does. The host asks each server what it offers, and passes those tool descriptions to the model. When the model asks for a tool, the host makes the call through the right client, gets the result, and hands it back to the model. Because the host stays in the middle, it can ask you for permission first.",
+      "visuals": "Scenes 9 and 10 in vertical: core → host → client → server, the failed direct line with a red cross, then the permission chip. End card (on screen only): \"The app is in the middle · Full video linked on this Short\"."
+    }
+  ]
+}

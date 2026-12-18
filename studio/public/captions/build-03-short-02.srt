@@ -1,0 +1,40 @@
+1
+00:00:00,000 --> 00:00:04,749
+Split ten dollars three ways, and you get
+three dollars and thirty-three and a
+
+2
+00:00:04,799 --> 00:00:06,075
+third cents each.
+
+3
+00:00:06,125 --> 00:00:08,386
+But money only comes in whole cents.
+
+4
+00:00:08,436 --> 00:00:13,031
+So one person pays three thirty-four, and
+two pay three thirty-three.
+
+5
+00:00:13,081 --> 00:00:14,062
+Which one?
+
+6
+00:00:14,112 --> 00:00:19,844
+In my expense app, the extra cent goes to
+the first person in the group, every time,
+
+7
+00:00:19,894 --> 00:00:23,635
+so the shares always add up to exactly ten
+dollars.
+
+8
+00:00:23,685 --> 00:00:28,204
+And it never uses decimal dollars at all:
+everything is whole cents.
+
+9
+00:00:28,254 --> 00:00:30,149
+Full build on my channel.

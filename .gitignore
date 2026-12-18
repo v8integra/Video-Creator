@@ -18,8 +18,13 @@ studio/.voice-cache/
 studio/public/audio/
 # Whisper.cpp binary and models used by import-voice (large; set up by script)
 studio/whisper/
-# Recorded build-along footage
+# Recorded build-along footage, and the clips cut from it
 studio/recordings/
+studio/public/build/
+# Whole-narration source files at the top of public/, and the archived ElevenLabs audio of old videos
+studio/public/*.wav
+studio/public/*.mp3
+studio/public/completed-audio-elevenlabs/
 
 # ---- voice (voice-bench) ----
 # My voice reference is personal biometric data: never commit it

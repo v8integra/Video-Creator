@@ -1,0 +1,13 @@
+{
+  "id": "short-cc-2",
+  "title": "Claude can't say \"done\" until the tests pass",
+  "hook": "It kept working. On its own.",
+  "pointsTo": "Special-ClaudeCode",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "When Claude is about to say it's done, run the grader unit tests. If they fail, exit with code two, and Claude keeps working, with the test output in front of it. One detail: the input says whether Claude is already continuing because of this hook. If it is, let it stop, so a test it can't fix doesn't become an endless loop.",
+      "visuals": "Scene 33 in vertical: Claude about to finish, the Stop hook runs the grader tests; the real failing output (1 failed, 4 passed in 2.17s) → exit 2 → Claude keeps working; then stop_hook_active true → exit 0, a loop arrow with a stop-after-one-retry gate. End card: Full video."
+    }
+  ]
+}

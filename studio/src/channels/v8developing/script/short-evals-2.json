@@ -1,0 +1,13 @@
+{
+  "id": "short-evals-2",
+  "title": "Your agent passed 3 times. That's not enough.",
+  "hook": "Passed 3 times ≠ works",
+  "pointsTo": "Special-Evals",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "There are two ways to read three runs of the same case. Did it pass at least once? That's called pass at k. Or did it pass every time? That's pass to the power k. For an agent that logs billable time with nobody checking, every time is what matters. An agent that gets it right 75% of the time passes all three runs only about 42% of the time. So the runner also prints how many cases passed every run.",
+      "visuals": "Scene 31 in vertical: one case with three runs (✓✓✗), pass@3 vs pass^3, 0.75 × 0.75 × 0.75 ≈ 0.42, then the real \"Passed every run\" line. End card: Full video."
+    }
+  ]
+}

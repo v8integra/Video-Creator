@@ -1,0 +1,31 @@
+1
+00:00:00,000 --> 00:00:03,264
+Five AI words, in thirty seconds.
+
+2
+00:00:03,314 --> 00:00:07,124
+Tokens: the small pieces a model reads and
+writes.
+
+3
+00:00:07,174 --> 00:00:12,174
+Context window: how much the model can
+work with at once, counted in tokens.
+
+4
+00:00:12,224 --> 00:00:14,834
+Prompt: everything you send it.
+
+5
+00:00:14,884 --> 00:00:19,744
+RAG: searching your own documents and
+putting the right facts in the prompt.
+
+6
+00:00:19,794 --> 00:00:24,814
+Agent: a model that uses tools in a loop,
+until the job is done.
+
+7
+00:00:24,864 --> 00:00:26,874
+Full video on my channel.

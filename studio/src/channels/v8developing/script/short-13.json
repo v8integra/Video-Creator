@@ -1,0 +1,13 @@
+{
+  "id": "short-13",
+  "title": "Why your AI test fails when the answer is right",
+  "hook": "Why your AI test fails when the answer is right",
+  "pointsTo": "Video 6",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Say you write a test for an AI feature: summarize this ticket, and expect this exact sentence. It fails. But the new summary is fine. It just uses different words. AI answers vary, so exact-match tests don't work for them. Instead, check what matters. Is the order number there? Is it one sentence? Is it polite? That's called an eval, and it's how you test something that changes its answers. Full video on my channel.",
+      "visuals": "A `CodePanel` `expect(summary).toBe(\"…\")` turns red over a reworded (mock-up) summary: \"Fails, but it's fine\". Then it morphs into an eval checklist ticking green: \"Order number\", \"One sentence\", \"Polite\"."
+    }
+  ]
+}

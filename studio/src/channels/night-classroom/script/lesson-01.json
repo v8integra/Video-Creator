@@ -1,0 +1,241 @@
+{
+  "id": "lesson-01",
+  "number": 1,
+  "title": "Welcome and How to Actually Learn",
+  "parts": [
+    {
+      "n": 1,
+      "title": "Welcome"
+    },
+    {
+      "n": 2,
+      "title": "How this course works"
+    },
+    {
+      "n": 3,
+      "title": "Learning to code in the age of AI"
+    },
+    {
+      "n": 4,
+      "title": "How to actually learn"
+    },
+    {
+      "n": 5,
+      "title": "Git and GitHub, from zero"
+    },
+    {
+      "n": 6,
+      "title": "Set it up together"
+    },
+    {
+      "n": 7,
+      "title": "AI tie-in, practice and recap"
+    }
+  ],
+  "scenes": [
+    {
+      "n": 1,
+      "part": 1,
+      "narration": "Maybe you've thought about learning to code for years. Maybe you started once, got lost somewhere around chapter three, and decided it just wasn't for you. Or maybe you keep hearing that AI writes all the code now, and you're wondering if it's even worth starting. If any of that sounds like you, you're in the right place. It's not too late, and you're not behind. Everyone who writes code today started from zero, one small piece at a time, and that's exactly how we're going to do it.",
+      "visuals": "A quiet evening desk: a laptop with a blinking cursor in an empty editor. On \"started from zero\", a few lines of simple code type themselves in."
+    },
+    {
+      "n": 2,
+      "part": 1,
+      "narration": "Welcome to The Night Classroom. This is Learn to Code for 2027: a full software engineering course, from your very first line of code to graduate-level topics, built for adults who are learning around jobs, families and everything else life throws at them. New lessons come out every Monday, Wednesday and Friday.",
+      "visuals": "`LessonTitleCard`: \"Learn to Code · Lesson 1 · Welcome\". Under it, chips \"Mon · Wed · Fri\"."
+    },
+    {
+      "n": 3,
+      "part": 1,
+      "narration": "So who's teaching this? I spent twelve years in the Marine Corps. For four of those years I taught Lean Six Sigma, and for the last two and a half I was a senior instructor. After the Marines I earned a bachelor's degree in computer science and a master's in information and communications technology, and I've worked as a full-stack engineer on enterprise software. I've been the student who felt completely lost, and I've been the instructor at the front of the room. This course is what I wish I'd had when I started.",
+      "visuals": "`timeline`: \"Marine Corps · 12 years\" → \"Lean Six Sigma instructor\" → \"B.S. Computer Science\" → \"Master's in ICT\" → \"Full-stack engineer\", each on its phrase. No photos."
+    },
+    {
+      "n": 4,
+      "part": 1,
+      "narration": "No code today. Today has four goals. One: see how the course is laid out. Two: understand where AI fits, and why learning to code still matters. Three: learn how to actually learn, so you don't stall out after a few weeks. And four: set up GitHub, the place where all your work will live.",
+      "visuals": "`goals` with four items, each appearing on its number."
+    },
+    {
+      "n": 5,
+      "part": 2,
+      "narration": "This course is built like a degree. Year 1 is foundations: how computers work, your first programs in JavaScript, and real web pages you can share. Year 2 is core computer science: data structures, algorithms, TypeScript, testing, databases and building your own back end. Year 3 is engineering: other languages like Python, C and Java, plus operating systems, networking, security, and how real teams ship software. Year 4 covers advanced topics and system design, and it gets you ready for the job search. Then we finish with a graduate-level overview, including how machine learning and large language models actually work.",
+      "visuals": "`progress` building left to right: Year 1, Year 2, Year 3, Year 4, Graduate, each lighting with 3–4 topic chips as it's named."
+    },
+    {
+      "n": 6,
+      "part": 2,
+      "narration": "One note on those names. A year here is a stage of the course, not a calendar year. There are 78 lessons in all, three a week, so the whole course runs about six months. Every lesson opens with this map, so you always know where you are and how far you've come.",
+      "visuals": "`progress` with Lesson 1 marked. Note under the map: \"Year = stage of the course · 78 lessons · about 6 months\"."
+    },
+    {
+      "n": 7,
+      "part": 2,
+      "narration": "Every so often there's a project lesson: no new topics, just building. At a university you don't only sit in lectures. You do labs. Project lessons are your labs. By the end, you'll have eight portfolio projects, plus a capstone project you design yourself.",
+      "visuals": "`progress` again with amber project flags along the path; a counter ticks to \"8 projects + capstone\"."
+    },
+    {
+      "n": 8,
+      "part": 2,
+      "narration": "What do you need to start? A computer, a web browser and an internet connection. That's it for today. In Lesson 3 we'll install a code editor and the tools to run JavaScript on your own computer, step by step. The tools we start with are free.",
+      "visuals": "`icons`: computer, browser, internet. Chip \"Lesson 3 · code editor + JavaScript tools\". Teal tag \"Free tools\"."
+    },
+    {
+      "n": 9,
+      "part": 2,
+      "narration": "And let's be honest about expectations. This course covers the skills and the kinds of projects employers look for in entry-level developers. But no course, degree or bootcamp can promise you a job. What I can promise is this: if you do the practice, and not just watch, you'll understand how software really works, and you'll have a portfolio that shows it.",
+      "visuals": "`callout` (tip): \"Watching shows you what's possible. Practice teaches you how.\""
+    },
+    {
+      "n": 10,
+      "part": 3,
+      "narration": "Now the big question. AI tools can now write working code from a plain-English request. So why learn to code at all? Here's the answer: AI writes code, but someone still has to decide what to build, check whether the code is right, and fix it when it isn't. You can't steer, check or fix what you don't understand.",
+      "visuals": "A chat bubble \"Make me a budget app\" turns into lines of code. Then three chips appear on their words: \"Decide\", \"Check\", \"Fix\"."
+    },
+    {
+      "n": 11,
+      "part": 3,
+      "narration": "Think of a calculator. It does arithmetic faster than any person. But if you don't understand the math, you can't tell when you've typed the wrong number, and the calculator won't tell you either. AI is the same, only bigger. It's fast, it's confident, and sometimes it's wrong. The people who get the most out of it are the people who understand the work underneath.",
+      "visuals": "Custom: a calculator showing a confidently wrong result from a mistyped number; a coral mark appears only when \"if you don't understand the math\" is said. Then the calculator morphs into a chat window."
+    },
+    {
+      "n": 12,
+      "part": 3,
+      "narration": "So this course has one rule about AI, and you'll hear it again and again: you first, then AI. You learn each skill yourself first. Then you learn how to use AI with it, and how to check what it gives you.",
+      "visuals": "`rule` card: \"You first, then AI\"."
+    },
+    {
+      "n": 13,
+      "part": 3,
+      "narration": "As your skills grow, so does the AI's job. In Year 1 it's a tutor: it explains errors and quizzes you, but it never writes your practice code. In Year 2 it reviews your work and writes tests that you check. In Year 3 it becomes a pair programmer on real projects. And in Year 4 you build AI features of your own. That's what this blue card is for. You'll see it in every lesson.",
+      "visuals": "`diagram` of four steps, one per stage: \"Tutor\" → \"Reviewer\" → \"Pair programmer\" → \"Something you build\". Then `aiTieIn` card shown empty with its label, on \"this blue card\"."
+    },
+    {
+      "n": 14,
+      "part": 4,
+      "narration": "Now let's talk about how to actually learn this, because most people who quit don't quit for lack of talent. They quit because of how they study. The most common trap even has a name. It's called tutorial hell. You watch video after video, and everything makes sense while you're watching. Then you open a blank file, and nothing comes out. Watching someone code is like watching someone lift weights. You don't get stronger until you do the reps.",
+      "visuals": "A stack of video thumbnails scrolls past, then stops on an empty editor with a blinking cursor. `callout` (mistake): \"Tutorial hell: watching instead of doing\"."
+    },
+    {
+      "n": 15,
+      "part": 4,
+      "narration": "So, rule one: type it yourself. When I show code, pause the video and type it out. Don't copy and paste. Then change something. Break it on purpose, and see what happens. Your fingers and your brain learn together.",
+      "visuals": "`rule` 1 · \"Type it yourself\". A short `code` block types in, one value changes, and the output changes with it."
+    },
+    {
+      "n": 16,
+      "part": 4,
+      "narration": "Rule two: a little, often. Three lessons a week, plus twenty or thirty minutes of practice after each one, will take you further than one long weekend session. If you work all day, that's fine. Pick your study times now, the same way you'd schedule a class, and treat them like appointments. That's where the name comes from: this is your night class.",
+      "visuals": "`rule` 2 · \"A little, often\". A simple week strip with Mon, Wed and Fri lit, each with a \"20–30 min practice\" tag."
+    },
+    {
+      "n": 17,
+      "part": 4,
+      "narration": "Rule three: get stuck the right way. You will get stuck, and that's not a sign you're bad at this. It's the moment you're actually learning. Give it fifteen minutes on your own: reread the error, check your typing, and try one small change at a time. If you're still stuck, ask for help, from a person or from an AI as a tutor. Ask it to explain, not to fix it for you.",
+      "visuals": "`rule` 3 · \"Get stuck the right way\". `chips` in a column: \"15 minutes on your own\", \"Reread the error\", \"One small change at a time\", \"Then ask: explain, don't fix\"."
+    },
+    {
+      "n": 18,
+      "part": 4,
+      "narration": "Rule four: keep a learning journal. After every lesson, write a few lines: what you learned, what confused you, and what you built. On the days it feels slow, your journal will show you how far you've actually come. And don't compare yourself to anyone online. You can't see their first year. The only comparison that matters is you today against you a month ago.",
+      "visuals": "`rule` 4 · \"Keep a learning journal\". A journal page fills with three short lines. Then two paths: \"You · last month\" → \"You · today\"."
+    },
+    {
+      "n": 19,
+      "part": 5,
+      "narration": "That journal needs a home, so let's set one up. Picture this: you've spent a week on a project. You change one thing, it breaks, and you can't remember what it looked like when it worked. Or your laptop dies, and the whole project is gone. Developers solved this problem a long time ago.",
+      "visuals": "A project folder; a change turns it red; then a laptop goes dark and the folder fades."
+    },
+    {
+      "n": 20,
+      "part": 5,
+      "narration": "The solution is called version control, and the tool nearly everyone uses is Git. In Stack Overflow's 2022 developer survey, about 94 percent of the developers who answered said they use it. Git keeps a history of your project. Every time you reach a good point, you save a snapshot called a commit. Think of save points in a video game: if something breaks, you can always go back to an earlier save.",
+      "visuals": "`concept`: \"Git · a tool that keeps your project's history\". Small source tag \"Stack Overflow Developer Survey 2022\". Then commit dots on a line, drawn as save icons; one later dot turns red and the view jumps back to an earlier one."
+    },
+    {
+      "n": 21,
+      "part": 5,
+      "narration": "Each commit has a short message that says what changed, like \"add my learning goals\". Together, the commits tell the story of your project, one step at a time. A project that Git tracks is called a repository, or repo for short. It's simply a folder, plus its whole history.",
+      "visuals": "The commit line gains short messages under each dot. `concept`: \"Repository (repo) · a folder plus its whole history\"."
+    },
+    {
+      "n": 22,
+      "part": 5,
+      "narration": "GitHub is something different. GitHub is a website that stores your repositories online. They're backed up, you can reach them from any computer, and you can share them. So: Git is the tool. GitHub is the place.",
+      "visuals": "`compare`: left \"Git · the tool, on your computer\"; right \"GitHub · the place, online\"."
+    },
+    {
+      "n": 23,
+      "part": 5,
+      "narration": "Repositories can be public or private. Anyone on the internet can see a public one. A private one is only visible to you and the people you invite. Your learning journal will be public, so it becomes part of your portfolio. That makes one habit important from day one: never put passwords, keys, or personal details like your home address in a public repository.",
+      "visuals": "Two `concept` cards: \"Public · anyone can see it\" and \"Private · only you and people you invite\". Then `callout` (mistake): \"Never commit passwords, keys or personal details.\""
+    },
+    {
+      "n": 24,
+      "part": 5,
+      "narration": "Your GitHub profile becomes your portfolio. When you apply for developer jobs, many employers look at your GitHub to see what you've built and how you work. Today we'll use GitHub entirely in your web browser. In Lesson 13 we'll come back to Git and use it from the command line, the way professional developers do.",
+      "visuals": "`realWorld`: \"Where you'll see this\", with a mock profile for `sam-learns` (activity squares, pinned repos). Then `progress` with Lessons 1 and 13 linked by a dotted line \"Git, part 2\"."
+    },
+    {
+      "n": 25,
+      "part": 6,
+      "narration": "Let's do it together. Pause whenever you need to. Step one: go to github.com and choose Sign up. Enter your email address, make a strong password, and pick a username. A free account is all you need for this whole course.",
+      "visuals": "`browserForm` at `github.com/signup` (mock): Email `sam@example.com`, Password `••••••••••••`, Username `sam-learns`, each on its phrase. Teal tag \"Free account\"."
+    },
+    {
+      "n": 26,
+      "part": 6,
+      "narration": "A tip on usernames: future employers may see yours, so keep it simple and professional. Your name, or your name plus a few letters, works well. Step two: GitHub will ask you to confirm your email address, so check your inbox and follow the steps.",
+      "visuals": "`chips` with marks: \"sam-learns\" (good), \"sam-dev\" (good), \"xXcoderXx99\" (bad). Then a mock inbox row \"Confirm your email\"."
+    },
+    {
+      "n": 27,
+      "part": 6,
+      "narration": "Step three: create your first repository. Look for the option to create a new repository. Name it learning-journal: all lowercase, with a dash between the words. Add a short description, like \"My notes and practice from Learn to Code.\" Set it to public, and turn on the option to add a README file. Then create the repository.",
+      "visuals": "`browserForm` \"Create a new repository\": name `learning-journal`, the description, \"Public\" selected, \"Add a README\" on, button \"Create repository\"; each field highlights on its phrase."
+    },
+    {
+      "n": 28,
+      "part": 6,
+      "narration": "That README file is the front page of your repository. It's written in Markdown, a simple way to format text: a line that starts with a hash symbol becomes a heading. Click the pencil icon to edit it.",
+      "visuals": "Mock repo page showing `README.md` with `# learning-journal` rendered as a heading. The `#` glows on \"a hash symbol\". A pencil icon highlights."
+    },
+    {
+      "n": 29,
+      "part": 6,
+      "narration": "Under the heading, write a sentence about who you are and why you're learning to code. Add your goal, like \"finish Year 1\", and the days and times you'll study.",
+      "visuals": "`code` titled \"Editing README.md\": `# My Learning Journal`, blank, `I'm Sam. I'm learning to code to build my own apps.`, `Goal: finish Year 1.`, `Study times: Mon, Wed, Fri at 8 pm.`"
+    },
+    {
+      "n": 30,
+      "part": 6,
+      "narration": "Now save your changes. GitHub calls this committing. Write a short commit message that says what you changed, like \"add my learning goals\", and commit. That's it. You just made your first commit. Open the commit history, and there it is: a snapshot of your journal, with your message and the time you made it.",
+      "visuals": "Mock commit dialog: message `add my learning goals`, button \"Commit changes\". Then a mock history list with two entries: \"Initial commit\" and \"add my learning goals\"."
+    },
+    {
+      "n": 31,
+      "part": 7,
+      "narration": "Here's a good first way to use an AI assistant: as a tutor that checks your understanding. Open any AI chat assistant and ask it: \"I'm learning Git. Quiz me on the difference between Git, GitHub, a repository and a commit. Ask one question at a time, and tell me whether I'm right.\" Notice what you're asking for: questions, not answers. You do the thinking. The AI checks it.",
+      "visuals": "`aiTieIn` card. A mock chat: the prompt, then the AI's first question and its reply to a sample answer, both taken from a real `claude -p` run. `good` chip \"Ask for questions\"; `bad` chip \"Ask it to do your practice\"."
+    },
+    {
+      "n": 32,
+      "part": 7,
+      "narration": "Here's your practice before the next lesson. It should take about twenty to thirty minutes. One: create your GitHub account and your learning-journal repository, if you haven't yet. Two: write your README with who you are, your goal and your study times, and commit it. Three: add a new file called journal.md, write your first entry, and commit that too. Stretch goal: try the AI quiz, and write down any question you got wrong.",
+      "visuals": "`practice` with the three tasks plus the stretch goal; time \"20–30 min\"; note \"Answers and examples are in the course repo\"."
+    },
+    {
+      "n": 33,
+      "part": 7,
+      "narration": "Let's recap. One: this course is built like a degree, 78 lessons over about six months, with projects along the way. Two: you first, then AI. Learn the skill, then learn to use AI with it and check its work. Three: you learn to code by doing it, a little and often, and by getting stuck the right way. And four: Git saves your project's history in commits, and GitHub stores your repositories online, where they become your portfolio.",
+      "visuals": "`recap` with the four points, each on its number; the `goals` items from scene 4 tick off."
+    },
+    {
+      "n": 34,
+      "part": 7,
+      "narration": "On Wednesday, we go inside the machine. How does a computer actually work? What are bits and bytes, and what really happens when you run a program? See you then. And go make that first commit.",
+      "visuals": "`next`: \"Lesson 2 · How Computers Work: Bits, Bytes, CPU and Memory\" with \"New lessons Mon · Wed · Fri · Subscribe\"."
+    }
+  ]
+}

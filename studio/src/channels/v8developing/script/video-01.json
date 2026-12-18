@@ -1,0 +1,96 @@
+{
+  "id": "video-01",
+  "title": "What Is AI Engineering? (No Hype, No Math)",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Not long ago, if you wanted an app that could read a receipt, answer customer questions, or write code, you needed a research team. Today one developer can build that in a weekend. The people doing this work have a new job title: AI engineer. In this video I'll explain what that actually means. No hype, and no math.",
+      "visuals": "Three app icons (receipt, chat, code) appear one by one. A crowd of tiny figures labelled \"research team\" shrinks into one figure at a laptop. Title text: \"AI engineer\"."
+    },
+    {
+      "n": 2,
+      "narration": "Quick intro. I'm a software engineer, and I build apps with AI tools every day. On this channel I build real apps with Claude Code, start to finish. A few of them are live on the Microsoft Store right now. But before we build anything, let's get the basics straight, because the words around AI get confusing fast.",
+      "visuals": "`LowerThird`: channel name. A laptop with a code editor typing on its own. Three plain app cards (no real screenshots) slide onto a simple storefront shelf."
+    },
+    {
+      "n": 3,
+      "narration": "Here's the simplest definition I know. AI engineering is building useful software on top of AI models that someone else already trained. Think of the model as an engine. A powerful engine sitting on a table doesn't get you anywhere. The AI engineer builds the car around it: the steering, the brakes, the seats, the dashboard. That car is the product people actually use. Nobody buys an engine to drive to work. They buy a car.",
+      "visuals": "`TitleCard` with the definition, key words highlighted in blue and amber. Then the recurring metaphor: a glowing blue core (the engine), and amber parts snap around it to form a simple car outline."
+    },
+    {
+      "n": 4,
+      "narration": "So what is the engine? It's called a foundation model. Models like Claude, GPT and Gemini are trained by big labs on huge amounts of text and code. Training one takes enormous computers and a lot of money, so you don't train them yourself. You reach them through an API. An API is just a doorway one program uses to talk to another. Your app sends text in, and the model sends text back. That's it. Everything clever happens in what you send, and in what you do with the answer.",
+      "visuals": "`TermCard`: \"Foundation model · a large, general AI model trained by a lab and used by many apps.\" `TermCard`: \"API · a doorway one program uses to talk to another.\" Then a simple diagram: App → API → Model → reply back to App, arrows animating left to right and back."
+    },
+    {
+      "n": 5,
+      "narration": "You might be thinking: I already use ChatGPT or Claude in a chat window. Isn't that the same thing? Not quite. When you chat, you are the system. You type the question, you paste in the right information, you read the answer, and you decide if it's right. When you build a product, your software does all of that, for every user, every time, without you watching. That's the shift. AI engineering takes the careful things you do by hand in a chat and builds them into an app.",
+      "visuals": "Split screen. Left: one amber figure at a chat window doing each step in turn (type, paste, read, judge), labelled \"You are the system\". Right: the same four steps as amber boxes around the blue core, with many small figures using one app, labelled \"The app is the system\"."
+    },
+    {
+      "n": 6,
+      "narration": "Now, why can't you just ship the model? Because on its own, a model has gaps. It doesn't know your data: your products, your files, your customers. It can be confidently wrong, and it sounds just as sure when it's wrong as when it's right. It can't take actions, like saving a file or sending an email, unless you give it a way to. And every call costs money and takes time. An AI engineer's job is to fill those gaps.",
+      "visuals": "Four gap cards appear around the blue core, each with a small red icon: \"Doesn't know your data\", \"Can be confidently wrong\", \"Can't take actions alone\", \"Costs money and time\"."
+    },
+    {
+      "n": 7,
+      "narration": "Let's look at the parts an AI engineer builds to fill those gaps. I'll go through six. Not every app needs all six, but most real products use most of them.",
+      "visuals": "`FlowDiagram` preview: six empty amber slots around the core, labelled 1–6."
+    },
+    {
+      "n": 8,
+      "narration": "One: instructions. These are the prompts and rules that tell the model its job, its tone, and what format to answer in. A good instruction is specific. \"Help with receipts\" is vague. \"Read this receipt and reply with the store, date, items and total\" is clear. Good instructions are a big part of good results.",
+      "visuals": "Slot 1 fills: \"Instructions\". A `CodePanel` types a short system prompt: \"You read receipts. Reply only in JSON with store, date, items and total.\" A faded \"Help with receipts\" line sits above it, crossed out."
+    },
+    {
+      "n": 9,
+      "narration": "Two: context and data. The model doesn't know your business, so you feed it the right information at the right time. If a customer asks about returns, your app finds your returns policy and hands it to the model along with the question. Now the answer comes from your real policy, not a guess. Pulling in relevant documents before the model answers has a name: retrieval-augmented generation, or RAG.",
+      "visuals": "Slot 2 fills: \"Context and data\". A `ChatBubble` asks about returns; a stack of documents appears, and the \"Returns policy\" page lights up and slides into the prompt. `TermCard`: \"RAG · look up relevant info first, then let the model answer with it.\""
+    },
+    {
+      "n": 10,
+      "narration": "Three: tools. You give the model safe ways to act, like searching the web, reading a file, or calling another app. The model asks to use a tool, your code runs it, and the result goes back to the model. You stay in control of what it's allowed to touch. When a model can plan steps and use tools on its own, people call it an agent.",
+      "visuals": "Slot 3 fills: \"Tools\". Small tool icons (search, file, calendar) connect to the core with lines; a request travels out to one tool, an amber \"your code\" gate opens, and the result travels back. `TermCard`: \"Agent · a model that plans steps and uses tools to finish a task.\""
+    },
+    {
+      "n": 11,
+      "narration": "Four: testing, which AI engineers call evaluation, or evals. Because the model can be wrong, you collect examples where you already know the right answer, and you check the model against them. Change a prompt, switch a model, or add a feature, then run the evals again. Now you know whether the change made things better or worse, instead of guessing.",
+      "visuals": "Slot 4 fills: \"Evals\". A checklist of example inputs with green checks and one red cross. A \"prompt changed\" tag appears and the checklist reruns."
+    },
+    {
+      "n": 12,
+      "narration": "Five: guardrails, cost and speed. Guardrails are the rules for what the model must never do, like share private data or answer outside its job. Then there's cost. Bigger models are often smarter but cost more, so you pick the smallest one that does the job well. And speed: nobody wants to stare at a spinner, so you keep users from waiting.",
+      "visuals": "Slot 5 fills: \"Guardrails, cost, speed\". A shield icon, a coin with three model sizes beside it (the smallest one that passes gets an amber check), and a stopwatch."
+    },
+    {
+      "n": 13,
+      "narration": "And six: the interface. The screen, button or chat window that real people use. It also has to handle the messy moments, like a slow answer or a wrong one, in a way that makes sense to the user. If it's confusing, nothing else matters.",
+      "visuals": "Slot 6 fills: \"Interface\". A simple app window appears in front of the whole system, briefly showing a \"Still working…\" state and a \"Check this one\" flag. The car outline is now complete."
+    },
+    {
+      "n": 14,
+      "narration": "Here's a real example. Say you want an app that turns photos of receipts into a spreadsheet. The user uploads a photo. The model reads it. Your instructions make it reply in a strict format. Your code checks that the items add up to the total. Anything that doesn't add up gets flagged for a person to check. Then it lands in the spreadsheet. Notice how small the model's part is. The model is one step. The engineering is everything around it.",
+      "visuals": "`FlowDiagram`: Receipt photo → Model reads it → Structured data → \"Totals add up?\" decision → yes: Spreadsheet / no: Flag for review. The model box is blue; every other box is amber."
+    },
+    {
+      "n": 15,
+      "narration": "There's a second meaning of AI engineering, and it's the one this channel is about: building software with AI tools. Coding agents like Claude Code can write and edit whole apps. The engineer's job shifts from typing every line to directing the work: planning, reviewing, testing, and deciding what ships. The AI writes fast. You make sure it writes the right thing.",
+      "visuals": "Split screen. Left: a figure typing every line (\"before\"). Right: a figure reviewing while code writes itself in a `CodePanel` (\"now\"). Amber highlight on the reviewer."
+    },
+    {
+      "n": 16,
+      "narration": "Do you need a PhD for this? No. You don't train models, so you don't need the math behind training. What helps most: basic programming, understanding APIs, writing clear instructions, a testing mindset, and knowing what problem you're solving for real users. If you've ever explained a task clearly to a coworker, you already have one of these skills.",
+      "visuals": "Five skill chips appear: \"Programming basics\", \"APIs\", \"Clear writing\", \"Testing mindset\", \"Product sense\". \"Clear writing\" glows amber at the last line."
+    },
+    {
+      "n": 17,
+      "narration": "So, let's recap. The model is the engine. The six parts are the car: instructions, context, tools, evals, guardrails, and the interface. And in one sentence: AI engineering is building reliable, useful products around AI models, and using AI tools to build them faster.",
+      "visuals": "The complete car outline with its six labelled amber parts, then a `Callout` with the one-sentence definition, typed out."
+    },
+    {
+      "n": 18,
+      "narration": "In the next video, I'll walk through the actual step-by-step process I use to build an app with AI tools. See you there.",
+      "visuals": "`Outro`: next-video card \"How I Build Apps With AI\" and subscribe reminder."
+    }
+  ]
+}

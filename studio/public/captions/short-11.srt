@@ -1,0 +1,33 @@
+1
+00:00:00,000 --> 00:00:04,480
+If something has to be right every time,
+don't ask the AI to do it.
+
+2
+00:00:04,530 --> 00:00:06,841
+Prices, totals, dates, math.
+
+3
+00:00:06,891 --> 00:00:08,590
+Do those in normal code.
+
+4
+00:00:08,640 --> 00:00:13,659
+Use the AI for the messy part, like
+reading a receipt photo, then let plain
+
+5
+00:00:13,709 --> 00:00:16,304
+code check that the numbers add up.
+
+6
+00:00:16,354 --> 00:00:18,925
+The AI proposes, the code checks.
+
+7
+00:00:18,975 --> 00:00:22,181
+That one habit prevents a lot of AI bugs.
+
+8
+00:00:22,231 --> 00:00:25,108
+More habits like this in my full video.

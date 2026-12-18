@@ -1,0 +1,76 @@
+{
+  "id": "video-05",
+  "title": "Same Input, Same Output? The Biggest Difference Between Code and AI",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Type two plus two into a calculator a thousand times, and you'll get four a thousand times. Ask an AI model the same question a thousand times, and you might get a thousand slightly different answers. That one difference changes how you build, test and trust anything with AI inside. In this video I'll show you why it happens, and five habits that keep it from biting you.",
+      "visuals": "Left: a calculator showing \"2 + 2 = 4\" stamping \"4\" over and over in a neat stack. Right: a chat bubble giving the same question three differently worded answers that fan out. Title: \"Same input, same output?\""
+    },
+    {
+      "n": 2,
+      "narration": "Normal code is deterministic. That's a fancy word for a simple idea: the same input always gives the same output. A function that adds tax to a price will add the same tax to the same price every time, today, tomorrow, on every computer. That's why software can run a bank. And it's why, when something breaks, you can run it again, watch the same mistake happen, and fix it.",
+      "visuals": "`TermCard` \"Deterministic · same input, same output, every time\". Then a function box `addTax(price)`: \"$10.00\" goes in, \"$10.80\" comes out, three times in a row, identical. A small bug icon gets caught on a replay loop labelled \"Run it again → same bug → fix\"."
+    },
+    {
+      "n": 3,
+      "narration": "An AI model works differently. It writes its answer one small piece at a time, called a token. At each step it doesn't have one fixed next word. It scores every possible next token, then picks one, with a bit of chance mixed in. Most of the time it picks a likely one. Sometimes it picks the second or third choice. And once it picks a different word, the rest of the answer can go a different way.",
+      "visuals": "A sentence builds token by token: \"The order was ___\". A probability bar list appears for the blank: \"delayed 52%\", \"late 31%\", \"shipped 9%\", \"lost 4%\" (tag: \"illustrative\"). A spinning pointer lands on \"late\" instead of \"delayed\", and the sentence branches into two different endings."
+    },
+    {
+      "n": 4,
+      "narration": "Here's what that looks like. Say you ask the same model the same thing three times: summarize this support ticket in one sentence. Often all three answers are correct, but each one is worded a little differently, and one might leave out the order number. Same input, three different outputs. In a chat, that's fine. In an app, it's something you have to plan for.",
+      "visuals": "One prompt card on the left (\"Summarize this ticket in one sentence\"), three answer cards on the right (mock-ups), each worded differently. The third is missing \"#48213\", and a red underline shows the gap. A \"mock-up\" tag in the corner."
+    },
+    {
+      "n": 5,
+      "narration": "You may have heard of a setting called temperature. It controls how much chance goes into each pick. Low temperature sticks to the most likely choices, so answers come out more consistent. High temperature takes more chances. Some APIs still let you set it, but some newer ones, including Anthropic's latest, have removed it and suggest steering with your instructions instead. And even at zero, answers could still vary a little. So you can't simply switch the randomness off.",
+      "visuals": "A temperature slider from \"Low · consistent\" to \"High · creative\". The probability bars from scene 3 sharpen when the slider moves left (the top choice grows) and flatten when it moves right. At \"removed it\", the slider greys out with a tag \"Removed in newer APIs\". At \"even at zero\", a small note: \"Even at 0: not 100% identical\"."
+    },
+    {
+      "n": 6,
+      "narration": "And honestly, you wouldn't want to switch it off everywhere. That bit of variety is why you can ask for five name ideas and get five different ones, or ask for a fresh version of a paragraph. The randomness is part of what makes these models useful. The job is to use it where it helps, and fence it in where it doesn't.",
+      "visuals": "Five name-idea chips pop out of the blue core in different colors. Then an amber fence draws around part of the frame labelled \"Exact stuff\", while the chips stay outside, labelled \"Creative stuff\"."
+    },
+    {
+      "n": 7,
+      "narration": "This changes testing completely. In normal code, a test says: given this input, expect exactly this output. If the answer changes its wording every run, that kind of test fails even when the answer is right. So AI engineers test differently. Instead of checking for exact words, you check what matters: does the summary include the order number, is it one sentence, is it polite. I'll go deep on this in the next video, on unit tests versus evals.",
+      "visuals": "Left: a classic test card `expect(summary).toBe(\"…\")` that flips red (\"Fails, but the answer was fine\"). Right: an eval checklist ticking green: \"Has order number\", \"One sentence\", \"Polite\". A small \"Next video\" tag."
+    },
+    {
+      "n": 8,
+      "narration": "So here are five habits that keep AI apps reliable. Habit one: let code do the exact work. If something must be right every time, like math, dates, prices or totals, do it in normal code, not in the model. Remember the receipt app from the first video? The AI reads the receipt, but plain code checks that the totals add up. The AI handles the messy part. The code handles the exact part.",
+      "visuals": "`LowerThird` \"Habit 1 · Let code do the exact work\". The receipt `FlowDiagram` from Video 1: a blue \"AI reads receipt\" box, then an amber \"Code checks totals\" box with a check mark. Chips \"Math\", \"Dates\", \"Prices\", \"Totals\" slide into the amber box."
+    },
+    {
+      "n": 9,
+      "narration": "Habit two: ask for a fixed shape. Instead of letting the model answer in free-form text, ask it to fill in a fixed format, like JSON with named fields: customer name, order number, problem. Many model APIs can enforce that format for you. The words inside can still vary, but your app always knows where to find each piece.",
+      "visuals": "`LowerThird` \"Habit 2 · Ask for a fixed shape\". A messy paragraph morphs into a `CodePanel` JSON object with `customer`, `order_number` and `problem` fields. Two runs side by side: different wording in the `problem` value, identical keys (keys highlighted amber)."
+    },
+    {
+      "n": 10,
+      "narration": "Habit three: check every answer before you use it. Is the order number there? Is it a real order? Is the date in the right format? If a check fails, ask again, or send it to a person. Because the model can answer differently the second time, a retry often fixes it. Treat every answer as a draft until your code says it passes.",
+      "visuals": "`LowerThird` \"Habit 3 · Check every answer\". An answer card passes through three gates: \"Order number?\", \"Real order?\", \"Date format?\". The second gate fails red, the arrow loops back \"Retry\", and the second pass goes green. A side path labelled \"Or: send to a person\"."
+    },
+    {
+      "n": 11,
+      "narration": "Habit four: save what happened. With normal code, you can recreate a bug by running it again. With AI, the weird answer might never happen again. So log the exact prompt, the answer, the model version, and the settings. Then when a user reports something strange, you can see exactly what the model saw and said. And pin your model version, because when a provider updates a model, the answers change too.",
+      "visuals": "`LowerThird` \"Habit 4 · Save what happened\". A log entry card fills in line by line: \"prompt\", \"answer\", \"model: …-2026-10\", \"settings\". Then a pin icon drops onto the model line with a tag \"Pinned\"."
+    },
+    {
+      "n": 12,
+      "narration": "And habit five: sometimes the right answer is no AI at all. If a task has one correct answer and a clear rule, like sorting a list or adding tax, normal code is faster, cheaper and always right. Use AI where the input is messy and human: reading, writing, summarizing, and understanding what someone meant.",
+      "visuals": "`LowerThird` \"Habit 5 · Sometimes, no AI\". Two columns: off-white \"Use code\" (\"Sorting\", \"Adding tax\", \"Clear rules\") and blue \"Use AI\" (\"Reading\", \"Writing\", \"Summarizing\", \"What someone meant\")."
+    },
+    {
+      "n": 13,
+      "narration": "So, same input, same output? For normal code, yes, every time. For AI, not quite, and that's by design. Use code for the exact parts. Ask for a fixed shape. Check every answer. Save what happened. And use AI where its flexibility actually helps.",
+      "visuals": "A recap `Callout` with five short lines appearing one by one, each with a small amber number."
+    },
+    {
+      "n": 14,
+      "narration": "Next, I'll show you how to test something that changes its answers: unit tests versus evals. Subscribe so you don't miss it.",
+      "visuals": "`Outro` with two cards: \"Unit Tests vs Evals\" (coming soon) and \"The Software Job Market Right Now\" (Video 4's thumbnail, already out)."
+    }
+  ]
+}

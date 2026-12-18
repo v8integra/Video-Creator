@@ -1,0 +1,13 @@
+{
+  "id": "short-10",
+  "title": "Teaser: same question, different answer",
+  "hook": "Same question. Different answer.",
+  "pointsTo": "Video 5",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "Ask a calculator two plus two, and you get four every single time. Ask an AI the same question twice, and you might get two different answers. That's not a bug. It's how these models work: they pick each word with a little bit of chance mixed in. And it changes everything about how you build and test apps with AI inside. Full breakdown in my next video.",
+      "visuals": "A calculator stamping \"4\", \"4\", \"4\" on the left; a chat bubble on the right giving two differently worded answers that split apart. A small die tumbles between them on \"a little bit of chance\"."
+    }
+  ]
+}

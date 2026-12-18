@@ -1,0 +1,13 @@
+{
+  "id": "short-21",
+  "title": "Let your AI say \"I don't know\"",
+  "hook": "Let your AI say I don't know",
+  "pointsTo": "Video 9",
+  "scenes": [
+    {
+      "n": 1,
+      "narration": "AI models often guess instead of admitting they don't know. OpenAI's research points to one reason: how models are scored. Like a multiple-choice test, a guess can earn points, and a blank never does. So give your model a way out. In your instructions, say: if the answer isn't in the documents, say you don't know. Anthropic's guide to reducing hallucinations recommends exactly this. Full video on my channel.",
+      "visuals": "A multiple-choice card: \"Guess → maybe a point\", \"Blank → zero\". Then an instruction card \"If it's not in the documents, say you don't know\", and an answer bubble (mock-up) \"I don't know. That isn't in our policy.\" with an amber check. Source tags: OpenAI, Sep 5, 2025; Anthropic docs."
+    }
+  ]
+}
