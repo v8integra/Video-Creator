@@ -5,16 +5,16 @@
 //   npm run upload-kit -- lesson-01 lesson-01-short-01 lesson-01-short-02
 import fs from 'node:fs';
 import path from 'node:path';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/night-classroom.json.
+const ch = await channelNamed('night-classroom');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const parent = briefsDir;
 const FPS = 30;
 const SCENE_PAD = 0.5;
-// Quiet beat before the first word of a long lesson (Shorts start on the hook). Must match LEAD_IN_SECONDS in src/templates/Lesson.tsx.
-const leadFor = (id) => (id.includes('-short-') ? 0 : Math.round(0.75 * 30) / 30);
 const timings = JSON.parse(fs.readFileSync(path.join(chSrc, 'script/timings.json'), 'utf8'));
 const stamp = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -38,7 +38,7 @@ function lessonKit(id) {
   const script = JSON.parse(fs.readFileSync(path.join(chSrc, 'script', `${id}.json`), 'utf8'));
   // Real start time of each part, from the voice clip lengths.
   const partStart = {};
-  let t = leadFor(id);
+  let t = ch.conv.leadSeconds(id);
   for (const s of timings[id]) {
     const scene = script.scenes.find((x) => x.n === s.n);
     if (partStart[scene.part] === undefined) partStart[scene.part] = t;

@@ -1,8 +1,7 @@
-// Joins narration that had to be generated in several parts (ElevenLabs caps the characters
-// per generation) into one file for import-voice.mjs. A short silence goes between parts, so
+// Joins narration that had to be generated in several parts into one file for import-voice.mjs. A short silence goes between parts, so
 // import-voice always finds a pause at the scene boundary where one part ends and the next begins.
 //
-//   node scripts/join-audio.mjs public/mcp_audio.wav public/mcp_part1.mp3 public/mcp_part2.mp3 …
+//   npm run join-audio -- public/whole.wav public/part1.wav public/part2.wav …
 //
 // The output is a 24 kHz mono WAV (the rate the pipeline uses), so nothing is re-encoded twice.
 // The input files are only read, never changed.
@@ -10,10 +9,8 @@ import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+import { studioRoot as root } from './lib/channels.mjs';
+
 const GAP = 0.8; // seconds of silence between parts
 
 const [out, ...inputs] = process.argv.slice(2);

@@ -1,24 +1,17 @@
 // Synthesizes an original ambient pad as the music bed: slow sustained chords,
 // no melody, no samples, so it's royalty-free by construction.
 //
-//   npm run music -- video-01   -> public/audio/music/video-01.wav (exact video length)
+//   npm run music -- lesson-03   -> public/audio/music/lesson-03.wav (exact video length)
 //
+// Every video and every Short needs its music file before finalize.
 // To use a real track instead, replace that file (same name, any length; it fades out at the end).
+// Video length = scene clips + scene pads + the channel's lead-in and end hold (conventions.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
+import { channelFor, FPS, SCENE_PAD, studioRoot as root } from './lib/channels.mjs';
 import { writeWav } from './wav.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
 const RATE = 22050;
-const FPS = 30;
-const SCENE_PAD = 0.5;
-// Seconds held after the last scene; must match Root.tsx (long videos) and SHORT_END (Shorts).
-const holdFor = (id) => (id.includes('-short-') ? 2.5 : 10);
-// Quiet beat before the first word of a long lesson (Shorts start on the hook). Must match LEAD_IN_SECONDS in src/templates/Lesson.tsx.
-const leadFor = (id) => (id.includes('-short-') ? 0 : Math.round(0.75 * 30) / 30);
 
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 // A calm I–vi–IV–V-ish cycle in D, voiced low and close.
@@ -67,11 +60,12 @@ function synth(seconds) {
   return out;
 }
 
-const timings = JSON.parse(fs.readFileSync(path.join(chSrc, 'script/timings.json'), 'utf8'));
 for (const id of process.argv.slice(2)) {
+  const ch = await channelFor(id);
+  const timings = JSON.parse(fs.readFileSync(ch.timingsFile, 'utf8'));
   const scenes = timings[id];
   if (!scenes) throw new Error(`No voice timings for ${id}`);
-  const frames = scenes.reduce((a, s) => a + Math.ceil((s.seconds + SCENE_PAD) * FPS), 0) + holdFor(id) * FPS + Math.round(leadFor(id) * FPS);
+  const frames = scenes.reduce((a, s) => a + Math.ceil((s.seconds + SCENE_PAD) * FPS), 0) + ch.conv.holdSeconds(id) * FPS + ch.conv.leadFrames(id);
   const seconds = frames / FPS;
   const file = path.join(root, 'public', 'audio', 'music', `${id}.wav`);
   fs.mkdirSync(path.dirname(file), { recursive: true });

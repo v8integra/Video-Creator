@@ -1,12 +1,15 @@
-// Imports narration generated outside the pipeline (on The Night Classroom: one voice-bench WAV per
-// lesson or Short) and produces exactly what `npm run voice` would: one WAV per scene under
-// public/audio/<sub>/ and the scene + sentence timings in src/script/timings.json, so
+// Imports one narration file per video or Short (the voice-bench WAV; npm run voice-bench runs
+// this for you) and produces exactly what `npm run voice` would: one WAV per scene under
+// public/audio/<sub>/ and the scene + sentence timings in the channel's script/timings.json, so
 // captions, music, SceneTimeline and finalize work unchanged.
 //
-//   node scripts/import-voice.mjs video-10 public/video10_eleven_labs.mp3
-//   node scripts/import-voice.mjs short-23 public/short23_eleven_labs.mp3
+//   npm run import-voice -- lesson-03 public/audio/source/lesson-03.wav
+//   npm run import-voice -- special-agents public/agents-special.wav
 //
-// How it splits: Whisper (whisper/, copied from ai-eng-series, where `npm run record -- setup-whisper` set it up) gives word
+// The channel, its audio folder name (conventions.mjs audioSub) and its paragraph-gap setting
+// (channels/<channel>.json voice.paraGap) come from the id.
+//
+// How it splits: Whisper (whisper/, set up by `npm run v8:record -- setup-whisper`) gives word
 // times, which are aligned to the script's words. Each sentence's start and end are snapped to
 // the nearest real pause in the audio, and each scene is cut in the middle of the pause between
 // its last sentence and the next scene's first. If a scene boundary has no pause, it stops
@@ -15,13 +18,10 @@ import { execSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { channelFor, studioRoot as root } from './lib/channels.mjs';
 import { sentences } from './sentences.mjs';
 import { readWav, writeWav } from './wav.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
 const RATE = 24000; // same rate voice.mjs writes
 const FRAME = 0.01; // silence analysis window, seconds
 const SIL_DB = -40;
@@ -30,10 +30,11 @@ const SNAP = Number(process.env.SNAP ?? 0.6); // widen (SNAP=0.9) if Whisper dri
 
 const [id, input] = process.argv.slice(2);
 if (!id || !input) {
-  console.log('Usage: node scripts/import-voice.mjs <video-10|short-23 …> <audio file>');
+  console.log('Usage: npm run import-voice -- <id> <audio file>');
   process.exit(1);
 }
-const script = JSON.parse(fs.readFileSync(path.join(chSrc, 'script', `${id}.json`), 'utf8'));
+const ch = await channelFor(id);
+const script = JSON.parse(fs.readFileSync(path.join(ch.scriptDir, `${id}.json`), 'utf8'));
 const src = path.resolve(root, input);
 
 // ---------- decode ----------
@@ -63,6 +64,23 @@ for (let f = 0; f * hop < samples.length; f++) {
 }
 if (runStart !== null && duration - runStart >= MIN_SIL) silences.push({ start: runStart, end: duration });
 
+// PARA_GAP (default: the channel's voice.paraGap; 0 turns it off). With 0.6 the audio came from voice-bench, which puts exact digital silence between
+// paragraphs (0.8 s) and shorter silence inside them (0.35 s). Scene cuts then go in those
+// runs of true zeros, in order, instead of where Whisper heard the switch (Whisper can drift
+// a whole sentence across a scene boundary).
+const PARA_GAP = Number(process.env.PARA_GAP ?? ch.voice.paraGap ?? 0);
+const forced = [];
+if (PARA_GAP) {
+  let z = null;
+  for (let i = 0; i <= samples.length; i++) {
+    if (i < samples.length && samples[i] === 0) z ??= i;
+    else if (z !== null) {
+      if ((i - z) / RATE >= PARA_GAP && z > 0 && i < samples.length) forced.push({ start: z / RATE, end: i / RATE });
+      z = null;
+    }
+  }
+}
+
 // ---------- whisper word times ----------
 ffmpeg(`-y -i "${src}" -ac 1 -ar 16000 -c:a pcm_s16le "${tmp}.wav"`);
 const model = fs.readFileSync(path.join(root, 'whisper/model.txt'), 'utf8').trim();
@@ -85,6 +103,7 @@ const words = [];
 for (const [si, sc] of scenes.entries())
   for (const [ti, s] of sc.sentences.entries()) for (const raw of s.text.split(/\s+/)) for (const part of raw.split('-')) if (norm(part)) words.push({ si, ti, word: norm(part) });
 
+if (PARA_GAP && forced.length !== scenes.length - 1) throw new Error(`PARA_GAP: found ${forced.length} paragraph gaps, expected ${scenes.length - 1}`);
 const n = words.length;
 const m = heard.length;
 const score = Array.from({ length: n + 1 }, () => new Int32Array(m + 1));
@@ -139,9 +158,12 @@ for (let i = 0; i < flat.length - 1; i++) {
   const newScene = b.si !== a.si;
   // Inside a scene, a pause that starts after the next sentence's first word was heard belongs
   // further on (often to the next scene boundary), so don't let this boundary take it.
-  const gap = silences.filter((x) => x.start >= floor && x.end > lo && x.start < hi && (newScene || x.start <= b.first.to)).sort((p, q) => cost(p) - cost(q))[0];
+  const sceneEnd = PARA_GAP ? (forced[a.si]?.start ?? duration) : Infinity;
+  const gap = PARA_GAP && newScene
+    ? forced[a.si]
+    : silences.filter((x) => x.start >= floor && x.end <= sceneEnd && x.end > lo && x.start < hi && (newScene || x.start <= b.first.to)).sort((p, q) => cost(p) - cost(q))[0];
   if (!gap && newScene) throw new Error(`No pause found between scene ${scenes[a.si].n} and ${scenes[b.si].n} (${lo.toFixed(2)}–${hi.toFixed(2)} s). Check the audio before splitting.`);
-  const at = Math.max(floor + 0.05, heardAt);
+  const at = Math.min(Math.max(floor + 0.05, heardAt), sceneEnd - 0.05);
   const [end, start] = gap ? [gap.start, gap.end] : [at, at];
   if (!gap) console.log(`  CHECK no pause before: "${b.text}"`);
   a.end = end;
@@ -158,8 +180,8 @@ function trimBounds(a, b, threshold = 0.01) {
   const pad = Math.round(RATE * 0.04);
   return [Math.max(0, a - pad), Math.min(samples.length, b + pad)];
 }
-const sub = id; // same folder names as voice.mjs: public/audio/lesson-01, public/audio/lesson-01-short-01
-const timingsFile = path.join(chSrc, 'script/timings.json');
+const sub = ch.conv.audioSub(id);
+const timingsFile = ch.timingsFile;
 const timings = JSON.parse(fs.readFileSync(timingsFile, 'utf8'));
 timings[id] = [];
 for (const [k, sc] of scenes.entries()) {

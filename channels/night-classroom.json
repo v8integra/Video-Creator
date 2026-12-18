@@ -1,0 +1,42 @@
+{
+  "id": "night-classroom",
+  "name": "The Night Classroom",
+  "spokenName": "The Night Classroom",
+  "about": "Math, science and coding taught to adults, in long series from the basics to in depth. Never talks down; explains the why.",
+  "idPattern": "^lesson-\\d+",
+  "compositionPattern": "^Lesson\\d+",
+  "npmPrefix": "ntc",
+  "studio": {
+    "src": "studio/src/channels/night-classroom",
+    "conventions": "studio/scripts/night-classroom/conventions.mjs",
+    "voiceConfig": "studio/voice.config.night-classroom.json"
+  },
+  "briefsDir": "../The-Night-Classroom",
+  "voice": {
+    "engine": "voice-bench",
+    "reference": "myvoice",
+    "projectPrefix": "ntc-",
+    "paraGap": 0
+  },
+  "wordsPerMinute": 193,
+  "outputFolder": "%USERPROFILE%\\Desktop\\YouTubeVideos\\LearnToCode - Series",
+  "schedule": {
+    "workbook": null,
+    "sheet": null,
+    "readOnly": true,
+    "note": "The planned 'Learn to Code 2027' workbook doesn't exist yet; the lesson list is in The-Night-Classroom\\learn-to-code-2027-plan-v1-draft.md."
+  },
+  "disclosure": {
+    "narration": "Narration: my own voice, cloned with AI (voice-bench with Qwen3-TTS, run locally).",
+    "studioAnswers": "No to all four AI-use questions (cloning your own voice for a voice-over needs no disclosure)."
+  },
+  "uploadDefaults": {
+    "madeForKids": false,
+    "shortsRelatedVideo": "the lesson it comes from"
+  },
+  "brand": {
+    "series": "Learn to Code for 2027",
+    "palette": { "bg": "#0F172A", "concept": "#2DD4BF", "action": "#FBBF24", "ai": "#4F8CFF", "warning": "#F87171", "text": "#F1F5F9" },
+    "notes": "Neutral channel brand; each series gets its own accent on the same slate base."
+  }
+}

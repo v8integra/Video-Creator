@@ -8,12 +8,14 @@
 //        ({ fps, lines: { <id>: { seconds, mouth: [0..1 per frame] } } })
 import fs from 'node:fs';
 import path from 'node:path';
-import { readWav, writeWav } from './wav.mjs';
+import { readWav, writeWav } from '../wav.mjs';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/v8developing.json.
+const ch = await channelNamed('v8developing');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const FPS = 30;
 const config = JSON.parse(fs.readFileSync(path.join(root, 'voice.config.v8developing.json'), 'utf8'));
 const lines = JSON.parse(fs.readFileSync(path.join(chSrc, 'avatar', 'proto-lines.json'), 'utf8'));

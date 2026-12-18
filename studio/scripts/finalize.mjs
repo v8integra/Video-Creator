@@ -3,17 +3,15 @@
 //   2. two-pass loudness normalization to YouTube's level (-14 LUFS, -1.5 dBTP), video untouched
 //   3. writes out/<id>/<id>.mp4 and copies the captions to out/<id>/<id>.srt
 //
-//   npm run finalize -- video-01
+//   npm run finalize -- lesson-03 special-agents
+//
+// The composition comes from the id's channel (conventions.mjs compositionFor). Shorts get no
+// .srt (their captions are burned in). Read the loudness lines in the log, not just "done".
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { channelFor, studioRoot as root } from './lib/channels.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
-// lesson-01 -> Lesson01, lesson-01-short-02 -> Lesson01Short02
-const compositionFor = (id) => id.split('-').map((p) => (/^\d+$/.test(p) ? p : p[0].toUpperCase() + p.slice(1))).join('');
 const TARGET = 'I=-14:TP=-1.5:LRA=11';
 
 const run = (cmd) => execSync(cmd, { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 1 << 26 }).toString();
@@ -29,7 +27,8 @@ const measure = (file) => {
 };
 
 for (const id of process.argv.slice(2)) {
-  const comp = compositionFor(id);
+  const ch = await channelFor(id);
+  const comp = ch.conv.compositionFor(id);
   fs.mkdirSync(path.join(root, 'out', id), { recursive: true });
   const raw = `out/${id}/${id}-raw.mp4`;
   const final = `out/${id}/${id}.mp4`;
@@ -71,7 +70,7 @@ for (const id of process.argv.slice(2)) {
   }
 
   // Shorts have captions burned in, so only long videos get a separate .srt.
-  const srt = id.includes('-short-') ? '' : path.join(root, 'public', 'captions', `${id}.srt`);
+  const srt = ch.conv.isShort(id) ? '' : path.join(root, 'public', 'captions', `${id}.srt`);
   if (srt && fs.existsSync(srt)) fs.copyFileSync(srt, path.join(root, 'out', id, `${id}.srt`));
   fs.rmSync(path.join(root, raw));
   console.log(`${id}: done -> ${final}${srt && fs.existsSync(srt) ? ` and out/${id}/${id}.srt` : ''}`);

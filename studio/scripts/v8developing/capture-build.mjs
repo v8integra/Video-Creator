@@ -10,13 +10,15 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
 const [id, projectDir, shotsFile] = process.argv.slice(2);
 if (!shotsFile) throw new Error('usage: capture-build.mjs <episode-id> <project-dir> <shots.mjs>');
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/v8developing.json.
+const ch = await channelNamed('v8developing');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const demoReel = path.resolve(root, '../../DemoReel');
 const req = createRequire(path.join(demoReel, 'package.json'));
 const { chromium } = req('playwright-core');

@@ -6,12 +6,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { spawnSync } from 'node:child_process';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
 const [id, video] = process.argv.slice(2);
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/v8developing.json.
+const ch = await channelNamed('v8developing');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const ffmpeg = createRequire(path.join(root, '../../DemoReel/package.json'))('ffmpeg-static');
 const W = 96;
 const H = 54;

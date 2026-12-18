@@ -1,29 +1,24 @@
-// Voiceover with Kokoro TTS, run locally on the CPU.
+// TIMING DRAFT ONLY: Kokoro TTS, run locally on the CPU. Never publish this audio; the real
+// narration is the user's voice clone (npm run voice-bench). Use it before the real voice exists,
+// to time scenes while building visuals.
 //
-//   npm run voice -- audition                 four candidate voices reading Video 1, scene 3
-//   npm run voice -- video-01 [video-02 …]    one clip per scene + src/script/timings.json
-//   npm run voice -- all                      every video and Short
-//   npm run voice -- video-01 --speed=0.9     a comparison take at another speed; saved
-//                                             separately (audio/v01-speed090, timings key "video-01@0.9")
+//   npm run voice -- lesson-04 [lesson-04-short-01 …]   one clip per scene + the channel's script/timings.json
+//   npm run voice -- all --channel=ntc                  every video and Short of a channel
+//   npm run voice -- lesson-04 --speed=0.9              a comparison take at another speed; saved
+//                                                       separately (timings key "lesson-04@0.9")
+//   --force                                             overwrite even though a voice-bench take exists
 //
-// The voice is read from voice.config.json. Clips are cached by text+voice+speed,
-// so re-running only regenerates scenes whose narration changed.
+// The Kokoro voice, speed and pronounce map come from the channel's voice.config.<channel>.json.
+// Clips are cached by text+voice+speed, so re-running only regenerates scenes whose narration changed.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { channelArg, channelFor, channelNamed, studioRoot as root } from './lib/channels.mjs';
 import { readWav, writeWav } from './wav.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
-const scriptDir = path.join(chSrc, 'script');
-const audioDir = path.join(root, 'public', 'audio');
 const cacheDir = path.join(root, '.voice-cache');
-const config = JSON.parse(fs.readFileSync(path.join(root, 'voice.config.night-classroom.json'), 'utf8'));
 
 const SENTENCE_GAP = 0.28; // seconds of silence between sentences inside a scene
-const AUDITION_VOICES = ['af_heart', 'af_bella', 'am_michael', 'bf_emma'];
 
 let tts;
 async function engine() {
@@ -36,7 +31,7 @@ async function engine() {
 }
 
 /** Applies the pronunciation map, longest keys first, so "APIs" wins over "API". */
-export function spokenForm(text) {
+export function spokenForm(text, config) {
   let out = text;
   const keys = Object.keys(config.pronounce).sort((a, b) => b.length - a.length);
   for (const k of keys) {
@@ -71,9 +66,9 @@ function normalize(samples) {
   return samples.map((s) => s * gain);
 }
 
-async function sentenceClip(text, voice, speed) {
+async function sentenceClip(text, voice, speed, config) {
   fs.mkdirSync(cacheDir, { recursive: true });
-  const spoken = spokenForm(text);
+  const spoken = spokenForm(text, config);
   const key = crypto.createHash('sha1').update(`${voice}|${speed}|${spoken}`).digest('hex').slice(0, 16);
   const file = path.join(cacheDir, `${key}.wav`);
   if (!fs.existsSync(file)) {
@@ -89,13 +84,13 @@ async function sentenceClip(text, voice, speed) {
  * Renders one scene's narration to a single WAV. Returns its length in seconds and
  * where each sentence starts and ends inside it (used for captions).
  */
-async function sceneClip(text, voice, speed, outFile) {
+async function sceneClip(text, voice, speed, outFile, config) {
   const parts = [];
   const spans = [];
   let rate = 24000;
   let cursor = 0;
   for (const s of sentences(text)) {
-    const clip = await sentenceClip(s, voice, speed);
+    const clip = await sentenceClip(s, voice, speed, config);
     rate = clip.rate;
     const gap = Math.round(SENTENCE_GAP * rate);
     spans.push({ text: s, start: Number((cursor / rate).toFixed(3)), end: Number(((cursor + clip.samples.length) / rate).toFixed(3)) });
@@ -115,46 +110,42 @@ async function sceneClip(text, voice, speed, outFile) {
   return { seconds: total / rate, sentences: spans };
 }
 
-const loadScript = (id) => JSON.parse(fs.readFileSync(path.join(scriptDir, `${id}.json`), 'utf8'));
-
-async function audition() {
-  const scene = loadScript('video-01').scenes[2];
-  for (const voice of AUDITION_VOICES) {
-    console.log(`audition: ${voice}`);
-    const { seconds: secs } = await sceneClip(scene.narration, voice, config.speed, path.join(audioDir, 'audition', `${voice}.wav`));
-    console.log(`  -> public/audio/audition/${voice}.wav (${secs.toFixed(1)} s)`);
-  }
-}
-
-async function build(ids, speedOverride) {
-  const speed = speedOverride ?? config.speed;
-  const variant = speedOverride === undefined ? '' : `-speed${String(Math.round(speedOverride * 100)).padStart(3, '0')}`;
-  if (!config.voice) throw new Error('Pick a voice first: set "voice" in voice.config.json after the audition.');
-  const timingsFile = path.join(scriptDir, 'timings.json');
-  const timings = fs.existsSync(timingsFile) ? JSON.parse(fs.readFileSync(timingsFile, 'utf8')) : {};
+async function build(ids, speedOverride, force) {
   for (const id of ids) {
-    const s = loadScript(id);
-    console.log(`${id}: ${s.title}`);
-    const sub = id + variant;
+    const ch = await channelFor(id);
+    const config = ch.voiceConfig;
+    const speed = speedOverride ?? config.speed;
+    const variant = speedOverride === undefined ? '' : `-speed${String(Math.round(speedOverride * 100)).padStart(3, '0')}`;
+    if (!config.voice) throw new Error(`Set a Kokoro "voice" in ${path.basename(ch.voiceConfigFile)}.`);
+    if (!variant && !force && fs.existsSync(path.join(root, 'public/audio/source', `${id}.wav`))) {
+      throw new Error(`${id} already has a voice-bench take (public/audio/source/${id}.wav). A Kokoro draft would replace its scene clips and timings. Use --force if you really mean it.`);
+    }
+    const timings = fs.existsSync(ch.timingsFile) ? JSON.parse(fs.readFileSync(ch.timingsFile, 'utf8')) : {};
+    const s = JSON.parse(fs.readFileSync(path.join(ch.scriptDir, `${id}.json`), 'utf8'));
+    console.log(`${id}: ${s.title} (Kokoro timing draft, not for publishing)`);
+    const sub = ch.conv.audioSub(id) + variant;
     const key = speedOverride === undefined ? id : `${id}@${speed}`;
     timings[key] = [];
     for (const scene of s.scenes) {
       const rel = `audio/${sub}/s${String(scene.n).padStart(2, '0')}.wav`;
-      const { seconds, sentences: spans } = await sceneClip(scene.narration, config.voice, speed, path.join(root, 'public', rel));
+      const { seconds, sentences: spans } = await sceneClip(scene.narration, config.voice, speed, path.join(root, 'public', rel), config);
       timings[key].push({ n: scene.n, file: rel, seconds: Number(seconds.toFixed(3)), sentences: spans });
     }
     const total = timings[key].reduce((a, t) => a + t.seconds, 0);
     console.log(`  total narration ${Math.floor(total / 60)}:${String(Math.round(total % 60)).padStart(2, '0')}`);
+    fs.writeFileSync(ch.timingsFile, JSON.stringify(timings, null, 2) + '\n');
   }
-  fs.writeFileSync(timingsFile, JSON.stringify(timings, null, 2) + '\n');
 }
 
 const speedFlag = process.argv.find((a) => a.startsWith('--speed='));
 const speedOverride = speedFlag ? Number(speedFlag.split('=')[1]) : undefined;
+const force = process.argv.includes('--force');
 const args = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-if (args[0] === 'audition') await audition();
-else if (args[0] === 'all') {
-  const ids = fs.readdirSync(scriptDir).filter((f) => /^lesson-\d+(-short-\d+)?\.json$/.test(f)).map((f) => f.replace('.json', ''));
-  await build(ids.sort(), speedOverride);
-} else if (args.length) await build(args, speedOverride);
-else console.log('Usage: npm run voice -- all | lesson-01 [lesson-01-short-01 …]');
+if (args[0] === 'all') {
+  const name = channelArg(process.argv);
+  if (!name) throw new Error('npm run voice -- all needs --channel=<v8|ntc>');
+  const ch = await channelNamed(name);
+  const ids = fs.readdirSync(ch.scriptDir).filter((f) => f.endsWith('.json') && f !== 'timings.json' && !f.startsWith('timings') && new RegExp(ch.idPattern).test(f)).map((f) => f.replace('.json', ''));
+  await build(ids.sort(), speedOverride, force);
+} else if (args.length) await build(args, speedOverride, force);
+else console.log('Usage: npm run voice -- lesson-04 [lesson-04-short-01 …] | all --channel=ntc  (Kokoro timing draft)');

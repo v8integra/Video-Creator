@@ -1,37 +1,29 @@
-// Voices lessons and Shorts in your own cloned voice with voice-bench (Qwen3-TTS, run locally),
-// then imports the result into the pipeline, the same flow the AI Engineering specials used,
-// in one command:
+// Voices videos and Shorts of either channel in the user's own cloned voice with voice-bench
+// (Qwen3-TTS, run locally on the GPU), then imports the result into the pipeline, in one command:
 //
-//   npm run voice-bench -- lesson-01 --preview                  only show how voice-bench will read it
-//   npm run voice-bench -- lesson-01 lesson-01-short-01         write, generate and import
-//   npm run voice-bench -- lesson-01 --import                   import an existing take again
-//   npm run voice-bench -- lesson-01 --redo=4,9                 new takes for those chunks, then import
+//   npm run voice-bench -- lesson-04 --preview                  only show how voice-bench will read it
+//   npm run voice-bench -- lesson-04 lesson-04-short-01         write, generate and import
+//   npm run voice-bench -- lesson-04 --import                   import an existing take again
+//   npm run voice-bench -- lesson-04 --redo=4,9                 new takes for those chunks, then import
 //
 // Per id it:
-//   1. writes <voice-bench>\scripts_in\ntc-<id>.txt from src/script/<id>.json: one paragraph per
-//      scene (voice-bench leaves a longer pause between paragraphs, so import-voice finds every
-//      scene boundary), word for word. Spoken spellings belong in voice-bench's lexicon.txt.
-//   2. runs narrate.ps1 with your voice reference (only changed chunks are regenerated).
-//   3. copies projects\ntc-<id>\ntc-<id>.wav to public/audio/source/<id>.wav and runs
-//      import-voice, which writes the scene clips and src/script/timings.json.
+//   1. writes voice\scripts_in\<prefix><id>.txt from the channel's script/<id>.json: one paragraph
+//      per scene (voice-bench leaves a longer pause between paragraphs, so import-voice finds every
+//      scene boundary), word for word, plus [pause N] lines from the channel's voice config
+//      (voiceBench.pauses). Spoken spellings belong in voice\lexicon.txt, never in the brief.
+//   2. runs narrate.ps1 with the channel's voice reference (only changed chunks are regenerated).
+//   3. checks for abrupt endings, copies projects\<prefix><id>\<prefix><id>.wav to
+//      public/audio/source/<id>.wav, backs up timings.json and runs import-voice.
 //
-// The "ntc-" prefix keeps these apart from the AI Engineering projects in voice-bench.
-// Settings: VOICE_BENCH (default: %USERPROFILE%\voice-bench) and VOICE (default: myvoice).
+// The engine is Video-Creator's own voice\ folder. Prefix and reference come from channels/<channel>.json
+// (voice.projectPrefix, voice.reference). Overrides: VOICE_BENCH (engine folder) and VOICE (reference).
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import { channelFor, repoRoot, studioRoot as root } from './lib/channels.mjs';
 import { readWav } from './wav.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
-const bench = process.env.VOICE_BENCH ?? path.join(os.homedir(), 'voice-bench');
-const voice = process.env.VOICE ?? 'myvoice';
-// Forced pauses (voice.config.json → voiceBench.pauses): { id, after, seconds }. A [pause N] line
-// after that sentence makes voice-bench end the chunk there and insert real silence.
-const pauses = JSON.parse(fs.readFileSync(path.join(root, 'voice.config.night-classroom.json'), 'utf8')).voiceBench?.pauses ?? [];
+const bench = process.env.VOICE_BENCH ?? path.join(repoRoot, 'voice');
 
 const args = process.argv.slice(2);
 const ids = args.filter((a) => !a.startsWith('--'));
@@ -39,11 +31,10 @@ const preview = args.includes('--preview');
 const importOnly = args.includes('--import');
 const redo = args.find((a) => a.startsWith('--redo='))?.split('=')[1];
 if (!ids.length) {
-  console.log('Usage: npm run voice-bench -- lesson-01 [lesson-01-short-01 …] [--preview | --import | --redo=4,9]');
+  console.log('Usage: npm run voice-bench -- lesson-04 [lesson-04-short-01 …] [--preview | --import | --redo=4,9]');
   process.exit(1);
 }
 if (!fs.existsSync(path.join(bench, 'narrate.ps1'))) throw new Error(`voice-bench not found at ${bench}. Set VOICE_BENCH.`);
-if (!fs.existsSync(path.join(bench, 'refs', `${voice}.wav`))) throw new Error(`No voice reference ${voice}.wav in ${bench}\\refs. Set VOICE.`);
 
 const run = (cmd, argv, cwd) => {
   const r = spawnSync(cmd, argv, { cwd, stdio: 'inherit' });
@@ -51,15 +42,21 @@ const run = (cmd, argv, cwd) => {
 };
 
 for (const id of ids) {
-  const scriptFile = path.join(chSrc, 'script', `${id}.json`);
+  const ch = await channelFor(id);
+  const voice = process.env.VOICE ?? ch.voice.reference;
+  if (!fs.existsSync(path.join(bench, 'refs', `${voice}.wav`))) throw new Error(`No voice reference ${voice}.wav in ${bench}\\refs. Set VOICE.`);
+  // Forced pauses (voiceBench.pauses in the channel's voice config): { id, after, seconds }. A [pause N]
+  // line after that sentence makes voice-bench end the chunk there and insert real silence.
+  const pauses = ch.voiceConfig.voiceBench?.pauses ?? [];
+  const scriptFile = path.join(ch.scriptDir, `${id}.json`);
   if (!fs.existsSync(scriptFile)) throw new Error(`No script for ${id}. Run: npm run script`);
   const script = JSON.parse(fs.readFileSync(scriptFile, 'utf8'));
-  const name = `ntc-${id}`;
+  const name = `${ch.voice.projectPrefix}${id}`;
 
   // 1. narration file
   if (!importOnly) {
     const header = [
-      `// The Night Classroom · ${id} · ${script.title}. Narration for voice-bench.`,
+      `// ${ch.name} · ${id} · ${script.title}. Narration for voice-bench.`,
       `// Generated by npm run voice-bench from src/script/${id}.json. Edit the brief, not this file.`,
       '// One paragraph per scene. Spoken spellings go in lexicon.txt.',
       '',
@@ -118,7 +115,6 @@ for (const id of ids) {
   const dest = path.join(root, 'public/audio/source', `${id}.wav`);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(wav, dest);
-  const timings = path.join(chSrc, 'script/timings.json');
-  fs.copyFileSync(timings, path.join(chSrc, 'script/timings.backup.json'));
+  fs.copyFileSync(ch.timingsFile, path.join(ch.scriptDir, 'timings.backup.json'));
   run(process.execPath, ['scripts/import-voice.mjs', id, path.relative(root, dest)], root);
 }

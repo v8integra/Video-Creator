@@ -23,13 +23,15 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { sentences, sentenceKey } from './sentences.mjs';
-import { readWav, writeWav } from './wav.mjs';
+import { sentences, sentenceKey } from '../sentences.mjs';
+import { readWav, writeWav } from '../wav.mjs';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/v8developing.json.
+const ch = await channelNamed('v8developing');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const scriptDir = path.join(chSrc, 'script');
 const recDir = path.join(root, 'recordings');
 const config = JSON.parse(fs.readFileSync(path.join(root, 'voice.config.v8developing.json'), 'utf8'));

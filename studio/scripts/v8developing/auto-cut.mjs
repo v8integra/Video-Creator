@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { execFileSync, spawnSync } from 'node:child_process';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
 const WORK_TARGET = 8;
 const READ = 10;
@@ -25,10 +26,11 @@ const STILL_MAX = 0.6;
 const [id, video, sessionFile] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const render = process.argv.includes('--render');
 if (!sessionFile) throw new Error('usage: auto-cut.mjs <episode-id> <recording.mp4> <session.jsonl> [--render]');
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/v8developing.json.
+const ch = await channelNamed('v8developing');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const req = createRequire(path.join(root, '../../DemoReel/package.json'));
 const ffmpeg = req('ffmpeg-static');
 

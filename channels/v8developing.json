@@ -1,0 +1,41 @@
+{
+  "id": "v8developing",
+  "name": "V8developing",
+  "spokenName": "V eight developing",
+  "about": "AI Engineering: explainers, weekly From Zero specials, and build-alongs with Claude Code.",
+  "idPattern": "^(video|short|build|special)-",
+  "compositionPattern": ".",
+  "npmPrefix": "v8",
+  "studio": {
+    "src": "studio/src/channels/v8developing",
+    "conventions": "studio/scripts/v8developing/conventions.mjs",
+    "voiceConfig": "studio/voice.config.v8developing.json"
+  },
+  "briefsDir": "../AI-Video-Series",
+  "voice": {
+    "engine": "voice-bench",
+    "reference": "myvoice",
+    "projectPrefix": "v8-",
+    "paraGap": 0.6
+  },
+  "wordsPerMinute": 193,
+  "outputFolder": "%USERPROFILE%\\Desktop\\YouTubeVideos\\AI-Video-Series",
+  "schedule": {
+    "workbook": "../AI-Video-Series/YouTube Video List — AI Engineering Series.xlsx",
+    "sheet": "AI Engineering",
+    "readOnly": true,
+    "note": "Dates are Excel serials (base 1899-12-30). Never written by the app."
+  },
+  "disclosure": {
+    "narration": "Narration: my own voice, cloned with AI (voice-bench with Qwen3-TTS, run locally).",
+    "studioAnswers": "No to all four AI-use questions (cloning your own voice for a voice-over needs no disclosure)."
+  },
+  "uploadDefaults": {
+    "madeForKids": false,
+    "shortsRelatedVideo": "the long video it comes from"
+  },
+  "brand": {
+    "palette": { "bg": "#0B1020", "ai": "#4F8CFF", "human": "#FFB547", "success": "#3DDC97", "warning": "#FF5C7A", "text": "#E8ECF5" },
+    "notes": "Each special has its own accent (Agents: violet #A78BFA)."
+  }
+}

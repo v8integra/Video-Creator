@@ -2,25 +2,16 @@
 // every word is spelled exactly as written (CLAUDE.md, RAG, evals…) with no
 // speech-to-text guessing.
 //
-//   npm run captions -- video-01     -> public/captions/video-01.srt and .json
+//   npm run captions -- lesson-03 special-agents   -> public/captions/<id>.srt, and words/<id>.json in the channel's script folder
 //
 // Within a sentence, time is shared out by character count, which tracks speech
-// closely enough for captions.
+// closely enough for captions. The channel (and its timings and lead-in) comes from the id.
 import fs from 'node:fs';
 import path from 'node:path';
+import { channelFor, FPS, SCENE_PAD, studioRoot as root } from './lib/channels.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/night-classroom');
-const briefsDir = path.resolve(root, '../../The-Night-Classroom');
-const FPS = 30;
-const SCENE_PAD = 0.5; // must match SCENE_PAD_SECONDS in src/script/load.ts
-// Quiet beat before the first word of a long lesson (Shorts start on the hook). Must match LEAD_IN_SECONDS in src/templates/Lesson.tsx.
-const leadFor = (id) => (id.includes('-short-') ? 0 : Math.round(0.75 * 30) / 30);
 const MAX_LINE = 42;
 const MAX_LINES = 2;
-
-const timings = JSON.parse(fs.readFileSync(path.join(chSrc, 'script/timings.json'), 'utf8'));
 
 /** Splits a sentence into caption chunks of at most two lines of ~42 characters. */
 function chunk(sentence) {
@@ -62,11 +53,11 @@ const srtTime = (s) => {
   return `${p(h)}:${p(m)}:${p(sec)},${p(r, 3)}`;
 };
 
-export function buildCaptions(id) {
+export function buildCaptions(id, timings, leadSeconds) {
   const scenes = timings[id];
-  if (!scenes) throw new Error(`No voice timings for ${id}. Run: npm run voice -- ${id}`);
+  if (!scenes) throw new Error(`No voice timings for ${id}. Run: npm run voice-bench -- ${id}`);
   const caps = [];
-  let sceneStart = leadFor(id);
+  let sceneStart = leadSeconds;
   for (const scene of scenes) {
     for (const s of scene.sentences ?? []) {
       const parts = chunk(s.text);
@@ -90,9 +81,12 @@ export function buildCaptions(id) {
 }
 
 const ids = process.argv.slice(2);
-if (!ids.length) console.log('Usage: npm run captions -- video-01 [video-02 …]');
+if (!ids.length) console.log('Usage: npm run captions -- lesson-03 [special-agents …]');
 for (const id of ids) {
-  const caps = buildCaptions(id);
+  const ch = await channelFor(id);
+  const timings = JSON.parse(fs.readFileSync(ch.timingsFile, 'utf8'));
+  const lead = ch.conv.leadSeconds(id);
+  const caps = buildCaptions(id, timings, lead);
   const dir = path.join(root, 'public', 'captions');
   fs.mkdirSync(dir, { recursive: true });
   const srt = caps.map((c, i) => `${i + 1}\n${srtTime(c.start)} --> ${srtTime(c.end)}\n${c.text}\n`).join('\n');
@@ -100,16 +94,16 @@ for (const id of ids) {
   // Word-level Remotion Caption[] for burned-in, word-by-word captions (Shorts). Each word
   // gets a share of its sentence's time by character count; tokens keep a leading space,
   // as createTikTokStyleCaptions expects.
-  const words = buildWords(id);
-  const wordDir = path.join(chSrc, 'script', 'words');
+  const words = buildWords(id, timings, lead);
+  const wordDir = path.join(ch.scriptDir, 'words');
   fs.mkdirSync(wordDir, { recursive: true });
   fs.writeFileSync(path.join(wordDir, `${id}.json`), JSON.stringify(words) + '\n');
-  console.log(`${id}: ${caps.length} captions -> public/captions/${id}.srt, ${words.length} words -> src/script/words/${id}.json`);
+  console.log(`${id}: ${caps.length} captions -> public/captions/${id}.srt, ${words.length} words -> ${path.relative(root, wordDir)}/${id}.json`);
 }
 
-function buildWords(id) {
+function buildWords(id, timings, leadSeconds) {
   const out = [];
-  let sceneStart = leadFor(id);
+  let sceneStart = leadSeconds;
   for (const scene of timings[id]) {
     for (const s of scene.sentences ?? []) {
       const ws = s.text.split(/\s+/);

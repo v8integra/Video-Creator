@@ -4,12 +4,14 @@
 //   npm run upload-kit -- video-01
 import fs from 'node:fs';
 import path from 'node:path';
-import { leadSeconds, leadFrames } from './lead-in.mjs';
+import { leadSeconds, leadFrames } from './conventions.mjs';
+import { channelNamed, studioRoot } from '../lib/channels.mjs';
 
-// Video-Creator: root is the studio folder (shared public/, out/, whisper/); this channel's src and briefs live below.
-const root = path.resolve(import.meta.dirname, '../..');
-const chSrc = path.join(root, 'src/channels/v8developing');
-const briefsDir = path.resolve(root, '../../AI-Video-Series');
+// Video-Creator: root is the studio folder (shared public/, out/, whisper/); src and briefs come from channels/v8developing.json.
+const ch = await channelNamed('v8developing');
+const root = studioRoot;
+const chSrc = ch.src;
+const briefsDir = ch.briefsDir;
 const FPS = 30;
 const SCENE_PAD = 0.5;
 
@@ -111,15 +113,16 @@ const AI_USE = `- AI use (Studio asks four questions): answer No to all four.
   - Music that's the main focus: No. It's a quiet background pad.`;
 
 /** Build-alongs: title, tags and playlist from the brief's table; its description template with real chapter times. */
-// From Video 10 on, the narration is an ElevenLabs clone of the channel owner's own voice, made with
-// their consent and reading their own script. YouTube's "Disclosing use of GenAI content" help page
+// Narration: every new video is the channel owner's own voice, cloned locally with voice-bench
+// (channels/v8developing.json disclosure.narration). YouTube's "Disclosing use of GenAI content" help page
 // (support.google.com/youtube/answer/14328491, checked 2026-12-02) lists "Cloning one's own voice to
-// create voice overs or dubs" among the uses that don't need disclosure. Video 7 and Shorts 16–17 were
-// re-voiced into the clone on 2026-12-02 (was Kokoro). Ids voiced this way:
-const SELF_CLONE = new Set(['video-07', 'short-16', 'short-17', 'video-08', 'short-18', 'short-19', 'video-09', 'short-20', 'short-21', 'short-22', 'video-10', 'short-23', 'short-24', 'video-11', 'short-25', 'short-26', 'short-27', 'video-12', 'short-28', 'short-29', 'short-30', 'video-13', 'short-31', 'short-32', 'video-14', 'short-33', 'short-34', 'short-35', 'video-15', 'short-36', 'short-37', 'video-16', 'short-38', 'short-39', 'short-40', 'special-mcp', 'short-mcp-1', 'short-mcp-2', 'short-41', 'special-evals', 'short-evals-1', 'short-evals-2', 'special-claude-code', 'short-cc-1', 'short-cc-2', 'special-agents', 'short-agents-1', 'short-agents-2']);
-// From 2026-12-04 the clone runs locally (Qwen3-TTS in voice-bench) instead of ElevenLabs. Ids voiced that way:
-const LOCAL_CLONE = new Set(['short-41', 'special-evals', 'short-evals-1', 'short-evals-2', 'special-claude-code', 'short-cc-1', 'short-cc-2', 'special-agents', 'short-agents-1', 'short-agents-2']);
-const cloneTool = (id) => (LOCAL_CLONE.has(id) ? 'voice-bench with Qwen3-TTS, run locally' : 'ElevenLabs');
+// create voice overs or dubs" among the uses that don't need disclosure.
+// Videos published before voice-bench used other voices. These lists are history only, so a kit
+// regenerated for an old video still states what that upload really used. Never add to them.
+const PAST_STOCK_AI_VOICE = new Set(['video-01', 'video-02', 'video-03', 'video-04', 'video-05', 'video-06', 'build-sample', 'build-rec', 'build-rec2', 'build-rec2-header', 'build-01', 'build-02', 'build-03', 'short-01', 'short-02', 'short-03', 'short-04', 'short-05', 'short-06', 'short-07', 'short-08', 'short-09', 'short-10', 'short-11', 'short-12', 'short-13', 'short-14', 'short-15', 'build-00', 'build-test', 'build-00-short-01', 'build-00-short-02', 'build-01-short-01', 'build-01-short-02', 'build-02-short-01', 'build-02-short-02', 'build-03-short-01', 'build-03-short-02']);
+const PAST_HOSTED_CLONE = new Set(['video-07', 'short-16', 'short-17', 'video-08', 'short-18', 'short-19', 'video-09', 'short-20', 'short-21', 'short-22', 'video-10', 'short-23', 'short-24', 'video-11', 'short-25', 'short-26', 'short-27', 'video-12', 'short-28', 'short-29', 'short-30', 'video-13', 'short-31', 'short-32', 'video-14', 'short-33', 'short-34', 'short-35', 'video-15', 'short-36', 'short-37', 'video-16', 'short-38', 'short-39', 'short-40', 'special-mcp', 'short-mcp-1', 'short-mcp-2']);
+const SELF_CLONE = { has: (id) => !PAST_STOCK_AI_VOICE.has(id) };
+const cloneTool = (id) => (PAST_HOSTED_CLONE.has(id) ? 'ElevenLabs' : 'voice-bench with Qwen3-TTS, run locally');
 const aiUse = (id, visuals = 'These are flat, clearly animated graphics and original mock-ups.') =>
   SELF_CLONE.has(id)
     ? `- AI use (Studio asks four questions): answer No to all four.
@@ -130,7 +133,7 @@ const aiUse = (id, visuals = 'These are flat, clearly animated graphics and orig
   - The description says "Narration: my own voice, cloned with AI (${cloneTool(id)})" for transparency.`
     : `${AI_USE}
   - The description still says "Narration: AI voice" for transparency.`;
-const narrationLine = (id) => (SELF_CLONE.has(id) ? `Narration: my own voice, cloned with AI (${cloneTool(id)}).` : 'Narration: AI voice.');
+const narrationLine = (id) => (!SELF_CLONE.has(id) ? 'Narration: AI voice.' : PAST_HOSTED_CLONE.has(id) ? `Narration: my own voice, cloned with AI (${cloneTool(id)}).` : ch.disclosure.narration);
 
 // For build-alongs cut from a real screen recording: same four answers, worded for real footage.
 const AI_USE_RECORDED = `- AI use (Studio asks four questions): answer No to all four.
