@@ -155,6 +155,7 @@ export function addOutput(id: string, n: number, out: { kind: OutputKind; path: 
   requireEarlierApproved(v, n);
   const abs = insideRepo(out.path);
   if (!fs.existsSync(abs)) throw new StepError(`${out.path} doesn't exist. Write the file first, then register it.`);
+  if (out.kind === 'thumbeval' && !new RegExp(`^videos/${id}/thumbs/eval-\\d+/eval\\.json$`).test(toRel(abs))) throw new StepError(`A thumbeval output is an evaluation file of this video: videos/${id}/thumbs/eval-<N>/eval.json.`);
   if (out.kind === 'feed' && !/^research\/thumbs\/[\w-]+\/research\.json$/.test(toRel(abs))) throw new StepError('A feed output is a thumbnail research file: research/thumbs/<id>/research.json.');
   if (startNewVersion || s.currentVersion === null || s.redoNote !== undefined) {
     freeze(v, s);

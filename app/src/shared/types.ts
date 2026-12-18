@@ -30,7 +30,7 @@ export const STEPS: readonly StepDef[] = [
 export type StepStatus = 'waiting' | 'working' | 'needs-review' | 'approved' | 'redo';
 
 /** feed: a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed. */
-export type OutputKind = 'feed' | 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
+export type OutputKind = 'feed' | 'thumbeval' | 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
 
 /** One voice-bench chunk inside a narration file, from voice/projects/<prefix><id>/manifest.json. */
 export interface ChunkInfo {
@@ -129,7 +129,7 @@ export interface NewVideoRequest {
   start: StartSource;
 }
 
-export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'thumbs' | 'thumb-research' | 'test-sleep';
+export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'thumbs' | 'thumb-research' | 'thumb-eval' | 'test-sleep';
 
 /** queued: waiting for its turn (GPU jobs run one at a time) · running · done · failed (non-zero exit) · stopped: the process ended without a result (for example killed while the app was closed) · cancelled: by the user or Claude. */
 export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'stopped' | 'cancelled';
@@ -279,6 +279,56 @@ export interface ThumbResearch {
   /** Our thumbnails shown in the feed (paths relative to the Video-Creator folder). */
   ours: { path: string; label: string; title?: string }[];
   quota: { used: number };
+  error?: string;
+}
+
+/** The fixed thumbnail rubric. Each criterion is scored 1-10. */
+export const RUBRIC = [
+  { key: 'readable', name: 'Readable', ask: 'At phone size, the words (or, with no words, the message) read in one glance.' },
+  { key: 'contrast', name: 'Contrast', ask: 'Text and subject separate clearly from the background; nothing important is muddy or low-contrast.' },
+  { key: 'focus', name: 'Focus', ask: 'One clear focal point; the eye knows where to go; not cluttered.' },
+  { key: 'curiosity', name: 'Curiosity', ask: 'Makes a viewer want to know more, honestly (no bait the video does not deliver).' },
+  { key: 'matchesTitle', name: 'Matches title', ask: 'Works with the title as a pair: same promise, adds to it rather than repeating it word for word.' },
+  { key: 'standsOut', name: 'Stands out in feed', ask: 'Looks different from the usual thumbnails for this topic, so it is noticed in a feed of them.' },
+] as const;
+export type RubricKey = (typeof RUBRIC)[number]['key'];
+export type Scores = Record<RubricKey, number>;
+
+export interface EvalVariant {
+  label: string;
+  title: string;
+  /** long = 16:9 for the video; short = 9:16 for a Short. */
+  format: 'long' | 'short';
+  /** Snapshot of the image as scored (videos/<id>/thumbs/eval-N/…), and the phone-size copy the model judged readability on. */
+  image: string;
+  small: string;
+  width: number;
+  height: number;
+  source: string;
+  /** Measured from the pixels by the app: RMS luminance contrast (0-1) and mean brightness (0-1). */
+  measured: { contrast: number; brightness: number };
+  /** The median of the samples, per criterion. */
+  scores?: Scores;
+  samples?: Scores[];
+  total?: number;
+  modelNotes?: string;
+  /** Rules the app applied on top of the model (for example the measured-contrast cap). */
+  adjustments?: string[];
+  claude?: { notes: string; verdict?: 'keep' | 'revise' | 'drop' };
+}
+
+export interface ThumbEval {
+  id: string;
+  round: number;
+  video?: string;
+  created: string;
+  status: 'running' | 'done' | 'failed';
+  analysis: 'local' | 'claude';
+  research?: string;
+  variants: EvalVariant[];
+  /** Totals of the same labels in the round before, to show the change. */
+  previous?: Record<string, number>;
+  claudeSummary?: string;
   error?: string;
 }
 

@@ -21,7 +21,7 @@ export async function ollamaUp(): Promise<boolean> {
 }
 
 /** One chat call. With `schema`, the reply is parsed JSON matching it. */
-export async function chat<T = string>(messages: ChatMessage[], opts: { schema?: object; signal?: AbortSignal; numCtx?: number; temperature?: number; model?: string } = {}): Promise<T> {
+export async function chat<T = string>(messages: ChatMessage[], opts: { schema?: object; signal?: AbortSignal; numCtx?: number; temperature?: number; seed?: number; model?: string } = {}): Promise<T> {
   if (!(await ollamaUp())) throw new Error(`Ollama isn't running at ${OLLAMA}. Start it, or switch this to Claude in Settings.`);
   const model = opts.model ?? loadSettings().ollamaModel;
   const res = await fetch(`${OLLAMA}/api/chat`, {
@@ -33,7 +33,7 @@ export async function chat<T = string>(messages: ChatMessage[], opts: { schema?:
       stream: false,
       think: false,
       ...(opts.schema ? { format: opts.schema } : {}),
-      options: { temperature: opts.temperature ?? 0.2, num_ctx: opts.numCtx ?? 16384 },
+      options: { temperature: opts.temperature ?? 0.2, num_ctx: opts.numCtx ?? 16384, ...(opts.seed !== undefined ? { seed: opts.seed } : {}) },
     }),
   });
   const body = (await res.json().catch(() => ({}))) as { message?: { content?: string }; error?: string };

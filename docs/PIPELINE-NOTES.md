@@ -331,3 +331,24 @@ Where a note came from the old pipelines and will change once things move in (sl
   - From the "AI Engineering" trend run: 8 references for 0 units.
   - Fix made after the test: the desktop feed was laid out to the narrow panel (cards far smaller than YouTube's), now real-size and scaled. The word statistic now reads "N of M use 1–6 words, K are busy diagrams over 12" instead of a range, since one diagram thumbnail had 108 words.
   - The test video, its renders and both research runs were removed; the image cache stays (git-ignored).
+
+### Thumbnail scores (slice 11)
+- **Rubric** (fixed, in `app/src/shared/types.ts` RUBRIC), 1–10 each, total out of 60: readable (at phone size), contrast, focus, curiosity, matches title, stands out in feed.
+- **`evaluate_thumbnails`** (step 7, needs steps 1–6 approved) runs one job per round in `videos/<id>/thumbs/eval-<N>/`. Each round keeps a copy of every image as scored, plus its phone-size copy: 168×94 for 16:9, 135×240 for 9:16. The format comes from the image size, so long-video and Short thumbnails go in the same round.
+- **How a score is made:**
+  1. The app measures RMS luminance contrast and brightness from the pixels (Electron nativeImage, no new dependency).
+  2. The model sees the full image and the phone-size copy. It first writes down the text it reads, the subject and the promise, then scores. "Readable" is judged on the phone-size copy.
+  3. Five samples per image (seeds 1–5, temperature 0.1); each criterion is the median.
+  4. Rules on top: measured contrast under 0.10 caps contrast at 4, under 0.06 at 2. With no readable words and no subject, the judgement criteria are 1–2. A thumbnail research given as `research_id` is used only for "stands out": looking different from the usual look scores higher, and a missing face or missing common colours lowers nothing.
+- **Claude's view:** after a round, Claude gets the scores and calls `review_thumbnails` (notes and keep/revise/drop per variant, plus a summary). With Settings → Thumbnail analysis → Claude, Claude scores instead, under the same cap and total. Then step 7 gets `add_output` kind `thumbeval` (only this video's eval files are accepted) and `request_review`.
+- **Revision loop:** Reject step 7 with a note, Claude changes the composition, `run_job thumbs`, then `evaluate_thumbnails` again. The new round shows each label's change against the last.
+- **Step 7 cards:** the image and its phone-size copy, the total (with the change), six bars (hover shows the samples), measured contrast, any rule applied, and the model's and Claude's notes. The card says when the video has fewer than 3 long-video variants (Test & compare needs 3).
+- `VIDEO_CREATOR_EVAL_SEEDS="6,7,8,9,10"` (tests only) scores with other seeds.
+- **Slice 11 test (2026-12-18), passed**, with a temporary `video-90`: ThumbAgentsA/B/C, ThumbSAgents1 (9:16) and a deliberately bad image (15 px grey text on grey, measured contrast 0.005).
+  - First version: the same seeds gave identical scores twice, and BAD scored 11 against 24–42. Changing the seeds exposed real instability, though (C's "matches title" moved 2 → 8, BAD moved 4). Every variant also scored 1–2 on "stands out", because the model was marking ours down for lacking the common face and yellow.
+  - After the fixes above, seeds 1–5 against seeds 6–10 on the same images: no criterion changed by more than 1. Totals: A 40/39, B 46/46, C 36/36, short-01 41/42, BAD 7/7. C (neon, no face) now gets 8 on "stands out".
+  - The model's notes still tend to suggest adding a face; take that as the common advice, not a rule. Claude's view sits beside it.
+  - GPU rule with a real evaluation: a GPU job queued during scoring waited ("waiting behind 1 GPU job"), started after the evaluation ended, and its log begins "Unloaded qwen3.5:9b from Ollama".
+  - Refused: evaluating a reference image; Claude's scores on a locally scored round; a thumbeval output that isn't an eval file.
+  - The step 7 reject message reached Claude, and the next version records the note it answers.
+  - The test video, renders and research were removed.

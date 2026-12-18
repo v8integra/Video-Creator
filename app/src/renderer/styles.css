@@ -250,3 +250,29 @@ button.link { background: none; border: none; color: var(--accent); padding: 0; 
 .ref img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
 .ref .link { text-align: left; }
 .ref .look { color: var(--muted); font-style: italic; }
+
+/* Thumbnail scores (slice 11) */
+.score-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.score-card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--bg); display: grid; gap: 6px; align-content: start; }
+.score-card p { margin: 0; }
+.score-imgs { display: flex; gap: 10px; align-items: flex-end; }
+.score-card.long .score-full { width: 100%; min-width: 0; flex: 1; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+.score-card.short .score-full { height: 220px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 6px; }
+.score-imgs figure { margin: 0; display: grid; justify-items: center; gap: 2px; }
+.score-card.long .score-imgs { flex-direction: column; align-items: flex-start; }
+.score-head { display: flex; align-items: baseline; gap: 8px; }
+.score-total { margin-left: auto; font-size: 20px; font-weight: 700; }
+.score-total .up { color: var(--ok); font-size: 14px; }
+.score-total .down { color: var(--bad); font-size: 14px; }
+.score-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.score-table td { padding: 2px 4px; }
+.score-table td:first-child { white-space: nowrap; width: 1%; }
+.score-n { text-align: right; width: 1%; font-weight: 600; }
+.score-bar { display: block; height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.score-bar span { display: block; height: 100%; background: var(--accent); }
+.score-bar span.low { background: var(--bad); }
+.score-bar span.high { background: var(--ok); }
+.who { font-weight: 600; color: var(--muted); margin-right: 4px; }
+.who.claude { color: var(--accent); }
+.warn-text { color: var(--warn); }
+.claude-summary { border-left: 3px solid var(--accent); padding-left: 10px; }

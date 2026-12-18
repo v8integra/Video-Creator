@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { StepOutput, ThumbResearch, TimeMark } from '../../shared/types';
+import type { StepOutput, ThumbEval, ThumbResearch, TimeMark } from '../../shared/types';
+import { ScoreCards } from './ScoreCards';
 import { ResearchView } from '../screens/ThumbLab';
 import { mediaUrl } from '../lib/media';
 import { renderMarkdown } from '../lib/markdown';
@@ -36,6 +37,17 @@ function FeedFile({ path }: { path: string }) {
   return <ResearchView r={r} />;
 }
 
+function EvalFile({ path }: { path: string }) {
+  const [e, setE] = useState<ThumbEval | null | undefined>(undefined);
+  useEffect(() => {
+    setE(undefined);
+    window.api.readText(path).then((t) => setE(t ? (JSON.parse(t) as ThumbEval) : null));
+  }, [path]);
+  if (e === undefined) return <p className="muted small">Loading…</p>;
+  if (e === null) return <p className="error small">Can't read {path}.</p>;
+  return <ScoreCards e={e} />;
+}
+
 /** One registered output, shown the way its kind needs. */
 export function OutputView({ output, canMark, marks, onMark }: Props) {
   const p = output.path;
@@ -46,6 +58,13 @@ export function OutputView({ output, canMark, marks, onMark }: Props) {
   );
   if (!p) return head;
   switch (output.kind) {
+    case 'thumbeval':
+      return (
+        <div className="output-block">
+          {head}
+          <EvalFile path={p} />
+        </div>
+      );
     case 'feed':
       return (
         <div className="output-block">

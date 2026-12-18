@@ -6,7 +6,8 @@
 // request_review (slice 6); run_job, job_status, job_log, cancel_job (slice 7); youtube_quota,
 // youtube_search, youtube_videos, youtube_channels, run_trends, list_trend_runs, trend_run,
 // save_trend_analysis, local_model (slice 9); fetch_reference_thumbnails, thumb_research,
-// list_thumb_research, set_feed_thumbnails, save_thumb_pattern (slice 10). The YouTube API key never appears in any result.
+// list_thumb_research, set_feed_thumbnails, save_thumb_pattern (slice 10); evaluate_thumbnails,
+// thumbnail_scores, review_thumbnails (slice 11). The YouTube API key never appears in any result.
 // There is deliberately no tool that approves or rejects a step.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -15,11 +16,12 @@ import type { AddressInfo } from 'node:net';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
 import { z } from 'zod';
-import { STEPS } from '../shared/types';
+import { RUBRIC, STEPS } from '../shared/types';
 import { loadSettings } from './settings';
 import { cancelJob, getJob, gpuHeldByOther, jobLog, listJobs, runJob } from './jobs';
 import { chat } from './ollama';
 import { addOutput, insideRepo, postOptions, requestReview, setStepStatus, StepError } from './steps';
+import { listEvals, readEval, reviewThumbnails, startEvaluation } from './thumbeval';
 import { listResearch, readResearch, savePattern, setOurs, startThumbResearch } from './thumbs';
 import { listRuns, readRun, readTable, saveAnalysis, startTrendRun } from './trends';
 import { median } from './trendmath';
@@ -133,7 +135,7 @@ function buildServer(): McpServer {
       inputSchema: {
         id: idArg,
         step: stepArg,
-        kind: z.enum(['feed', 'markdown', 'audio', 'video', 'image', 'text', 'file']).describe('feed = a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed'),
+        kind: z.enum(['feed', 'thumbeval', 'markdown', 'audio', 'video', 'image', 'text', 'file']).describe('feed = a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed; thumbeval = an evaluation (videos/<id>/thumbs/eval-<N>/eval.json), shown as score cards'),
         path: z.string(),
         label: z.string(),
         new_version: z.boolean().optional().describe('Start a new version even without a reject'),
@@ -405,6 +407,61 @@ function buildServer(): McpServer {
       },
     },
     ({ research_id, summary, gaps, looks }) => guard(() => savePattern(research_id, summary, gaps, looks).pattern),
+  );
+
+  // ---------- Thumbnail evaluation (slice 11) ----------
+  const rubricText = RUBRIC.map((r) => `${r.key} (${r.ask})`).join('; ');
+
+  server.registerTool(
+    'evaluate_thumbnails',
+    {
+      description: [
+        'Step 7: scores our thumbnail variants on the fixed rubric, as a job, and keeps the round in videos/<id>/thumbs/eval-<N>/ with a copy of each image as scored.',
+        `Rubric, 1-10 each: ${rubricText}. Total out of 60.`,
+        'Long-video variants are 16:9 (aim for 3: A/B/C for Test & compare); each Short gets a 9:16 one. The format is read from the image size.',
+        'The local vision model scores each image 5 times (median), judging readability at phone size; the app measures contrast from the pixels and caps the contrast score for flat images. You get the scores as a message; then give your view with review_thumbnails.',
+        'research_id (optional): a thumbnail research whose pattern the "stands out" score is judged against. Revisions are new rounds; the app shows each label\'s change.',
+      ].join(' '),
+      inputSchema: {
+        id: idArg,
+        variants: z.array(z.object({ path: z.string(), label: z.string().describe('For example "A", "B", "C", "short-01"'), title: z.string().optional().describe('Default: the video title') })).min(1).max(8),
+        research_id: z.string().optional(),
+      },
+    },
+    ({ id, variants, research_id }) => guard(() => startEvaluation({ video: id, variants, research: research_id })),
+  );
+
+  server.registerTool(
+    'thumbnail_scores',
+    { description: "A video's thumbnail evaluation rounds (all, or one by eval_id like \"eval-2\"): per variant the scores, samples, measured contrast, the model's notes and yours.", inputSchema: { id: idArg, eval_id: z.string().optional() } },
+    ({ id, eval_id }) =>
+      guard(() => {
+        if (eval_id) {
+          const e = readEval(id, eval_id);
+          if (!e) throw new StepError(`No evaluation ${id}/${eval_id}.`);
+          return e;
+        }
+        return listEvals(id);
+      }),
+  );
+
+  const scoreShape = z.object(Object.fromEntries(RUBRIC.map((r) => [r.key, z.number().int().min(1).max(10)])) as Record<(typeof RUBRIC)[number]['key'], z.ZodNumber>);
+  server.registerTool(
+    'review_thumbnails',
+    {
+      description: [
+        "Your view of an evaluation round, shown beside the model's: per variant, notes and a verdict (keep, revise or drop), plus a summary (which to use as the main thumbnail and what to change).",
+        'Give scores per variant only when thumbnail analysis is set to Claude (the round says analysis "claude"); the same contrast cap and total apply.',
+        'Afterwards register the round on step 7 (add_output kind "thumbeval") and request_review.',
+      ].join(' '),
+      inputSchema: {
+        id: idArg,
+        eval_id: z.string(),
+        summary: z.string(),
+        variants: z.array(z.object({ label: z.string(), notes: z.string(), verdict: z.enum(['keep', 'revise', 'drop']).optional(), scores: scoreShape.optional() })).min(1),
+      },
+    },
+    ({ id, eval_id, summary, variants }) => guard(() => reviewThumbnails(id, eval_id, summary, variants)),
   );
 
   server.registerTool(
