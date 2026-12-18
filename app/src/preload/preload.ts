@@ -26,6 +26,10 @@ const api: Api = {
   terminalRestart: () => ipcRenderer.invoke('terminal:restart'),
   onTerminalData: (cb) => subscribe('terminal:data', cb),
   onTerminalStatus: (cb) => subscribe('terminal:status', cb),
+  listJobs: () => ipcRenderer.invoke('jobs:list'),
+  jobLog: (id, lines) => ipcRenderer.invoke('jobs:log', id, lines),
+  cancelJob: (id) => ipcRenderer.invoke('jobs:cancel', id),
+  onJobUpdate: (cb) => subscribe('jobs:update', cb),
 };
 
 contextBridge.exposeInMainWorld('api', api);

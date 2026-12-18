@@ -78,7 +78,7 @@ export interface VideoState {
   created: string;
   updated: string;
   steps: StepState[];
-  jobs: unknown[];
+  jobs: JobInfo[];
   packagePath: string | null;
 }
 
@@ -94,6 +94,38 @@ export interface NewVideoRequest {
   id: string;
   title: string;
   start: StartSource;
+}
+
+export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'test-sleep';
+
+/** queued: waiting for its turn (GPU jobs run one at a time) · running · done · failed (non-zero exit) · stopped: the process ended without a result (for example killed while the app was closed) · cancelled: by the user or Claude. */
+export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'stopped' | 'cancelled';
+
+export interface JobInfo {
+  id: string;
+  video: string;
+  step: number;
+  kind: JobKind;
+  /** Short description, for example "finalize lesson-04, lesson-04-short-01". */
+  label: string;
+  /** The command line, for the log and for Claude. */
+  command: string;
+  gpu: boolean;
+  /** Jobs that use Ollama themselves (thumbnail evaluation) keep it loaded. */
+  usesOllama?: boolean;
+  status: JobStatus;
+  created: string;
+  started?: string;
+  ended?: string;
+  exitCode?: number | null;
+  /** The job runner's process id, recorded at start (cancel stops its whole tree). */
+  pid?: number;
+  /** Log file, relative to the Video-Creator folder. */
+  log: string;
+  /** 0 to 1 when the output shows a count like 120/450. */
+  progress?: number;
+  lastLine?: string;
+  note?: string;
 }
 
 /** One topic option, as posted by Claude with post_options (videos/<id>/topic/options-v<N>.json). */
@@ -152,4 +184,8 @@ export interface Api {
   terminalRestart(): Promise<void>;
   onTerminalData(cb: (data: string) => void): () => void;
   onTerminalStatus(cb: (info: Omit<TerminalInfo, 'buffer'>) => void): () => void;
+  listJobs(): Promise<JobInfo[]>;
+  jobLog(jobId: string, lines?: number): Promise<string>;
+  cancelJob(jobId: string): Promise<ActionResult>;
+  onJobUpdate(cb: (job: JobInfo) => void): () => void;
 }

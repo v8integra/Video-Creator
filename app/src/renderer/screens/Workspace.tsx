@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { currentStep, STEPS, type OptionsFile, type StepState, type VideoState } from '../../shared/types';
 import { ClaudeTerminal } from '../components/ClaudeTerminal';
+import { JobsPanel } from '../components/JobsPanel';
 import { ReviewBar } from '../components/ReviewBar';
 import { StatusBadge } from '../components/StatusBadge';
 
@@ -63,10 +64,7 @@ export function Workspace({ video, channelName }: Props) {
 
       <aside className="side-panel">
         <ClaudeTerminal />
-        <div className="jobs">
-          <h2>Jobs</h2>
-          <p className="muted small">No jobs. The job queue arrives in slice 7.</p>
-        </div>
+        <JobsPanel videoId={video.id} />
       </aside>
     </div>
   );

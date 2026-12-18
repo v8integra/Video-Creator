@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { app, BrowserWindow, ipcMain } from 'electron';
 import { STEPS, type ActionResult, type NewVideoRequest, type StartKind, type VideoState } from '../shared/types';
+import { cancelJob, initJobs, jobLog, listJobs, onJobUpdate } from './jobs';
 import { startMcpServer, type McpHandle } from './mcp';
 import { approve, insideRepo, reject, StepError } from './steps';
 import { createVideo, listVideos, loadChannels, readVideo, suggestId, videosDir } from './store';
@@ -81,6 +82,23 @@ ipcMain.handle('terminal:attach', () => terminalInfo());
 ipcMain.on('terminal:write', (_e, data: string) => writeTerminal(data));
 ipcMain.on('terminal:resize', (_e, cols: number, rows: number) => resizeTerminal(cols, rows));
 ipcMain.handle('terminal:restart', () => restartTerminal());
+ipcMain.handle('jobs:list', () => listJobs());
+ipcMain.handle('jobs:log', (_e, id: string, lines?: number) => {
+  try {
+    return jobLog(id, lines ?? 200);
+  } catch {
+    return '';
+  }
+});
+ipcMain.handle('jobs:cancel', (_e, id: string): ActionResult => {
+  try {
+    cancelJob(id);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+});
+onJobUpdate((j) => send('jobs:update', j));
 onTerminal({ data: (d) => send('terminal:data', d), status: (s) => send('terminal:status', s) });
 
 // Tell the UI when any state.json changes on disk (the app, Claude through MCP, or a hand edit).
@@ -100,6 +118,7 @@ app.whenReady().then(async () => {
   setTerminalEnv({ VIDEO_CREATOR_MCP_URL: mcp.url, VIDEO_CREATOR_TOKEN: mcp.token });
   createWindow();
   startTerminal();
+  initJobs();
 });
 app.on('window-all-closed', () => {
   stopTerminal();

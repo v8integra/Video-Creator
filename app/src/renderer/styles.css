@@ -103,7 +103,21 @@ legend { font-weight: 600; margin-bottom: 8px; }
 .dot-starting { background: var(--warn); }
 .dot-failed, .dot-exited { background: var(--bad); }
 .small-btn { padding: 3px 10px; font-size: 12px; }
-.jobs { border-top: 1px solid var(--line); padding: 0 12px 8px; max-height: 140px; overflow: auto; }
+.jobs { border-top: 1px solid var(--line); padding: 0 12px 8px; height: 34%; min-height: 150px; overflow-y: auto; overflow-x: hidden; }
+.job-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.job { min-width: 0; overflow: hidden; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.job-row { display: flex; align-items: center; gap: 8px; }
+.job-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, monospace; font-size: 12px; }
+.gpu-tag { font-size: 10px; color: var(--work); border: 1px solid var(--work); border-radius: 4px; padding: 0 4px; }
+.job-badge-queued { color: var(--muted); }
+.job-badge-running { color: var(--work); }
+.job-badge-done { color: var(--ok); }
+.job-badge-failed, .job-badge-stopped { color: var(--bad); }
+.job-badge-cancelled { color: var(--warn); }
+.progress { height: 4px; background: var(--line); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.progress .bar { height: 100%; background: var(--work); transition: width 0.4s; }
+.job-line { margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.job-log { margin: 6px 0 0; max-height: 220px; overflow: auto; background: #060a16; padding: 8px; font-size: 11px; white-space: pre-wrap; border-radius: 4px; }
 .jobs h2 { margin-top: 10px; }
 button.danger { background: var(--bad); border-color: var(--bad); color: #0b1020; font-weight: 600; }
 .note-box { background: #2a1a20; border: 1px solid #5b2b35; border-radius: 6px; padding: 10px 14px; }

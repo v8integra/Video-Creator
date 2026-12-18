@@ -46,6 +46,8 @@ videos/**/*.wav
 videos/**/*.mp3
 videos/**/*.mp4
 videos/**/*.mov
+# Job logs and runner files (the job summary stays in state.json)
+videos/*/jobs/
 
 # ---- research ----
 # Downloaded reference thumbnails and raw API responses: a local cache, never redistributed

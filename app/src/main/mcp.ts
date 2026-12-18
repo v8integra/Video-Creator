@@ -2,8 +2,9 @@
 // .mcp.json, using the address and token the app puts in that terminal's environment. It listens on
 // 127.0.0.1 only and refuses requests without the token, so nothing else on the machine can change state.
 //
-// Slice 6 tools: list_videos, get_state, get_settings, start_video, post_options, set_step_status,
-// add_output, request_review. There is deliberately no tool that approves or rejects a step.
+// Tools: list_videos, get_state, get_settings, start_video, post_options, set_step_status, add_output,
+// request_review (slice 6); run_job, job_status, job_log, cancel_job (slice 7).
+// There is deliberately no tool that approves or rejects a step.
 import crypto from 'node:crypto';
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -12,6 +13,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 import { STEPS } from '../shared/types';
 import { loadSettings } from './settings';
+import { cancelJob, getJob, jobLog, listJobs, runJob } from './jobs';
 import { addOutput, postOptions, requestReview, setStepStatus, StepError } from './steps';
 import { createVideo, listVideos, loadChannels, readVideo, repoRoot, suggestId } from './store';
 
@@ -138,6 +140,61 @@ function buildServer(): McpServer {
       inputSchema: { id: idArg, step: stepArg, summary: z.string().optional().describe('One line on what changed or what to look at') },
     },
     ({ id, step, summary }) => guard(() => requestReview(id, step, summary)),
+  );
+
+  const kinds = ['voice', 'captions', 'music', 'render', 'finalize', 'upload-kit', ...(process.env.VIDEO_CREATOR_TEST_JOBS === '1' ? ['test-sleep'] : [])] as [string, ...string[]];
+  server.registerTool(
+    'run_job',
+    {
+      description: [
+        'Queues a pipeline job in the app (never run these in your shell). The Jobs panel shows progress, and you get a [Video-Creator] message when it ends.',
+        'Kinds: voice (voice-bench: mode full = generate + import, preview = narration text only, import = an existing take; redo = chunk numbers), captions, music, render (draft render at scale 0.5 to out/<id>/<id>-draft.mp4), finalize (final render, -14 LUFS, srt), upload-kit.',
+        'GPU jobs (voice full, render, finalize) run one at a time in queue order; Ollama is unloaded first. The others start at once.',
+      ].join(' '),
+      inputSchema: {
+        id: idArg,
+        step: stepArg,
+        kind: z.enum(kinds),
+        ids: z.array(z.string()).optional().describe("Ids to run on; default the video's own id. Add its Shorts here, for example [\"lesson-04\", \"lesson-04-short-01\"]."),
+        mode: z.enum(['full', 'preview', 'import']).optional(),
+        redo: z.string().optional(),
+        scale: z.number().optional(),
+        seconds: z.number().optional(),
+        gpu: z.boolean().optional(),
+        uses_ollama: z.boolean().optional(),
+      },
+    },
+    ({ id, step, kind, ids, mode, redo, scale, seconds, gpu, uses_ollama }) =>
+      guard(() => {
+        const { job, position } = runJob({ video: id, step, kind: kind as never, ids, mode, redo, scale, seconds, gpu, usesOllama: uses_ollama });
+        return { ...job, queue: job.gpu && position > 0 ? `waiting behind ${position} GPU job(s)` : 'started or starting' };
+      }),
+  );
+
+  server.registerTool(
+    'job_status',
+    { description: 'One job by job_id, or every job of a video by id (newest first), or all jobs with neither.', inputSchema: { job_id: z.string().optional(), id: z.string().optional() } },
+    ({ job_id, id }) =>
+      guard(() => {
+        if (job_id) {
+          const j = getJob(job_id);
+          if (!j) throw new StepError(`No job ${job_id}.`);
+          return j;
+        }
+        return listJobs(id);
+      }),
+  );
+
+  server.registerTool(
+    'job_log',
+    { description: "The last lines of a job's output.", inputSchema: { job_id: z.string(), lines: z.number().int().optional().describe('Default 80, at most 2000') } },
+    ({ job_id, lines }) => guard(() => jobLog(job_id, lines ?? 80) || '(no output yet)'),
+  );
+
+  server.registerTool(
+    'cancel_job',
+    { description: 'Cancels a queued or running job (stops its whole process tree).', inputSchema: { job_id: z.string() } },
+    ({ job_id }) => guard(() => cancelJob(job_id)),
   );
 
   return server;

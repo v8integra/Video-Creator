@@ -17,6 +17,9 @@ let buffer = '';
 let cols = 120;
 let rows = 32;
 let env: Record<string, string> = {};
+let startedAt = 0;
+/** Claude Code needs a moment to draw its prompt; messages sent sooner wait until then. */
+const STARTUP_MS = Number(process.env.VIDEO_CREATOR_CLAUDE_STARTUP_MS ?? 10_000);
 const listeners = new Set<Listener>();
 
 function setStatus(s: TerminalStatus, d?: string) {
@@ -59,6 +62,7 @@ export function startTerminal() {
     return;
   }
   setStatus('running');
+  startedAt = Date.now();
   proc.onData((d) => {
     buffer = (buffer + d).slice(-MAX_BUFFER);
     for (const l of listeners) l.data(d);
@@ -98,7 +102,18 @@ export function onTerminal(l: Listener) {
  * Types one message into Claude's prompt and submits it. The Enter goes separately after a pause,
  * so Claude Code doesn't treat it as part of a paste. If Claude is busy, Claude Code queues it.
  */
-export async function sendToClaude(message: string): Promise<boolean> {
+let sending: Promise<unknown> = Promise.resolve();
+
+/** Messages go one at a time, so two can't interleave their text and Enter. */
+export function sendToClaude(message: string): Promise<boolean> {
+  const next = sending.then(() => typeMessage(message));
+  sending = next.catch(() => undefined);
+  return next;
+}
+
+async function typeMessage(message: string): Promise<boolean> {
+  const wait = startedAt + STARTUP_MS - Date.now();
+  if (proc && wait > 0) await new Promise((r) => setTimeout(r, wait));
   if (!proc) return false;
   proc.write(message.replace(/\r?\n/g, ' '));
   await new Promise((r) => setTimeout(r, 250));

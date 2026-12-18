@@ -40,6 +40,7 @@
     "captions": "node scripts/captions.mjs",
     "music": "node scripts/music.mjs",
     "stills": "node scripts/stills.mjs",
+    "render-draft": "node scripts/render-draft.mjs",
     "finalize": "node scripts/finalize.mjs",
     "upload-kit": "node scripts/upload-kit.mjs",
     "compare-videos": "node scripts/compare-videos.mjs",
