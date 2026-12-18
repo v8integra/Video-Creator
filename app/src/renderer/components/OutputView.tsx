@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { StepOutput, ThumbEval, ThumbResearch, TimeMark } from '../../shared/types';
+import { PackageView } from './PackageView';
 import { ScoreCards } from './ScoreCards';
 import { ResearchView } from '../screens/ThumbLab';
 import { mediaUrl } from '../lib/media';
@@ -58,6 +59,13 @@ export function OutputView({ output, canMark, marks, onMark }: Props) {
   );
   if (!p) return head;
   switch (output.kind) {
+    case 'package':
+      return (
+        <div className="output-block">
+          {head}
+          <PackageView path={p} />
+        </div>
+      );
     case 'thumbeval':
       return (
         <div className="output-block">

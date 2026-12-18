@@ -30,7 +30,8 @@ export const STEPS: readonly StepDef[] = [
 export type StepStatus = 'waiting' | 'working' | 'needs-review' | 'approved' | 'redo';
 
 /** feed: a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed. */
-export type OutputKind = 'feed' | 'thumbeval' | 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
+/** package: a package record (videos/<id>/package/package-v<N>.json) with the checklist. */
+export type OutputKind = 'package' | 'feed' | 'thumbeval' | 'markdown' | 'audio' | 'video' | 'image' | 'options' | 'text' | 'file';
 
 /** One voice-bench chunk inside a narration file, from voice/projects/<prefix><id>/manifest.json. */
 export interface ChunkInfo {
@@ -112,7 +113,11 @@ export interface VideoState {
   updated: string;
   steps: StepState[];
   jobs: JobInfo[];
+  /** The built package folder (out/<id>), once built. */
   packagePath: string | null;
+  /** Where "Copy to YouTubeVideos" put it, and when. */
+  copiedTo?: string;
+  copiedAt?: string;
 }
 
 export interface ChannelInfo {
@@ -129,7 +134,7 @@ export interface NewVideoRequest {
   start: StartSource;
 }
 
-export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'thumbs' | 'thumb-research' | 'thumb-eval' | 'test-sleep';
+export type JobKind = 'voice' | 'captions' | 'music' | 'render' | 'finalize' | 'upload-kit' | 'trend' | 'thumbs' | 'thumb-research' | 'thumb-eval' | 'package' | 'test-sleep';
 
 /** queued: waiting for its turn (GPU jobs run one at a time) · running · done · failed (non-zero exit) · stopped: the process ended without a result (for example killed while the app was closed) · cancelled: by the user or Claude. */
 export type JobStatus = 'queued' | 'running' | 'done' | 'failed' | 'stopped' | 'cancelled';
@@ -332,6 +337,50 @@ export interface ThumbEval {
   error?: string;
 }
 
+export interface PackageFile {
+  /** video, srt, kit, thumb (long-video variant), short-video, short-srt, short-kit, short-thumb, checklist */
+  role: string;
+  /** Path inside the package folder. */
+  path: string;
+  /** Where it was copied from (relative to the Video-Creator folder). */
+  source: string;
+  bytes: number;
+  short?: string;
+}
+
+export interface CheckItem {
+  /** What it is about: "video", "kit", "thumbnails", or a Short's id. */
+  area: string;
+  check: string;
+  result: 'pass' | 'warn' | 'fail';
+  detail: string;
+}
+
+export interface PackageRecord {
+  video: string;
+  version: number;
+  built: string;
+  /** The package folder, relative to the Video-Creator folder (out/<id>). */
+  root: string;
+  files: PackageFile[];
+  checklist: CheckItem[];
+  counts: { pass: number; warn: number; fail: number };
+}
+
+export interface AbEntry {
+  video: string;
+  channel: string;
+  title: string;
+  /** The day the test ended (or was given up on). */
+  date: string;
+  variants: { label: string; file: string; score?: number }[];
+  winner: string | 'no result';
+  /** YouTube's share of watch time for the winner, if shown. */
+  share?: string;
+  note?: string;
+  entered: string;
+}
+
 export interface TrendCluster {
   name: string;
   summary: string;
@@ -435,5 +484,9 @@ export interface Api {
   startTrendRun(seed: string, windowDays: 7 | 30, variants: string[]): Promise<{ ok: true; jobId: string; runId: string } | { ok: false; error: string }>;
   onTrendsChanged(cb: () => void): () => void;
   onThumbsChanged(cb: () => void): () => void;
+  copyPackage(id: string, replace: boolean): Promise<{ ok: true; to: string } | { ok: false; error: string; exists?: string }>;
+  abLog(): Promise<AbEntry[]>;
+  saveAbEntry(entry: Omit<AbEntry, 'entered' | 'channel' | 'title'>): Promise<ActionResult>;
+  abCandidates(): Promise<{ video: string; title: string; channel: string; variants: { label: string; file: string; score?: number }[] }[]>;
   openExternal(url: string): void;
 }

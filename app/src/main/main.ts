@@ -6,6 +6,7 @@ import { app, BrowserWindow, ipcMain, shell } from 'electron';
 import { STEPS, type ActionResult, type NewVideoRequest, type Settings, type StartKind, type TimeMark, type VideoState } from '../shared/types';
 import { envFileHasKey, importKeyFromEnv, keyHint, setYoutubeKey } from './secrets';
 import { loadSettings, saveSettings } from './settings';
+import { abCandidates, copyToYouTubeVideos, readAbLog, saveAbEntry } from './packager';
 import { initThumbs, listResearch, onThumbsChanged, readResearch, startThumbResearch } from './thumbs';
 import { initTrends, listRuns, onTrendsChanged, readRun, readTable, startTrendRun } from './trends';
 import { quota } from './youtube';
@@ -121,6 +122,17 @@ ipcMain.handle('jobs:cancel', (_e, id: string): ActionResult => {
 onJobUpdate((j) => send('jobs:update', j));
 onTrendsChanged(() => send('trends:changed'));
 onThumbsChanged(() => send('thumbs:changed'));
+ipcMain.handle('package:copy', async (_e, id: string, replace: boolean) => {
+  try {
+    const r = await copyToYouTubeVideos(id, replace);
+    return 'to' in r ? { ok: true, to: r.to } : { ok: false, error: 'exists', exists: r.exists };
+  } catch (e) {
+    return { ok: false, error: (e as Error).message };
+  }
+});
+ipcMain.handle('ab:list', () => readAbLog());
+ipcMain.handle('ab:candidates', () => abCandidates());
+ipcMain.handle('ab:save', (_e, entry) => tryAction(() => saveAbEntry(entry)));
 ipcMain.handle('thumbs:list', () => listResearch());
 ipcMain.handle('thumbs:get', (_e, id: string) => {
   try {

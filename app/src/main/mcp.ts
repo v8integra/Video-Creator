@@ -7,7 +7,7 @@
 // youtube_search, youtube_videos, youtube_channels, run_trends, list_trend_runs, trend_run,
 // save_trend_analysis, local_model (slice 9); fetch_reference_thumbnails, thumb_research,
 // list_thumb_research, set_feed_thumbnails, save_thumb_pattern (slice 10); evaluate_thumbnails,
-// thumbnail_scores, review_thumbnails (slice 11). The YouTube API key never appears in any result.
+// thumbnail_scores, review_thumbnails (slice 11); build_package, package_status, ab_log (slice 12). The YouTube API key never appears in any result.
 // There is deliberately no tool that approves or rejects a step.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -21,6 +21,7 @@ import { loadSettings } from './settings';
 import { cancelJob, getJob, gpuHeldByOther, jobLog, listJobs, runJob } from './jobs';
 import { chat } from './ollama';
 import { addOutput, insideRepo, postOptions, requestReview, setStepStatus, StepError } from './steps';
+import { readAbLog, startPackage } from './packager';
 import { listEvals, readEval, reviewThumbnails, startEvaluation } from './thumbeval';
 import { listResearch, readResearch, savePattern, setOurs, startThumbResearch } from './thumbs';
 import { listRuns, readRun, readTable, saveAnalysis, startTrendRun } from './trends';
@@ -135,7 +136,7 @@ function buildServer(): McpServer {
       inputSchema: {
         id: idArg,
         step: stepArg,
-        kind: z.enum(['feed', 'thumbeval', 'markdown', 'audio', 'video', 'image', 'text', 'file']).describe('feed = a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed; thumbeval = an evaluation (videos/<id>/thumbs/eval-<N>/eval.json), shown as score cards'),
+        kind: z.enum(['package', 'feed', 'thumbeval', 'markdown', 'audio', 'video', 'image', 'text', 'file']).describe('feed = a thumbnail research file (research/thumbs/<id>/research.json), shown as the mock feed; thumbeval = an evaluation (videos/<id>/thumbs/eval-<N>/eval.json), shown as score cards'),
         path: z.string(),
         label: z.string(),
         new_version: z.boolean().optional().describe('Start a new version even without a reject'),
@@ -462,6 +463,46 @@ function buildServer(): McpServer {
       },
     },
     ({ id, eval_id, summary, variants }) => guard(() => reviewThumbnails(id, eval_id, summary, variants)),
+  );
+
+  // ---------- Package and A/B log (slice 12) ----------
+  server.registerTool(
+    'build_package',
+    {
+      description: [
+        'Step 8: builds the final package in out/<id>/ (one folder: <id>.mp4, <id>.srt, <id>-youtube.txt, <id>-thumb-a/b/c.png, CHECKLIST.txt, shorts/<short-id>/ with its mp4, thumbnail, kit and srt) as a job, checks it, and registers the package record on step 8.',
+        'Needs steps 1-7 approved; run finalize and upload-kit first. Defaults: studio/out/<id>/<id>.mp4, .srt and -youtube.txt; the thumbnails are the long-video variants of the scores round registered on step 7 (minus any you marked drop); Shorts are studio/out/<id>-short-* folders. V8developing Shorts have other ids: pass them in shorts.',
+        'The checklist measures the files: sizes, length, loudness (-14 LUFS), captions, title (100 chars, no < >), description (5,000), chapters (0:00 first, 3+, 10 s apart), sources, tags (500), AI-disclosure answers, no ElevenLabs, thumbnails (16:9 or 9:16, under 2 MB). You get the result as a message. Rebuilding replaces out/<id>.',
+      ].join(' '),
+      inputSchema: {
+        id: idArg,
+        file: z.string().optional(),
+        srt: z.string().optional(),
+        kit: z.string().optional(),
+        thumbnails: z.array(z.object({ label: z.string(), path: z.string() })).max(3).optional(),
+        shorts: z.array(z.object({ id: z.string(), video: z.string().optional(), srt: z.string().optional(), kit: z.string().optional(), thumb: z.string().optional() })).optional(),
+      },
+    },
+    ({ id, file, srt, kit, thumbnails, shorts }) => guard(() => startPackage({ video: id, file, srt, kit, thumbnails, shorts })),
+  );
+
+  server.registerTool(
+    'package_status',
+    { description: "A video's latest package record: files and the checklist, plus where it was copied to.", inputSchema: { id: idArg } },
+    ({ id }) =>
+      guard(() => {
+        const v = readVideo(id);
+        if (!v) throw new StepError(`No video "${id}".`);
+        const dir = `${repoRoot}/videos/${id}/package`;
+        const last = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^package-v\d+\.json$/.test(f)).sort((a, b) => Number(a.match(/\d+/)![0]) - Number(b.match(/\d+/)![0])).at(-1) : undefined;
+        return { packagePath: v.packagePath, copiedTo: v.copiedTo ?? null, copiedAt: v.copiedAt ?? null, record: last ? JSON.parse(fs.readFileSync(`${dir}/${last}`, 'utf8')) : null };
+      }),
+  );
+
+  server.registerTool(
+    'ab_log',
+    { description: 'The thumbnail A/B log (research/ab-log.json): per video, the variants (with their scores), the winner or "no result", and the date. The user enters results by hand in the app; read it to learn what wins.', inputSchema: {} },
+    () => guard(() => readAbLog()),
   );
 
   server.registerTool(

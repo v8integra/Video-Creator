@@ -77,6 +77,8 @@ function planFor(r: JobRequest, ids: string[]): Plan {
       return { args: [script('finalize.mjs'), ...ids], gpu: true };
     case 'trend':
       throw new StepError('Trend research starts with the run_trends tool, not run_job.');
+    case 'package':
+      throw new StepError('The package is built with build_package, not run_job.');
     case 'thumb-eval':
       throw new StepError('Thumbnail scoring starts with evaluate_thumbnails, not run_job.');
     case 'thumb-research':

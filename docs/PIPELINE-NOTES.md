@@ -352,3 +352,25 @@ Where a note came from the old pipelines and will change once things move in (sl
   - Refused: evaluating a reference image; Claude's scores on a locally scored round; a thumbeval output that isn't an eval file.
   - The step 7 reject message reached Claude, and the next version records the note it answers.
   - The test video, renders and research were removed.
+
+### Package and A/B log (slice 12)
+- **`build_package`** (step 8, needs steps 1–7 approved) builds `out/<id>/` (git-ignored) as a CPU job:
+  - `<id>.mp4`, `<id>.srt`, `<id>-youtube.txt`, `<id>-thumb-a/b/c.png`, `CHECKLIST.txt`
+  - `shorts/<short-id>/` with its mp4, `-thumb.png`, `-youtube.txt` and `.srt` if there is one
+- **Defaults:** `studio/out/<id>/<id>.mp4`, `.srt` and `-youtube.txt`. The thumbnails are the long-video variants of the last scores round on step 7, minus any Claude marked "drop"; each Short's thumbnail is the round's variant labelled with its id. Shorts are the `studio/out/<id>-short-*` folders. V8developing Shorts have their own ids (short-NN), so Claude passes them in `shorts`.
+- **The packaged kit** drops the studio's `out/<id>/` prefix (files sit beside the kit) and rewrites the "Thumbnail:" line to name the packaged files, including the Test & compare ones. It adds the line if the kit has none.
+- **Rebuilding** replaces `out/<id>`. The packager only deletes a folder holding its own `.video-creator-package` marker; a folder it didn't make is refused. Each build writes a record, `videos/<id>/package/package-v<N>.json`, which is registered on step 8 as output kind `package`. Claude gets the failing and warning items as a message.
+- **The checklist is measured from the packaged files:**
+  - Video: 1920×1080 (Shorts 1080×1920 and 3 minutes at most), an audio track, loudness within 1 LU of -14 LUFS (2 LU is a warning), true peak below -1 dBTP. Measured with ffprobe and ffmpeg's loudnorm analysis through the studio's Remotion, run by Electron as Node.
+  - Captions: cues parse, none end before they start, none run past the video, overlaps flagged.
+  - Kit: title (100 characters, no `<` `>`), description (5,000), placeholders like `<link to …>` flagged, 2 title alternatives, chapters (0:00 first, 3 or more, 10 s apart, in order, before the end), source links, tags (500 characters), the AI-use answers, the channel's narration line, no mention of ElevenLabs, files named in the kit that aren't in the package.
+  - Thumbnails: 3 for Test & compare, 16:9 (Shorts 9:16), under YouTube's 2 MB limit, at least 1280 wide (1080 for Shorts).
+- **Copy to YouTubeVideos** is a button in step 8, shown only after the user approves step 8 and only on the latest package. It copies `out/<id>` to the channel's `outputFolder`\<id> (V8: `AI-Video-Series`, Night Classroom: `LearnToCode - Series`), without the marker file. If the folder already exists it asks; "Replace" renames the old one to "<id> (replaced <time>)" and never deletes it. The video records `copiedTo` and `copiedAt`. `VIDEO_CREATOR_COPY_ROOT` (tests only) copies under another folder.
+- **A/B log** (top bar → A/B log; `research/ab-log.json`, committed): pick a packaged video, click the winning thumbnail or "No result", then add the date, the watch-time share and a note. One entry per video; saving again replaces it. Each variant keeps its score from step 7, and the screen counts how often the highest-scored thumbnail won, to see over time whether the scores predict anything. Claude reads it with `ab_log`; `package_status` returns the latest record.
+- **Slice 12 test (2026-12-18), passed**, with a temporary `video-91`: the Agents special's mp4, srt and kit, A/B/C thumbnails scored on step 7, and lesson 3's Short as a Short.
+  - Refused: building before step 7 was approved, missing files (named), `run_job` package, a non-record `package` output, and copying before step 8 was approved.
+  - A deliberately broken kit failed on title length with `< >`, chapters, missing AI answers and ElevenLabs; it warned on title options, sources and the narration line.
+  - The real build took 23 s: 23 pass, 2 warnings (the Agents kit's `<link to …>` placeholders), 0 failing. Loudness -14.03 LUFS, 337 cues, 37 valid chapters, 3 thumbnails.
+  - The folder had everything in the plan's "Final package". The kit's thumbnail line names a/b/c and the Short's kit got its thumbnail line.
+  - Copy, copy again ("exists"), then Replace (old folder renamed) all worked. A/B entry: winner B (the highest-scored, 49/60). A bad winner and a bad date were refused.
+  - The test video, staged files, package, copies and A/B log were removed.

@@ -41,6 +41,10 @@ const api: Api = {
   getThumbResearch: (id) => ipcRenderer.invoke('thumbs:get', id),
   startThumbResearch: (topic, trendRun) => ipcRenderer.invoke('thumbs:start', topic, trendRun),
   onThumbsChanged: (cb) => subscribe('thumbs:changed', () => cb()),
+  copyPackage: (id, replace) => ipcRenderer.invoke('package:copy', id, replace),
+  abLog: () => ipcRenderer.invoke('ab:list'),
+  saveAbEntry: (entry) => ipcRenderer.invoke('ab:save', entry),
+  abCandidates: () => ipcRenderer.invoke('ab:candidates'),
   onTrendsChanged: (cb) => subscribe('trends:changed', () => cb()),
   openExternal: (url) => ipcRenderer.send('shell:openExternal', url),
 };
