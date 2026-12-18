@@ -29,6 +29,7 @@ voice/refs/*
 voice/envs/
 # Generated narration, takes and logs
 voice/projects/
+voice/outputs/
 voice/scripts_in/*
 !voice/scripts_in/sample.txt
 __pycache__/

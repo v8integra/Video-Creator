@@ -1,0 +1,12 @@
+// Sample script. Lines starting with // are comments. Blank lines separate paragraphs.
+// [pause 2] on its own line inserts two seconds of silence.
+
+Welcome back to the channel. Today we're looking at something I've wanted to cover for a long time, and honestly, it surprised me.
+
+In 1947, a small team of engineers in New Jersey built a device no bigger than a fingernail. By the 1960s, it was in almost every radio on the planet. Today, a single chip holds more than 50 billion of them.
+
+[pause 1.5]
+
+So what does that cost? Back then, one transistor ran about $8. Now? A tiny fraction of a cent. That's a drop of more than 99.99% — and Dr. Moore saw it coming.
+
+If you enjoyed this one, you know what to do. I'll see you in the next video.

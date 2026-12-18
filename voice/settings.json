@@ -1,0 +1,4 @@
+{
+  "_note": "Where voice-bench's Python environments live. PyTorch DLLs fail to load from long Windows paths, so the environments stay at a short path outside this repo. %VARS% are expanded. Override with the VOICE_BENCH_ENVS environment variable.",
+  "envsDir": "%USERPROFILE%\\voice-bench\\envs"
+}

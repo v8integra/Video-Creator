@@ -1,0 +1,7 @@
+# One test passage per line. Lines starting with # are ignored.
+# Replace these with real lines from your scripts for the most useful comparison.
+Starting AI engineering from zero? Here are three things I'd skip at first.
+One: training models from scratch. That's machine learning engineering, a different job.
+Two: heavy math before you've built anything. It helps later, but it isn't the starting point.
+Three: chasing every new framework. The basics underneath change much more slowly.
+Learn code, call a model, and test what it does. Full roadmap on my channel.

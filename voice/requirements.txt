@@ -1,0 +1,14 @@
+# Python packages for narrate.py (Python 3.12).
+# PyTorch is NOT listed here: it needs the CUDA build, which setup.ps1 installs first from
+# https://download.pytorch.org/whl/cu128 . Run setup.ps1 rather than installing this file by hand.
+qwen-tts==0.1.1
+openai-whisper==20250625
+transformers==4.57.3
+accelerate==1.12.0
+numpy
+scipy
+librosa
+soundfile
+soxr
+pyloudnorm==0.2.0
+num2words==0.5.14

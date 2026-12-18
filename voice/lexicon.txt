@@ -1,0 +1,74 @@
+# Pronunciation fixes, one per line:   Written form = how to say it
+# Case-insensitive, whole words only. Phrases work too. Lines starting with # are ignored.
+# Use this when the voice mispronounces a name, brand or acronym.
+#
+# Examples (remove the # to use):
+# Qwen = chwen
+# GIF = jif
+# SQL = sequel
+# NVIDIA = en-vidia
+# UEFN = U E F N
+
+# Added 2026-12-05 for the AI Engineering specials
+CLAUDE.md = Claude dot M D
+md = M D
+MCP = M C P
+JSON = jason
+irm = I R M
+iex = I E X
+
+# Added 2026-12-11 for The Night Classroom (Learn to Code)
+README = read me
+README.md = read me dot M D
+journal.md = journal dot M D
+github.com = GitHub dot com
+
+# Added 2026-12-12 for The Night Classroom (Learn to Code, Lesson 2)
+1101 = one one zero one
+1011 = one zero one one
+01000001 = zero one zero zero zero zero zero one
+CPU = C P U
+GPU = G P U
+SSD = S S D
+GPUs = G P U's
+M4 = M four
+1,920 = nineteen twenty
+1,080 = ten eighty
+cache = cash
+
+# Added 2026-12-16 for The Night Classroom (Learn to Code, Lesson 3)
+console.log = console dot log
+hello.js = hello dot J S
+.js = dot J S
+Node.js = Node J S
+nodejs.org = node J S dot org
+code.visualstudio.com = code dot visual studio dot com
+node -v = node dash V
+V8 = V eight
+VS Code = V S Code
+npm = N P M
+LTS = L T S
+zsh = Z shell
+.msi = dot M S I
+.pkg = dot P K G
+PATH = path
+Ctrl+Shift+J = control shift J
+Command+Option+J = command option J
+Command+Shift+P = command shift P
+Ctrl+S = control S
+Command+S = command S
+ReferenceError = reference error
+SyntaxError = syntax error
+learn-to-code = learn to code
+learning-journal = learning journal
+2 + 3 = 2 plus 3
+"5" + 3 = "5" plus 3
+Ctrl = control
+consol = con sol
+V8 lives = V eight livs
+went wrong, and where = went wrong, and where...
+
+# Added 2026-12-17 for the AI Agents From Zero special
+SDK = S D K
+API = A P I
+ID = I D
